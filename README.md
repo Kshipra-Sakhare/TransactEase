@@ -9,13 +9,15 @@ It includes models, repositories, and any network/API services that are required
 
     =>model:
     Contains the data models or classes that represent the objects used in the application.
-    These models could include entities such as User, Product, Transaction, etc. These objects are usually plain Kotlin data classes. Example:
+    These models could include entities such as User, Product, Transaction, etc.
+    These objects are usually plain Kotlin data classes. Example:
 
     eg. data class User(val id: String, val name: String, val email: String)
 
     =>repository:
     The repository is responsible for abstracting the data sources (local or remote) from the rest of the app.
-    It manages data operations and provides a clean API for data access to the ViewModel layer. Each repository could communicate with the database, API, or other storage services. Example:
+    It manages data operations and provides a clean API for data access to the ViewModel layer.
+    Each repository could communicate with the database, API, or other storage services. Example:
 
     eg. class UserRepository(private val apiService: ApiService) {
         suspend fun login(username: String, password: String): Result<User> {
@@ -42,10 +44,12 @@ The MVVM architecture makes sure that the UI is separated from business logic an
 
       LoginActivity.kt:
       This is the activity that displays the login screen UI.
-      It contains elements like text fields for username and password, and a button to submit login credentials. It communicates with the LoginViewModel to handle the login process.
+      It contains elements like text fields for username and password, and a button to submit login credentials.
+      It communicates with the LoginViewModel to handle the login process.
   
       LoginViewModel.kt:
-      The ViewModel for the login screen. It handles the business logic for the login process,such as validating credentials and calling the UserRepository to authenticate the user.
+      The ViewModel for the login screen.
+      It handles the business logic for the login process,such as validating credentials and calling the UserRepository to authenticate the user.
       It exposes live data or other observable data structures to update the UI.
 
 
