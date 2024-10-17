@@ -1,4 +1,4 @@
-1. com.example.posapp
+# 1. com.example.posapp
 This is the root package of your POS app. All other components will be organized under this base package.
 
 # 2. data
