@@ -1,7 +1,9 @@
-# 1. com.example.posapp
+# MVVM Architecture : 
+
+### 1. com.example.posapp
 This is the root package of your POS app. All other components will be organized under this base package.
 
-# 2. data
+### 2. data
 The data package contains everything related to the data layer of your app.
 It includes models, repositories, and any network/API services that are required for communication with external servers or databases.
 
@@ -31,7 +33,7 @@ It includes models, repositories, and any network/API services that are required
     }
 
    
-# 3. ui
+### 3. ui
 The ui package is responsible for everything related to the user interface (UI) and contains subfolders for each screen or feature.
 The MVVM architecture makes sure that the UI is separated from business logic and data management.
 
@@ -76,7 +78,7 @@ The MVVM architecture makes sure that the UI is separated from business logic an
       This is a RecyclerView adapter responsible for displaying the available payment options (credit card, cash, QR code, etc.) in the payment screen.
       It handles user interactions and notifies the ViewModel of the selected payment option.
 
-# 4. hardware
+### 4. hardware
 This package handles communication with external hardware devices such as card readers and receipt printers.
 
     CardReaderManager.kt:
@@ -85,7 +87,7 @@ This package handles communication with external hardware devices such as card r
     PrinterManager.kt:
     This class manages the connection and operations of the receipt printer. It provides methods for printing receipts after a successful transaction and handles printer-related configurations.
 
-# 5. utils
+### 5. utils
 This folder contains utility classes or helper functions that are shared across the app.
 It can include common functionality like date formatting, constants, extensions, or validation utilities.
 
@@ -99,7 +101,7 @@ It can include common functionality like date formatting, constants, extensions,
     }
 
 
-# 6. di
+### 6. di
 This is the Dependency Injection (DI) package, and it typically contains Dagger or Hilt modules that are used to provide dependencies throughout the app. Dependency injection helps in making the app more testable, maintainable, and modular by allowing the injection of required classes (e.g., ViewModels, repositories, managers) where needed.
 
     Example:
