@@ -21,32 +21,15 @@
             android:exported="false" />
         <activity
             android:name=".ui.login.LoginActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.dashboard.DashboardActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.dashboard.LoginActivity"
-            android:exported="false" />
-        <activity
-            android:name=".view.activity.QRPaymentActivity"
-            android:exported="false" />
-        <activity
-            android:name=".view.activity.PaymentFailureActivity"
-            android:exported="false" />
-        <activity
-            android:name=".view.activity.PaymentSuccessAcivity"
-            android:exported="false" />
-        <activity
-            android:name=".view.activity.TransactionActivity"
-            android:exported="false" />
-        <activity android:name=".view.activity.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.dashboard.DashboardActivity"
+            android:exported="false" />
 
     </application>
 
