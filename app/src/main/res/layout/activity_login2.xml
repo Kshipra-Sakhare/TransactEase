@@ -109,6 +109,7 @@
             android:layout_height="wrap_content"
             android:inputType="textPassword" />
     </com.google.android.material.textfield.TextInputLayout>
+
     <TextView
         android:id="@+id/tvForgotPassword"
         android:layout_width="wrap_content"
@@ -120,9 +121,7 @@
         android:textColor="@color/black"
         android:clickable="true"
         android:textStyle="bold"
-        android:text="Forgot Password?"
-
-        />
+        android:text="Forgot Password?" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogin"
