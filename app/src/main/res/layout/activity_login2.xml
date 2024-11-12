@@ -151,7 +151,7 @@
         android:text="Forgot Password?"
         android:padding="5dp"/>
 
-    <com.google.android.material.button.MaterialButton
+    <Button
         android:id="@+id/btnLogin"
         android:layout_width="match_parent"
         android:layout_marginStart="30dp"
@@ -165,7 +165,4 @@
         app:cornerRadius="8dp"
         android:textStyle="bold"
         android:textSize="20sp" />
-
-
-
 </RelativeLayout>

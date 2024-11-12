@@ -27,10 +27,12 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     kotlinOptions {
         jvmTarget = "11"
     }
@@ -38,11 +40,13 @@ android {
         viewBinding = true
     }
 
-
+    // Packaging options for excluding files
+    packaging {
+        exclude("META-INF/io.netty.versions.properties")
+    }
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -59,6 +63,18 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.9.0")
 
-//    implementation("com.google.android.gms:play-services-nfc:18.0.0")
+    implementation("com.google.zxing:core:3.4.1")
+    implementation ("com.journeyapps:zxing-android-embedded:4.3.0")
 
+    // implementation("com.google.android.gms:play-services-nfc:18.0.0") // Uncomment if needed
+
+//    implementation("io.ktor:ktor-server-core:2.0.0")
+//    implementation("io.ktor:ktor-server-netty:2.0.0")
+//    implementation("io.ktor:ktor-server-auth:2.0.0")
+//    implementation("io.ktor:ktor-server-auth-jwt:2.0.0")
+//    implementation("org.jetbrains.exposed:exposed-core:0.37.3")
+//    implementation("org.jetbrains.exposed:exposed-dao:0.37.3")
+//    implementation("org.jetbrains.exposed:exposed-jdbc:0.37.3")
+//    implementation("org.postgresql:postgresql:42.2.5")
+//    implementation("org.mindrot:jbcrypt:0.4")
 }

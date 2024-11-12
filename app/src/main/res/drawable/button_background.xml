@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background color of the button -->
+
+    <solid android:color="#e0e0e0"></solid>
+    <!-- Rounded corners -->
+    <corners android:radius="8dp" />
+
+    <!-- Border of the button -->
+    <stroke
+        android:width="1dp"
+        android:color="@color/button_bg" /> <!-- Light gray color for border -->
+
+    <!-- Optional padding (adjust based on your design) -->
+    <padding
+        android:left="8dp"
+        android:right="8dp"
+        android:top="4dp"
+        android:bottom="4dp" />
+</shape>
