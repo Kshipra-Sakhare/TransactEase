@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.activity.CashActivity">
+
+    <TextView
+        android:id="@+id/Home_Btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Home"
+        android:textSize="26dp"
+        android:layout_margin="20dp"
+        android:textColor="@color/black"
+        />
+
+    <TextView
+        android:id="@+id/timer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="02:00"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="20dp"
+        android:textSize="26dp"
+        android:textColor="@color/black"
+        />
+
+    <TextView
+        android:id="@+id/paying_cash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Paying Via Cash"
+        android:layout_below="@+id/Home_Btn"
+        android:layout_centerHorizontal="true"
+        android:textColor="@color/black"
+        android:textSize="20dp"
+        android:textStyle="bold"
+        />
+
+    <TextView
+        android:id="@+id/amount_payable_by_customer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Amount to be Paid by Cutomer : ₹ 100"
+        android:layout_below="@+id/paying_cash"
+        android:layout_marginTop="30dp"
+        android:layout_marginLeft="30dp"
+        android:textSize="17dp"
+        />
+
+    <TextView
+        android:id="@+id/amount_paid_by_customer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Amount Paid by Cutomer :"
+        android:layout_below="@+id/amount_payable_by_customer"
+        android:layout_marginTop="30dp"
+        android:layout_marginLeft="30dp"
+        android:textSize="17dp"
+        />
+
+    <EditText
+        android:id="@+id/amount_enter_by_recipient"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toRightOf="@+id/amount_paid_by_customer"
+        android:hint="Enter the Amount"
+        android:layout_marginLeft="15dp"
+        android:layout_marginTop="17dp"
+        android:layout_below="@+id/amount_payable_by_customer"
+        />
+
+    <TextView
+        android:id="@+id/change_to_be_returned"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Change to be Returned to Cutomer :"
+        android:layout_below="@+id/amount_paid_by_customer"
+        android:layout_marginTop="30dp"
+        android:layout_marginLeft="30dp"
+        android:textSize="17dp"
+        />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit And Print Receipt"
+        android:backgroundTint="@color/button_bg"
+        android:layout_below="@+id/change_to_be_returned"
+        android:layout_marginTop="50dp"
+        android:layout_centerHorizontal="true"
+        />
+
+</RelativeLayout>
