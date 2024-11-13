@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "770989200069",
+    "project_id": "transact-ease",
+    "storage_bucket": "transact-ease.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:770989200069:android:1f952a1f588a0e363056ac",
+        "android_client_info": {
+          "package_name": "com.example.transact_ease"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYQbv4wqCIOsx8rG8Hu0oXEt4gwdIrFUM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

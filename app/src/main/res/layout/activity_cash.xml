@@ -7,14 +7,34 @@
     android:layout_height="match_parent"
     tools:context=".ui.activity.CashActivity">
 
+    <!-- Top Bar -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:backgroundTint="#0C1743"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="16dp"
+            android:text="APOS SmartCard"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </androidx.cardview.widget.CardView>
+
     <TextView
         android:id="@+id/Home_Btn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Home"
         android:textSize="26dp"
+        android:layout_below="@+id/topBar"
         android:layout_margin="20dp"
-        android:textColor="@color/black"
+        android:textColor="#0C1743"
         />
 
     <TextView
@@ -25,7 +45,8 @@
         android:layout_alignParentEnd="true"
         android:layout_margin="20dp"
         android:textSize="26dp"
-        android:textColor="@color/black"
+        android:layout_below="@+id/topBar"
+        android:textColor="#0C1743"
         />
 
     <TextView
@@ -35,7 +56,7 @@
         android:text="Paying Via Cash"
         android:layout_below="@+id/Home_Btn"
         android:layout_centerHorizontal="true"
-        android:textColor="@color/black"
+        android:textColor="#0C1743"
         android:textSize="20dp"
         android:textStyle="bold"
         />
@@ -48,6 +69,7 @@
         android:layout_below="@+id/paying_cash"
         android:layout_marginTop="30dp"
         android:layout_marginLeft="30dp"
+        android:textColor="#0C1743"
         android:textSize="17dp"
         />
 
@@ -59,13 +81,14 @@
         android:layout_below="@+id/amount_payable_by_customer"
         android:layout_marginTop="30dp"
         android:layout_marginLeft="30dp"
+        android:textColor="#0C1743"
         android:textSize="17dp"
         />
 
     <EditText
         android:id="@+id/amount_enter_by_recipient"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:layout_toRightOf="@+id/amount_paid_by_customer"
         android:hint="Enter the Amount"
         android:layout_marginLeft="15dp"
@@ -81,6 +104,7 @@
         android:layout_below="@+id/amount_paid_by_customer"
         android:layout_marginTop="30dp"
         android:layout_marginLeft="30dp"
+        android:textColor="#0C1743"
         android:textSize="17dp"
         />
 
@@ -88,7 +112,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Submit And Print Receipt"
-        android:backgroundTint="@color/button_bg"
+        android:backgroundTint="#0C1743"
         android:layout_below="@+id/change_to_be_returned"
         android:layout_marginTop="50dp"
         android:layout_centerHorizontal="true"
