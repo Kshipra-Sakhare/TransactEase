@@ -1,6 +1,8 @@
 package com.example.transact_ease.ui.activity
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -18,4 +20,10 @@ class LoginActivity : AppCompatActivity() {
             insets
         }
     }
+
+    fun loginButtonClicked(view: View) {
+        startActivity(Intent(this@LoginActivity,DashboardActivity::class.java))
+    }
+
+
 }

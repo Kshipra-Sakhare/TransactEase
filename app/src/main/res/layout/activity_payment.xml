@@ -1,69 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
     tools:context=".ui.activity.PaymentActivity"
     android:id="@+id/main"
-    android:padding="16dp">
+    android:layout_margin="10dp"
+    android:orientation="vertical">
 
+    <!-- Back button in the top left corner -->
     <ImageButton
         android:id="@+id/backButton"
-        android:layout_width="68dp"
-        android:layout_height="48dp"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentTop="true"
-        android:src="@mipmap/ic_back_arrow_foreground"
-        android:background="?attr/selectableItemBackground"/>
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_gravity="start|top"
+        android:background="?attr/selectableItemBackground"
+        android:src="@drawable/baseline_arrow_back_24"
+        android:onClick="onBackButtonClicked"/>
 
-
-    <TextView
-        android:id="@+id/amountText"
-        android:layout_width="wrap_content"
+    <!-- Horizontal layout for Rs symbol and amount EditText -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/backButton"
-        android:layout_centerHorizontal="true"
-        android:text="₹ 100"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_marginTop="20dp"/>
+        android:orientation="horizontal"
+        android:layout_marginTop="30dp"
+        android:gravity="center">
 
+        <!-- Rs. Symbol Image -->
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/rupee_indian"
+            android:layout_margin="5dp"/>
 
-    <GridLayout
-        android:id="@+id/numberPad"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/amountText"
-        android:layout_centerHorizontal="true"
-        android:columnCount="3"
-        android:rowCount="4"
-        android:layout_marginTop="20dp">
+        <!-- Amount EditText -->
+        <EditText
+            android:id="@+id/amountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_margin="8dp"
+            android:inputType="numberDecimal"
+            android:hint="Enter amount"
+            android:textColor="#000000"
+            android:textAlignment="center">
+        </EditText>
 
-        <Button android:text="1" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" />
-        <Button android:text="2" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="3" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="4" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="5" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="6" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="7" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="8" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="9" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="×" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="0" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-        <Button android:text="+" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>
-    </GridLayout>
+    </LinearLayout>
 
+    <!-- Proceed Button -->
     <Button
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/numberPad"
-        android:layout_marginTop="30dp"
-        android:layout_centerHorizontal="true"
-        android:backgroundTint="@color/button_bg"
         android:text="Proceed"
+        android:textSize="18sp"
         android:textColor="@color/black"
-        style="@style/NumberPadButton"
-        android:textSize="18sp"/>
+        android:backgroundTint="@color/button_bg"
+        android:layout_marginTop="30dp"
+        android:layout_gravity="center"
+        android:onClick="onProceedButtonClicked"/>
 
-</RelativeLayout>
+</LinearLayout>
+
+
+
+    <!--    <GridLayout-->
+    <!--        android:id="@+id/numberPad"-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_below="@id/amountText"-->
+    <!--        android:layout_centerHorizontal="true"-->
+    <!--        android:columnCount="3"-->
+    <!--        android:rowCount="4"-->
+    <!--        android:layout_marginTop="20dp">-->
+
+    <!--        <Button android:text="1" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" />-->
+    <!--        <Button android:text="2" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="3" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="4" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="5" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="6" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="7" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="8" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="9" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="×" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="0" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--        <Button android:text="+" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton"/>-->
+    <!--    </GridLayout>-->
 

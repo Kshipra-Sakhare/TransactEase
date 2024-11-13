@@ -19,10 +19,13 @@
         android:theme="@style/Theme.TransactEase"
         tools:targetApi="31">
         <activity
-            android:name=".ui.activity.PaymentProcessing"
+            android:name=".ui.activity.PaymentFailureActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.PaymentProcessingActivity"
+            android:name=".ui.activity.PaymentSuccessActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.PaymentActivity"
             android:exported="false"
             android:theme="@style/Theme.TransactEase" />
         <activity

@@ -6,8 +6,7 @@
     android:orientation="vertical"
     android:background="#E0E0E0"
     tools:context=".ui.activity.DashboardActivity"
-    android:id="@+id/main"
-    android:padding="16dp">
+    android:id="@+id/main">
 
     <TextView
         android:layout_width="match_parent"
@@ -25,7 +24,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="16dp"
+        android:layout_margin="10dp"
         android:gravity="center"
         android:weightSum="2">
 
@@ -46,13 +45,34 @@
                 android:textSize="16sp"
                 android:textColor="#757575" />
 
-            <TextView
+            <!-- Horizontal layout for Rs symbol and sales amount -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="$5263"
-                android:textSize="24sp"
-                android:textColor="#000000"
-                android:textStyle="bold" />
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <!-- Rs. Symbol TextView -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="₹"
+                    android:textSize="24sp"
+                    android:textColor="#000000"
+                    android:textStyle="bold" />
+
+                <!-- Sales Amount TextView -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="5263"
+                    android:textSize="24sp"
+                    android:textColor="#000000"
+                    android:textStyle="bold"
+                    android:layout_marginStart="4dp" />
+
+            </LinearLayout>
+
         </LinearLayout>
 
 
@@ -107,12 +127,14 @@
             android:orientation="vertical"
             android:gravity="center"
             android:background="@drawable/button_background"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:layout_margin="6dp">
 
             <ImageView
                 android:layout_width="60dp"
                 android:layout_height="45dp"
-                android:src="@drawable/baseline_credit_card_24" />
+                android:src="@drawable/baseline_credit_card_24"
+                android:onClick="onNewPaymentOptionClicked"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -133,7 +155,8 @@
             android:clickable="true"
             android:gravity="center"
             android:background="@drawable/button_background"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:layout_margin="6dp">
 
             <ImageView
                 android:layout_width="60dp"
@@ -160,7 +183,8 @@
             android:gravity="center"
             android:background="@drawable/button_background"
             android:padding="16dp"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="8dp"
+            android:layout_margin="6dp">
 
             <ImageView
                 android:layout_width="60dp"
@@ -187,7 +211,8 @@
             android:gravity="center"
             android:background="@drawable/button_background"
             android:padding="16dp"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="8dp"
+            android:layout_margin="6dp">
 
             <ImageView
                 android:layout_width="60dp"
@@ -212,52 +237,11 @@
         android:textSize="16sp"
         android:textColor="#000000"
         android:textStyle="bold"
-        android:layout_marginTop="8dp" />
+        android:layout_margin="10dp" />
 
-
-    <LinearLayout
+    <androidx.recyclerview.widget.RecyclerView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/rounded_background"
-        android:padding="16dp"
-        android:orientation="horizontal"
-        android:layout_marginTop="8dp"
-        android:gravity="center_vertical">
-
-        <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@drawable/baseline_check_circle_24"
-            android:layout_marginEnd="8dp" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_weight="1">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Payment #1233"
-                android:textSize="16sp"
-                android:textColor="#000000"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Card Payment\nToday, 2:30 PM"
-                android:textSize="14sp"
-                android:textColor="#757575" />
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="45.50"
-            android:textSize="16sp"
-            android:textColor="#000000"
-            android:textStyle="bold" />
-    </LinearLayout>
+        android:layout_margin="10dp">
+    </androidx.recyclerview.widget.RecyclerView>
 </LinearLayout>
