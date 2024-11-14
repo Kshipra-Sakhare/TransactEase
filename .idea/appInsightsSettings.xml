@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.example.transact_ease" />
+                  <option name="mobileSdkAppId" value="1:770989200069:android:1f952a1f588a0e363056ac" />
+                  <option name="projectId" value="transact-ease" />
+                  <option name="projectNumber" value="770989200069" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
