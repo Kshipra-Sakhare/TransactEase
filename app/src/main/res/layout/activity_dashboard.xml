@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:backgroundTint="#0C1743"
-        app:layout_constraintTop_toTopOf="parent">
+       >
 
         <TextView
             android:layout_width="wrap_content"
