@@ -4,19 +4,39 @@
     android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
+    android:background="#E0E0E0"
     tools:context=".ui.activity.DashboardActivity"
     android:id="@+id/main">
+
+    <!-- Top Bar -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:backgroundTint="#0C1743"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="16dp"
+            android:text="APOS SmartCard"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </androidx.cardview.widget.CardView>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#0c1743"
+        android:background="#EDF2F7"
         android:padding="16dp"
         android:text="Dashboard"
-        android:textColor="#FFFFFF"
+        android:textColor="#0C1743"
         android:textSize="20sp"
-        android:textStyle="bold"
-        android:gravity="center" />
+        android:layout_margin="10dp"
+        android:textStyle="bold" />
 
 
     <LinearLayout
@@ -35,6 +55,7 @@
             android:background="@drawable/rounded_background"
             android:orientation="vertical"
             android:padding="16dp"
+            android:backgroundTint="#EDF2F7"
             android:gravity="center">
 
             <TextView
@@ -82,6 +103,7 @@
             android:background="@drawable/rounded_background"
             android:orientation="vertical"
             android:padding="16dp"
+            android:backgroundTint="#EDF2F7"
             android:layout_marginStart="8dp"
             android:gravity="center">
 
@@ -109,7 +131,6 @@
         android:columnCount="2"
         android:layout_marginTop="16dp"
         android:rowCount="2"
-
         android:padding="5dp"
         android:background="@drawable/grid_border_background"
         android:layout_marginHorizontal="16dp"
@@ -123,24 +144,24 @@
             android:layout_columnWeight="1"
             android:layout_rowWeight="1"
             android:clickable="true"
-            android:onClick="onNewPaymentOptionClicked"
             android:orientation="vertical"
             android:gravity="center"
             android:background="@drawable/button_background"
             android:padding="16dp"
+            android:backgroundTint="#EDF2F7"
             android:layout_margin="6dp">
 
             <ImageView
                 android:layout_width="60dp"
                 android:layout_height="45dp"
                 android:src="@drawable/baseline_credit_card_24"
-                />
+                android:onClick="onNewPaymentOptionClicked"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="New Payment"
-                android:textColor="#000000"
+                android:textColor="#0C1743"
                 android:textSize="16sp"
                 android:layout_marginTop="8dp" />
         </LinearLayout>
@@ -156,7 +177,7 @@
             android:gravity="center"
             android:background="@drawable/button_background"
             android:padding="16dp"
-            android:onClick="onHistoryClicked"
+            android:backgroundTint="#EDF2F7"
             android:layout_margin="6dp">
 
             <ImageView
@@ -168,7 +189,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="History"
-                android:textColor="#000000"
+                android:textColor="#0C1743"
                 android:textSize="16sp"
                 android:layout_marginTop="8dp" />
         </LinearLayout>
@@ -184,8 +205,8 @@
             android:gravity="center"
             android:background="@drawable/button_background"
             android:padding="16dp"
-            android:onClick="onAnalyticsClicked"
             android:layout_marginTop="8dp"
+            android:backgroundTint="#EDF2F7"
             android:layout_margin="6dp">
 
             <ImageView
@@ -197,7 +218,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Analytics"
-                android:textColor="#000000"
+                android:textColor="#0C1743"
                 android:textSize="16sp"
                 android:layout_marginTop="8dp" />
         </LinearLayout>
@@ -214,6 +235,7 @@
             android:background="@drawable/button_background"
             android:padding="16dp"
             android:layout_marginTop="8dp"
+            android:backgroundTint="#EDF2F7"
             android:layout_margin="6dp">
 
             <ImageView
@@ -225,7 +247,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Settings"
-                android:textColor="#000000"
+                android:textColor="#0C1743"
                 android:textSize="16sp"
                 android:layout_marginTop="8dp" />
         </LinearLayout>
