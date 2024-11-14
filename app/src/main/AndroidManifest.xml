@@ -19,6 +19,12 @@
         android:theme="@style/Theme.TransactEase"
         tools:targetApi="31">
         <activity
+            android:name=".ui.activity.Analytics"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.Transaction_History"
+            android:exported="false" />
+        <activity
             android:name=".ui.activity.PaymentFailureActivity"
             android:exported="false" />
         <activity
@@ -48,20 +54,18 @@
             android:exported="false" />
         <activity
             android:name=".ui.payments.QRPaymentActivity"
-            android:exported="false">
-
-        </activity>
+            android:exported="false" />
         <activity
             android:name=".ui.activity.DashboardActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activity.LoginActivity"
-            android:exported="true" >
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
     </application>
 

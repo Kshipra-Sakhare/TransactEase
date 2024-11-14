@@ -65,6 +65,7 @@ dependencies {
     implementation (libs.zxing.android.embedded)
     implementation (libs.play.services.auth)
 
+
     // implementation("com.google.android.gms:play-services-nfc:18.0.0") // Uncomment if needed
 
 //    implementation("io.ktor:ktor-server-core:2.0.0")

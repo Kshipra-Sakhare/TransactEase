@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.ui.payments.QRPaymentActivity
 
 class PaymentActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,4 +37,9 @@ class PaymentActivity : AppCompatActivity() {
         Log.d("PaymentActivity", "Proceed button clicked, starting Select_Payment_Option")
         startActivity(Intent(this@PaymentActivity,Select_Payment_Option::class.java))
     }
+
+
+
+
+
 }

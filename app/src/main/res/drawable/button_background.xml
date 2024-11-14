@@ -2,7 +2,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Background color of the button -->
 
-    <solid android:color="#e0e0e0"></solid>
+
     <!-- Rounded corners -->
     <corners android:radius="8dp" />
 

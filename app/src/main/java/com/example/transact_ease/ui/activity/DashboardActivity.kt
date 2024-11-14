@@ -19,8 +19,6 @@ class DashboardActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_dashboard)
 
-        val newpayment = findViewById<LinearLayout>(R.id.newpayment)
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -53,5 +51,13 @@ class DashboardActivity : AppCompatActivity() {
 
     fun onNewPaymentOptionClicked(view: View) {
         startActivity(Intent(this@DashboardActivity,PaymentActivity::class.java))
+    }
+
+    fun onHistoryClicked(view: View){
+        startActivity(Intent(this@DashboardActivity,Transaction_History::class.java))
+    }
+
+    fun onAnalyticsClicked(view: View){
+        startActivity(Intent(this@DashboardActivity,Analytics::class.java))
     }
 }

@@ -4,7 +4,6 @@
     android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
-    android:background="#E0E0E0"
     tools:context=".ui.activity.DashboardActivity"
     android:id="@+id/main">
 
@@ -124,6 +123,7 @@
             android:layout_columnWeight="1"
             android:layout_rowWeight="1"
             android:clickable="true"
+            android:onClick="onNewPaymentOptionClicked"
             android:orientation="vertical"
             android:gravity="center"
             android:background="@drawable/button_background"
@@ -134,7 +134,7 @@
                 android:layout_width="60dp"
                 android:layout_height="45dp"
                 android:src="@drawable/baseline_credit_card_24"
-                android:onClick="onNewPaymentOptionClicked"/>
+                />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -156,6 +156,7 @@
             android:gravity="center"
             android:background="@drawable/button_background"
             android:padding="16dp"
+            android:onClick="onHistoryClicked"
             android:layout_margin="6dp">
 
             <ImageView
@@ -183,6 +184,7 @@
             android:gravity="center"
             android:background="@drawable/button_background"
             android:padding="16dp"
+            android:onClick="onAnalyticsClicked"
             android:layout_marginTop="8dp"
             android:layout_margin="6dp">
 

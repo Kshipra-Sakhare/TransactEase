@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    tools:context=".ui.activity.Select_Payment_Option"
     android:id="@+id/main"
     android:background="#F5F5F5">
 
@@ -112,6 +113,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
+                    android:onClick="onCashClicked"
                     android:padding="16dp"
                     android:clickable="true"
                     android:gravity="center_vertical">
@@ -155,6 +157,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
+                    android:onClick="onUPIClicked"
                     android:padding="16dp"
                     android:gravity="center_vertical">
 
@@ -189,6 +192,7 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:onClick="onQRClicked"
                 android:layout_marginTop="8dp"
                 android:clickable="true"
 
@@ -242,6 +246,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:padding="16dp"
+                    android:onClick="onPayment_GatewayClicked"
                     android:gravity="center_vertical">
 
                     <ImageView
