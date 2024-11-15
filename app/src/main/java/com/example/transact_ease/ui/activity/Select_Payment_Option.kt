@@ -2,7 +2,9 @@ package com.example.transact_ease.ui.activity
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.TextureView
 import android.view.View
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -21,6 +23,10 @@ class Select_Payment_Option : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        val amount = findViewById<TextView>(R.id.amount)
+        amount.text = intent.getStringExtra("Amount") ?: "N/A"
+
 
 
     }
