@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
-import org.w3c.dom.Text
 
 class UpiPayment : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
