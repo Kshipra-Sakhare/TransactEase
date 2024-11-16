@@ -19,8 +19,7 @@ class QRPaymentActivity : AppCompatActivity() {
         setContentView(R.layout.activity_qrpayment2)
 
         val imageViewQR = findViewById<ImageView>(R.id.imageViewQR)
-        val amount = findViewById<EditText>(R.id.amountinput).toString()
-//        val amount = "100.00" // Manual amount entered
+        val amount = intent.getStringExtra("Amount")
         val upiUri = "upi://pay?pa=krishnapensalwar3@oksbi&pn=Krishna Pensalwar&am=$amount&cu=INR"
 
         val qrCodeBitmap = generateQRCode(upiUri)

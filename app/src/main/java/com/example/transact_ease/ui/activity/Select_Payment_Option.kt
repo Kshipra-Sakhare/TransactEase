@@ -14,6 +14,7 @@ import com.example.transact_ease.R
 import com.example.transact_ease.ui.payments.QRPaymentActivity
 
 class Select_Payment_Option : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -27,20 +28,34 @@ class Select_Payment_Option : AppCompatActivity() {
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
 
-
-
     }
     fun onCashClicked(view: View) {
-        startActivity(Intent(this@Select_Payment_Option,CashActivity::class.java))
+        val amount = findViewById<TextView>(R.id.amount)
+        amount.text = intent.getStringExtra("Amount") ?: "N/A"
+        val intent = Intent(this,CashActivity::class.java)
+        intent.putExtra("Amount",amount.text.toString())
+        startActivity(intent)
     }
     fun onUPIClicked(view: View) {
-        startActivity(Intent(this@Select_Payment_Option,UpiPayment::class.java))
+        val amount = findViewById<TextView>(R.id.amount)
+        amount.text = intent.getStringExtra("Amount") ?: "N/A"
+        val intent = Intent(this,UpiPayment::class.java)
+        intent.putExtra("Amount",amount.text.toString())
+        startActivity(intent)
     }
     fun onQRClicked(view: View) {
-        startActivity(Intent(this@Select_Payment_Option, QRPaymentActivity::class.java))
+        val amount = findViewById<TextView>(R.id.amount)
+        amount.text = intent.getStringExtra("Amount") ?: "N/A"
+        val intent = Intent(this,QRPaymentActivity::class.java)
+        intent.putExtra("Amount",amount.text.toString())
+        startActivity(intent)
     }
     fun onPayment_GatewayClicked(view: View) {
-        startActivity(Intent(this@Select_Payment_Option, PaymentGateway::class.java))
+        val amount = findViewById<TextView>(R.id.amount)
+        amount.text = intent.getStringExtra("Amount") ?: "N/A"
+        val intent = Intent(this,PaymentGateway::class.java)
+        intent.putExtra("Amount",amount.text.toString())
+        startActivity(intent)
     }
 //    fun onNFCClicked(view: View) {
 //        startActivity(Intent(this@PaymentActivity,DashboardActivity::class.java))
