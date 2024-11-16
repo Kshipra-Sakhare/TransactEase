@@ -30,7 +30,7 @@ class CashActivity : AppCompatActivity() {
 
         // Retrieve the payable amount passed via intent
         val amountPayable = intent.getStringExtra("Amount")?.toDoubleOrNull() ?: 0.0
-        amountPayableTextView.text = "₹ %.2f".format(amountPayable)
+        amountPayableTextView.text = " %.2f".format(amountPayable)
 
         // Add a TextWatcher to dynamically calculate the change
         amountEnteredEditText.addTextChangedListener(object : TextWatcher {
