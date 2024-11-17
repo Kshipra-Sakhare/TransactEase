@@ -110,95 +110,120 @@
         android:orientation="horizontal"
         android:layout_marginTop="120dp">
 
-        <androidx.cardview.widget.CardView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-        </androidx.cardview.widget.CardView>
-
         <!-- Merchant Receipt -->
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/merchantReceiptCard"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="135dp"
             android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:layout_margin="8dp">
+            android:layout_margin="8dp"
+            app:cardElevation="4dp"
+            app:cardCornerRadius="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:rippleColor="@color/cardview_light_background">
 
-            <ImageView
-                android:id="@+id/merchantReceiptIcon"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/receipt"
-                android:contentDescription="Merchant receipt icon"
-                android:layout_margin="2dp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Print Merchant\nReceipt"
-                android:textAlignment="center"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_margin="4dp"/>
-        </LinearLayout>
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/merchantReceiptIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/receipt"
+                    android:contentDescription="Merchant receipt icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Print Merchant\nReceipt"
+                    android:textAlignment="center"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Customer Receipt -->
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/customerReceiptCard"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="135dp"
             android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:layout_margin="8dp">
+            android:layout_margin="8dp"
+            app:cardElevation="4dp"
+            app:cardCornerRadius="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:rippleColor="@color/cardview_light_background">
 
-            <ImageView
-                android:id="@+id/customerReceiptIcon"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/receipt"
-                android:contentDescription="Customer receipt icon"
-                android:layout_margin="2dp"/>
 
-            <TextView
-                android:layout_width="wrap_content"
+        <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Print Customer\nReceipt"
-                android:textAlignment="center"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_margin="4dp"/>
-        </LinearLayout>
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/customerReceiptIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/receipt"
+                    android:contentDescription="Customer receipt icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Print Customer\nReceipt"
+                    android:textAlignment="center"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- View Receipt -->
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/viewReceiptCard"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="135dp"
             android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:layout_margin="8dp">
+            android:layout_margin="8dp"
+            app:cardElevation="4dp"
+            app:cardCornerRadius="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:rippleColor="@color/cardview_light_background">
 
-            <ImageView
-                android:id="@+id/viewReceiptIcon"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/view_receipt"
-                android:contentDescription="View receipt icon"
-                android:layout_margin="2dp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
+        <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="View\nReceipt"
-                android:textAlignment="center"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_margin="4dp"/>
-        </LinearLayout>
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/viewReceiptIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/view_receipt"
+                    android:contentDescription="View receipt icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="View\nReceipt"
+                    android:textAlignment="center"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
 </LinearLayout>
