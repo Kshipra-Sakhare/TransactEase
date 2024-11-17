@@ -55,17 +55,19 @@
         <!-- Amount EditText -->
         <EditText
             android:id="@+id/amountText"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:textSize="24sp"
             android:textStyle="bold"
             android:layout_margin="8dp"
-            android:inputType="numberDecimal"
+            android:inputType="none"
             android:hint="Enter amount"
             android:textColor="#000000"
-            android:textAlignment="center">
-        </EditText>
+            android:textAlignment="center"
+            android:gravity="center"
+            android:focusable="true"
+            android:focusableInTouchMode="true" />
+
 
     </LinearLayout>
 
@@ -79,18 +81,18 @@
         android:rowCount="4"
         android:layout_margin="20dp">
 
-        <Button android:text="1" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white" />
-        <Button android:text="2" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="3" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="4" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="5" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="6" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="7" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="8" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="9" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="×" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="0" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:text="+" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/one" android:text="1" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white" />
+        <Button android:id="@+id/two" android:text="2" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/three" android:text="3" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/four" android:text="4" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/five" android:text="5" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/six" android:text="6" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/seven" android:text="7" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/eight" android:text="8" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/nine" android:text="9" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/cancel" android:text="X" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/zero" android:text="0" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/point" android:text="." android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
     </GridLayout>
 
     <!-- Proceed Button -->

@@ -65,13 +65,25 @@
         android:id="@+id/amount_payable_by_customer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Amount to be Paid by Cutomer : ₹ 100"
+        android:text="Amount to be Paid by Cutomer : ₹ "
         android:layout_below="@+id/paying_cash"
         android:layout_marginTop="30dp"
         android:layout_marginLeft="30dp"
         android:textColor="#0C1743"
         android:textSize="17dp"
         />
+
+    <TextView
+        android:id="@+id/amount_payable"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/paying_cash"
+        android:layout_alignRight="@+id/amount_payable_by_customer"
+        android:layout_marginLeft="50dp"
+        android:layout_marginTop="29dp"
+        android:layout_marginRight="-67dp"
+        android:textColor="#0C1743"
+        android:textSize="17dp" />
 
     <TextView
         android:id="@+id/amount_paid_by_customer"
@@ -89,10 +101,11 @@
         android:id="@+id/amount_enter_by_recipient"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
+        android:inputType="number"
         android:layout_toRightOf="@+id/amount_paid_by_customer"
         android:hint="Enter the Amount"
         android:layout_marginLeft="15dp"
-        android:layout_marginTop="17dp"
+        android:layout_marginTop="14dp"
         android:layout_below="@+id/amount_payable_by_customer"
         />
 
@@ -107,6 +120,18 @@
         android:textColor="#0C1743"
         android:textSize="17dp"
         />
+
+    <TextView
+        android:id="@+id/change_returned"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/amount_enter_by_recipient"
+        android:layout_alignRight="@+id/change_to_be_returned"
+        android:layout_marginLeft="50dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginRight="-67dp"
+        android:textColor="#0C1743"
+        android:textSize="17dp" />
 
     <Button
         android:layout_width="wrap_content"

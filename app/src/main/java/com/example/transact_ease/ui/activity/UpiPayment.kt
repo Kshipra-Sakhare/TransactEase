@@ -1,6 +1,7 @@
 package com.example.transact_ease.ui.activity
 
 import android.os.Bundle
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -17,5 +18,10 @@ class UpiPayment : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        val amt = intent.getStringExtra("Amount")
+        val paymentamount= findViewById<TextView>(R.id.paymentAmount)
+        paymentamount.text = "₹"+amt.toString()
+
     }
 }
