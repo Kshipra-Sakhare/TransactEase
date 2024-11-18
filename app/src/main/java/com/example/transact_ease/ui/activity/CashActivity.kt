@@ -1,8 +1,10 @@
 package com.example.transact_ease.ui.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -47,5 +49,9 @@ class CashActivity : AppCompatActivity() {
                 changeToReturnTextView.text = "₹ %.2f".format(change)
             }
         })
+    }
+
+    fun onSubmitButtonClicked(view: View) {
+        startActivity(Intent(this@CashActivity,PaymentSuccessActivity::class.java))
     }
 }

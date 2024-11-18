@@ -141,6 +141,7 @@
         android:layout_below="@+id/change_to_be_returned"
         android:layout_marginTop="50dp"
         android:layout_centerHorizontal="true"
+        android:onClick="onSubmitButtonClicked"
         />
 
 </RelativeLayout>
