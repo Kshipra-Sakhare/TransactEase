@@ -7,7 +7,7 @@
     android:orientation="vertical"
     tools:context=".ui.activity.Select_Payment_Option"
     android:id="@+id/main"
-    android:background="#F5F5F5">
+    >
 
 
     <androidx.cardview.widget.CardView
