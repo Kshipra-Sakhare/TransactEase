@@ -19,6 +19,9 @@
         android:theme="@style/Theme.TransactEase"
         tools:targetApi="31">
         <activity
+            android:name=".ui.activity.ResetPassword"
+            android:exported="false" />
+        <activity
             android:name=".ui.activity.ViewProfile"
             android:exported="false" />
         <activity

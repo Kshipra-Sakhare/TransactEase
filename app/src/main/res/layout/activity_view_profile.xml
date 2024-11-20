@@ -114,6 +114,7 @@
             android:text="Back"
             android:textColor="#FFFFFF"
             android:backgroundTint="#0C1743"
+            android:onClick="onBackButtonClicked"
             app:layout_constraintTop_toBottomOf="@id/btnEdit" />
 
         <!-- Logout Text -->

@@ -78,10 +78,11 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.nav_profile -> {
-                Toast.makeText(this, "Profile Clicked", Toast.LENGTH_SHORT).show()
+
+                startActivity(Intent(this,ViewProfile::class.java))
             }
             R.id.nav_resetpassword -> {
-                Toast.makeText(this, "Reset Password Clicked", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this@DashboardActivity, ResetPassword::class.java))
             }
             R.id.nav_settings -> {
                 Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show()
