@@ -64,20 +64,24 @@ class ResetPassword : AppCompatActivity() {
 
     private fun checkSMSPermission(onPermissionGranted: () -> Unit) {
         when {
+            // If permission is already granted, execute the provided action
             ContextCompat.checkSelfPermission(
                 this,
                 Manifest.permission.SEND_SMS
             ) == PackageManager.PERMISSION_GRANTED -> {
                 onPermissionGranted()
             }
+            // Show rationale only if the user has denied previously but hasn't selected "Don't ask again"
             shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS) -> {
                 showSMSPermissionRationaleDialog()
             }
             else -> {
+                // Directly request permission if it's the first time or "Don't ask again" is not checked
                 requestSMSPermission()
             }
         }
     }
+
 
     private fun requestSMSPermission() {
         smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
@@ -88,8 +92,15 @@ class ResetPassword : AppCompatActivity() {
             .setTitle("SMS Permission Required")
             .setMessage("This app needs SMS permission to send OTP. Without this, you cannot reset your password.")
             .setPositiveButton("Request Permission") { _, _ ->
-                requestSMSPermission()
+                if (shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS)) {
+                    // Show system permission dialog
+                    requestSMSPermission()
+                } else {
+                    // Redirect to App Settings if "Don't ask again" was selected
+                    openOptionsMenu()
+                }
             }
+
             .setNegativeButton("Cancel") { dialog, _ ->
                 dialog.dismiss()
                 Toast.makeText(
@@ -101,6 +112,7 @@ class ResetPassword : AppCompatActivity() {
             .create()
             .show()
     }
+
 
     private fun setupOTPEditTexts() {
         otpEditTexts = listOf(

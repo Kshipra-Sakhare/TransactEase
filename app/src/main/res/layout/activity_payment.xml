@@ -92,7 +92,7 @@
         <Button android:id="@+id/nine" android:text="9" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
         <Button android:id="@+id/cancel" android:text="X" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
         <Button android:id="@+id/zero" android:text="0" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
-        <Button android:id="@+id/point" android:text="." android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
+        <Button android:id="@+id/point" android:text="." android:backgroundTint="@color/button_bg" android:textSize="40dp" style="@style/NumberPadButton" android:textColor="@color/white"/>
     </GridLayout>
 
     <!-- Proceed Button -->
