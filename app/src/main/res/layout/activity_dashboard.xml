@@ -84,7 +84,7 @@
                     android:layout_height="wrap_content"
                     android:text="Today's Sales"
                     android:textSize="16sp"
-                    android:textColor="#757575" />
+                    android:textColor="@color/button_bg" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -129,7 +129,7 @@
                     android:layout_height="wrap_content"
                     android:text="Total Orders"
                     android:textSize="16sp"
-                    android:textColor="#757575" />
+                    android:textColor="@color/button_bg" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -198,8 +198,8 @@
                 android:focusable="true">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="45dp"
+                    android:layout_width="70dp"
+                    android:layout_height="55dp"
                     android:src="@drawable/ic_history_foreground" />
 
                 <TextView
@@ -228,8 +228,8 @@
                 android:focusable="true">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="45dp"
+                    android:layout_width="70dp"
+                    android:layout_height="55dp"
                     android:src="@mipmap/ic_analytics_foreground" />
 
                 <TextView
@@ -257,8 +257,8 @@
                 android:focusable="true">
 
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="45dp"
+                    android:layout_width="70dp"
+                    android:layout_height="55dp"
                     android:src="@drawable/ic_settings_foreground" />
 
                 <TextView
