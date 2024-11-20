@@ -38,9 +38,6 @@
             android:exported="false"
             android:theme="@style/Theme.TransactEase" />
         <activity
-            android:name=".ui.activity.InsertCard"
-            android:exported="false" />
-        <activity
             android:name=".ui.activity.ForgotPasswordActivity"
             android:exported="false" />
         <activity
