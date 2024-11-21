@@ -78,8 +78,7 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.nav_profile -> {
-
-                startActivity(Intent(this,ViewProfile::class.java))
+                startActivity(Intent(this@DashboardActivity,ViewProfile::class.java))
             }
             R.id.nav_resetpassword -> {
                 startActivity(Intent(this@DashboardActivity, ResetPassword::class.java))

@@ -31,7 +31,7 @@
             android:id="@+id/ivProfile"
             android:layout_width="100dp"
             android:layout_height="100dp"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="80dp"
             android:background="@drawable/circle_background"
             android:padding="20dp"
             android:src="@drawable/ic_person"
@@ -44,7 +44,7 @@
             android:id="@+id/tvName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="20dp"
             android:text="A B C"
             android:textColor="#000000"
             android:textSize="20sp"
@@ -71,7 +71,7 @@
             android:id="@+id/tvDOB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="15dp"
             android:text="DOB: 22/02/03"
             android:textColor="#666666"
             android:textSize="16sp"
@@ -84,7 +84,7 @@
             android:id="@+id/tvMobile"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="15dp"
             android:text="Mobile Number"
             android:textColor="#666666"
             android:textSize="16sp"
@@ -98,7 +98,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="60dp"
             android:text="Edit"
             android:textColor="#FFFFFF"
             android:backgroundTint="#0C1743"
@@ -116,19 +116,6 @@
             android:backgroundTint="#0C1743"
             android:onClick="onBackButtonClicked"
             app:layout_constraintTop_toBottomOf="@id/btnEdit" />
-
-        <!-- Logout Text -->
-        <TextView
-            android:id="@+id/tvLogout"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Logout"
-            android:textColor="#FF0000"
-            android:textSize="16sp"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnBack" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
