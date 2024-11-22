@@ -167,7 +167,8 @@
             app:cardCornerRadius="8dp"
             android:clickable="true"
             android:focusable="true"
-            app:rippleColor="@color/cardview_light_background">
+            app:rippleColor="@color/cardview_light_background"
+            android:onClick="onPrintCustomerReceiptClicked">
 
 
         <LinearLayout
