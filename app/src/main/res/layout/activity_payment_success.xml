@@ -206,6 +206,7 @@
             app:cardCornerRadius="8dp"
             android:clickable="true"
             android:focusable="true"
+            android:onClick="viewReceiptButtonClicked"
             app:rippleColor="@color/cardview_light_background">
 
         <LinearLayout
