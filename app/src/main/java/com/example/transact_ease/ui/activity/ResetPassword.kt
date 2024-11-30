@@ -28,12 +28,17 @@ class ResetPassword : AppCompatActivity() {
     private var otpEditTexts: List<EditText> = listOf()
     private var isOTPVerified = false
 
-    // Permission launcher for SMS
     private val smsPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted: Boolean ->
         if (isGranted) {
             Toast.makeText(this, "SMS permission granted", Toast.LENGTH_SHORT).show()
+            if (validateMobileNumber()) {
+                generateAndSendOTP()
+                startTimer()
+                binding.btnResendOTP.isEnabled = false
+                binding.btnSendOTP.isEnabled = false
+            }
         } else {
             showSMSPermissionRationaleDialog()
         }
@@ -49,7 +54,6 @@ class ResetPassword : AppCompatActivity() {
         setupOTPEditTexts()
         setupClickListeners()
 
-        // Initially disable buttons
         binding.btnSubmit.isEnabled = false
         binding.btnResendOTP.isEnabled = false
     }
@@ -64,24 +68,20 @@ class ResetPassword : AppCompatActivity() {
 
     private fun checkSMSPermission(onPermissionGranted: () -> Unit) {
         when {
-            // If permission is already granted, execute the provided action
             ContextCompat.checkSelfPermission(
                 this,
                 Manifest.permission.SEND_SMS
             ) == PackageManager.PERMISSION_GRANTED -> {
                 onPermissionGranted()
             }
-            // Show rationale only if the user has denied previously but hasn't selected "Don't ask again"
             shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS) -> {
                 showSMSPermissionRationaleDialog()
             }
             else -> {
-                // Directly request permission if it's the first time or "Don't ask again" is not checked
                 requestSMSPermission()
             }
         }
     }
-
 
     private fun requestSMSPermission() {
         smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
@@ -93,14 +93,11 @@ class ResetPassword : AppCompatActivity() {
             .setMessage("This app needs SMS permission to send OTP. Without this, you cannot reset your password.")
             .setPositiveButton("Request Permission") { _, _ ->
                 if (shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS)) {
-                    // Show system permission dialog
                     requestSMSPermission()
                 } else {
-                    // Redirect to App Settings if "Don't ask again" was selected
                     openOptionsMenu()
                 }
             }
-
             .setNegativeButton("Cancel") { dialog, _ ->
                 dialog.dismiss()
                 Toast.makeText(
@@ -112,7 +109,6 @@ class ResetPassword : AppCompatActivity() {
             .create()
             .show()
     }
-
 
     private fun setupOTPEditTexts() {
         otpEditTexts = listOf(
@@ -150,6 +146,7 @@ class ResetPassword : AppCompatActivity() {
                     generateAndSendOTP()
                     startTimer()
                     binding.btnResendOTP.isEnabled = false
+                    binding.btnSendOTP.isEnabled = false
                 }
             }
         }
@@ -167,8 +164,6 @@ class ResetPassword : AppCompatActivity() {
 
         binding.btnSubmit.setOnClickListener {
             if (isOTPVerified) {
-                // Navigate to confirm new password activity
-                // Implement your navigation logic here
                 val intent = Intent(this, ConfirmNewPassword::class.java)
                 startActivity(intent)
                 Toast.makeText(this, "OTP Verified", Toast.LENGTH_SHORT).show()
@@ -207,10 +202,9 @@ class ResetPassword : AppCompatActivity() {
             val smsMessage = "Your OTP for password reset is: $generatedOTP. Valid for 1 minute."
             val smsManager = SmsManager.getDefault()
 
-            // Split long SMS if needed
             val parts = smsManager.divideMessage(smsMessage)
             smsManager.sendMultipartTextMessage(
-                "+91$mobileNumber",  // Modify prefix as needed
+                "+91$mobileNumber",
                 null,
                 parts,
                 null,
