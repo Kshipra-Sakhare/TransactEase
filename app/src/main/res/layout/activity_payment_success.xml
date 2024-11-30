@@ -129,7 +129,9 @@
             app:cardCornerRadius="8dp"
             android:clickable="true"
             android:focusable="true"
-            app:rippleColor="@color/cardview_light_background">
+            app:rippleColor="@color/cardview_light_background"
+            app:strokeColor="@color/button_bg"
+            app:strokeWidth="2dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -151,7 +153,7 @@
                     android:layout_marginTop="8dp"
                     android:text="Print Merchant\nReceipt"
                     android:textAlignment="center"
-                    android:textSize="14sp"
+                    android:textSize="16sp"
                     android:textStyle="bold"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -168,7 +170,9 @@
             android:clickable="true"
             android:focusable="true"
             app:rippleColor="@color/cardview_light_background"
-            android:onClick="onPrintCustomerReceiptClicked">
+            android:onClick="onPrintCustomerReceiptClicked"
+            app:strokeColor="@color/button_bg"
+            app:strokeWidth="2dp">
 
 
         <LinearLayout
@@ -208,7 +212,9 @@
             android:clickable="true"
             android:focusable="true"
             android:onClick="viewReceiptButtonClicked"
-            app:rippleColor="@color/cardview_light_background">
+            app:rippleColor="@color/cardview_light_background"
+            app:strokeColor="@color/button_bg"
+            app:strokeWidth="2dp">
 
         <LinearLayout
                 android:layout_width="match_parent"

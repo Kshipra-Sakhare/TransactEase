@@ -1,6 +1,8 @@
 package com.example.transact_ease.ui.activity
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -17,5 +19,12 @@ class PaymentFailureActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+    }
+
+    fun onBackToDashboardClicked(view: View) {
+        startActivity(Intent(this@PaymentFailureActivity,DashboardActivity::class.java))
+    }
+    fun onRetryOptionClicked(view: View) {
+
     }
 }
