@@ -152,6 +152,7 @@
             android:layout_marginBottom="16dp">
 
             <LinearLayout
+                
                 android:id="@+id/newpayment"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
