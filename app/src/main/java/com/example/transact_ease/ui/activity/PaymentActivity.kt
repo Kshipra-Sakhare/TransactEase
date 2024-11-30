@@ -74,8 +74,8 @@ class PaymentActivity : AppCompatActivity() {
 
     fun onProceedButtonClicked(view: View) {
         val amount = findViewById<EditText>(R.id.amountText)
-        Log.d("PaymentActivity", "Proceed button clicked, starting Select_Payment_Option")
-        val intent = Intent(this@PaymentActivity,Select_Payment_Option::class.java)
+        Log.d("PaymentActivity", "Proceed button clicked, starting Category Selection List")
+        val intent = Intent(this@PaymentActivity,Category_Selection::class.java)
         intent.putExtra("Amount",amount.text.toString())
         startActivity(intent)
 

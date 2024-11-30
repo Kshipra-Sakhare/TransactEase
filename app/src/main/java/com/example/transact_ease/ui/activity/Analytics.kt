@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.transact_ease.R
 
 class Analytics : AppCompatActivity() {
     private lateinit var timePeriodSpinner: Spinner
@@ -29,7 +30,7 @@ class Analytics : AppCompatActivity() {
             insets
         }
 
-        timePeriodSpinner = findViewById(com.example.transact_ease.R.id.time_period_spinner)
+        timePeriodSpinner = findViewById(R.id.time_period_spinner)
 
         // Create an ArrayAdapter using the string array and a default spinner layout
         val adapter = ArrayAdapter.createFromResource(
