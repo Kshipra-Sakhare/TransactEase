@@ -157,4 +157,8 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     fun onAnalyticsClicked(view: View) {
         startActivity(Intent(this@DashboardActivity, Analytics::class.java))
     }
+    fun onSettingsClicked(view: View) {
+        startActivity(Intent(this@DashboardActivity, Settings::class.java))
+    }
+
 }
