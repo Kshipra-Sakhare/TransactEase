@@ -90,6 +90,7 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
                 Toast.makeText(this, "IT Support Clicked", Toast.LENGTH_SHORT).show()
             }
             R.id.nav_FAQs -> {
+                startActivity(Intent(this@DashboardActivity,FAQActivity::class.java))
                 Toast.makeText(this, "FAQs Clicked", Toast.LENGTH_SHORT).show()
             }
             R.id.nav_logout -> {
