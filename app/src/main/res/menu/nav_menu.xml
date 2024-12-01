@@ -1,36 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/nav_profile"
         android:title="User Profile"
-        android:icon="@drawable/user_profile"/>
-
+        android:icon="@drawable/user_profile"
+       />
     <item
         android:id="@+id/nav_resetpassword"
         android:title="Reset Password"
-        android:icon="@drawable/reset_password"/>
-
+        android:icon="@drawable/reset_password"
+        />
     <item
         android:id="@+id/nav_settings"
         android:title="Settings"
-        android:icon="@drawable/settings"/>
+        android:icon="@drawable/ic_settings_foreground"
+        />
     <item
         android:id="@+id/nav_ITSupport"
         android:title="IT Support"
-        android:icon="@drawable/it_support"/>
+        android:icon="@drawable/it_support"
+        />
     <item
         android:id="@+id/nav_FAQs"
         android:title="FAQs"
-        android:icon="@drawable/faqs"/>
-
+        android:icon="@drawable/faqs"
+        />
     <item
         android:id="@+id/nav_about"
         android:title="About"
-        android:icon="@drawable/about"/>
-
+        android:icon="@drawable/about"
+        />
     <item
         android:id="@+id/nav_logout"
         android:title="Logout"
-        android:icon="@drawable/logout"/>
-
+        android:icon="@drawable/logout"
+        />
 </menu>
