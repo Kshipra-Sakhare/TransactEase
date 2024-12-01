@@ -63,9 +63,6 @@ class PaymentActivity : AppCompatActivity() {
                 amount.text = amount.text.append(".")
             }
         }
-
-
-
     }
 
     fun onBackButtonClicked(view: View) {
@@ -78,11 +75,5 @@ class PaymentActivity : AppCompatActivity() {
         val intent = Intent(this@PaymentActivity,Category_Selection::class.java)
         intent.putExtra("Amount",amount.text.toString())
         startActivity(intent)
-
     }
-
-
-
-
-
 }

@@ -24,6 +24,7 @@ class PaymentFailureActivity : AppCompatActivity() {
     fun onBackToDashboardClicked(view: View) {
         startActivity(Intent(this@PaymentFailureActivity,DashboardActivity::class.java))
     }
+
     fun onRetryOptionClicked(view: View) {
 
     }
