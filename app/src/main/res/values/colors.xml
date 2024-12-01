@@ -4,4 +4,8 @@
     <color name="white">#FFFFFFFF</color>
     <color name="button_bg">#0c1743</color>
     <color name="tab_text_color">#333333</color>
+    <color name="your_text_color">#FF5722</color>  <!-- Text Color -->
+    <color name="your_icon_color">#FF5722</color>  <!-- Icon Color -->
+    <color name="checked_color">#FFFFFF</color>    <!-- Checked Item Color -->
+    <color name="unchecked_color">#000000</color>
 </resources>
