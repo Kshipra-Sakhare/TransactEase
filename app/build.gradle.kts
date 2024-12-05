@@ -64,8 +64,9 @@ dependencies {
     implementation(libs.core)
     implementation (libs.zxing.android.embedded)
     implementation (libs.play.services.auth)
+    implementation (libs.material.v170)
 
-    implementation("com.stripe:stripe-android:21.2.0")
+    implementation(libs.stripe.android)
 
 
     // implementation("com.google.android.gms:play-services-nfc:18.0.0") // Uncomment if needed

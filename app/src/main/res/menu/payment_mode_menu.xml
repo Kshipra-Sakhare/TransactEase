@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/credit_card"
+        android:title="Credit Card"
+        android:checkable="true"/>
+
+    <item android:id="@+id/debit_card"
+        android:title="Debit Card"
+        android:checkable="true"/>
+
+    <item
+        android:id="@+id/upi"
+        android:title="UPI"
+        android:checkable="true"/>
+
+    <item
+        android:id="@+id/cash"
+        android:title="Cash"
+        android:checkable="true"/>
+</menu>
