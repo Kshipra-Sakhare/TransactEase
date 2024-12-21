@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.activity.FAQActivity">
 
+    <!-- Top Bar -->
     <androidx.cardview.widget.CardView
         android:id="@+id/topBar"
         android:layout_width="match_parent"
@@ -24,12 +23,13 @@
                 android:layout_centerVertical="true"
                 android:layout_marginStart="16dp"
                 android:text="APOS SmartCard"
-                android:textColor="@color/white"
+                android:textColor="@android:color/white"
                 android:textSize="20sp"
                 android:textStyle="bold" />
         </RelativeLayout>
     </androidx.cardview.widget.CardView>
 
+    <!-- FAQ Title -->
     <TextView
         android:id="@+id/FAQTitle"
         android:layout_below="@id/topBar"
@@ -40,31 +40,14 @@
         android:text="Frequently Asked Questions"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="@color/button_bg"
-        android:layout_gravity="center" />
+        android:textColor="#0C1743" />
 
-    <ScrollView
+    <!-- RecyclerView for FAQs -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewFAQs"
         android:layout_below="@id/FAQTitle"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layout_margin="20dp"
-        android:layout_marginTop="30dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:id="@+id/FAQQuestions"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:textColor="@color/black"
-                android:lineSpacingExtra="6dp"
-                android:paddingBottom="16dp"/>
-
-        </LinearLayout>
-    </ScrollView>
+        tools:listitem="@layout/item_faq" />
 </RelativeLayout>

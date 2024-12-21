@@ -24,43 +24,8 @@ class Category_Selection : AppCompatActivity() {
             insets
         }
 
-        // Step 1: Define the Spinner
-        val spinner = findViewById<Spinner>(R.id.category_selection_list)
-
-        // Step 2: Define the Data Source
-        val items = listOf("Select an option", "Hospital", "E-commerce", "Travel & Tourism", "Education", "Retail", "Restaurants", "Subscription Services", "Utility Payments")
 
 
-        // Step 3: Create an ArrayAdapter
-        val adapter = ArrayAdapter(
-            this, // Context
-            android.R.layout.simple_spinner_item, // Layout for each item
-            items // Data source
-        )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-
-        // Step 4: Attach the Adapter to the Spinner
-        spinner.adapter = adapter
-
-        // Step 5: Handle Spinner Item Selection
-        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                val selectedItem = parent?.getItemAtPosition(position).toString()
-                val amount = intent.getStringExtra("Amount")
-
-                if(selectedItem!="Select an option"){
-                    val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
-                    intent.putExtra("Amount",amount.toString())
-                    startActivity(intent)
-                }
-
-
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>?) {
-                // Handle no selection if needed
-            }
-        }
 
     }
 }
