@@ -3,6 +3,7 @@ package com.example.transact_ease.ui.activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -18,6 +19,10 @@ class LoginActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+        val forgotpassword = findViewById<TextView>(R.id.tvForgotPassword)
+        forgotpassword.setOnClickListener {
+            startActivity(Intent(this@LoginActivity,ForgotPasswordActivity::class.java))
         }
     }
 
