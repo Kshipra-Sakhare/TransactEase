@@ -43,7 +43,12 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:text="Status"
-                style="@style/Widget.MaterialComponents.Chip.Filter" />
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                app:chipIcon="@drawable/ic_arrow_drop_down"
+                app:chipIconVisible="true"
+                app:chipIconTint="?attr/colorControlNormal"
+                app:chipIconSize="24dp"
+                app:closeIconEnabled="false" />
 
             <!-- Payment Mode Filter Chip -->
             <com.google.android.material.chip.Chip
@@ -52,7 +57,12 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:text="Payment Mode"
-                style="@style/Widget.MaterialComponents.Chip.Filter" />
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                app:chipIcon="@drawable/ic_arrow_drop_down"
+                app:chipIconVisible="true"
+                app:chipIconTint="?attr/colorControlNormal"
+                app:chipIconSize="24dp"
+                app:closeIconEnabled="false" />
 
             <!-- Date Filter (DatePicker) -->
             <com.google.android.material.button.MaterialButton
@@ -68,7 +78,7 @@
             <!-- Amount Filter (EditText) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/amountLayout"
-                android:layout_width="wrap_content"
+                android:layout_width="100dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_margin="2dp"
