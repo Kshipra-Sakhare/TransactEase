@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.icu.util.Calendar
 import android.os.Bundle
 import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -15,8 +16,17 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
 import com.google.android.material.chip.Chip
+import kotlin.reflect.KMutableProperty0
 
 class Transaction_History : AppCompatActivity() {
+    // Track selection state for each filter type
+    private var hasStatusSelection = false
+    private var hasPaymentModeSelection = false
+
+    // Store the currently selected menu items
+    private var selectedStatusItem: MenuItem? = null
+    private var selectedPaymentModeItem: MenuItem? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -31,17 +41,33 @@ class Transaction_History : AppCompatActivity() {
         val paymentModeChip: Chip = findViewById(R.id.paymentModeFilterChip)
 
         // Default values for chips
-        val defaultStatusText = "Status"
-        val defaultPaymentModeText = "Payment Mode"
+        val defaultStatusText = "Payment Status"
+        val defaultPaymentModeText = "Payment Method"
+
+        // Initialize chips with default text
+        statusChip.text = defaultStatusText
+        paymentModeChip.text = defaultPaymentModeText
 
         // Set up Status Filter
         statusChip.setOnClickListener {
-            showPopupMenu(it, R.menu.status_filter_menu, defaultStatusText)
+            showPopupMenu(
+                view = it,
+                menuRes = R.menu.status_filter_menu,
+                defaultText = defaultStatusText,
+                selectionFlag = ::hasStatusSelection,
+                selectedItem = ::selectedStatusItem
+            )
         }
 
         // Set up Payment Mode Filter
         paymentModeChip.setOnClickListener {
-            showPopupMenu(it, R.menu.payment_mode_menu, defaultPaymentModeText)
+            showPopupMenu(
+                view = it,
+                menuRes = R.menu.payment_mode_menu,
+                defaultText = defaultPaymentModeText,
+                selectionFlag = ::hasPaymentModeSelection,
+                selectedItem = ::selectedPaymentModeItem
+            )
         }
 
         // Find the Date Button
@@ -73,38 +99,49 @@ class Transaction_History : AppCompatActivity() {
         }
     }
 
-    private fun showPopupMenu(view: View, menuRes: Int, defaultText: String) {
+    private fun showPopupMenu(
+        view: View,
+        menuRes: Int,
+        defaultText: String,
+        selectionFlag: KMutableProperty0<Boolean>,
+        selectedItem: KMutableProperty0<MenuItem?>
+    ) {
         val popupMenu = PopupMenu(this, view)
         popupMenu.menuInflater.inflate(menuRes, popupMenu.menu)
 
-        // Attach a listener to detect selection/deselection
+        // Restore previous selection state
+        selectedItem.get()?.let { prevSelectedItem ->
+            // Find and check the previously selected item
+            popupMenu.menu.findItem(prevSelectedItem.itemId)?.isChecked = true
+        }
+
         popupMenu.setOnMenuItemClickListener { menuItem ->
             if (view is Chip) {
                 if (menuItem.isChecked) {
                     // Toggle off the current item and reset the chip text
                     menuItem.isChecked = false
                     view.text = defaultText
+                    selectionFlag.set(false)
+                    selectedItem.set(null)
                 } else {
-                    // Ensure all items are unchecked before selecting the new one
-                    for (i in 0 until popupMenu.menu.size()) {
-                        popupMenu.menu.getItem(i).isChecked = false
-                    }
+                    // Uncheck the previously selected item (if any)
+                    selectedItem.get()?.isChecked = false
+
                     // Set the new selection
                     menuItem.isChecked = true
                     view.text = menuItem.title
+                    selectionFlag.set(true)
+                    selectedItem.set(menuItem)
                 }
             }
             true
         }
 
-        // Show the popup menu
         popupMenu.setOnDismissListener {
-            // Reset chip to default if no items are checked
-            if (view is Chip) {
-                val noSelection = (0 until popupMenu.menu.size()).none { popupMenu.menu.getItem(it).isChecked }
-                if (noSelection) {
-                    view.text = defaultText
-                }
+            // Reset to default if no selection
+            if (view is Chip && !selectionFlag.get()) {
+                view.text = defaultText
+                selectedItem.set(null)
             }
         }
 
