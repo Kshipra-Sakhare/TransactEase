@@ -49,22 +49,12 @@
         android:layout_height="match_parent"
         android:layout_margin="20dp"
         android:layout_marginTop="30dp">
-
-        <LinearLayout
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewFAQs"
+            android:layout_below="@id/FAQTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
 
-            <TextView
-                android:id="@+id/FAQQuestions"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:textColor="@color/black"
-                android:lineSpacingExtra="6dp"
-                android:paddingBottom="16dp"/>
-
-        </LinearLayout>
+            tools:listitem="@layout/item_faq" />
     </ScrollView>
 </RelativeLayout>

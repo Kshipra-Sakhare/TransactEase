@@ -34,20 +34,78 @@
         android:layout_marginTop="30dp"
         android:textStyle="bold"
         android:textSize="25dp"
-        android:textColor="@color/black"
+        android:textColor="@color/button_bg"
         android:layout_below="@+id/topBar"
         android:layout_centerHorizontal="true"
         />
 
-    <Spinner
-        android:id="@+id/category_selection_list"
-        android:layout_width="wrap_content"
-        android:layout_gravity="center"
-        android:layout_centerInParent="true"
-        android:layout_height="40dp"
-        android:textAlignment="center"
-
+   <Button
+       android:id="@+id/hospital"
+       android:layout_width="match_parent"
+       android:layout_height="wrap_content"
+       android:backgroundTint="@color/button_bg"
+       android:text="Hospital"
+       android:layout_below="@+id/select_title"
+       android:layout_margin="25dp"
+       android:drawableEnd="@drawable/arrow_right_white"
+       android:textColor="@color/white"
+       android:textSize="25dp"
+       android:textStyle="bold"
+       />
+    <Button
+        android:id="@+id/education"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/button_bg"
+        android:text="Education"
+        android:layout_below="@+id/hospital"
+        android:layout_margin="30dp"
+        android:drawableEnd="@drawable/arrow_right_white"
+        android:textColor="@color/white"
+        android:textSize="20dp"
+        android:textStyle="bold"
         />
+    <Button
+        android:id="@+id/ecommerce"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/button_bg"
+        android:text="E-Commerce"
+        android:drawableEnd="@drawable/arrow_right_white"
+        android:layout_below="@+id/education"
+        android:layout_margin="30dp"
+        android:textColor="@color/white"
+        android:textSize="20dp"
+        android:textStyle="bold"
+        />
+    <Button
+        android:id="@+id/Category4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/button_bg"
+        android:text="Category 4"
+        android:drawableEnd="@drawable/arrow_right_white"
+        android:layout_below="@+id/ecommerce"
+        android:layout_margin="30dp"
+        android:textColor="@color/white"
+        android:textSize="20dp"
+        android:textStyle="bold"
+        />
+    <Button
+        android:id="@+id/Other"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/button_bg"
+        android:text="Other"
+        android:drawableEnd="@drawable/arrow_right_white"
+        android:layout_below="@+id/Category4"
+        android:layout_margin="30dp"
+        android:textColor="@color/white"
+        android:textSize="20dp"
+        android:textStyle="bold"
+        />
+
+
 </RelativeLayout>
 
 

@@ -84,6 +84,7 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
                 startActivity(Intent(this@DashboardActivity, ResetPassword::class.java))
             }
             R.id.nav_settings -> {
+                startActivity(Intent(this@DashboardActivity, Settings::class.java))
                 Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show()
             }
             R.id.nav_ITSupport -> {
