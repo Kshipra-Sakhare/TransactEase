@@ -16,6 +16,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
 import com.google.android.material.chip.Chip
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlin.reflect.KMutableProperty0
 
 class Transaction_History : AppCompatActivity() {
@@ -41,8 +44,8 @@ class Transaction_History : AppCompatActivity() {
         val paymentModeChip: Chip = findViewById(R.id.paymentModeFilterChip)
 
         // Default values for chips
-        val defaultStatusText = "Payment Status"
-        val defaultPaymentModeText = "Payment Method"
+        val defaultStatusText = "Transaction Status"
+        val defaultPaymentModeText = "Transaction Method"
 
         // Initialize chips with default text
         statusChip.text = defaultStatusText
@@ -72,6 +75,10 @@ class Transaction_History : AppCompatActivity() {
 
         // Find the Date Button
         val dateButton: Button = findViewById(R.id.dateButton)
+
+        // Set default current date on the button
+        val currentDate = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+        dateButton.text = currentDate
 
         // Set an OnClickListener to open the DatePickerDialog
         dateButton.setOnClickListener {
