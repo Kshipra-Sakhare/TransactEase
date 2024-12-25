@@ -2,9 +2,11 @@ package com.example.transact_ease.ui.activity
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -23,9 +25,51 @@ class Category_Selection : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val hospital : Button =findViewById(R.id.hospital)
+        val education : Button =findViewById(R.id.education)
+        val ecommerce: Button =findViewById(R.id.ecommerce)
+        val category4: Button =findViewById(R.id.Category4)
+        val other : Button =findViewById(R.id.Other)
 
-
-
-
+        hospital.setOnClickListener {
+            val amt = intent.getStringExtra("Amount")
+            Log.d("Amount",amt.toString())
+            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            intent.putExtra("Amount",amt)
+            intent.putExtra("Category","Hospital")
+            startActivity(intent)
+        }
+        education.setOnClickListener {
+            val amt = intent.getStringExtra("Amount")
+            Log.d("Amount",amt.toString())
+            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            intent.putExtra("Amount",amt)
+            intent.putExtra("Category","Education")
+            startActivity(intent)
+        }
+        ecommerce.setOnClickListener {
+            val amt = intent.getStringExtra("Amount")
+            Log.d("Amount",amt.toString())
+            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            intent.putExtra("Amount",amt)
+            intent.putExtra("Category","E-Commerce")
+            startActivity(intent)
+        }
+        category4.setOnClickListener {
+            val amt = intent.getStringExtra("Amount")
+            Log.d("Amount",amt.toString())
+            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            intent.putExtra("Amount",amt)
+            intent.putExtra("Category","Category 4")
+            startActivity(intent)
+        }
+        other.setOnClickListener {
+            val amt = intent.getStringExtra("Amount")
+            Log.d("Amount",amt.toString())
+            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            intent.putExtra("Amount",amt)
+            intent.putExtra("Category","Other")
+            startActivity(intent)
+        }
     }
 }
