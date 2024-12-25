@@ -18,6 +18,7 @@ stripeAndroid = "21.2.0"
 zxingAndroidEmbedded = "4.3.0"
 navigationFragmentKtx = "2.8.3"
 navigationUiKtx = "2.8.3"
+coreVersion = "1.15.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -38,6 +39,7 @@ stripe-android = { module = "com.stripe:stripe-android", version.ref = "stripeAn
 zxing-android-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxingAndroidEmbedded" }
 androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigationFragmentKtx" }
 androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigationUiKtx" }
+androidx-core = { group = "androidx.core", name = "core", version.ref = "coreVersion" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

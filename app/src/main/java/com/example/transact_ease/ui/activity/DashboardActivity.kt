@@ -13,6 +13,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
 import com.example.transact_ease.databinding.ActivityDashboardBinding
+import com.example.transact_ease.voidTransactions
 import com.google.android.material.navigation.NavigationView
 import kotlin.system.exitProcess
 
@@ -89,6 +90,10 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
             }
             R.id.nav_ITSupport -> {
                 Toast.makeText(this, "IT Support Clicked", Toast.LENGTH_SHORT).show()
+            }
+            R.id.nav_voidTransactions -> {
+                Toast.makeText(this, "Void Transactions Clicked", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this@DashboardActivity,voidTransactions::class.java))
             }
             R.id.nav_FAQs -> {
                 startActivity(Intent(this@DashboardActivity,FAQActivity::class.java))
