@@ -41,7 +41,23 @@ android {
 
     // Packaging options for excluding files
     packaging {
-        exclude("META-INF/io.netty.versions.properties")
+        resources {
+            excludes.add("META-INF/io.netty.versions.properties")
+            excludes.add("META-INF/DEPENDENCIES")
+            excludes.add("META-INF/LICENSE")
+            excludes.add("META-INF/LICENSE.txt")
+            excludes.add("META-INF/LICENSE.md")
+            excludes.add("META-INF/license.txt")
+            excludes.add("META-INF/NOTICE")
+            excludes.add("META-INF/NOTICE.txt")
+            excludes.add("META-INF/NOTICE.md")
+            excludes.add("META-INF/notice.txt")
+            excludes.add("META-INF/ASL2.0")
+            excludes.add("META-INF/*.kotlin_module")
+            excludes.add("META-INF/AL2.0")
+            excludes.add("META-INF/LGPL2.1")
+            excludes.add("META-INF/*")
+        }
     }
 }
 
@@ -68,6 +84,10 @@ dependencies {
     implementation (libs.material.v170)
 
     implementation(libs.stripe.android)
+
+    implementation("com.sun.mail:android-mail:1.6.7")
+
+    implementation("com.sun.mail:android-activation:1.6.7")
 
 
     // implementation("com.google.android.gms:play-services-nfc:18.0.0") // Uncomment if needed

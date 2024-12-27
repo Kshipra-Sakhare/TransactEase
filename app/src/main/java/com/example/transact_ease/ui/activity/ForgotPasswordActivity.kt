@@ -1,22 +1,171 @@
 package com.example.transact_ease.ui.activity
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.view.View
+import android.widget.ProgressBar
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import com.example.transact_ease.R
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.random.Random
 
 class ForgotPasswordActivity : AppCompatActivity() {
+    private lateinit var emailInput: TextInputEditText
+    private lateinit var otpInput: TextInputEditText
+    private lateinit var newPasswordInput: TextInputEditText
+    private lateinit var tilOTP: TextInputLayout
+    private lateinit var tilNewPassword: TextInputLayout
+    private lateinit var actionButton: MaterialButton
+    private lateinit var progressBar: ProgressBar
+
+    private val emailService = EmailService()
+    private var currentState = PasswordResetState.EMAIL_INPUT
+    private var generatedOTP: String = ""
+    private var userEmail: String = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-
         setContentView(R.layout.activity_forgot_password)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        setupViews()
+        setupListeners()
+    }
+
+    private fun setupViews() {
+        emailInput = findViewById(R.id.etEmail)
+        otpInput = findViewById(R.id.etOTP)
+        newPasswordInput = findViewById(R.id.etNewPassword)
+        tilOTP = findViewById(R.id.tilOTP)
+        tilNewPassword = findViewById(R.id.tilNewPassword)
+        actionButton = findViewById(R.id.btnAction)
+        progressBar = findViewById(R.id.progressBar)
+    }
+
+    private fun setupListeners() {
+        actionButton.setOnClickListener {
+            when (currentState) {
+                PasswordResetState.EMAIL_INPUT -> handleEmailSubmission()
+                PasswordResetState.OTP_INPUT -> handleOTPVerification()
+                PasswordResetState.PASSWORD_RESET -> handlePasswordReset()
+            }
         }
     }
+
+    private fun handleEmailSubmission() {
+        val email = emailInput.text?.toString()?.trim() ?: ""
+        if (isValidEmail(email)) {
+            userEmail = email
+            sendOTP(email)
+        } else {
+            showError("Please enter a valid email address")
+        }
+    }
+
+    private fun handleOTPVerification() {
+        val enteredOTP = otpInput.text?.toString()?.trim() ?: ""
+        if (enteredOTP == generatedOTP) {
+            updateState(PasswordResetState.PASSWORD_RESET)
+        } else {
+            showError("Invalid OTP. Please try again.")
+        }
+    }
+
+    private fun handlePasswordReset() {
+        val newPassword = newPasswordInput.text?.toString()?.trim() ?: ""
+        if (isValidPassword(newPassword)) {
+            resetPassword(newPassword)
+        } else {
+            showError("Password must be at least 8 characters long")
+        }
+    }
+
+    private fun sendOTP(email: String) {
+        showLoading(true)
+        lifecycleScope.launch(Dispatchers.IO) {
+            generatedOTP = generateOTP()
+            val success = emailService.sendOTP(email, generatedOTP)
+
+            withContext(Dispatchers.Main) {
+                showLoading(false)
+                if (success) {
+                    updateState(PasswordResetState.OTP_INPUT)
+                    showSuccess("OTP sent to your email")
+                } else {
+                    showError("Failed to send OTP. Please try again.")
+                }
+            }
+        }
+    }
+
+    private fun resetPassword(newPassword: String) {
+        showLoading(true)
+        lifecycleScope.launch(Dispatchers.IO) {
+            // Implement your password reset logic here
+            val success = true // Replace with actual API call
+
+            withContext(Dispatchers.Main) {
+                showLoading(false)
+                if (success) {
+                    showSuccess("Password reset successfully")
+                    finish()
+                } else {
+                    showError("Failed to reset password. Please try again.")
+                }
+            }
+        }
+    }
+
+    private fun updateState(newState: PasswordResetState) {
+        currentState = newState
+        when (newState) {
+            PasswordResetState.EMAIL_INPUT -> {
+                tilOTP.visibility = View.GONE
+                tilNewPassword.visibility = View.GONE
+                actionButton.text = "Send OTP"
+            }
+            PasswordResetState.OTP_INPUT -> {
+                tilOTP.visibility = View.VISIBLE
+                tilNewPassword.visibility = View.GONE
+                actionButton.text = "Verify OTP"
+            }
+            PasswordResetState.PASSWORD_RESET -> {
+                tilNewPassword.visibility = View.VISIBLE
+                actionButton.text = "Reset Password"
+            }
+        }
+    }
+
+    private fun generateOTP(): String =
+        Random.nextInt(100000, 999999).toString()
+
+    private fun isValidEmail(email: String): Boolean =
+        android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
+
+    private fun isValidPassword(password: String): Boolean =
+        password.length >= 8
+
+    private fun showLoading(show: Boolean) {
+        progressBar.visibility = if (show) View.VISIBLE else View.GONE
+        actionButton.isEnabled = !show
+    }
+
+    private fun showError(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showSuccess(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+}
+
+enum class PasswordResetState {
+    EMAIL_INPUT,
+    OTP_INPUT,
+    PASSWORD_RESET
 }
