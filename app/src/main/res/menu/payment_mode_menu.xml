@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/credit_card"
-        android:title="Credit Card"
+        android:id="@+id/normal_card"
+        android:title="Credit/Debit Card"
         android:checkable="true"/>
 
-    <item android:id="@+id/debit_card"
-        android:title="Debit Card"
+    <item android:id="@+id/izzypay_card"
+        android:title="IzzyPay Card"
         android:checkable="true"/>
 
     <item
-        android:id="@+id/upi"
-        android:title="UPI"
+        android:id="@+id/upi_and_qr"
+        android:title="UPI/QR"
+        android:checkable="true"/>
+
+    <item
+        android:id="@+id/izzypay_qr"
+        android:title="IzzyPay QR"
         android:checkable="true"/>
 
     <item

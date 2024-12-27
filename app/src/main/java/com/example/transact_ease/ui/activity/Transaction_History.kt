@@ -3,18 +3,17 @@ package com.example.transact_ease.ui.activity
 import android.app.DatePickerDialog
 import android.icu.util.Calendar
 import android.os.Bundle
-import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
-import android.widget.ArrayAdapter
 import android.widget.Button
-import android.widget.Spinner
+import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -25,10 +24,12 @@ class Transaction_History : AppCompatActivity() {
     // Track selection state for each filter type
     private var hasStatusSelection = false
     private var hasPaymentModeSelection = false
+    private var hasAmountSelection = false
 
     // Store the currently selected menu items
     private var selectedStatusItem: MenuItem? = null
     private var selectedPaymentModeItem: MenuItem? = null
+    private var selectedAmountItem :MenuItem ?= null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,24 +43,38 @@ class Transaction_History : AppCompatActivity() {
 
         val statusChip: Chip = findViewById(R.id.statusFilterChip)
         val paymentModeChip: Chip = findViewById(R.id.paymentModeFilterChip)
+        val amountFilterChip : Chip = findViewById(R.id.amountFilterChip)
+
 
         // Default values for chips
         val defaultStatusText = "Transaction Status"
         val defaultPaymentModeText = "Transaction Method"
+        val defaultAmountText = "Amount"
+
 
         // Initialize chips with default text
         statusChip.text = defaultStatusText
         paymentModeChip.text = defaultPaymentModeText
+        amountFilterChip.text = defaultAmountText
 
         // Set up Status Filter
         statusChip.setOnClickListener {
-            showPopupMenu(
-                view = it,
-                menuRes = R.menu.status_filter_menu,
-                defaultText = defaultStatusText,
-                selectionFlag = ::hasStatusSelection,
-                selectedItem = ::selectedStatusItem
-            )
+//            showPopupMenu(
+//                view = it,
+//                menuRes = R.menu.status_filter_menu,
+//                defaultText = defaultStatusText,
+//                selectionFlag = ::hasStatusSelection,
+//                selectedItem = ::selectedStatusItem
+//            )
+            val dialog = BottomSheetDialog(this)
+            val view = layoutInflater.inflate(R.layout.transaction_status,null)
+            val cancel = view.findViewById<ImageView>(R.id.menuclose_ts)
+            cancel.setOnClickListener {
+                dialog.dismiss()
+            }
+            dialog.setCancelable(false)
+            dialog.setContentView(view)
+            dialog.show()
         }
 
         // Set up Payment Mode Filter
@@ -71,6 +86,26 @@ class Transaction_History : AppCompatActivity() {
                 selectionFlag = ::hasPaymentModeSelection,
                 selectedItem = ::selectedPaymentModeItem
             )
+        }
+
+        // Set up Amount Filter
+        paymentModeChip.setOnClickListener {
+//            showPopupMenu(
+//                view = it,
+//                menuRes = R.menu.payment_mode_menu,
+//                defaultText = defaultPaymentModeText,
+//                selectionFlag = ::hasPaymentModeSelection,
+//                selectedItem = ::selectedPaymentModeItem
+//            )
+            val dialog = BottomSheetDialog(this)
+            val view = layoutInflater.inflate(R.layout.transaction_mode,null)
+            val cancel = view.findViewById<ImageView>(R.id.menuclose_tm)
+            cancel.setOnClickListener {
+                dialog.dismiss()
+            }
+            dialog.setCancelable(false)
+            dialog.setContentView(view)
+            dialog.show()
         }
 
         // Find the Date Button
@@ -103,6 +138,18 @@ class Transaction_History : AppCompatActivity() {
 
             // Show the DatePickerDialog
             datePickerDialog.show()
+        }
+
+        amountFilterChip.setOnClickListener {
+            val dialog = BottomSheetDialog(this)
+            val view = layoutInflater.inflate(R.layout.amount_layout,null)
+            val cancel = view.findViewById<ImageView>(R.id.menuclose_amt)
+            cancel.setOnClickListener {
+                dialog.dismiss()
+            }
+            dialog.setCancelable(false)
+            dialog.setContentView(view)
+            dialog.show()
         }
     }
 

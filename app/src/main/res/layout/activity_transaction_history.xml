@@ -35,6 +35,8 @@
             android:id="@+id/statusFilterChip"
             android:layout_width="0dp"
             android:layout_height="50dp"
+            android:checkable="false"
+            android:clickable="true"
             android:layout_margin="8dp"
             android:layout_columnWeight="1"
             android:layout_row="0"
@@ -43,9 +45,9 @@
             style="@style/Widget.MaterialComponents.Chip.Filter"
             app:chipIcon="@drawable/ic_arrow_drop_down"
             app:chipIconVisible="true"
-            app:chipIconTint="?attr/colorControlNormal"
+
             app:chipIconSize="24dp"
-            app:closeIconEnabled="false" />
+             />
 
         <!-- Payment Mode Filter Chip -->
         <com.google.android.material.chip.Chip
@@ -64,6 +66,8 @@
             app:chipIconVisible="true"
             app:chipIconTint="?attr/colorControlNormal"
             app:chipIconSize="24dp"
+            android:checkable="false"
+            android:clickable="true"
             app:closeIconEnabled="false" />
 
         <!-- Date Filter (DatePicker) -->
@@ -81,24 +85,44 @@
             app:icon="@drawable/baseline_edit_calendar_24" />
 
         <!-- Amount Filter (EditText) -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/amountLayout"
+<!--        <com.google.android.material.textfield.TextInputLayout-->
+<!--            android:id="@+id/amountLayout"-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_height="45dp"-->
+<!--            android:layout_marginStart="8dp"-->
+<!--            android:layout_marginTop="16dp"-->
+<!--            android:layout_marginLeft="8dp"-->
+<!--            android:layout_marginRight="8dp"-->
+<!--            android:layout_columnWeight="1"-->
+<!--            android:layout_row="1"-->
+<!--            android:layout_column="1"-->
+<!--            android:hint="Amount">-->
+<!--            <com.google.android.material.textfield.TextInputEditText-->
+<!--                android:id="@+id/amountEditText"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:inputType="numberDecimal" />-->
+<!--        </com.google.android.material.textfield.TextInputLayout>-->
+
+        <!-- Status Filter Chip -->
+        <com.google.android.material.chip.Chip
+            android:id="@+id/amountFilterChip"
             android:layout_width="0dp"
-            android:layout_height="45dp"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginLeft="8dp"
-            android:layout_marginRight="8dp"
+            android:layout_height="50dp"
+            android:layout_margin="8dp"
             android:layout_columnWeight="1"
             android:layout_row="1"
             android:layout_column="1"
-            android:hint="Amount">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/amountEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="numberDecimal" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:text="Amount"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
+            app:chipIcon="@drawable/ic_arrow_drop_down"
+            app:chipIconVisible="true"
+            android:checkable="false"
+            android:clickable="true"
+            app:chipIconTint="?attr/colorControlNormal"
+            app:chipIconSize="24dp"
+            app:closeIconEnabled="false" />
+
 
     </GridLayout>
 
