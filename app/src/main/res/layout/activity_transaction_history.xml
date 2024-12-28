@@ -19,6 +19,15 @@
         android:textStyle="bold"
         android:gravity="center" />
 
+    <com.google.android.material.search.SearchBar
+        android:layout_below="@+id/appBarLayout"
+        android:id="@+id/searchbar"
+        android:hint="Search Transaction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+    </com.google.android.material.search.SearchBar>
+
+
     <!-- 2x2 Grid for Filters -->
     <GridLayout
         android:id="@+id/filterGridLayout"
@@ -27,7 +36,7 @@
         android:columnCount="2"
         android:padding="16dp"
         android:alignmentMode="alignMargins"
-        android:layout_below="@+id/appBarLayout"
+        android:layout_below="@+id/searchbar"
         android:layout_gravity="center">
 
         <!-- Status Filter Chip -->
