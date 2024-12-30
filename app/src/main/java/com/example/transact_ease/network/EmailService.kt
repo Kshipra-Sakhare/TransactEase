@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.activity
+package com.example.transact_ease.network
 
 import android.util.Log
 import javax.mail.Message
