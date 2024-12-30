@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-
     <!-- Permissions for NFC and SMS handling -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.NFC" />
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
-    <uses-permission android:name="android.permission.INTERNET" />
-
-    <!-- Features declaration -->
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- Features declaration -->
     <uses-feature
         android:name="android.hardware.nfc"
         android:required="true" /> <!-- If NFC is mandatory, keep it as 'true' -->
@@ -28,8 +25,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TransactEase"
         tools:targetApi="31">
-
-        <!-- Define activities -->
+        <activity
+            android:name=".ui.activity.ResetPasswordActivityEmail"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.otp_verification"
+            android:exported="false"
+            android:theme="@style/Theme.TransactEase" /> <!-- Define activities -->
         <activity
             android:name=".voidTransactionProcessingActivity"
             android:exported="false" />
@@ -93,14 +95,13 @@
             android:exported="false" />
         <activity
             android:name=".ui.activity.DashboardActivity"
-            android:exported="false" />
-
-        <!-- Main Activity with intent filter for launcher -->
+            android:exported="false" /> <!-- Main Activity with intent filter for launcher -->
         <activity
             android:name=".ui.activity.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

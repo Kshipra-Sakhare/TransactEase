@@ -1,11 +1,13 @@
 package com.example.transact_ease.ui.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.transact_ease.R
 import com.example.transact_ease.network.EmailService
@@ -48,6 +50,15 @@ class ForgotPasswordActivity : AppCompatActivity() {
         tilNewPassword = findViewById(R.id.tilNewPassword)
         actionButton = findViewById(R.id.btnAction)
         progressBar = findViewById(R.id.progressBar)
+
+        // Set initial button state
+        actionButton.isEnabled = true
+
+        actionButton.apply {
+            isEnabled = true
+            setTextColor(ContextCompat.getColor(context, android.R.color.white))
+            alpha = 1.0f // Ensure text is fully opaque
+        }
     }
 
     private fun setupListeners() {
@@ -58,6 +69,17 @@ class ForgotPasswordActivity : AppCompatActivity() {
                 PasswordResetState.PASSWORD_RESET -> handlePasswordReset()
             }
         }
+
+        // Enable/disable reset button based on password input
+        newPasswordInput.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                if (currentState == PasswordResetState.PASSWORD_RESET) {
+                    actionButton.isEnabled = isValidPassword(s?.toString() ?: "")
+                }
+            }
+        })
     }
 
     private fun handleEmailSubmission() {
@@ -74,28 +96,38 @@ class ForgotPasswordActivity : AppCompatActivity() {
         showLoading(true)
         generatedOTP = generateOTP()
 
-        lifecycleScope.launch(Dispatchers.IO) {
+        lifecycleScope.launch {
             try {
-                val result = emailService.sendOTP(email, generatedOTP)
+                val result = withContext(Dispatchers.IO) {
+                    emailService.sendOTP(email, generatedOTP)
+                }
 
                 withContext(Dispatchers.Main) {
                     showLoading(false)
                     result.fold(
                         onSuccess = {
+                            showSuccess("OTP sent successfully!")
                             updateState(PasswordResetState.OTP_INPUT)
-                            showSuccess("OTP sent to your email")
                         },
                         onFailure = { exception ->
-                            Log.e(TAG, "Error sending OTP", exception)
-                            showError("Failed to send OTP: ${exception.message}")
+                            val errorMessage = when {
+                                exception.message?.contains("authentication failed", ignoreCase = true) == true ->
+                                    "Email authentication failed. Please check email service credentials."
+                                exception.message?.contains("network", ignoreCase = true) == true ->
+                                    "Network error. Please check your internet connection."
+                                else -> "Error: ${exception.message}"
+                            }
+                            showError(errorMessage)
+                            Log.e(TAG, "Email sending failed", exception)
                         }
                     )
                 }
             } catch (e: Exception) {
-                Log.e(TAG, "Error in sendOTP", e)
                 withContext(Dispatchers.Main) {
                     showLoading(false)
-                    showError("An error occurred. Please try again later.")
+                    val errorMessage = "Unexpected error: ${e.message}"
+                    showError(errorMessage)
+                    Log.e(TAG, "Exception in sendOTP", e)
                 }
             }
         }
@@ -121,7 +153,7 @@ class ForgotPasswordActivity : AppCompatActivity() {
 
     private fun resetPassword(newPassword: String) {
         showLoading(true)
-        lifecycleScope.launch(Dispatchers.IO) {
+        lifecycleScope.launch {
             try {
                 // Implement your password reset logic here
                 val success = true // Replace with actual API call
@@ -130,7 +162,8 @@ class ForgotPasswordActivity : AppCompatActivity() {
                     showLoading(false)
                     if (success) {
                         showSuccess("Password reset successfully")
-                        finish()
+                        // Navigate to LoginActivity
+                        navigateToLogin()
                     } else {
                         showError("Failed to reset password. Please try again.")
                     }
@@ -138,13 +171,24 @@ class ForgotPasswordActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
                     showLoading(false)
-                    showError("An error occurred while resetting password")
+                    showError("An error occurred while resetting password: ${e.message}")
+                    Log.e(TAG, "Password reset failed", e)
                 }
             }
         }
     }
 
-    private fun generateOTP(): String = "%06d".format((Math.random() * 1000000).toInt())
+    private fun navigateToLogin() {
+        // Create intent for LoginActivity
+        val intent = Intent(this, LoginActivity::class.java).apply {
+            // Clear the back stack so user can't go back to password reset flow
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+        startActivity(intent)
+        finish()
+    }
+
+    private fun generateOTP(): String = "%05d".format((Math.random() * 100000).toInt())
 
     private fun isValidEmail(email: String): Boolean =
         android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
@@ -155,6 +199,8 @@ class ForgotPasswordActivity : AppCompatActivity() {
     private fun showLoading(show: Boolean) {
         progressBar.visibility = if (show) View.VISIBLE else View.GONE
         actionButton.isEnabled = !show
+        // Maintain text visibility even when disabled
+        var alpha = if (show) 0.6f else 1.0f
     }
 
     private fun showError(message: String) {
@@ -171,19 +217,36 @@ class ForgotPasswordActivity : AppCompatActivity() {
             PasswordResetState.EMAIL_INPUT -> {
                 tilOTP.visibility = View.GONE
                 tilNewPassword.visibility = View.GONE
-                actionButton.text = "Send OTP"
+                actionButton.text = getString(R.string.send_otp)
+                actionButton.isEnabled = true
             }
             PasswordResetState.OTP_INPUT -> {
                 tilOTP.visibility = View.VISIBLE
                 tilNewPassword.visibility = View.GONE
-                actionButton.text = "Verify OTP"
+                actionButton.text = getString(R.string.verify_otp)
+                actionButton.isEnabled = true
             }
             PasswordResetState.PASSWORD_RESET -> {
                 tilNewPassword.visibility = View.VISIBLE
-                actionButton.text = "Reset Password"
+                actionButton.text = getString(R.string.reset_password)
+                // Initially disable the reset button until a valid password is entered
+                actionButton.isEnabled = isValidPassword(newPasswordInput.text?.toString() ?: "")
             }
         }
     }
+
+    private fun updateButton(text: String, enabled: Boolean) {
+        actionButton.apply {
+            this.text = text
+            this.isEnabled = enabled
+            // Keep text visible but show disabled state
+            alpha = if (enabled) 1.0f else 0.6f
+            // Ensure text color stays visible
+            setTextColor(ContextCompat.getColor(context, android.R.color.white))
+        }
+    }
+
+
 }
 
 enum class PasswordResetState {
