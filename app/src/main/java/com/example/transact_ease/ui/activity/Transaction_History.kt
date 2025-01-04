@@ -66,6 +66,8 @@ class Transaction_History : AppCompatActivity() {
 //                selectionFlag = ::hasStatusSelection,
 //                selectedItem = ::selectedStatusItem
 //            )
+
+            // BottomSheetDialog
             val dialog = BottomSheetDialog(this)
             val view = layoutInflater.inflate(R.layout.transaction_status,null)
             val cancel = view.findViewById<ImageView>(R.id.menuclose_ts)
@@ -97,6 +99,8 @@ class Transaction_History : AppCompatActivity() {
 //                selectionFlag = ::hasPaymentModeSelection,
 //                selectedItem = ::selectedPaymentModeItem
 //            )
+
+            // BottomSheetDialog
             val dialog = BottomSheetDialog(this)
             val view = layoutInflater.inflate(R.layout.transaction_mode,null)
             val cancel = view.findViewById<ImageView>(R.id.menuclose_tm)
