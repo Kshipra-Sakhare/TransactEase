@@ -20,10 +20,10 @@ class LoginActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val forgotpassword = findViewById<TextView>(R.id.tvForgotPassword)
-        forgotpassword.setOnClickListener {
-            startActivity(Intent(this@LoginActivity,ForgotPasswordActivity::class.java))
-        }
+//        val forgotpassword = findViewById<TextView>(R.id.tvForgotPassword)
+//        forgotpassword.setOnClickListener {
+//            startActivity(Intent(this@LoginActivity,ForgotPasswordActivity::class.java))
+//        }
     }
 
     fun loginButtonClicked(view: View) {
