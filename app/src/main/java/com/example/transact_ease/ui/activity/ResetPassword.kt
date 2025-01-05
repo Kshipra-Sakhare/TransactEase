@@ -8,6 +8,7 @@ import android.os.CountDownTimer
 import android.telephony.SmsManager
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -54,8 +55,42 @@ class ResetPassword : AppCompatActivity() {
         setupOTPEditTexts()
         setupClickListeners()
 
+        // Clear all fields when activity is created
+        clearAllFields()
+
+
         binding.btnSubmit.isEnabled = false
         binding.btnResendOTP.isEnabled = false
+    }
+
+    private fun clearAllFields() {
+        // Clear mobile number
+        binding.etMobile.text?.clear()
+
+        // Clear OTP fields
+        otpEditTexts.forEach { it.text?.clear() }
+
+        // Reset timer text
+        binding.tvTimer.text = "00:00"
+
+        // Reset flags and buttons
+        isOTPVerified = false
+        binding.btnSubmit.isEnabled = false
+        binding.btnResendOTP.isEnabled = false
+        binding.btnSendOTP.isEnabled = true
+
+        // Clear generated OTP
+        generatedOTP = ""
+
+        // Cancel any running timer
+        if (::countDownTimer.isInitialized) {
+            countDownTimer.cancel()
+        }
+    }
+
+    override fun onBackPressed() {
+        clearAllFields()
+        super.onBackPressed()
     }
 
     private fun setupWindowInsets() {
@@ -164,10 +199,22 @@ class ResetPassword : AppCompatActivity() {
 
         binding.btnSubmit.setOnClickListener {
             if (isOTPVerified) {
-                val intent = Intent(this, ConfirmNewPassword::class.java)
-                startActivity(intent)
-                Toast.makeText(this, "OTP Verified", Toast.LENGTH_SHORT).show()
+                try {
+                    val intent = Intent(this, ConfirmNewPassword::class.java).apply {
+                        putExtra("mobile_number", binding.etMobile.text.toString())
+                    }
+                    // Add logging
+                    Log.d("ResetPassword", "Attempting to start ConfirmNewPassword activity")
+                    startActivity(intent)
+                    // Add logging
+                    Log.d("ResetPassword", "Successfully started ConfirmNewPassword activity")
+                } catch (e: Exception) {
+                    // Log any errors
+                    Log.e("ResetPassword", "Error starting ConfirmNewPassword activity", e)
+                    Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                }
             } else {
+                Log.d("ResetPassword", "OTP not verified yet")
                 Toast.makeText(this, "Please verify OTP first", Toast.LENGTH_SHORT).show()
             }
         }
