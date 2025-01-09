@@ -140,6 +140,10 @@ class Transaction_History : AppCompatActivity() {
                 day
             )
 
+
+            val today = calendar.timeInMillis
+
+            datePickerDialog.datePicker.maxDate = today
             // Show the DatePickerDialog
             datePickerDialog.show()
         }
