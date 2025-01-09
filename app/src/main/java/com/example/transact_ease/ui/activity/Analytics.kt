@@ -87,19 +87,14 @@ class Analytics : AppCompatActivity() {
         // Show the dialog
         datePickerDialog.show()
     }
-
-
-    private fun loadAnalyticsForDate(year: Int, month: Int, day: Int) {
-        // Placeholder for loading analytics based on the selected date
-    }
     private fun loadSamplePieChartData() {
         val entries = listOf(
             PieEntry(17f, "Cash"),
-            PieEntry(17f, "UPI/QR"),
-            PieEntry(17f, "IzzyPay\n Smartcard"),
-            PieEntry(17f, "IzzyPay QR"),
-            PieEntry(17f, "NFC"),
-            PieEntry(17f, "Credit/\nDebit Card")
+            PieEntry(13f, "UPI/QR"),
+            PieEntry(13f, "IzzyPay\n Smartcard"),
+            PieEntry(23f, "IzzyPay QR"),
+            PieEntry(12f, "NFC"),
+            PieEntry(10f, "Credit/\nDebit Card")
         )
 
 
@@ -131,7 +126,6 @@ class Analytics : AppCompatActivity() {
         pieChart.data = data
         pieChart.invalidate()
     }
-
     private fun setupPieChart() {
         pieChart.apply {
             isDrawHoleEnabled = true
@@ -145,6 +139,14 @@ class Analytics : AppCompatActivity() {
             legend.textSize = 12f
             legend.horizontalAlignment = Legend.LegendHorizontalAlignment.CENTER
 
+            // Enabling rotation for the labels
+            setDrawEntryLabels(true) // Ensure that the entry labels are drawn
+            setEntryLabelTextSize(15f)
+
+            // Customizing label positioning
+            setEntryLabelColor(Color.BLACK) // Set label color
+            setUsePercentValues(true)
+
             // Add value selection listener with proper casting
             setOnChartValueSelectedListener(object : OnChartValueSelectedListener {
                 override fun onValueSelected(e: Entry?, h: Highlight?) {
@@ -153,16 +155,8 @@ class Analytics : AppCompatActivity() {
                             val label = e.label // Access label from PieEntry
                             val value = e.value // Access value from PieEntry
 
-                            centerText = "Selected: $label\nValue: ${value.toInt()}"
-
-                            // Show a Toast with details
-//                            Toast.makeText(
-//                                this@Analytics,
-//                                "Selected: $label\nValue: ${value.toInt()}",
-//                                Toast.LENGTH_SHORT
-//                            ).show()
+                            centerText = " $label\nAmount: ${value.toInt()}"
                         } catch (ex: Exception) {
-                            // Handle any unexpected issues
                             Toast.makeText(this@Analytics, "Error: ${ex.message}", Toast.LENGTH_SHORT).show()
                         }
                     }
@@ -170,12 +164,10 @@ class Analytics : AppCompatActivity() {
 
                 override fun onNothingSelected() {
                     // No action needed when no section is selected
-//                    Toast.makeText(this@Analytics, "Nothing Selected", Toast.LENGTH_SHORT).show()
                 }
             })
         }
     }
-
 
     private fun loadPieChartData() {
         // Create entries for the pie chart
@@ -210,5 +202,9 @@ class Analytics : AppCompatActivity() {
 
         pieChart.data = pieData
         pieChart.invalidate() // Refresh the chart
+    }
+
+    private fun loadAnalyticsForDate(year: Int, month: Int, day: Int) {
+        // Placeholder for loading analytics based on the selected date
     }
 }
