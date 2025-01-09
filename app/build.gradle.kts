@@ -70,6 +70,7 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.androidx.core)
+    implementation(libs.androidx.ui.graphics.android)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -85,10 +86,11 @@ dependencies {
     implementation (libs.material.v170)
 
     implementation(libs.stripe.android)
+    implementation(libs.github.mpandroidchart)
 
-    implementation("com.sun.mail:android-mail:1.6.7")
+    implementation(libs.android.mail)
 
-    implementation("com.sun.mail:android-activation:1.6.7")
+    implementation(libs.android.activation)
 
 
     // implementation("com.google.android.gms:play-services-nfc:18.0.0") // Uncomment if needed

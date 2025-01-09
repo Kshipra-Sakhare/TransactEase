@@ -1,6 +1,8 @@
 [versions]
-agp = "8.7.2"
+agp = "8.7.3"
+androidActivation = "1.6.7"
 core = "3.4.1"
+githubMpandroidchart = "v3.1.0"
 googleMaterial = "1.7.0"
 kotlin = "1.9.0"
 coreKtx = "1.15.0"
@@ -19,12 +21,16 @@ zxingAndroidEmbedded = "4.3.0"
 navigationFragmentKtx = "2.8.3"
 navigationUiKtx = "2.8.3"
 coreVersion = "1.15.0"
+uiGraphicsAndroid = "1.7.6"
 
 [libraries]
+android-activation = { module = "com.sun.mail:android-activation", version.ref = "androidActivation" }
+android-mail = { module = "com.sun.mail:android-mail", version.ref = "androidActivation" }
 androidx-core = { group = "androidx.core", name = "core", version.ref = "coreKtx" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 core = { module = "com.google.zxing:core", version.ref = "core" }
+github-mpandroidchart = { module = "com.github.PhilJay:MPAndroidChart", version.ref = "githubMpandroidchart" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
@@ -40,6 +46,7 @@ stripe-android = { module = "com.stripe:stripe-android", version.ref = "stripeAn
 zxing-android-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxingAndroidEmbedded" }
 androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigationFragmentKtx" }
 androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigationUiKtx" }
+androidx-ui-graphics-android = { group = "androidx.compose.ui", name = "ui-graphics-android", version.ref = "uiGraphicsAndroid" }
 
 
 [plugins]

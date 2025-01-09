@@ -53,13 +53,13 @@
     <string name="drawer_open">Open Navigation Drawer</string>
     <string name="drawer_close">Close Navigation Drawer</string>
 
-    <!--    Dropdown for Analytics Screen Options-->
-    <string-array name="time_periods">
-        <item>Daily</item>
-        <item>Weekly</item>
-        <item>Monthly</item>
-        <item>Yearly</item>
-    </string-array>
+<!--    &lt;!&ndash;    Dropdown for Analytics Screen Options&ndash;&gt;-->
+<!--    <string-array name="time_periods">-->
+<!--        <item>Daily</item>-->
+<!--        <item>Weekly</item>-->
+<!--        <item>Monthly</item>-->
+<!--        <item>Yearly</item>-->
+<!--    </string-array>-->
 
     <!--    Dropdown for Language Selection Options-->
     <string-array name="language_list">
