@@ -59,6 +59,8 @@ android {
             excludes.add("META-INF/*")
         }
     }
+
+
 }
 
 dependencies {
@@ -91,6 +93,9 @@ dependencies {
     implementation(libs.android.mail)
 
     implementation(libs.android.activation)
+
+    implementation ("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    implementation ("androidx.cardview:cardview:1.0.0")
 
 
     // implementation("com.google.android.gms:play-services-nfc:18.0.0") // Uncomment if needed

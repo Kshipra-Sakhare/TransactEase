@@ -76,7 +76,10 @@
         <com.github.mikephil.charting.charts.PieChart
             android:id="@+id/pieChart"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="350dp"
+            android:layout_margin="16dp"
+            android:background="@android:color/white" />
+
     </LinearLayout>
 
 <!--    &lt;!&ndash; Bottom Spinner &ndash;&gt;-->
