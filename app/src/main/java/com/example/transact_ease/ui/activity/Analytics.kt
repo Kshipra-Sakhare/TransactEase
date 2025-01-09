@@ -62,23 +62,32 @@ class Analytics : AppCompatActivity() {
         val day = calendar.get(Calendar.DAY_OF_MONTH)
         val date = findViewById<TextView>(R.id.selectedDate)
 
+        // Get the current date in milliseconds
+        val today = calendar.timeInMillis
 
-
-        DatePickerDialog(
+        // Create DatePickerDialog
+        val datePickerDialog = DatePickerDialog(
             this,
             { _, selectedYear, selectedMonth, selectedDay ->
                 // Handle the selected date
                 val selectedDate = "$selectedDay/${selectedMonth + 1}/$selectedYear"
                 date.text = selectedDate
-                Toast.makeText(this, "Selected Date: $selectedDate", Toast.LENGTH_SHORT).show()
+//                Toast.makeText(this, "Selected Date: $selectedDate", Toast.LENGTH_SHORT).show()
 
                 loadAnalyticsForDate(selectedYear, selectedMonth, selectedDay)
             },
             year,
             month,
             day
-        ).show()
+        )
+
+        // Set max date to today (disable future dates)
+        datePickerDialog.datePicker.maxDate = today
+
+        // Show the dialog
+        datePickerDialog.show()
     }
+
 
     private fun loadAnalyticsForDate(year: Int, month: Int, day: Int) {
         // Placeholder for loading analytics based on the selected date
