@@ -82,7 +82,7 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
                 startActivity(Intent(this@DashboardActivity,ViewProfile::class.java))
             }
             R.id.nav_resetpassword -> {
-                startActivity(Intent(this@DashboardActivity, ResetPassword::class.java))
+                startActivity(Intent(this@DashboardActivity, ConfirmNewPassword::class.java))
             }
             R.id.nav_settings -> {
                 startActivity(Intent(this@DashboardActivity, Settings::class.java))

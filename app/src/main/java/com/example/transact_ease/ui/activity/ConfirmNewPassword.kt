@@ -29,6 +29,14 @@ class ConfirmNewPassword : AppCompatActivity() {
             insets
         }
 
+        // Handle Submit button click
+        binding.btnSubmit.setOnClickListener {
+            val intent = Intent(this, ResetPassword::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            startActivity(intent)
+            finish()
+        }
+
         // Handle Cancel button click
         binding.btnCancel.setOnClickListener {
             navigateBackAndClear()

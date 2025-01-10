@@ -58,9 +58,17 @@ class ResetPassword : AppCompatActivity() {
         // Clear all fields when activity is created
         clearAllFields()
 
-
         binding.btnSubmit.isEnabled = false
         binding.btnResendOTP.isEnabled = false
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        // Check if we're coming back from ResetNewPassword activity
+        if (isFinishing.not()) {
+            clearAllFields()
+        }
     }
 
     private fun clearAllFields() {
@@ -200,17 +208,14 @@ class ResetPassword : AppCompatActivity() {
         binding.btnSubmit.setOnClickListener {
             if (isOTPVerified) {
                 try {
-                    val intent = Intent(this, ConfirmNewPassword::class.java).apply {
+                    val intent = Intent(this, ResetNewPassword::class.java).apply {
                         putExtra("mobile_number", binding.etMobile.text.toString())
                     }
-                    // Add logging
-                    Log.d("ResetPassword", "Attempting to start ConfirmNewPassword activity")
+                    Log.d("ResetPassword", "Attempting to start ResetNewPassword activity")
                     startActivity(intent)
-                    // Add logging
-                    Log.d("ResetPassword", "Successfully started ConfirmNewPassword activity")
+                    Log.d("ResetPassword", "Successfully started ResetNewPassword activity")
                 } catch (e: Exception) {
-                    // Log any errors
-                    Log.e("ResetPassword", "Error starting ConfirmNewPassword activity", e)
+                    Log.e("ResetPassword", "Error starting ResetNewPassword activity", e)
                     Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
                 }
             } else {
