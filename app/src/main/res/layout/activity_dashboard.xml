@@ -8,13 +8,12 @@
     android:layout_height="match_parent"
     tools:context=".ui.activity.DashboardActivity">
 
-    <!-- Main Content -->
     <LinearLayout
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="#E0E0E0">
+        >
 
         <!-- Top Bar with Hamburger -->
         <androidx.cardview.widget.CardView
@@ -49,16 +48,16 @@
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#EDF2F7"
-            android:padding="16dp"
-            android:text="Dashboard"
-            android:textColor="#0C1743"
-            android:textSize="20sp"
-            android:layout_margin="10dp"
-            android:textStyle="bold" />
+<!--        <TextView-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:background="#EDF2F7"-->
+<!--            android:padding="16dp"-->
+<!--            android:text="Dashboard"-->
+<!--            android:textColor="#0C1743"-->
+<!--            android:textSize="20sp"-->
+<!--            android:layout_margin="10dp"-->
+<!--            android:textStyle="bold" />-->
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -140,140 +139,284 @@
             </LinearLayout>
         </LinearLayout>
 
-        <GridLayout
+<!--        <GridLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:columnCount="2"-->
+<!--            android:layout_marginTop="16dp"-->
+<!--            android:rowCount="2"-->
+<!--            android:padding="5dp"-->
+<!--            android:background="@drawable/grid_border_background"-->
+<!--            android:layout_marginHorizontal="16dp"-->
+<!--            android:layout_marginBottom="16dp">-->
+
+<!--            <LinearLayout-->
+
+<!--                android:id="@+id/newpayment"-->
+<!--                android:layout_width="0dp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_columnWeight="1"-->
+<!--                android:layout_rowWeight="1"-->
+<!--                android:clickable="true"-->
+<!--                android:orientation="vertical"-->
+<!--                android:gravity="center"-->
+<!--                android:background="@drawable/button_background"-->
+<!--                android:onClick="onNewPaymentOptionClicked"-->
+<!--                android:padding="16dp"-->
+<!--                android:backgroundTint="#EDF2F7"-->
+<!--                android:layout_margin="6dp"-->
+<!--                android:focusable="true">-->
+
+<!--                <ImageView-->
+<!--                    android:layout_width="50dp"-->
+<!--                    android:layout_height="40dp"-->
+<!--                    android:src="@drawable/baseline_credit_card_24" />-->
+
+<!--                <TextView-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="New Payment"-->
+<!--                    android:textColor="#0C1743"-->
+<!--                    android:textSize="16sp"-->
+<!--                    android:layout_marginTop="8dp" />-->
+<!--            </LinearLayout>-->
+
+<!--            <LinearLayout-->
+<!--                android:layout_width="0dp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_columnWeight="1"-->
+<!--                android:layout_rowWeight="1"-->
+<!--                android:onClick="onHistoryClicked"-->
+<!--                android:orientation="vertical"-->
+<!--                android:clickable="true"-->
+<!--                android:gravity="center"-->
+<!--                android:background="@drawable/button_background"-->
+<!--                android:padding="16dp"-->
+<!--                android:backgroundTint="#EDF2F7"-->
+<!--                android:layout_margin="6dp"-->
+<!--                android:focusable="true">-->
+
+<!--                <ImageView-->
+<!--                    android:layout_width="75dp"-->
+<!--                    android:layout_height="60dp"-->
+<!--                    android:src="@drawable/baseline_history_24" />-->
+
+<!--                <TextView-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="History"-->
+<!--                    android:textColor="#0C1743"-->
+<!--                    android:textSize="16sp"-->
+<!--                    android:layout_marginTop="8dp" />-->
+<!--            </LinearLayout>-->
+
+<!--            <LinearLayout-->
+<!--                android:layout_width="0dp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_columnWeight="1"-->
+<!--                android:layout_rowWeight="1"-->
+<!--                android:orientation="vertical"-->
+<!--                android:gravity="center"-->
+<!--                android:onClick="onAnalyticsClicked"-->
+<!--                android:background="@drawable/button_background"-->
+<!--                android:padding="16dp"-->
+<!--                android:layout_marginTop="8dp"-->
+<!--                android:backgroundTint="#EDF2F7"-->
+<!--                android:layout_margin="6dp"-->
+<!--                android:clickable="true"-->
+<!--                android:focusable="true">-->
+
+<!--                <ImageView-->
+<!--                    android:layout_width="70dp"-->
+<!--                    android:layout_height="55dp"-->
+<!--                    android:src="@mipmap/ic_analytics_foreground" />-->
+
+<!--                <TextView-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="Analytics"-->
+<!--                    android:textColor="#0C1743"-->
+<!--                    android:textSize="16sp"-->
+<!--                    android:layout_marginTop="8dp" />-->
+<!--            </LinearLayout>-->
+
+<!--            <LinearLayout-->
+<!--                android:layout_width="0dp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_columnWeight="1"-->
+<!--                android:layout_rowWeight="1"-->
+<!--                android:orientation="vertical"-->
+<!--                android:gravity="center"-->
+<!--                android:background="@drawable/button_background"-->
+<!--                android:padding="16dp"-->
+<!--                android:layout_marginTop="8dp"-->
+<!--                android:backgroundTint="#EDF2F7"-->
+<!--                android:layout_margin="6dp"-->
+<!--                android:onClick="onSettingsClicked"-->
+<!--                android:clickable="true"-->
+<!--                android:focusable="true">-->
+
+<!--                <ImageView-->
+<!--                    android:layout_width="75dp"-->
+<!--                    android:layout_height="60dp"-->
+<!--                    android:src="@drawable/ic_settings_foreground" />-->
+
+<!--                <TextView-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="Settings"-->
+<!--                    android:textColor="#0C1743"-->
+<!--                    android:textSize="16sp"-->
+<!--                    android:layout_marginTop="8dp" />-->
+<!--            </LinearLayout>-->
+<!--        </GridLayout>-->
+
+        <LinearLayout
+            android:layout_margin="10dp"
+            android:background="@drawable/grid_border_background"
+            android:id="@+id/horizontal_bar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:layout_marginTop="16dp"
-            android:rowCount="2"
-            android:padding="5dp"
-            android:background="@drawable/grid_border_background"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="16dp">
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="16dp">
 
             <LinearLayout
-                
-                android:id="@+id/newpayment"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_rowWeight="1"
-                android:clickable="true"
+                android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:gravity="center"
-                android:background="@drawable/button_background"
+                android:clickable="true"
                 android:onClick="onNewPaymentOptionClicked"
-                android:padding="16dp"
+                android:gravity="center"
+                android:layout_margin="3dp"
+                android:background="@drawable/rounded_background"
                 android:backgroundTint="#EDF2F7"
-                android:layout_margin="6dp"
-                android:focusable="true">
+                android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="40dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:src="@drawable/baseline_credit_card_24" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="New Payment"
-                    android:textColor="#0C1743"
-                    android:textSize="16sp"
-                    android:layout_marginTop="8dp" />
+                    android:gravity="center"
+                    android:textColor="@color/black"
+                    android:textSize="15sp"
+                    android:paddingTop="8dp" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_rowWeight="1"
-                android:onClick="onHistoryClicked"
+                android:layout_height="match_parent"
                 android:orientation="vertical"
+                android:layout_margin="3dp"
                 android:clickable="true"
-                android:gravity="center"
-                android:background="@drawable/button_background"
-                android:padding="16dp"
                 android:backgroundTint="#EDF2F7"
-                android:layout_margin="6dp"
-                android:focusable="true">
+                android:onClick="onHistoryClicked"
+                android:gravity="center"
+                android:background="@drawable/rounded_background"
+                android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="75dp"
-                    android:layout_height="60dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:src="@drawable/baseline_history_24" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="History"
-                    android:textColor="#0C1743"
+                    android:textColor="@color/black"
+                    android:gravity="center"
                     android:textSize="16sp"
-                    android:layout_marginTop="8dp" />
+                    android:paddingTop="8dp" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_rowWeight="1"
+                android:layout_height="match_parent"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:onClick="onAnalyticsClicked"
-                android:background="@drawable/button_background"
-                android:padding="16dp"
-                android:layout_marginTop="8dp"
+                android:layout_margin="3dp"
                 android:backgroundTint="#EDF2F7"
-                android:layout_margin="6dp"
-                android:clickable="true"
-                android:focusable="true">
+                android:background="@drawable/rounded_background"
+                android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="70dp"
-                    android:layout_height="55dp"
-                    android:src="@mipmap/ic_analytics_foreground" />
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/print_receipt_icon" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Analytics"
-                    android:textColor="#0C1743"
+                    android:text="Print Receipt"
+                    android:textColor="@color/black"
+                    android:gravity="center"
                     android:textSize="16sp"
-                    android:layout_marginTop="8dp" />
+                    android:paddingTop="8dp" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_rowWeight="1"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@drawable/button_background"
-                android:padding="16dp"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="#EDF2F7"
-                android:layout_margin="6dp"
-                android:onClick="onSettingsClicked"
+                android:layout_height="match_parent"
                 android:clickable="true"
-                android:focusable="true">
+                android:layout_margin="3dp"
+                android:onClick="onSettingsClicked"
+                android:orientation="vertical"
+                android:backgroundTint="#EDF2F7"
+                android:gravity="center"
+                android:background="@drawable/rounded_background"
+                android:layout_weight="1">
 
                 <ImageView
-                    android:layout_width="75dp"
-                    android:layout_height="60dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:src="@drawable/ic_settings_foreground" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Settings"
-                    android:textColor="#0C1743"
+                    android:gravity="center"
+                    android:textColor="@color/black"
                     android:textSize="16sp"
-                    android:layout_marginTop="8dp" />
+                    android:paddingTop="8dp" />
             </LinearLayout>
-        </GridLayout>
+        </LinearLayout>
 
 
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            >
 
+        </LinearLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:layout_below="@id/horizontal_bar"
+            android:layout_marginTop="10dp">
+
+            <com.github.mikephil.charting.charts.PieChart
+                android:id="@+id/pieChart"
+                android:layout_width="250dp"
+                android:layout_height="match_parent"/>
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:layout_toRightOf="@+id/pieChart"
+                android:textColor="@color/black"
+                android:text="Method:\nAmount"/>
+        </RelativeLayout>
 
         <TextView
             android:layout_width="wrap_content"
@@ -285,10 +428,14 @@
             android:layout_margin="10dp" />
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recent_transactions"
+            android:id="@+id/recent_transactionslist"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="10dp" />
+
+
+
+
 
     </LinearLayout>
 

@@ -3,9 +3,7 @@ package com.example.transact_ease.ui.activity
 import android.app.DatePickerDialog
 import android.graphics.Color
 import android.os.Bundle
-import android.view.View
 import android.widget.ImageButton
-import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -144,11 +142,11 @@ class Analytics : AppCompatActivity() {
             setDrawEntryLabels(true) // Ensure that the entry labels are drawn
             setEntryLabelTextSize(15f)
 
-            // Customizing label positioning
+
             setEntryLabelColor(Color.BLACK) // Set label color
             setUsePercentValues(true)
 
-            // Add value selection listener with proper casting
+
             setOnChartValueSelectedListener(object : OnChartValueSelectedListener {
                 override fun onValueSelected(e: Entry?, h: Highlight?) {
                     if (e is PieEntry) { // Cast Entry to PieEntry

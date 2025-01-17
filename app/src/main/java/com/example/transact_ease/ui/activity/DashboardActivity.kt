@@ -1,6 +1,9 @@
 package com.example.transact_ease.ui.activity
 
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Shader
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
@@ -14,6 +17,14 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
 import com.example.transact_ease.databinding.ActivityDashboardBinding
 import com.example.transact_ease.voidTransactions
+import com.github.mikephil.charting.charts.PieChart
+import com.github.mikephil.charting.components.Legend
+import com.github.mikephil.charting.data.Entry
+import com.github.mikephil.charting.data.PieData
+import com.github.mikephil.charting.data.PieDataSet
+import com.github.mikephil.charting.data.PieEntry
+import com.github.mikephil.charting.highlight.Highlight
+import com.github.mikephil.charting.listener.OnChartValueSelectedListener
 import com.google.android.material.navigation.NavigationView
 import kotlin.system.exitProcess
 
@@ -21,6 +32,8 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
 
     private lateinit var binding: ActivityDashboardBinding
     private lateinit var toggle: ActionBarDrawerToggle
+    private lateinit var simplePieChart: PieChart
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,17 +71,50 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
             binding.drawerLayout.open()
         }
 
-        // Set up other click listeners
-        setupClickListeners()
+
+        simplePieChart = findViewById(R.id.pieChart)
+        setupSimplePieChart()
+
+    }
+    private fun getEntries(): ArrayList<PieEntry> {
+        return arrayListOf(
+            PieEntry(13f, "IzzyPay Smartcard"),
+            PieEntry(23f, "IzzyPay QR"),
+            PieEntry(17f, "Cash"),
+            PieEntry(13f, "UPI"),
+            PieEntry(10f, "Payment Gateway")
+        )
     }
 
-    private fun setupClickListeners() {
-        binding.newpayment.setOnClickListener {
-            onNewPaymentOptionClicked(it)
+    private fun setupSimplePieChart() {
+        val entries = getEntries()
+        val dataSet = PieDataSet(entries, "")
+
+        // Simple solid colors
+        dataSet.colors = listOf(
+            Color.parseColor("#4d5b84"),
+            Color.parseColor("#677aa6"),
+            Color.parseColor("#8a9ac1"),
+            Color.parseColor("#acb8d5"),
+            Color.parseColor("#cfd6e8")
+        )
+
+        val data = PieData(dataSet)
+        data.setValueTextSize(18f)
+
+
+        with(simplePieChart) {
+            isRotationEnabled = false
+            this.data = data
+            description.isEnabled = false
+            isDrawHoleEnabled = false
+            legend.isEnabled = true
+            legend.textSize = 12f
+            setEntryLabelColor(Color.BLACK)
+            setDrawEntryLabels(false)
+            animateXY(1500,1500)
         }
-        // Add other click listeners as needed
     }
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (toggle.onOptionsItemSelected(item)) {
             return true
@@ -160,12 +206,7 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     fun onHistoryClicked(view: View) {
         startActivity(Intent(this@DashboardActivity, Transaction_History::class.java))
     }
-
-    fun onAnalyticsClicked(view: View) {
-        startActivity(Intent(this@DashboardActivity, Analytics::class.java))
-    }
     fun onSettingsClicked(view: View) {
         startActivity(Intent(this@DashboardActivity, Settings::class.java))
     }
-
 }
