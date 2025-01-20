@@ -10,12 +10,13 @@
     <uses-permission android:name="android.permission.INTERNET" /> <!-- Features declaration -->
     <uses-feature
         android:name="android.hardware.nfc"
-        android:required="true" /> <!-- If NFC is mandatory, keep it as 'true' -->
+        android:required="true" />
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
 
     <application
+        android:name=".App"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -27,9 +28,6 @@
         tools:targetApi="31">
         <activity
             android:name=".ui.activity.ResetNewPassword"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.OldPassword"
             android:exported="false" />
         <activity
             android:name=".voidTransactionProcessingActivity"
@@ -74,9 +72,6 @@
             android:name=".ui.activity.PaymentActivity"
             android:exported="false"
             android:theme="@style/Theme.TransactEase" />
-        <activity
-            android:name=".ui.activity.ForgotPasswordActivity"
-            android:exported="false" />
         <activity
             android:name=".PaymentGateway"
             android:exported="false" />

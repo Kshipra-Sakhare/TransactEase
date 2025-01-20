@@ -1,89 +1,62 @@
 package com.example.transact_ease.ui.activity
 
-import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
-import android.widget.Spinner
-import android.widget.Toast
+import android.widget.*
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.utils.ThemePreferences
 
 class Settings : AppCompatActivity() {
+
+    private lateinit var radioGroupTheme: RadioGroup
+    private lateinit var radioLightTheme: RadioButton
+    private lateinit var radioDarkTheme: RadioButton
+    private lateinit var radioSystemTheme: RadioButton
+    private var isThemeChanging = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_settings)
+
+        initializeThemeControls()
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-val spinnerlanguage = findViewById<Spinner>(R.id.spinnerLanguage)
+    }
 
-        // Create an ArrayAdapter using the string array and a default spinner layout
-        val adapter = ArrayAdapter.createFromResource(
-            this,
-            R.array.language_list,
-            android.R.layout.simple_spinner_item
-        ).apply {
-            // Specify the layout to use when the list of choices appears
-            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+    private fun initializeThemeControls() {
+        radioGroupTheme = findViewById(R.id.radioGroupTheme)
+        radioLightTheme = findViewById(R.id.radioLightTheme)
+        radioDarkTheme = findViewById(R.id.radioDarkTheme)
+        radioSystemTheme = findViewById(R.id.radioSystemTheme)
+
+        // Set the initial check based on saved theme without triggering listener
+        when (ThemePreferences.getThemeMode(this)) {
+            AppCompatDelegate.MODE_NIGHT_NO -> radioLightTheme.isChecked = true
+            AppCompatDelegate.MODE_NIGHT_YES -> radioDarkTheme.isChecked = true
+            AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM -> radioSystemTheme.isChecked = true
         }
 
-        // Apply the adapter to the spinner
-        spinnerlanguage.adapter = adapter
+        radioGroupTheme.setOnCheckedChangeListener { _, checkedId ->
+            if (isThemeChanging) return@setOnCheckedChangeListener
+            isThemeChanging = true
 
-        // Set up a listener to handle selection
-        spinnerlanguage.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-                // Handle item selection
-                val selectedPeriod = parent.getItemAtPosition(position).toString()
-
-                // Update analytics based on selected time period
-                when (selectedPeriod) {
-                    "Select an Option" -> onSelectSelected()
-                    "English" -> onEnglishSelected()
-                    "Hindi" -> onHindiSelected()
-                    "Marathi" -> onMarathiSelected()
-                    "Chinese" -> onChineseSelected()
-                }
-
-                // Optional: Show a toast to confirm selection
-                Toast.makeText(this@Settings, "Selected: $selectedPeriod", Toast.LENGTH_SHORT).show()
+            val themeMode = when (checkedId) {
+                R.id.radioLightTheme -> AppCompatDelegate.MODE_NIGHT_NO
+                R.id.radioDarkTheme -> AppCompatDelegate.MODE_NIGHT_YES
+                R.id.radioSystemTheme -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
             }
 
-            override fun onNothingSelected(parent: AdapterView<*>) {
-                // Optional: Handle case where nothing is selected
-            }
+            ThemePreferences.saveThemeMode(this, themeMode)
         }
-    }
-
-    private fun onEnglishSelected() {
-        Toast.makeText(this@Settings, "HIIIIIIII", Toast.LENGTH_SHORT)
-            .show()
-    }
-    private fun onHindiSelected() {
-        Toast.makeText(this@Settings, "HIIIIIIII", Toast.LENGTH_SHORT)
-            .show()
-    }
-    private fun onMarathiSelected() {
-        Toast.makeText(this@Settings, "HIIIIIIII", Toast.LENGTH_SHORT)
-            .show()
-    }
-    private fun onChineseSelected() {
-        Toast.makeText(this@Settings, "HIIIIIIII", Toast.LENGTH_SHORT)
-            .show()
-    }
-    private fun onSelectSelected() {
-        Toast.makeText(this@Settings, "HIIIIIIII", Toast.LENGTH_SHORT)
-            .show()
     }
 }
-
-
