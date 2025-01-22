@@ -1,10 +1,14 @@
 package com.example.transact_ease.ui.activity
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 
 class PrintRecipt : AppCompatActivity() {
@@ -16,6 +20,26 @@ class PrintRecipt : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+        // 1. Find the RecyclerView in the layout
+        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
+
+        // 2. Set the LayoutManager
+        recyclerView.layoutManager = LinearLayoutManager(this)
+
+        // 3. Prepare the list of transactions
+        val transactions = listOf(
+            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
+            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
+        )
+
+        // 4. Attach the adapter to the RecyclerView
+        recyclerView.adapter = TransactionAdapter(transactions)
+
+        val backarr=findViewById<ImageView>(R.id.backarrow)
+        backarr.setOnClickListener {
+            startActivity(Intent(this@PrintRecipt,DashboardActivity::class.java))
+            finish()
         }
     }
 }

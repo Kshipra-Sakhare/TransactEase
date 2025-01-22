@@ -8,94 +8,43 @@
     tools:context=".voidTransactions"
     android:orientation="vertical">
 
-    <com.google.android.material.search.SearchBar
-        android:hint="Search Transaction"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-    </com.google.android.material.search.SearchBar>
-
-    <com.google.android.material.card.MaterialCardView
+    <LinearLayout
+        android:id="@+id/back_search"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
-        android:layout_below="@+id/topBar"
-        android:layout_margin="12dp"
-        app:cardElevation="2dp"
-        android:onClick="onTransactionCardClicked">
+        android:layout_below="@id/appBarLayout"
+        android:layout_marginLeft="10dp"
+        android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <ImageView
+            android:layout_gravity="center"
+            android:id="@+id/backarrow"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:orientation="horizontal">
+            android:src="@drawable/baseline_arrow_back_24"
+            android:layout_below="@+id/appBarLayout"
+            android:scaleX="2"
+            android:layout_marginLeft="10dp"
+            android:scaleY="2"
+            />
 
-            <!-- Left section with check icon -->
-            <ImageView
-                android:id="@+id/ivCheckmark"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="center_vertical"
-                android:src="@drawable/correct" />
+        <com.google.android.material.search.SearchBar
+            android:layout_below="@+id/appBarLayout"
+            android:id="@+id/searchbar"
+            android:layout_toRightOf="@+id/backarrow"
+            android:hint="Search Transaction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+        </com.google.android.material.search.SearchBar>
 
-            <!-- Middle section with payment details -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="16dp"
-                android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvPaymentNumber"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Payment #1233"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@android:color/black"/>
-
-                <TextView
-                    android:id="@+id/tvPaymentType"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Card Payment"
-                    android:textSize="14sp"
-                    android:layout_marginTop="4dp"
-                    android:textColor="@android:color/darker_gray"/>
-
-                <TextView
-                    android:id="@+id/tvPaymentTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Today, 2:30 PM"
-                    android:textSize="14sp"
-                    android:layout_marginTop="4dp"
-                    android:textColor="@android:color/darker_gray"/>
-
-            </LinearLayout>
-
-            <!-- Right section with amount -->
-            <TextView
-                android:id="@+id/tvAmount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:text="45.50"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="@android:color/black"/>
-
-        </LinearLayout>
-
-    </com.google.android.material.card.MaterialCardView>
-
-<!--    <androidx.recyclerview.widget.RecyclerView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_margin="14dp">-->
-<!--        -->
-<!--        -->
-<!--        -->
-<!--    </androidx.recyclerview.widget.RecyclerView>-->
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/filterGridLayout"
+        android:layout_marginTop="12dp"
+        tools:listitem="@layout/item_transaction_summary" />
 
 </LinearLayout>

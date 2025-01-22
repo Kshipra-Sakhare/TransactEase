@@ -1,0 +1,38 @@
+package com.example.transact_ease.ui.activity
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.example.transact_ease.R
+
+class TransactionAdapter(private val transactions: List<Transaction>) :
+    RecyclerView.Adapter<TransactionAdapter.TransactionViewHolder>() {
+
+    class TransactionViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val paymentNumber: TextView = itemView.findViewById(R.id.tvPaymentNumber)
+        val paymentType: TextView = itemView.findViewById(R.id.tvPaymentType)
+        val paymentTime: TextView = itemView.findViewById(R.id.tvPaymentTime)
+        val amount: TextView = itemView.findViewById(R.id.tvAmount)
+        val checkmark: ImageView = itemView.findViewById(R.id.ivCheckmark)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_transaction_summary, parent, false)
+        return TransactionViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: TransactionViewHolder, position: Int) {
+        val transaction = transactions[position]
+        holder.paymentNumber.text = transaction.number
+        holder.paymentType.text = transaction.type
+        holder.paymentTime.text = transaction.time
+        holder.amount.text = transaction.amount.toString()
+        holder.checkmark.setImageResource(transaction.checkIcon)
+    }
+
+    override fun getItemCount(): Int = transactions.size
+}

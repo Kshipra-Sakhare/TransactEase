@@ -5,8 +5,6 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
-
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -14,6 +12,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 import com.example.transact_ease.databinding.ActivityDashboardBinding
 import com.example.transact_ease.voidTransactions
@@ -72,6 +72,21 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
         binding.hamburger.setOnClickListener {
             binding.drawerLayout.open()
         }
+
+        // 1. Find the RecyclerView in the layout
+        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
+
+        // 2. Set the LayoutManager
+        recyclerView.layoutManager = LinearLayoutManager(this)
+
+        // 3. Prepare the list of transactions
+        val transactions = listOf(
+            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
+            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
+        )
+
+        // 4. Attach the adapter to the RecyclerView
+        recyclerView.adapter = TransactionAdapter(transactions)
     }
     private fun setupSimplePieChart() {
         // Use the PieChart from ViewBinding
@@ -237,4 +252,8 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     fun onSettingsClicked(view: View) {
         startActivity(Intent(this@DashboardActivity, Settings::class.java))
     }
+    fun onPrintReceiptClicked(view: View){
+        startActivity(Intent(this@DashboardActivity, PrintRecipt::class.java))
+    }
+
 }
