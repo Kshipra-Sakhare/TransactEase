@@ -12,6 +12,7 @@ import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
+import androidx.compose.ui.graphics.Color
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -83,6 +84,11 @@ class Transaction_History : AppCompatActivity() {
             applyTs.setOnClickListener {
                 hasStatusSelection = checkBoxes.any { it?.isChecked == true }
                 statusChip.text = if (hasStatusSelection) "Status Selected" else defaultStatusText
+
+                if (hasStatusSelection) {
+                    statusChip.setChipBackgroundColorResource(R.color.button_bg)
+
+                }
                 dialog.dismiss()
             }
 
@@ -109,6 +115,8 @@ class Transaction_History : AppCompatActivity() {
             applyTm.setOnClickListener {
                 hasPaymentModeSelection = true
                 TransactionMode.text = "Payment Method Selected"
+
+                TransactionMode.setChipBackgroundColorResource(R.color.button_bg)
                 dialog.dismiss()
             }
 
@@ -123,7 +131,23 @@ class Transaction_History : AppCompatActivity() {
             val view = layoutInflater.inflate(R.layout.amount_layout, null)
             val cancel = view.findViewById<ImageView>(R.id.menuclose_amt)
 
+            val cancelAm = view.findViewById<Button>(R.id.cancel_Am)
+            val applyAm = view.findViewById<Button>(R.id.apply_Am)
+
             cancel.setOnClickListener { dialog.dismiss() }
+            cancelAm.setOnClickListener {
+                hasAmountSelection = false
+                selectedAmountItem = null
+                amountFilterChip.text = defaultAmountText
+                dialog.dismiss()
+            }
+            applyAm.setOnClickListener {
+                hasAmountSelection = true
+                amountFilterChip.text = "Amount Selected"
+                amountFilterChip.setChipBackgroundColorResource(R.color.button_bg)
+                dialog.dismiss()
+            }
+
             dialog.setCancelable(false)
             dialog.setContentView(view)
             dialog.show()
