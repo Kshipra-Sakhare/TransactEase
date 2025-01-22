@@ -36,10 +36,11 @@ class voidTransactions : AppCompatActivity() {
         )
 
         // 4. Attach the adapter to the RecyclerView
-        recyclerView.adapter = TransactionAdapter(transactions)
+        recyclerView.adapter = TransactionAdapter(transactions) {
+            // Leave it empty or remove this part completely
+            startActivity(Intent(this@voidTransactions,voidTransactionProcessingActivity::class.java))
+        }
     }
 
-    fun onTransactionCardClicked(view: View) {
-        startActivity(Intent(this@voidTransactions,voidTransactionProcessingActivity::class.java))
-    }
+
 }

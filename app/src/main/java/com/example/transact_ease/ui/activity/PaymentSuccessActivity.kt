@@ -6,6 +6,8 @@ import android.graphics.Canvas
 import android.graphics.pdf.PdfDocument
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.print.PageRange
 import android.print.PrintAttributes
@@ -31,6 +33,12 @@ class PaymentSuccessActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            val intent = Intent(this, viewReceipt::class.java)
+            startActivity(intent)
+            finish() // Close the current activity
+        }, 3000)
     }
 
 

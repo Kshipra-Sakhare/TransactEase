@@ -34,7 +34,15 @@ class PrintRecipt : AppCompatActivity() {
         )
 
         // 4. Attach the adapter to the RecyclerView
-        recyclerView.adapter = TransactionAdapter(transactions)
+        recyclerView.adapter = TransactionAdapter(transactions) { transaction ->
+            // Navigate to the viewReceipt activity
+            val intent = Intent(this, viewReceipt::class.java)
+            intent.putExtra("transactionNumber", transaction.number)
+            intent.putExtra("transactionType", transaction.type)
+            intent.putExtra("transactionTime", transaction.time)
+            intent.putExtra("transactionAmount", transaction.amount)
+            startActivity(intent)
+        }
 
         val backarr=findViewById<ImageView>(R.id.backarrow)
         backarr.setOnClickListener {

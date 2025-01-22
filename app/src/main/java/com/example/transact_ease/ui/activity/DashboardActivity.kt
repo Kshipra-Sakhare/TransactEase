@@ -73,20 +73,28 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
             binding.drawerLayout.open()
         }
 
-        // 1. Find the RecyclerView in the layout
+        // Find the RecyclerView in the layout
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
 
-        // 2. Set the LayoutManager
+// Set the LayoutManager
         recyclerView.layoutManager = LinearLayoutManager(this)
 
-        // 3. Prepare the list of transactions
+// Prepare the list of transactions
         val transactions = listOf(
             Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
             Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
         )
 
-        // 4. Attach the adapter to the RecyclerView
-        recyclerView.adapter = TransactionAdapter(transactions)
+// Set the adapter with a click listener
+        recyclerView.adapter = TransactionAdapter(transactions) { transaction ->
+            // Navigate to the viewReceipt activity
+            val intent = Intent(this, viewReceipt::class.java)
+            intent.putExtra("transactionNumber", transaction.number)
+            intent.putExtra("transactionType", transaction.type)
+            intent.putExtra("transactionTime", transaction.time)
+            intent.putExtra("transactionAmount", transaction.amount)
+            startActivity(intent)
+        }
     }
     private fun setupSimplePieChart() {
         // Use the PieChart from ViewBinding

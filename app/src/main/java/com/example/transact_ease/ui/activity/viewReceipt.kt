@@ -15,6 +15,7 @@ import android.print.PrintManager
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
+import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -24,7 +25,6 @@ import com.example.transact_ease.databinding.ActivityConfirmNewPasswordBinding
 import com.example.transact_ease.databinding.ActivityViewReceiptBinding
 
 class viewReceipt : AppCompatActivity() {
-    private lateinit var binding: ActivityViewReceiptBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
@@ -38,26 +38,24 @@ class viewReceipt : AppCompatActivity() {
             insets
         }
 
-        binding = ActivityViewReceiptBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        binding.printreceipt.setOnClickListener {
-            onPrintCustomerReceiptClicked()
-        }
 
-        binding.homeVs.setOnClickListener {
-            onGoToDashboardButtonClicked()
-        }
     }
 
-    fun onGoToDashboardButtonClicked() {
+    fun onGoToDashboardButtonClicked(view: View) {
         startActivity(Intent(this@viewReceipt,DashboardActivity::class.java))
         finish()
     }
-    fun onPrintCustomerReceiptClicked() {
+    fun onPrintCustomerReceiptClicked(view: View) {
         try {
             // Inflate the view_receipt.xml layout
             val inflater = LayoutInflater.from(this)
             val receiptView = inflater.inflate(R.layout.activity_view_receipt, null)
+
+            // Find the LinearLayout containing the buttons
+            val buttonsLayout = receiptView.findViewById<LinearLayout>(R.id.bottom_layout)
+
+            // Hide the LinearLayout before rendering the receipt
+            buttonsLayout.visibility = View.GONE
 
             // Measure and layout the receipt view
             receiptView.measure(
@@ -75,6 +73,9 @@ class viewReceipt : AppCompatActivity() {
             val canvas = Canvas(receiptBitmap)
             receiptView.draw(canvas)
 
+            // Make the LinearLayout visible again if needed
+            buttonsLayout.visibility = View.VISIBLE
+
             // Use the Bitmap for printing
             printReceipt(receiptBitmap)
         } catch (e: Exception) {
@@ -82,6 +83,7 @@ class viewReceipt : AppCompatActivity() {
             // Optionally show an error message to the user
         }
     }
+
 
     private fun printReceipt(bitmap: Bitmap) {
         val printManager = getSystemService(PRINT_SERVICE) as PrintManager

@@ -168,6 +168,8 @@ class Transaction_History : AppCompatActivity() {
         )
 
         // 4. Attach the adapter to the RecyclerView
-        recyclerView.adapter = TransactionAdapter(transactions)
+        recyclerView.adapter = TransactionAdapter(transactions) {
+            // Leave it empty or remove this part completely
+        }
     }
 }
