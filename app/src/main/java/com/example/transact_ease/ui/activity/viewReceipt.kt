@@ -1,27 +1,150 @@
 package com.example.transact_ease.ui.activity
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.pdf.PdfDocument
 import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.ParcelFileDescriptor
+import android.print.PageRange
+import android.print.PrintAttributes
+import android.print.PrintDocumentAdapter
+import android.print.PrintDocumentInfo
+import android.print.PrintManager
+import android.view.LayoutInflater
 import android.view.View
+import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.databinding.ActivityConfirmNewPasswordBinding
+import com.example.transact_ease.databinding.ActivityViewReceiptBinding
 
 class viewReceipt : AppCompatActivity() {
+    private lateinit var binding: ActivityViewReceiptBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_view_receipt)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        binding = ActivityViewReceiptBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        binding.printreceipt.setOnClickListener {
+            onPrintCustomerReceiptClicked()
+        }
+
+        binding.homeVs.setOnClickListener {
+            onGoToDashboardButtonClicked()
+        }
     }
 
-    fun onGoToDashboardButtonClicked(view: View) {
+    fun onGoToDashboardButtonClicked() {
         startActivity(Intent(this@viewReceipt,DashboardActivity::class.java))
+        finish()
+    }
+    fun onPrintCustomerReceiptClicked() {
+        try {
+            // Inflate the view_receipt.xml layout
+            val inflater = LayoutInflater.from(this)
+            val receiptView = inflater.inflate(R.layout.activity_view_receipt, null)
+
+            // Measure and layout the receipt view
+            receiptView.measure(
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+            )
+            receiptView.layout(0, 0, receiptView.measuredWidth, receiptView.measuredHeight)
+
+            // Render the receipt view to a Bitmap
+            val receiptBitmap = Bitmap.createBitmap(
+                receiptView.measuredWidth,
+                receiptView.measuredHeight,
+                Bitmap.Config.ARGB_8888
+            )
+            val canvas = Canvas(receiptBitmap)
+            receiptView.draw(canvas)
+
+            // Use the Bitmap for printing
+            printReceipt(receiptBitmap)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            // Optionally show an error message to the user
+        }
+    }
+
+    private fun printReceipt(bitmap: Bitmap) {
+        val printManager = getSystemService(PRINT_SERVICE) as PrintManager
+
+        val printAdapter = object : PrintDocumentAdapter() {
+            override fun onLayout(
+                oldAttributes: PrintAttributes?,
+                newAttributes: PrintAttributes?,
+                cancellationSignal: CancellationSignal?,
+                callback: LayoutResultCallback?,
+                extras: Bundle?
+            ) {
+                callback?.onLayoutFinished(
+                    PrintDocumentInfo.Builder("CustomerReceipt.pdf")
+                        .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
+                        .build(),
+                    true
+                )
+            }
+
+            override fun onWrite(
+                pages: Array<PageRange>?,
+                destination: ParcelFileDescriptor?,
+                cancellationSignal: CancellationSignal?,
+                callback: WriteResultCallback?
+            ) {
+                destination?.let { parcelFileDescriptor ->
+                    try {
+                        val pdfDocument = PdfDocument()
+
+                        // Create PDF page with appropriate scaling
+                        val pageInfo = PdfDocument.PageInfo.Builder(
+                            bitmap.width,
+                            bitmap.height,
+                            1
+                        ).create()
+
+                        val page = pdfDocument.startPage(pageInfo)
+                        val canvas = page.canvas
+
+                        // Draw bitmap with scaling if needed
+                        val scaleX = pageInfo.pageWidth.toFloat() / bitmap.width
+                        val scaleY = pageInfo.pageHeight.toFloat() / bitmap.height
+                        canvas.scale(scaleX, scaleY)
+                        canvas.drawBitmap(bitmap, 0f, 0f, null)
+
+                        pdfDocument.finishPage(page)
+
+                        val outputStream = ParcelFileDescriptor.AutoCloseOutputStream(parcelFileDescriptor)
+                        pdfDocument.writeTo(outputStream)
+
+                        pdfDocument.close()
+                        outputStream.close()
+
+                        callback?.onWriteFinished(arrayOf(PageRange.ALL_PAGES))
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        callback?.onWriteFinished(null)
+                    }
+                }
+            }
+        }
+
+        printManager.print("Customer Receipt", printAdapter, null)
     }
 }

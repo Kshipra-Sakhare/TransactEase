@@ -34,7 +34,7 @@ class Category_Selection : AppCompatActivity() {
         hospital.setOnClickListener {
             val amt = intent.getStringExtra("Amount")
             Log.d("Amount",amt.toString())
-            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            val intent = Intent(this@Category_Selection,PaymentActivity::class.java)
             intent.putExtra("Amount",amt)
             intent.putExtra("Category","Hospital")
             startActivity(intent)
@@ -42,7 +42,7 @@ class Category_Selection : AppCompatActivity() {
         education.setOnClickListener {
             val amt = intent.getStringExtra("Amount")
             Log.d("Amount",amt.toString())
-            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            val intent = Intent(this@Category_Selection,PaymentActivity::class.java)
             intent.putExtra("Amount",amt)
             intent.putExtra("Category","Education")
             startActivity(intent)
@@ -50,7 +50,7 @@ class Category_Selection : AppCompatActivity() {
         ecommerce.setOnClickListener {
             val amt = intent.getStringExtra("Amount")
             Log.d("Amount",amt.toString())
-            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            val intent = Intent(this@Category_Selection,PaymentActivity::class.java)
             intent.putExtra("Amount",amt)
             intent.putExtra("Category","E-Commerce")
             startActivity(intent)
@@ -58,7 +58,7 @@ class Category_Selection : AppCompatActivity() {
         category4.setOnClickListener {
             val amt = intent.getStringExtra("Amount")
             Log.d("Amount",amt.toString())
-            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            val intent = Intent(this@Category_Selection,PaymentActivity::class.java)
             intent.putExtra("Amount",amt)
             intent.putExtra("Category","Category 4")
             startActivity(intent)
@@ -66,7 +66,7 @@ class Category_Selection : AppCompatActivity() {
         other.setOnClickListener {
             val amt = intent.getStringExtra("Amount")
             Log.d("Amount",amt.toString())
-            val intent = Intent(this@Category_Selection,Select_Payment_Option::class.java)
+            val intent = Intent(this@Category_Selection,PaymentActivity::class.java)
             intent.putExtra("Amount",amt)
             intent.putExtra("Category","Other")
             startActivity(intent)

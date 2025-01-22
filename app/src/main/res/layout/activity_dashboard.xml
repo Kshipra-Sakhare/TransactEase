@@ -296,7 +296,7 @@
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@drawable/baseline_credit_card_24" />
+                    android:src="@drawable/newpaymenticon" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -341,6 +341,7 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:layout_margin="3dp"
+                android:onClick="onPrintReceiptClicked"
                 android:backgroundTint="#EDF2F7"
                 android:background="@drawable/rounded_background"
                 android:layout_weight="1">
@@ -405,18 +406,22 @@
 
             <com.github.mikephil.charting.charts.PieChart
                 android:id="@+id/pieChart"
-                android:layout_width="250dp"
-                android:layout_height="match_parent"/>
-
+                android:layout_width="match_parent"
+                android:layout_centerHorizontal="true"
+                android:layout_height="200dp"/>
 
             <TextView
+                android:id="@+id/methodAmountTextView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:layout_toRightOf="@+id/pieChart"
+                android:gravity="center"
+                android:layout_below="@id/pieChart"
                 android:textColor="@color/black"
-                android:text="Method:\nAmount"/>
+                android:text="Method:\tAmount"
+                android:textSize="16sp"
+                />
         </RelativeLayout>
+
 
         <TextView
             android:layout_width="wrap_content"
