@@ -29,7 +29,7 @@ import com.google.android.material.navigation.NavigationView
 import java.util.Map
 import kotlin.system.exitProcess
 
-class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
+class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
 
     private lateinit var binding: ActivityDashboardBinding
     private lateinit var toggle: ActionBarDrawerToggle
