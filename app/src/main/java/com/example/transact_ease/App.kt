@@ -1,4 +1,3 @@
-// App.kt
 package com.example.transact_ease
 
 import android.app.Application

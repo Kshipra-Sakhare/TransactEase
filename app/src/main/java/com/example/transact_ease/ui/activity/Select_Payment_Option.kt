@@ -2,14 +2,12 @@ package com.example.transact_ease.ui.activity
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.TextureView
 import android.view.View
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.transact_ease.PaymentGateway
 import com.example.transact_ease.R
 import com.example.transact_ease.ui.payments.QRPaymentActivity
 
@@ -53,7 +51,7 @@ class Select_Payment_Option : AppCompatActivity() {
     fun onPayment_GatewayClicked(view: View) {
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
-        val intent = Intent(this,PaymentGateway::class.java)
+        val intent = Intent(this, PaymentGateway::class.java)
         intent.putExtra("Amount",amount.text.toString())
         startActivity(intent)
     }

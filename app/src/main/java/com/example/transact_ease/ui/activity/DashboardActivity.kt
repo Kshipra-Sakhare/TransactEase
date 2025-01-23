@@ -9,15 +9,15 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
+import com.example.transact_ease.data.model.Transaction
 import com.example.transact_ease.databinding.ActivityDashboardBinding
+import com.example.transact_ease.ui.adapter.TransactionAdapter
 import com.example.transact_ease.voidTransactions
-import com.github.mikephil.charting.charts.PieChart
 import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.PieData
@@ -26,7 +26,6 @@ import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
 import com.google.android.material.navigation.NavigationView
-import java.util.Map
 import kotlin.system.exitProcess
 
 class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {

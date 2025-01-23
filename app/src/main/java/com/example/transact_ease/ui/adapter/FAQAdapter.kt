@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.activity
+package com.example.transact_ease.ui.adapter
 
 
 import android.view.LayoutInflater
@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
+import com.example.transact_ease.data.model.FAQ
 
 class FAQAdapter(private val faqList: List<FAQ>) : RecyclerView.Adapter<FAQAdapter.FAQViewHolder>() {
 

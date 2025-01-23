@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    tools:context=".PaymentGateway"
+    tools:context=".ui.activity.PaymentGateway"
     android:id="@+id/main"
     android:background="#F5F5F5">
 

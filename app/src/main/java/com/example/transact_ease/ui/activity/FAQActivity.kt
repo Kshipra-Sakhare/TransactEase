@@ -8,6 +8,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
+import com.example.transact_ease.data.model.FAQ
+import com.example.transact_ease.ui.adapter.FAQAdapter
 
 class FAQActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

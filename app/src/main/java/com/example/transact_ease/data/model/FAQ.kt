@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.activity
+package com.example.transact_ease.data.model
 
 data class FAQ(
     val question: String,

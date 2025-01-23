@@ -10,6 +10,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
+import com.example.transact_ease.data.model.Transaction
+import com.example.transact_ease.ui.adapter.TransactionAdapter
 
 class PrintRecipt : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

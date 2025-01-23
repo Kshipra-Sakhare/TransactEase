@@ -10,8 +10,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.ui.activity.DashboardActivity
-import com.example.transact_ease.ui.activity.Transaction
-import com.example.transact_ease.ui.activity.TransactionAdapter
+import com.example.transact_ease.data.model.Transaction
+import com.example.transact_ease.ui.adapter.TransactionAdapter
 
 class voidTransactions : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
