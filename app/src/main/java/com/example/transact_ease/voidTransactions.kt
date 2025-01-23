@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.transact_ease.ui.activity.DashboardActivity
 import com.example.transact_ease.ui.activity.Transaction
 import com.example.transact_ease.ui.activity.TransactionAdapter
 
@@ -42,5 +43,8 @@ class voidTransactions : AppCompatActivity() {
         }
     }
 
+    fun onBackArrowClicked(view: View) {
+        startActivity(Intent(this@voidTransactions,DashboardActivity::class.java))
+    }
 
 }
