@@ -26,8 +26,10 @@ class Settings : BaseActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_settings)
 
-        currentLanguage = App.getLanguage(this)
         initializeThemeControls()
+
+
+        currentLanguage = App.getLanguage(this)
         setupLanguageSpinner()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -86,6 +88,15 @@ class Settings : BaseActivity() {
         radioGroupTheme.setOnCheckedChangeListener { _, checkedId ->
             if (isThemeChanging) return@setOnCheckedChangeListener
             isThemeChanging = true
+
+            val themeMode = when (checkedId) {
+                R.id.radioLightTheme -> AppCompatDelegate.MODE_NIGHT_NO
+                R.id.radioDarkTheme -> AppCompatDelegate.MODE_NIGHT_YES
+                R.id.radioSystemTheme -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            }
+
+            ThemePreferences.saveThemeMode(this, themeMode)
         }
     }
 

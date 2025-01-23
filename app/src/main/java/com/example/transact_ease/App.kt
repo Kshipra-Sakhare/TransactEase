@@ -10,6 +10,14 @@ import com.example.transact_ease.utils.ThemePreferences
 import java.util.Locale
 
 class App : Application() {
+
+    override fun onCreate() {
+        super.onCreate()
+        val currentTheme = ThemePreferences.getThemeMode(this)
+        AppCompatDelegate.setDefaultNightMode(currentTheme)
+        updateResources(this, getLanguage(this))
+    }
+
     companion object {
         private const val LANGUAGE_PREF = "LanguagePref"
         private const val SELECTED_LANGUAGE = "SelectedLanguage"
@@ -35,13 +43,6 @@ class App : Application() {
 
             context.createConfigurationContext(configuration)
         }
-    }
-
-    override fun onCreate() {
-        super.onCreate()
-        val currentTheme = ThemePreferences.getThemeMode(this)
-        AppCompatDelegate.setDefaultNightMode(currentTheme)
-        updateResources(this, getLanguage(this))
     }
 
     override fun attachBaseContext(base: Context) {
