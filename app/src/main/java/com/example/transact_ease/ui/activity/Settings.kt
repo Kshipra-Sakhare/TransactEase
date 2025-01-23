@@ -126,4 +126,8 @@ class Settings : BaseActivity() {
 
         Toast.makeText(this, "Settings saved successfully", Toast.LENGTH_SHORT).show()
     }
+
+    fun onBackArrowClicked(view: View) {
+        startActivity(Intent(this@Settings,DashboardActivity::class.java))
+    }
 }
