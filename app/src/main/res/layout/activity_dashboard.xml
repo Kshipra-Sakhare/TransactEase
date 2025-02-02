@@ -417,7 +417,7 @@
                 android:gravity="center"
                 android:layout_below="@id/pieChart"
                 android:textColor="@color/black"
-                android:text="Method:\tAmount"
+
                 android:textSize="16sp"
                 />
         </RelativeLayout>

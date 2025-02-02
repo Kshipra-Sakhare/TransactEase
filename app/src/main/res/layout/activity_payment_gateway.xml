@@ -42,7 +42,7 @@
 
 
     <Button
-        android:id="@+id/creditDebitCardButton"
+        android:id="@+id/payWithCardButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Pay with Credit/Debit Card"
@@ -70,7 +70,7 @@
 
 
     <Button
-        android:id="@+id/walletButton"
+        android:id="@+id/payWithWalletButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Pay with Wallet"

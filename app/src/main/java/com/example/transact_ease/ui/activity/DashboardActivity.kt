@@ -75,16 +75,16 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         // Find the RecyclerView in the layout
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
 
-// Set the LayoutManager
+        // Set the LayoutManager
         recyclerView.layoutManager = LinearLayoutManager(this)
 
-// Prepare the list of transactions
+        // Prepare the list of transactions
         val transactions = listOf(
             Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
             Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
         )
 
-// Set the adapter with a click listener
+        // Set the adapter with a click listener
         recyclerView.adapter = TransactionAdapter(transactions) { transaction ->
             // Navigate to the viewReceipt activity
             val intent = Intent(this, viewReceipt::class.java)
@@ -96,18 +96,15 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
     private fun setupSimplePieChart() {
-        // Use the PieChart from ViewBinding
         val simplePieChart = binding.pieChart // Accessing PieChart using View Binding
 
-        val entries = arrayListOf(
+        val entries = listOf(
             PieEntry(13f, "IzzyPay Smartcard"),
             PieEntry(23f, "IzzyPay QR"),
-            PieEntry(17f, "Cash"),
+            PieEntry(27f, "Cash"),
             PieEntry(13f, "UPI"),
             PieEntry(10f, "Payment Gateway")
-        )
-
-        val sortedEntries = entries.sortedByDescending { it.value }
+        ).sortedByDescending { it.value }
 
         val colorPalette = listOf(
             Color.parseColor("#4d5b84"),
@@ -117,26 +114,23 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             Color.parseColor("#cfd6e8")
         )
 
-        val entryColors = sortedEntries.mapIndexed { index, _ ->
-            colorPalette.getOrElse(index) { colorPalette.last() }
-        }
-
-        val dataSet = PieDataSet(sortedEntries, "Payment Methods").apply {
-            colors = entryColors
-            setDrawValues(false)
+        val dataSet = PieDataSet(entries, "Payment Methods").apply {
+            colors = colorPalette.take(entries.size)
+            setDrawValues(true)
+            valueTextSize = 12f
+            valueTextColor = Color.WHITE
         }
 
         val data = PieData(dataSet).apply {
-            setValueTextSize(0f)  // Ensure that no text is displayed for values
+            setValueTextSize(12f)
         }
 
-        // Set PieChart data and properties
         with(simplePieChart) {
             this.data = data
             description.isEnabled = false
             isRotationEnabled = false
-            isDrawHoleEnabled = false  // Disable hole in the center
-            setDrawEntryLabels(false)  // Remove labels from pie sections
+            isDrawHoleEnabled = false
+            setDrawEntryLabels(false)
 
             // Legend configuration
             legend.apply {
@@ -153,7 +147,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
 
             animateXY(1500, 1500)
 
-            // Set the listener to handle value selection
             setOnChartValueSelectedListener(object : OnChartValueSelectedListener {
                 override fun onValueSelected(e: Entry?, h: Highlight?) {
                     if (e is PieEntry) {
@@ -164,12 +157,12 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                 }
 
                 override fun onNothingSelected() {
-                    // Reset the TextView when nothing is selected
-                    binding.methodAmountTextView.text = "Method: \nAmount: "
+                    binding.methodAmountTextView.text = ""
                 }
             })
         }
     }
+
 
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
