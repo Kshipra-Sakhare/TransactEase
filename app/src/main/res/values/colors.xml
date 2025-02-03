@@ -10,13 +10,13 @@
     <color name="button_bg_dark">#4B6BFF</color>   <!-- Lighter blue for dark theme -->
 
     <!-- Text colors for light theme -->
-    <color name="text_primary_light">#DE000000</color>      <!-- 87% black -->
-    <color name="text_secondary_light">#99000000</color>    <!-- 60% black -->
-    <color name="text_button_light">#FFFFFF</color>         <!-- White text for dark buttons -->
+    <color name="text_primary_light">#0c1743</color>
+    <color name="text_secondary_light">#0c1743</color>
+    <color name="text_button_light">#FFFFFF</color>
 
     <!-- Text colors for dark theme -->
-    <color name="text_primary_dark">#FFFFFF</color>         <!-- 100% white for better readability -->
-    <color name="text_secondary_dark">#B3FFFFFF</color>     <!-- 70% white -->
+    <color name="text_primary_dark">#FFFFFF</color>
+    <color name="text_secondary_dark">#FFFFFF</color>
     <color name="text_button_dark">#FFFFFF</color>          <!-- White text for blue buttons -->
 
     <!-- Rest of your existing colors -->

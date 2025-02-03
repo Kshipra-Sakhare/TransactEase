@@ -156,12 +156,20 @@
 
     </GridLayout>
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/applyFiltersButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/filterGridLayout"
+        android:layout_margin="16dp"
+        android:text="Apply Filters" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/filterGridLayout"
-        android:layout_marginTop="12dp"
+        android:layout_below="@+id/applyFiltersButton"
+        android:layout_marginTop="8dp"
         tools:listitem="@layout/item_transaction_summary" />
 
 </RelativeLayout>
