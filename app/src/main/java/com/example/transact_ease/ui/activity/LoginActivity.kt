@@ -5,8 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import android.widget.EditText
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -22,10 +20,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import retrofit2.HttpException
 
 class LoginActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         // Apply system default theme
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
 
@@ -37,79 +38,57 @@ class LoginActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-
-//        val forgotpassword = findViewById<TextView>(R.id.tvForgotPassword)
-//        forgotpassword.setOnClickListener {
-//            startActivity(Intent(this@LoginActivity, ForgotPasswordActivity::class.java))
-//        }
     }
 
-    private suspend fun authenticateJwt(): String? {
+    private suspend fun authenticateJwt(userid: String, password: String): String? {
         return try {
-            val request = JwtRequest("admin", "aDm1n")
+            val request = JwtRequest(userid, password)
             val response = RetrofitClient.instance.getJwtToken(request)
 
             if (response.token.isNotEmpty()) {
-                withContext(Dispatchers.Main) {
-                    //Toast.makeText(this@LoginActivity, "JWT Authenticated!", Toast.LENGTH_SHORT).show()
-                }
+                saveToken(response.token)
+                Log.d("TransactEase", "JWT Authentication successful")
                 response.token
             } else {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@LoginActivity, "JWT Authentication Failed", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@LoginActivity, "Invalid credentials. Please try again.", Toast.LENGTH_SHORT).show()
                 }
                 null
             }
         } catch (e: Exception) {
             withContext(Dispatchers.Main) {
-                Log.d("TransactEase","Error: ${e.message}")
-                Toast.makeText(this@LoginActivity, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                Log.d("TransactEase", "JWT Error: ${e.message}")
+                Toast.makeText(this@LoginActivity, "JWT Authentication Failed: ${e.message}", Toast.LENGTH_LONG).show()
             }
             null
         }
     }
 
-    private suspend fun loginUser() {
+    private suspend fun loginUser(userid: String, password: String, token: String) {
         try {
-            val userid = findViewById<TextInputEditText>(R.id.etEmail).text.toString()
-            val password = findViewById<TextInputEditText>(R.id.etPassword).text.toString()
-
-            if (userid.isEmpty() || password.isEmpty()) {
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@LoginActivity, "Email and Password are required!", Toast.LENGTH_SHORT).show()
-                }
-                return
-            }
-
             val request = LoginRequest(userid, password)
-
-            val token = getToken() ?: ""  // Retrieve saved JWT token
-            if (token.isEmpty()) {
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@LoginActivity, "JWT Token Missing! Please try again.", Toast.LENGTH_SHORT).show()
-                }
-                return
-            }
-
-            val response = RetrofitClient.instance.userLogin("Bearer $token", request)  // Pass token as header
+            val response = RetrofitClient.instance.userLogin("Bearer $token", request)
 
             withContext(Dispatchers.Main) {
-                if (response.uid.isNotEmpty()) {
+                if (response != null && !response.uid.isNullOrEmpty()) {
                     Toast.makeText(this@LoginActivity, "Welcome, ${response.fullName}", Toast.LENGTH_LONG).show()
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
                 } else {
-                    Toast.makeText(this@LoginActivity, "Login Failed. Please Try Again", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@LoginActivity, "Invalid email or password. Please try again.", Toast.LENGTH_SHORT).show()
                 }
+            }
+        } catch (e: HttpException) {
+            withContext(Dispatchers.Main) {
+                Log.d("TransactEase", "Login Error: HTTP ${e.code()} - ${e.message()}")
+                Toast.makeText(this@LoginActivity, "Login Failed: ${e.code()} - ${e.message()}", Toast.LENGTH_LONG).show()
             }
         } catch (e: Exception) {
             withContext(Dispatchers.Main) {
-                Log.d("TransactEase","Login Error: ${e.message}")
+                Log.d("TransactEase", "Login Error: ${e.message}")
                 Toast.makeText(this@LoginActivity, "Login Error: ${e.message}", Toast.LENGTH_LONG).show()
             }
         }
     }
-
 
     private fun saveToken(token: String) {
         val sharedPref = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
@@ -122,15 +101,21 @@ class LoginActivity : AppCompatActivity() {
     }
 
     fun loginButtonClicked(view: View) {
-        CoroutineScope(Dispatchers.IO).launch {
-            val token = authenticateJwt()
-            if (token != null) {
-                saveToken(token)
+        val emailInput = findViewById<TextInputEditText>(R.id.etEmail)
+        val passwordInput = findViewById<TextInputEditText>(R.id.etPassword)
 
-                // Ensure token is saved before calling loginUser()
-                withContext(Dispatchers.IO) {
-                    loginUser()
-                }
+        val userid = emailInput.text.toString().trim()
+        val password = passwordInput.text.toString().trim()
+
+        if (userid.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Email and Password are required!", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        CoroutineScope(Dispatchers.IO).launch {
+            val token = authenticateJwt(userid, password)
+            if (token != null) {
+                loginUser(userid, password, token)
             } else {
                 withContext(Dispatchers.Main) {
                     Toast.makeText(this@LoginActivity, "JWT Authentication Failed!", Toast.LENGTH_SHORT).show()
