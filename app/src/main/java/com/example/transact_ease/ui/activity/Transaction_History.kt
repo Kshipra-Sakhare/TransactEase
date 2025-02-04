@@ -86,7 +86,6 @@ class Transaction_History : AppCompatActivity() {
 
                 if (hasStatusSelection) {
                     statusChip.setChipBackgroundColorResource(R.color.button_bg)
-
                 }
                 dialog.dismiss()
             }

@@ -153,7 +153,6 @@
             app:chipIconSize="24dp"
             app:closeIconEnabled="false" />
 
-
     </GridLayout>
 
     <com.google.android.material.button.MaterialButton

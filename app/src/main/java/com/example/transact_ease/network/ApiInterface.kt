@@ -1,0 +1,22 @@
+package com.example.transact_ease.network
+
+import com.example.transact_ease.data.JWT_Token.JwtRequest
+import com.example.transact_ease.data.JWT_Token.TokenResponse
+import com.example.transact_ease.data.UserLogin.LoginRequest
+import com.example.transact_ease.data.UserLogin.UserResponse
+import retrofit2.http.Body
+import retrofit2.http.Header
+import retrofit2.http.Headers
+import retrofit2.http.POST
+
+interface ApiInterface {
+    @Headers("Content-Type: application/json")
+    @POST("gateway/auth")
+    suspend fun getJwtToken(@Body request: JwtRequest): TokenResponse
+
+    @POST("gateway/signin")
+    suspend fun userLogin(
+        @Header("Authorization") token: String,  //Pass JWT token as Authorization header
+        @Body request: LoginRequest
+    ): UserResponse
+}
