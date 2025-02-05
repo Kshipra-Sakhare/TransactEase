@@ -40,14 +40,14 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private suspend fun authenticateJwt(userid: String, password: String): String? {
+    private suspend fun authenticateJwt(): String? {
         return try {
-            val request = JwtRequest(userid, password)
+            val request = JwtRequest("admin", "aDm1n")
             val response = RetrofitClient.instance.getJwtToken(request)
 
             if (response.token.isNotEmpty()) {
                 saveToken(response.token)
-                Log.d("TransactEase", "JWT Authentication successful")
+                Log.d("TransactEase", "JWT Authentication successful: ${response.token}")
                 response.token
             } else {
                 withContext(Dispatchers.Main) {
@@ -70,8 +70,9 @@ class LoginActivity : AppCompatActivity() {
             val response = RetrofitClient.instance.userLogin("Bearer $token", request)
 
             withContext(Dispatchers.Main) {
-                if (response != null && !response.uid.isNullOrEmpty()) {
-                    Toast.makeText(this@LoginActivity, "Welcome, ${response.fullName}", Toast.LENGTH_LONG).show()
+                if (response != null) {
+                    Log.d("TransactEase", response.toString())
+                    Toast.makeText(this@LoginActivity, "Welcome, ${response.fullname }", Toast.LENGTH_LONG).show()
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
                 } else {
                     Toast.makeText(this@LoginActivity, "Invalid email or password. Please try again.", Toast.LENGTH_SHORT).show()
@@ -104,8 +105,8 @@ class LoginActivity : AppCompatActivity() {
         val emailInput = findViewById<TextInputEditText>(R.id.etEmail)
         val passwordInput = findViewById<TextInputEditText>(R.id.etPassword)
 
-        val userid = emailInput.text.toString().trim()
-        val password = passwordInput.text.toString().trim()
+        val userid = emailInput.text.toString()
+        val password = passwordInput.text.toString()
 
         if (userid.isEmpty() || password.isEmpty()) {
             Toast.makeText(this, "Email and Password are required!", Toast.LENGTH_SHORT).show()
@@ -113,7 +114,7 @@ class LoginActivity : AppCompatActivity() {
         }
 
         CoroutineScope(Dispatchers.IO).launch {
-            val token = authenticateJwt(userid, password)
+            val token = authenticateJwt()
             if (token != null) {
                 loginUser(userid, password, token)
             } else {
