@@ -160,7 +160,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/filterGridLayout"
-        android:layout_margin="16dp"
+        android:layout_margin="0dp"
         android:text="Apply Filters" />
 
     <androidx.recyclerview.widget.RecyclerView

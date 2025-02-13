@@ -178,7 +178,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                 startActivity(Intent(this, ViewProfile::class.java))
             }
             R.id.nav_resetpassword -> {
-                startActivity(Intent(this, ConfirmNewPassword::class.java))
+                startActivity(Intent(this, ResetNewPassword::class.java))
             }
             R.id.nav_settings -> {
                 startActivity(Intent(this, Settings::class.java))

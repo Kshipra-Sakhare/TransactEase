@@ -16,8 +16,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
@@ -38,6 +40,9 @@ class viewReceipt : AppCompatActivity() {
             insets
         }
 
+        val amount = findViewById<TextView>(R.id.amount)
+        amount.text = intent.getStringExtra("Amount")?:"N/A"
+
 
     }
 
@@ -53,9 +58,11 @@ class viewReceipt : AppCompatActivity() {
 
             // Find the LinearLayout containing the buttons
             val buttonsLayout = receiptView.findViewById<LinearLayout>(R.id.bottom_layout)
+            val topBar = receiptView.findViewById<CardView>(R.id.topBar)
 
             // Hide the LinearLayout before rendering the receipt
             buttonsLayout.visibility = View.GONE
+            topBar.visibility = View.GONE
 
             // Measure and layout the receipt view
             receiptView.measure(
@@ -75,6 +82,7 @@ class viewReceipt : AppCompatActivity() {
 
             // Make the LinearLayout visible again if needed
             buttonsLayout.visibility = View.VISIBLE
+            topBar.visibility = View.VISIBLE
 
             // Use the Bitmap for printing
             printReceipt(receiptBitmap)

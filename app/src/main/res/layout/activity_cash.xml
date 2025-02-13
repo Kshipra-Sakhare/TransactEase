@@ -65,7 +65,7 @@
         android:id="@+id/amount_payable_by_customer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Amount to be Paid by Customer : ₹ "
+        android:text="Amount to be Paid by Customer :  "
         android:layout_below="@+id/paying_cash"
         android:layout_marginTop="30dp"
         android:layout_marginLeft="30dp"
