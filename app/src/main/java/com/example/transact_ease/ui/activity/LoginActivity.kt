@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
 import com.example.transact_ease.data.JWT_Token.JwtRequest
 import com.example.transact_ease.data.UserLogin.LoginRequest
+import com.example.transact_ease.data.UserLogin.UserResponse
 import com.example.transact_ease.network.RetrofitClient
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.CoroutineScope
@@ -71,14 +72,30 @@ class LoginActivity : AppCompatActivity() {
 
             withContext(Dispatchers.Main) {
                 if (response != null) {
-                    Log.d("TransactEase", response.toString())
-                    Toast.makeText(this@LoginActivity, "Welcome, ${response.fullname }", Toast.LENGTH_LONG).show()
+                    // Save user profile data from UserResponse
+                    val userProfile = UserResponse(
+                        uid = response.uid,
+                        username = response.username,
+                        fullname = response.fullname,
+                        phonenumber = response.phonenumber,
+                        role = response.role,
+                        email = response.email,
+                        state = response.state,
+                        city = response.city,
+                        sol_id = response.sol_id,
+                        employeeid = response.employeeid,
+                        lastlogin = response.lastlogin,
+                        pincode = response.pincode
+                    )
+                    UserResponse.saveToPreferences(this@LoginActivity, userProfile)
+
+                    Toast.makeText(this@LoginActivity, "Welcome, ${response.fullname}", Toast.LENGTH_LONG).show()
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
                 } else {
-                    Toast.makeText(this@LoginActivity, "Invalid email or password. Please try again.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@LoginActivity, "Invalid credentials. Please try again.", Toast.LENGTH_SHORT).show()
                 }
             }
-        } catch (e: HttpException) {
+        }  catch (e: HttpException) {
             withContext(Dispatchers.Main) {
                 Log.d("TransactEase", "Login Error: HTTP ${e.code()} - ${e.message()}")
                 Toast.makeText(this@LoginActivity, "Login Failed: ${e.code()} - ${e.message()}", Toast.LENGTH_LONG).show()

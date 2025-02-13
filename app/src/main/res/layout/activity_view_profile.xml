@@ -45,7 +45,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="A B C"
             android:textColor="#000000"
             android:textSize="20sp"
             android:textStyle="bold"
@@ -59,7 +58,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="ABC@gmail.com"
             android:textColor="#666666"
             android:textSize="16sp"
             app:layout_constraintLeft_toLeftOf="parent"
@@ -68,11 +66,10 @@
 
         <!-- DOB -->
         <TextView
-            android:id="@+id/tvDOB"
+            android:id="@+id/tvEmployeeId"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            android:text="DOB: 22/02/03"
             android:textColor="#666666"
             android:textSize="16sp"
             app:layout_constraintLeft_toLeftOf="parent"
@@ -85,12 +82,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            android:text="Mobile Number"
             android:textColor="#666666"
             android:textSize="16sp"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvDOB" />
+            app:layout_constraintTop_toBottomOf="@id/tvEmployeeId" />
 
         <!-- Back Button -->
         <Button
