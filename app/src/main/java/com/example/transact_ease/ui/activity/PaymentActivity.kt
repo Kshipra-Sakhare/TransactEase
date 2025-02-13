@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -71,9 +72,16 @@ class PaymentActivity : AppCompatActivity() {
 
     fun onProceedButtonClicked(view: View) {
         val amount = findViewById<EditText>(R.id.amountText)
-        Log.d("PaymentActivity", "Proceed button clicked, starting Category Selection List ${amount.text}")
-        val intent = Intent(this@PaymentActivity,Select_Payment_Option::class.java)
-        intent.putExtra("Amount",amount.text.toString())
-        startActivity(intent)
+        val amountText = amount.text.toString().trim()
+
+        if (amountText.isEmpty()) {
+            // Show a warning message if no input is provided
+            Toast.makeText(this, "Please enter an amount before proceeding", Toast.LENGTH_SHORT).show()
+        } else {
+            Log.d("PaymentActivity", "Proceed button clicked, starting Category Selection List: $amountText")
+            val intent = Intent(this@PaymentActivity, Select_Payment_Option::class.java)
+            intent.putExtra("Amount", amountText)
+            startActivity(intent)
+        }
     }
 }

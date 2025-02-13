@@ -106,15 +106,17 @@
             android:exported="false" />
         <activity
             android:name=".ui.activity.DashboardActivity"
-            android:exported="false" /> <!-- Main Activity with intent filter for launcher -->
-        <activity
-            android:name=".ui.activity.LoginActivity"
-            android:exported="true">
+            android:exported="true" > <!-- Main Activity with intent filter for launcher -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.activity.LoginActivity"
+            android:exported="false">
+
         </activity>
     </application>
 
