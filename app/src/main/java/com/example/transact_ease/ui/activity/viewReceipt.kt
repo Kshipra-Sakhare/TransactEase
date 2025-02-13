@@ -17,6 +17,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
@@ -29,7 +30,6 @@ import com.example.transact_ease.databinding.ActivityViewReceiptBinding
 class viewReceipt : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_view_receipt)
@@ -41,20 +41,27 @@ class viewReceipt : AppCompatActivity() {
         }
 
         val amount = findViewById<TextView>(R.id.amount)
-        amount.text = intent.getStringExtra("Amount")?:"N/A"
-
-
+        val transactionAmount = intent.getDoubleExtra("transactionAmount", 0.0)
+        amount.text = String.format("₹%.2f", transactionAmount)
     }
 
-    fun onGoToDashboardButtonClicked(view: View) {
-        startActivity(Intent(this@viewReceipt,DashboardActivity::class.java))
+    fun onHomeButtonClicked(view: View) {
+        startActivity(Intent(this@viewReceipt, DashboardActivity::class.java))
         finish()
     }
+
     fun onPrintCustomerReceiptClicked(view: View) {
         try {
+            // Get the transaction amount from intent
+            val transactionAmount = intent.getDoubleExtra("transactionAmount", 0.0)
+
             // Inflate the view_receipt.xml layout
             val inflater = LayoutInflater.from(this)
             val receiptView = inflater.inflate(R.layout.activity_view_receipt, null)
+
+            // Set the amount in the new view
+            val amountTextView = receiptView.findViewById<TextView>(R.id.amount)
+            amountTextView.text = String.format("₹%.2f", transactionAmount)
 
             // Find the LinearLayout containing the buttons
             val buttonsLayout = receiptView.findViewById<LinearLayout>(R.id.bottom_layout)
@@ -88,10 +95,9 @@ class viewReceipt : AppCompatActivity() {
             printReceipt(receiptBitmap)
         } catch (e: Exception) {
             e.printStackTrace()
-            // Optionally show an error message to the user
+            Toast.makeText(this, "Error preparing receipt: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
-
 
     private fun printReceipt(bitmap: Bitmap) {
         val printManager = getSystemService(PRINT_SERVICE) as PrintManager
@@ -150,6 +156,7 @@ class viewReceipt : AppCompatActivity() {
                     } catch (e: Exception) {
                         e.printStackTrace()
                         callback?.onWriteFinished(null)
+                        Toast.makeText(this@viewReceipt, "Error printing receipt: ${e.message}", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
