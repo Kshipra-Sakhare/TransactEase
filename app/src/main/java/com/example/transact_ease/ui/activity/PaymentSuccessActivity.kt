@@ -42,6 +42,8 @@ class PaymentSuccessActivity : AppCompatActivity() {
         val amount = findViewById<TextView>(R.id.amount)
 
         amount.text = intent.getStringExtra("Amount")?:"N/A"
+
+        
         // Scale animation for check icon
         val scaleAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 1000 // 1 second

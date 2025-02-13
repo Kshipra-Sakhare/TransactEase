@@ -69,17 +69,35 @@ class CashActivity : AppCompatActivity() {
 
     fun onSubmitButtonClicked(view: View) {
         try {
-            val amountText = findViewById<TextView>(R.id.amount_payable) // Assuming EditText
-            val amount = amountText.text.toString()
+            val recipientAmountText = findViewById<EditText>(R.id.amount_enter_by_recipient)
+            val payableAmountText = findViewById<TextView>(R.id.amount_payable)
 
-            val intent = Intent(this, PaymentProcessing::class.java)
-            intent.putExtra("Amount", amount) // Pass the correct amount value
-            startActivity(intent)
-            finish()
-        }catch (e:Exception){
+            val recipientAmount = recipientAmountText.text.toString().trim()
+            val payableAmount = payableAmountText.text.toString().trim().replace(Regex("[₹,]"), "") // Remove ₹ and commas
+
+            if (recipientAmount.isEmpty()) {
+                Toast.makeText(this, "Please enter an amount before proceeding", Toast.LENGTH_SHORT).show()
+            } else if (payableAmount.isEmpty()) {
+                Toast.makeText(this, "Payable amount is not set", Toast.LENGTH_SHORT).show()
+            } else {
+                val recipientAmountValue = recipientAmount.toDoubleOrNull()
+                val payableAmountValue = payableAmount.toDoubleOrNull()
+
+                if (recipientAmountValue == null || payableAmountValue == null) {
+                    Toast.makeText(this, "Invalid amount entered", Toast.LENGTH_SHORT).show()
+                } else if (recipientAmountValue >= payableAmountValue) {
+                    Log.d("PaymentActivity", "Proceed button clicked, starting PaymentProcessing: $recipientAmountValue")
+                    val intent = Intent(this@CashActivity, PaymentProcessing::class.java)
+                    intent.putExtra("Amount", payableAmount)
+                    startActivity(intent)
+                } else {
+                    Toast.makeText(this, "Entered amount must be greater than or equal to the payable amount", Toast.LENGTH_SHORT).show()
+                }
+            }
+        } catch (e: Exception) {
             Log.d("ERROR_PP", e.toString())
-            Toast.makeText(this, e.toString(), Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
         }
-
     }
+
 }

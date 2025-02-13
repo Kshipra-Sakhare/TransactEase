@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -25,9 +26,12 @@ class PaymentProcessing : AppCompatActivity() {
         }
 
         val progressBar = findViewById<ProgressBar>(R.id.progressBar)
+
         val amounttext = findViewById<TextView>(R.id.amountText)
 
-        amounttext.text = intent.getStringExtra("Amount")?:"N/A"
+        val amountPayable = intent.getStringExtra("Amount")?.toDoubleOrNull() ?: 0.0
+        amounttext.text = "₹ %.2f".format(amountPayable)
+
 
         // Show the progress bar
         progressBar.visibility = View.VISIBLE
@@ -35,8 +39,8 @@ class PaymentProcessing : AppCompatActivity() {
         // Simulate a delay and hide the progress bar
         Handler(Looper.getMainLooper()).postDelayed({
             progressBar.visibility = View.GONE
-
             val amount = amounttext.text.toString()
+            Log.d("AMOUNT", amount)
             val intent = Intent(this, PaymentSuccessActivity::class.java)
             intent.putExtra("Amount", amount) // Pass the correct amount value
             startActivity(intent)
