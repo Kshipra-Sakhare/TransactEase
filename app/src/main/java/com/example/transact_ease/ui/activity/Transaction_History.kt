@@ -42,6 +42,9 @@ class Transaction_History : AppCompatActivity() {
     private var hasStatusSelection = false
     private var hasPaymentModeSelection = false
     private var hasAmountSelection = false
+    private val transactionList = mutableListOf<Transaction>()
+    private lateinit var transactionAdapter: TransactionAdapter
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -265,16 +268,13 @@ class Transaction_History : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
 
         // 3. Prepare the list of transactions
-        val transactions = listOf(
-            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
-            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
-        )
-
+//        val transactions = listOf(
+//            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
+//            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
+//        )
+        transactionAdapter = TransactionAdapter(transactionList) { /* Click Handler (if needed) */ }
         // 4. Attach the adapter to the RecyclerView
-        recyclerView.adapter = TransactionAdapter(transactions) {
-            // Leave it empty or remove this part completely
-        }
-
+        recyclerView.adapter = transactionAdapter
 
         // Search Transaction
         val searchBar: EditText
@@ -295,11 +295,9 @@ class Transaction_History : AppCompatActivity() {
         }
     }
     private fun searchTransaction(transactionId: String) {
-        var sharedPreferences: SharedPreferences
-        sharedPreferences = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
-//        val token = sharedPreferences.getString("JWT_TOKEN", null)
-        val token ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiQWRtaW5pc3RyYXRvciIsInNjb3BlIjoic2hvZXMucmVhZCIsImV4cCI6MTczOTYxNTI0OSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTE0MSJ9.WDFZaJEk9EOwpm7nvg2sjxBRMCkXl5K-ZQx5Nw7X1jQ"
-        if (token == null) {
+        val sharedPreferences = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
+        val token = sharedPreferences.getString("JWT_TOKEN", null)
+        if (token.isNullOrEmpty()) {
             Toast.makeText(this, "User not authenticated", Toast.LENGTH_SHORT).show()
             return
         }
@@ -315,9 +313,22 @@ class Transaction_History : AppCompatActivity() {
                 if (response.isSuccessful) {
                     response.body()?.let {
                         if (it.responseCode == "0") {
-                            val transactionData = response.body()
-                            Log.d("SEARCH_TRANSACTION", "Response: $transactionData")
-                            Toast.makeText(applicationContext, "Transaction Found: ${it.responseData.size} Records", Toast.LENGTH_LONG).show()
+                            val transactions = it.responseData.map { transaction ->
+                                Transaction(
+                                    number = transaction.transactionId,
+                                    type = transaction.transactionMode ?: "Unknown",
+                                    time = transaction.transactionDate ?: "N/A",
+                                    amount = transaction.transactionAmount ?: 0.0,
+                                    checkIcon = R.drawable.correct
+                                )
+                            }
+
+                            // Update RecyclerView Data
+                            transactionList.clear()
+                            transactionList.addAll(transactions)
+                            transactionAdapter.notifyDataSetChanged()
+
+                            Toast.makeText(applicationContext, "Transactions Loaded", Toast.LENGTH_LONG).show()
                         } else {
                             Toast.makeText(applicationContext, "Error: ${it.responseDesc}", Toast.LENGTH_LONG).show()
                         }
@@ -332,4 +343,5 @@ class Transaction_History : AppCompatActivity() {
             }
         })
     }
+
 }
