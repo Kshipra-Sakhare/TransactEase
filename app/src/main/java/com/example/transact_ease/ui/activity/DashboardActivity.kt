@@ -1,10 +1,13 @@
 package com.example.transact_ease.ui.activity
 
+import android.app.DatePickerDialog
 import android.content.Intent
 import android.graphics.Color
+import android.icu.util.Calendar
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
+import android.widget.Button
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -26,6 +29,9 @@ import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
 import com.google.android.material.navigation.NavigationView
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlin.system.exitProcess
 
 class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
@@ -70,6 +76,25 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         // Hamburger menu icon click listener
         binding.hamburger.setOnClickListener {
             binding.drawerLayout.open()
+        }
+
+        val dateButton: Button = findViewById(R.id.dateButton)
+        val currentDate = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+        dateButton.text = "Today"
+
+        dateButton.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            val datePickerDialog = DatePickerDialog(
+                this,
+                { _, year, month, day ->
+                    dateButton.text = "${day}/${month + 1}/$year"
+                },
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+            )
+            datePickerDialog.datePicker.maxDate = calendar.timeInMillis
+            datePickerDialog.show()
         }
 
         // Find the RecyclerView in the layout

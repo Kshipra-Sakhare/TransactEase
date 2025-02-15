@@ -4,7 +4,6 @@ import android.app.DatePickerDialog
 import android.content.Intent
 import android.icu.util.Calendar
 import android.os.Bundle
-import android.view.MenuItem
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.ImageView
@@ -23,16 +22,12 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+
 class Transaction_History : AppCompatActivity() {
     // Track selection state for each filter type
     private var hasStatusSelection = false
     private var hasPaymentModeSelection = false
     private var hasAmountSelection = false
-
-    // Store the currently selected menu items
-    private var selectedStatusItem: MenuItem? = null
-    private var selectedPaymentModeItem: MenuItem? = null
-    private var selectedAmountItem: MenuItem? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,9 +54,14 @@ class Transaction_History : AppCompatActivity() {
         amountFilterChip.text = defaultAmountText
 
         // Set up Status Filter
+
+        // Store selected status values
+        val selectedStatusFilters = mutableSetOf<String>()
+
         statusChip.setOnClickListener {
             val dialog = BottomSheetDialog(this)
             val view = layoutInflater.inflate(R.layout.transaction_status, null)
+
             val cancel = view.findViewById<ImageView>(R.id.menuclose_ts)
             val cancelTs = view.findViewById<Button>(R.id.cancel_ts)
             val applyTs = view.findViewById<Button>(R.id.apply_ts)
@@ -72,21 +72,37 @@ class Transaction_History : AppCompatActivity() {
                 view.findViewById<CheckBox>(R.id.checkbox_cancelled)
             )
 
+            // Restore previously selected filters
+            checkBoxes.forEach { checkBox ->
+                checkBox?.isChecked = selectedStatusFilters.contains(checkBox.text.toString())
+            }
+
             cancel.setOnClickListener { dialog.dismiss() }
             cancelTs.setOnClickListener {
                 checkBoxes.forEach { it?.isChecked = false }
+                selectedStatusFilters.clear()
                 hasStatusSelection = false
-                selectedStatusItem = null
                 statusChip.text = defaultStatusText
+                statusChip.setChipBackgroundColorResource(R.color.default_chip_bg) // Reset to default
                 dialog.dismiss()
             }
             applyTs.setOnClickListener {
-                hasStatusSelection = checkBoxes.any { it?.isChecked == true }
+                selectedStatusFilters.clear()
+                checkBoxes.forEach { checkBox ->
+                    if (checkBox?.isChecked == true) {
+                        selectedStatusFilters.add(checkBox.text.toString())
+                    }
+                }
+                hasStatusSelection = selectedStatusFilters.isNotEmpty()
                 statusChip.text = if (hasStatusSelection) "Status Selected" else defaultStatusText
 
+                // Change color if a filter is selected
                 if (hasStatusSelection) {
-                    statusChip.setChipBackgroundColorResource(R.color.button_bg)
+                    statusChip.setChipBackgroundColorResource(R.color.selected_chip_bg)
+                } else {
+                    statusChip.setChipBackgroundColorResource(R.color.default_chip_bg)
                 }
+
                 dialog.dismiss()
             }
 
@@ -95,7 +111,11 @@ class Transaction_History : AppCompatActivity() {
             dialog.show()
         }
 
+
         // Set up Payment Mode Filter
+        // Store selected Payment Mode
+        var selectedPaymentMode: String? = null
+
         TransactionMode.setOnClickListener {
             val dialog = BottomSheetDialog(this)
             val view = layoutInflater.inflate(R.layout.transaction_mode, null)
@@ -103,18 +123,40 @@ class Transaction_History : AppCompatActivity() {
             val cancelTm = view.findViewById<Button>(R.id.cancel_tm)
             val applyTm = view.findViewById<Button>(R.id.apply_tm)
 
+            val checkBoxes = listOf(
+                view.findViewById<CheckBox>(R.id.checkbox_izzypay_qr),
+                view.findViewById<CheckBox>(R.id.checkbox_izzypay_smartcard),
+                view.findViewById<CheckBox>(R.id.checkbox_cash),
+                view.findViewById<CheckBox>(R.id.checkbox_upi),
+                view.findViewById<CheckBox>(R.id.checkbox_debit_credit_card)
+            )
+
+
+            // Restore previous selection
+            checkBoxes.forEach { checkBox ->
+                checkBox?.isChecked = checkBox?.text.toString() == selectedPaymentMode
+            }
+
             cancel.setOnClickListener { dialog.dismiss() }
             cancelTm.setOnClickListener {
+                selectedPaymentMode = null
                 hasPaymentModeSelection = false
-                selectedPaymentModeItem = null
                 TransactionMode.text = defaultPaymentModeText
+                TransactionMode.setChipBackgroundColorResource(R.color.default_chip_bg)
                 dialog.dismiss()
             }
             applyTm.setOnClickListener {
-                hasPaymentModeSelection = true
-                TransactionMode.text = "Payment Method Selected"
+                selectedPaymentMode = checkBoxes.find { it?.isChecked == true }?.text.toString()
+                hasPaymentModeSelection = selectedPaymentMode != null
+                TransactionMode.text = if (hasPaymentModeSelection) "Payment Method Selected" else defaultPaymentModeText
 
-                TransactionMode.setChipBackgroundColorResource(R.color.button_bg)
+                // Change color if selected
+                if (hasPaymentModeSelection) {
+                    TransactionMode.setChipBackgroundColorResource(R.color.selected_chip_bg)
+                } else {
+                    TransactionMode.setChipBackgroundColorResource(R.color.default_chip_bg)
+                }
+
                 dialog.dismiss()
             }
 
@@ -123,26 +165,50 @@ class Transaction_History : AppCompatActivity() {
             dialog.show()
         }
 
+
         // Set up Amount Filter
+        // Store selected amount range
+        var selectedAmountRange: String? = null
+
         amountFilterChip.setOnClickListener {
             val dialog = BottomSheetDialog(this)
             val view = layoutInflater.inflate(R.layout.amount_layout, null)
             val cancel = view.findViewById<ImageView>(R.id.menuclose_amt)
-
             val cancelAm = view.findViewById<Button>(R.id.cancel_Am)
             val applyAm = view.findViewById<Button>(R.id.apply_Am)
 
+            val checkBoxes = listOf(
+                view.findViewById<CheckBox>(R.id.upto500),
+                view.findViewById<CheckBox>(R.id.upto1000),
+                view.findViewById<CheckBox>(R.id.upto2000),
+                view.findViewById<CheckBox>(R.id.above2000)
+            )
+
+            // Restore previous selection
+            checkBoxes.forEach { checkBox ->
+                checkBox?.isChecked = checkBox?.text.toString() == selectedAmountRange
+            }
+
             cancel.setOnClickListener { dialog.dismiss() }
             cancelAm.setOnClickListener {
+                selectedAmountRange = null
                 hasAmountSelection = false
-                selectedAmountItem = null
                 amountFilterChip.text = defaultAmountText
+                amountFilterChip.setChipBackgroundColorResource(R.color.default_chip_bg)
                 dialog.dismiss()
             }
             applyAm.setOnClickListener {
-                hasAmountSelection = true
-                amountFilterChip.text = "Amount Selected"
-                amountFilterChip.setChipBackgroundColorResource(R.color.button_bg)
+                selectedAmountRange = checkBoxes.find { it?.isChecked == true }?.text.toString()
+                hasAmountSelection = selectedAmountRange != null
+                amountFilterChip.text = if (hasAmountSelection) "Amount Selected" else defaultAmountText
+
+                // Change color if selected
+                if (hasAmountSelection) {
+                    amountFilterChip.setChipBackgroundColorResource(R.color.selected_chip_bg)
+                } else {
+                    amountFilterChip.setChipBackgroundColorResource(R.color.default_chip_bg)
+                }
+
                 dialog.dismiss()
             }
 
@@ -150,6 +216,7 @@ class Transaction_History : AppCompatActivity() {
             dialog.setContentView(view)
             dialog.show()
         }
+
 
         // Date Picker
         val dateButton: Button = findViewById(R.id.dateButton)

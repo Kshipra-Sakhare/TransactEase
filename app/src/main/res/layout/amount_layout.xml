@@ -12,7 +12,7 @@
         android:layout_gravity="end" />
 
     <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/checkbox_successful"
+        android:id="@+id/upto500"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="0-500"
@@ -21,7 +21,7 @@
         android:padding="16dp" />
 
     <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/checkbox_failed"
+        android:id="@+id/upto1000"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="500-1000"
@@ -30,7 +30,7 @@
         android:padding="16dp" />
 
     <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/checkbox_pending"
+        android:id="@+id/upto2000"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="1000-2000"
@@ -39,7 +39,7 @@
         android:padding="16dp" />
 
     <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/checkbox_void"
+        android:id="@+id/above2000"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Above 2000"

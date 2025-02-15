@@ -14,6 +14,11 @@
     <color name="text_secondary_light">#0c1743</color>
     <color name="text_button_light">#FFFFFF</color>
 
+<!--    Transaction History Colors-->
+    <color name="default_chip_bg">#E0E0E0</color> <!-- Default grey -->
+    <color name="selected_chip_bg">#35609D</color> <!-- Orange for selection -->
+
+
     <!-- Text colors for dark theme -->
     <color name="text_primary_dark">#FFFFFF</color>
     <color name="text_secondary_dark">#FFFFFF</color>
