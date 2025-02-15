@@ -1,12 +1,17 @@
 package com.example.transact_ease.ui.activity
 
 import android.app.DatePickerDialog
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.icu.util.Calendar
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -14,10 +19,19 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
+import com.example.transact_ease.data.Search_Transaction.Headers
+import com.example.transact_ease.data.Search_Transaction.RequestDetails
+import com.example.transact_ease.data.Search_Transaction.TransactionRequest
+import com.example.transact_ease.data.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.model.Transaction
+import com.example.transact_ease.network.RetrofitClient
 import com.example.transact_ease.ui.adapter.TransactionAdapter
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
+import com.google.android.material.search.SearchBar
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -260,5 +274,62 @@ class Transaction_History : AppCompatActivity() {
         recyclerView.adapter = TransactionAdapter(transactions) {
             // Leave it empty or remove this part completely
         }
+
+
+        // Search Transaction
+        val searchBar: EditText
+        val hitsearch:ImageView
+        searchBar = findViewById(R.id.searchbar)
+        hitsearch = findViewById(R.id.hitsearch)
+
+
+        // Trigger API when the user clicks the search icon
+        hitsearch.setOnClickListener {
+            val transactionId = searchBar.text.toString().trim()
+            if (transactionId.isNotEmpty()) {
+                searchTransaction(transactionId)
+            } else {
+                Toast.makeText(this, "Enter Transaction ID", Toast.LENGTH_SHORT).show()
+            }
+            true
+        }
+    }
+    private fun searchTransaction(transactionId: String) {
+        var sharedPreferences: SharedPreferences
+        sharedPreferences = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
+//        val token = sharedPreferences.getString("JWT_TOKEN", null)
+        val token ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiQWRtaW5pc3RyYXRvciIsInNjb3BlIjoic2hvZXMucmVhZCIsImV4cCI6MTczOTYxNTI0OSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTE0MSJ9.WDFZaJEk9EOwpm7nvg2sjxBRMCkXl5K-ZQx5Nw7X1jQ"
+        if (token == null) {
+            Toast.makeText(this, "User not authenticated", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val request = TransactionRequest(
+            headers = Headers(),
+            requestDetails = RequestDetails(filterValue = transactionId)
+        )
+
+        val call = RetrofitClient.instance.getTransactionHistory("Bearer $token", request)
+        call.enqueue(object : Callback<TransactionResponse> {
+            override fun onResponse(call: Call<TransactionResponse>, response: Response<TransactionResponse>) {
+                if (response.isSuccessful) {
+                    response.body()?.let {
+                        if (it.responseCode == "0") {
+                            val transactionData = response.body()
+                            Log.d("SEARCH_TRANSACTION", "Response: $transactionData")
+                            Toast.makeText(applicationContext, "Transaction Found: ${it.responseData.size} Records", Toast.LENGTH_LONG).show()
+                        } else {
+                            Toast.makeText(applicationContext, "Error: ${it.responseDesc}", Toast.LENGTH_LONG).show()
+                        }
+                    }
+                } else {
+                    Toast.makeText(applicationContext, "API Error: ${response.code()}", Toast.LENGTH_LONG).show()
+                }
+            }
+
+            override fun onFailure(call: Call<TransactionResponse>, t: Throwable) {
+                Toast.makeText(applicationContext, "Network Error: ${t.message}", Toast.LENGTH_LONG).show()
+            }
+        })
     }
 }

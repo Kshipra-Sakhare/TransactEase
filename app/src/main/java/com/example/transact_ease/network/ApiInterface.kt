@@ -2,8 +2,11 @@ package com.example.transact_ease.network
 
 import com.example.transact_ease.data.JWT_Token.JwtRequest
 import com.example.transact_ease.data.JWT_Token.TokenResponse
+import com.example.transact_ease.data.Search_Transaction.TransactionRequest
+import com.example.transact_ease.data.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.UserLogin.LoginRequest
 import com.example.transact_ease.data.UserLogin.UserResponse
+import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.Header
 import retrofit2.http.Headers
@@ -19,4 +22,10 @@ interface ApiInterface {
         @Header("Authorization") token: String,  //Pass JWT token as Authorization header
         @Body request: LoginRequest
     ): UserResponse
+
+    @POST("gateway/transaction/history")
+    fun getTransactionHistory(
+        @Header("Authorization") token: String,
+        @Body request: TransactionRequest
+    ): Call<TransactionResponse>
 }

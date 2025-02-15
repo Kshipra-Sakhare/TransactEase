@@ -33,16 +33,16 @@ class TransactionAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionViewHolder {
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_transaction_summary, parent, false)
+            .inflate(R.layout.item_transaction_summary, parent, false) // Ensure correct layout name
         return TransactionViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: TransactionViewHolder, position: Int) {
         val transaction = transactions[position]
-        holder.paymentNumber.text = transaction.number
+        holder.paymentNumber.text = "Payment #${transaction.number}"
         holder.paymentType.text = transaction.type
         holder.paymentTime.text = transaction.time
-        holder.amount.text = transaction.amount.toString()
+        holder.amount.text = "₹${transaction.amount}" // Format amount properly
         holder.checkmark.setImageResource(transaction.checkIcon)
     }
 

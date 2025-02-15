@@ -38,16 +38,19 @@
             android:scaleY="2"
             />
 
-        <com.google.android.material.search.SearchBar
-            android:layout_below="@+id/appBarLayout"
+        <EditText
             android:id="@+id/searchbar"
-            android:layout_toRightOf="@+id/backarrow"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:hint="Search Transaction"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-        </com.google.android.material.search.SearchBar>
-
-
+            app:menu="@menu/search_menu" />
+        <ImageView
+            android:id="@+id/hitsearch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/stripe_ic_search"
+            />
     </LinearLayout>
     <!-- 2x2 Grid for Filters -->
     <GridLayout
@@ -160,7 +163,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/filterGridLayout"
-        android:layout_margin="0dp"
+        android:layout_marginLeft="15dp"
+        android:layout_marginRight="15dp"
         android:text="Apply Filters" />
 
     <androidx.recyclerview.widget.RecyclerView
