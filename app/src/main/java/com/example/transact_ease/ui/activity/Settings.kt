@@ -1,5 +1,6 @@
 package com.example.transact_ease.ui.activity
 
+import android.app.ProgressDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -8,27 +9,40 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.appcompat.app.AppCompatActivity
 import com.example.transact_ease.App
 import com.example.transact_ease.R
+import com.example.transact_ease.TranslationHelper
 import com.example.transact_ease.utils.ThemePreferences
 
-class Settings : BaseActivity() {
+class Settings : AppCompatActivity() {
     private lateinit var radioGroupTheme: RadioGroup
     private lateinit var radioLightTheme: RadioButton
     private lateinit var radioDarkTheme: RadioButton
     private lateinit var radioSystemTheme: RadioButton
     private lateinit var spinnerLanguage: Spinner
+    private lateinit var translationHelper: TranslationHelper
+    private lateinit var progressDialog: ProgressDialog
     private var isThemeChanging = false
     private var currentLanguage = ""
+    private var isFirstTranslation = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_settings)
 
+        // Initialize progress dialog
+        progressDialog = ProgressDialog(this).apply {
+            setMessage("Downloading translation model...")
+            setCancelable(false)
+        }
+
+        // Initialize translation helper
+        translationHelper = TranslationHelper()
+
+        // Initialize UI components
         initializeThemeControls()
-
-
         currentLanguage = App.getLanguage(this)
         setupLanguageSpinner()
 
@@ -41,6 +55,9 @@ class Settings : BaseActivity() {
         findViewById<Button>(R.id.btnSaveSettings).setOnClickListener {
             saveSettings()
         }
+
+        // Initial translation of UI elements
+        translateUI(currentLanguage)
     }
 
     private fun setupLanguageSpinner() {
@@ -65,11 +82,67 @@ class Settings : BaseActivity() {
                 val selectedLangCode = languageCodes[position]
                 if (selectedLangCode != currentLanguage) {
                     currentLanguage = selectedLangCode
+                    translateUI(selectedLangCode)
                 }
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
+    }
+
+    private fun translateUI(targetLanguageCode: String) {
+        if (isFirstTranslation) {
+            progressDialog.show()
+            isFirstTranslation = false
+        }
+
+        // Initialize translator for English to the selected language
+        translationHelper.initializeTranslator("en", targetLanguageCode)
+
+        // Translate all text views in the layout
+        translateTextView(R.id.textViewSettings, "Settings")
+        translateTextView(R.id.textViewLanguageSettings, "Language Settings")
+        translateTextView(R.id.textViewThemeSettings, "Theme Settings")
+        translateTextView(R.id.textViewHardwareSettings, "Hardware Settings")
+        translateTextView(R.id.textViewSecuritySettings, "Security Settings")
+        translateTextView(R.id.btnSaveSettings, "Save Settings")
+        translateTextView(R.id.radioLightTheme, "Light Theme")
+        translateTextView(R.id.radioDarkTheme, "Dark Theme")
+        translateTextView(R.id.radioSystemTheme, "System Theme")
+        translateTextView(R.id.textViewNfcLimit, "NFC Payment Limit")
+        translateTextView(R.id.switchCashDrawer, "Enable Cash Drawer")
+        translateTextView(R.id.switchTwoFactor, "Two-Factor Authentication")
+        translateTextView(R.id.switchBiometricLogin, "Biometric Login")
+        translateTextView(R.id.textViewAppName, "APOS SmartCard")
+
+        // Dismiss progress dialog after all translations are initiated
+        progressDialog.dismiss()
+    }
+
+    private fun translateTextView(textViewId: Int, defaultText: String) {
+        val textView = findViewById<TextView>(textViewId)
+        translationHelper.translateText(
+            defaultText,
+            onSuccess = { translatedText ->
+                runOnUiThread {
+                    textView.text = translatedText
+                }
+            },
+            onFailure = { exception ->
+                runOnUiThread {
+                    // If translation fails, show the default text
+                    textView.text = defaultText
+                    // Only show toast for non-network related errors
+                    if (!exception.message?.contains("network", ignoreCase = true)!!) {
+                        Toast.makeText(
+                            this,
+                            "Translation failed: ${exception.message}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            }
+        )
     }
 
     private fun initializeThemeControls() {
@@ -97,6 +170,7 @@ class Settings : BaseActivity() {
             }
 
             ThemePreferences.saveThemeMode(this, themeMode)
+            isThemeChanging = false
         }
     }
 
@@ -127,7 +201,15 @@ class Settings : BaseActivity() {
         Toast.makeText(this, "Settings saved successfully", Toast.LENGTH_SHORT).show()
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        if (progressDialog.isShowing) {
+            progressDialog.dismiss()
+        }
+        translationHelper.close()
+    }
+
     fun onBackArrowClicked(view: View) {
-        startActivity(Intent(this@Settings,DashboardActivity::class.java))
+        startActivity(Intent(this@Settings, DashboardActivity::class.java))
     }
 }

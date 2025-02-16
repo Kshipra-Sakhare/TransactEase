@@ -27,6 +27,7 @@
                 android:layout_height="match_parent">
 
                 <TextView
+                    android:id="@+id/appTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
@@ -78,6 +79,7 @@
                 android:gravity="center">
 
                 <TextView
+                    android:id="@+id/todaySales"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Today's Sales"
@@ -99,6 +101,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/sales_amount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="5263"
@@ -123,6 +126,7 @@
                 android:gravity="center">
 
                 <TextView
+                    android:id="@+id/totalOrders"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Total Orders"
@@ -130,6 +134,7 @@
                     android:textColor="@color/button_bg" />
 
                 <TextView
+                    android:id="@+id/total_orders_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="43"
@@ -299,6 +304,7 @@
                     android:src="@drawable/newpaymenticon" />
 
                 <TextView
+                    android:id="@+id/newPaymentText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="New Payment"
@@ -326,6 +332,7 @@
                     android:src="@drawable/baseline_history_24" />
 
                 <TextView
+                    android:id="@+id/historyText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="History"
@@ -352,6 +359,7 @@
                     android:src="@drawable/print_receipt_icon" />
 
                 <TextView
+                    android:id="@+id/printReceiptText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Print Receipt"
@@ -379,6 +387,7 @@
                     android:src="@drawable/ic_settings_foreground" />
 
                 <TextView
+                    android:id="@+id/settingsText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Settings"
@@ -439,6 +448,7 @@
 
 
         <TextView
+            android:id="@+id/recentTransactionsTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Recent Transactions"

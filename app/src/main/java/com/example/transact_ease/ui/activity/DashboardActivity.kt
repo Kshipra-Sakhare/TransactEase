@@ -1,14 +1,12 @@
 package com.example.transact_ease.ui.activity
 
-import android.app.DatePickerDialog
+import android.app.ProgressDialog
 import android.content.Intent
 import android.graphics.Color
-import android.icu.util.Calendar
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
-import android.widget.Button
-import android.widget.Toast
+import android.widget.*
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AlertDialog
@@ -16,7 +14,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.transact_ease.App
 import com.example.transact_ease.R
+import com.example.transact_ease.TranslationHelper
 import com.example.transact_ease.data.model.Transaction
 import com.example.transact_ease.databinding.ActivityDashboardBinding
 import com.example.transact_ease.ui.adapter.TransactionAdapter
@@ -26,35 +26,63 @@ import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
+import com.github.mikephil.charting.formatter.ValueFormatter
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
 import com.google.android.material.navigation.NavigationView
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlin.system.exitProcess
 
 class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
 
     private lateinit var binding: ActivityDashboardBinding
     private lateinit var toggle: ActionBarDrawerToggle
+    private lateinit var translationHelper: TranslationHelper
+    private lateinit var progressDialog: ProgressDialog
+    private var currentLanguage = ""
+    private var isFirstTranslation = true
+    private var logoutDialogTranslations: LogoutDialogTranslations? = null
+    private lateinit var salesAmountTextView: TextView
+    private lateinit var totalOrdersTextView: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // Initialize View Binding
         binding = ActivityDashboardBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Set edge-to-edge padding
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
+        progressDialog = ProgressDialog(this).apply {
+            setMessage("Downloading translation model...")
+            setCancelable(false)
+        }
+
+        translationHelper = TranslationHelper()
+        currentLanguage = App.getLanguage(this)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        // Set up the ActionBarDrawerToggle for the navigation drawer
+        setupDrawer()
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.navigationView.setNavigationItemSelectedListener(this)
+        setupSimplePieChart()
+
+        binding.hamburger.setOnClickListener {
+            binding.drawerLayout.open()
+        }
+
+        setupRecyclerView()
+
+        salesAmountTextView = findViewById(R.id.sales_amount)
+        totalOrdersTextView = findViewById(R.id.total_orders_count)
+
+        translateUI(currentLanguage)
+    }
+
+    private fun setupDrawer() {
         toggle = ActionBarDrawerToggle(
             this,
             binding.drawerLayout,
@@ -63,65 +91,186 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         )
         binding.drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
+    }
 
-        // Enable hamburger menu
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
-        // Set up navigation menu item click listener
-        binding.navigationView.setNavigationItemSelectedListener(this)
-
-        // Initialize and set up PieChart (No need to use findViewById here)
-        setupSimplePieChart()
-
-        // Hamburger menu icon click listener
-        binding.hamburger.setOnClickListener {
-            binding.drawerLayout.open()
-        }
-
-        val dateButton: Button = findViewById(R.id.dateButton)
-        val currentDate = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
-        dateButton.text = "Today"
-
-        dateButton.setOnClickListener {
-            val calendar = Calendar.getInstance()
-            val datePickerDialog = DatePickerDialog(
-                this,
-                { _, year, month, day ->
-                    dateButton.text = "${day}/${month + 1}/$year"
-                },
-                calendar.get(Calendar.YEAR),
-                calendar.get(Calendar.MONTH),
-                calendar.get(Calendar.DAY_OF_MONTH)
-            )
-            datePickerDialog.datePicker.maxDate = calendar.timeInMillis
-            datePickerDialog.show()
-        }
-
-        // Find the RecyclerView in the layout
+    private fun setupRecyclerView() {
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
-
-        // Set the LayoutManager
         recyclerView.layoutManager = LinearLayoutManager(this)
 
-        // Prepare the list of transactions
         val transactions = listOf(
             Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
             Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
         )
 
-        // Set the adapter with a click listener
         recyclerView.adapter = TransactionAdapter(transactions) { transaction ->
-            // Navigate to the viewReceipt activity
-            val intent = Intent(this, viewReceipt::class.java)
-            intent.putExtra("transactionNumber", transaction.number)
-            intent.putExtra("transactionType", transaction.type)
-            intent.putExtra("transactionTime", transaction.time)
-            intent.putExtra("transactionAmount", transaction.amount)
+            val intent = Intent(this, viewReceipt::class.java).apply {
+                putExtra("transactionNumber", transaction.number)
+                putExtra("transactionType", transaction.type)
+                putExtra("transactionTime", transaction.time)
+                putExtra("transactionAmount", transaction.amount)
+            }
             startActivity(intent)
         }
     }
+
+    private fun translateUI(targetLanguageCode: String) {
+        if (isFirstTranslation) {
+            progressDialog.show()
+            isFirstTranslation = false
+        }
+
+        translationHelper.initializeTranslator("en", targetLanguageCode)
+
+        translateTextView(binding.appTitle, "APOS SmartCard")
+        translateTextView(binding.todaySales, "Today's Sales")
+        translateTextView(binding.totalOrders, "Total Orders")
+        translateTextView(binding.newPaymentText, "New Payment")
+        translateTextView(binding.historyText, "History")
+        translateTextView(binding.printReceiptText, "Print Receipt")
+        translateTextView(binding.settingsText, "Settings")
+        translateTextView(binding.recentTransactionsTitle, "Recent Transactions")
+
+        translateAndLocalizeNumbers(targetLanguageCode)
+        translatePieChartData(targetLanguageCode)
+
+        val menu = binding.navigationView.menu
+        translateMenuItem(menu.findItem(R.id.nav_profile), "Profile")
+        translateMenuItem(menu.findItem(R.id.nav_resetpassword), "Reset Password")
+        translateMenuItem(menu.findItem(R.id.nav_settings), "Settings")
+        translateMenuItem(menu.findItem(R.id.nav_ITSupport), "IT Support")
+        translateMenuItem(menu.findItem(R.id.nav_voidTransactions), "Void Transactions")
+        translateMenuItem(menu.findItem(R.id.nav_FAQs), "FAQs")
+        translateMenuItem(menu.findItem(R.id.nav_logout), "Logout")
+
+        translateLogoutDialog()
+
+        progressDialog.dismiss()
+    }
+
+    private fun translateTextView(textView: TextView, defaultText: String) {
+        translationHelper.translateText(
+            defaultText,
+            onSuccess = { translatedText ->
+                runOnUiThread {
+                    textView.text = translatedText
+                }
+            },
+            onFailure = { exception ->
+                runOnUiThread {
+                    textView.text = defaultText
+                    if (!exception.message?.contains("network", ignoreCase = true)!!) {
+                        Toast.makeText(
+                            this,
+                            "Translation failed: ${exception.message}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            }
+        )
+    }
+
+    private fun translateMenuItem(menuItem: MenuItem?, defaultText: String) {
+        menuItem?.let { item ->
+            translationHelper.translateText(
+                defaultText,
+                onSuccess = { translatedText ->
+                    runOnUiThread {
+                        item.title = translatedText
+                    }
+                },
+                onFailure = { item.title = defaultText }
+            )
+        }
+    }
+
+    private fun translateAndLocalizeNumbers(targetLanguageCode: String) {
+        val salesAmountView = findViewById<TextView>(R.id.sales_amount)
+        val totalOrdersView = findViewById<TextView>(R.id.total_orders_count)
+
+        when (targetLanguageCode) {
+            "hi" -> {
+                val hindiNumerals = mapOf(
+                    '0' to '०', '1' to '१', '2' to '२', '3' to '३', '4' to '४',
+                    '5' to '५', '6' to '६', '7' to '७', '8' to '८', '9' to '९'
+                )
+
+                salesAmountView.text = "5263".map { hindiNumerals[it] ?: it }.joinToString("")
+                totalOrdersView.text = "43".map { hindiNumerals[it] ?: it }.joinToString("")
+            }
+            "mr" -> {
+                val marathiNumerals = mapOf(
+                    '0' to '०', '1' to '१', '2' to '२', '3' to '३', '4' to '४',
+                    '5' to '५', '6' to '६', '7' to '७', '8' to '८', '9' to '९'
+                )
+
+                salesAmountView.text = "5263".map { marathiNumerals[it] ?: it }.joinToString("")
+                totalOrdersView.text = "43".map { marathiNumerals[it] ?: it }.joinToString("")
+            }
+            else -> {
+                salesAmountView.text = "5263"
+                totalOrdersView.text = "43"
+            }
+        }
+    }
+
+    private fun translatePieChartData(targetLanguageCode: String) {
+        val entries = listOf(
+            "IzzyPay Smartcard" to 13f,
+            "IzzyPay QR" to 23f,
+            "Cash" to 27f,
+            "UPI" to 13f,
+            "Payment Gateway" to 10f
+        )
+
+        var translatedCount = 0
+        val translatedEntries = mutableListOf<PieEntry>()
+
+        entries.forEach { (label, value) ->
+            when (targetLanguageCode) {
+                "hi" -> {
+                    val hindiLabels = mapOf(
+                        "IzzyPay Smartcard" to "इज़ीपे स्मार्टकार्ड",
+                        "IzzyPay QR" to "इज़ीपे क्यूआर",
+                        "Cash" to "नकद",
+                        "UPI" to "यूपीआई",
+                        "Payment Gateway" to "पेमेंट गेटवे"
+                    )
+                    val translatedLabel = hindiLabels[label] ?: label
+                    translatedEntries.add(PieEntry(value, translatedLabel))
+                }
+                "mr" -> {
+                    val marathiLabels = mapOf(
+                        "IzzyPay Smartcard" to "इझीपे स्मार्टकार्ड",
+                        "IzzyPay QR" to "इझीपे क्यूआर",
+                        "Cash" to "रोख",
+                        "UPI" to "यूपीआय",
+                        "Payment Gateway" to "पेमेंट गेटवे"
+                    )
+                    val translatedLabel = marathiLabels[label] ?: label
+                    translatedEntries.add(PieEntry(value, translatedLabel))
+                }
+                else -> {
+                    translatedEntries.add(PieEntry(value, label))
+                }
+            }
+            translatedCount++
+
+            if (translatedCount == entries.size) {
+                updatePieChartWithTranslatedData(translatedEntries, targetLanguageCode)
+            }
+        }
+
+        val methodAmountFormat = when (targetLanguageCode) {
+            "hi" -> "विधि: %s\nराशि: %s"
+            "mr" -> "पद्धत: %s\nरक्कम: %s"
+            else -> "Method: %s\nAmount: %s"
+        }
+        binding.methodAmountTextView.tag = methodAmountFormat
+    }
+
     private fun setupSimplePieChart() {
-        val simplePieChart = binding.pieChart // Accessing PieChart using View Binding
+        val simplePieChart = binding.pieChart
 
         val entries = listOf(
             PieEntry(13f, "IzzyPay Smartcard"),
@@ -157,7 +306,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             isDrawHoleEnabled = false
             setDrawEntryLabels(false)
 
-            // Legend configuration
             legend.apply {
                 isEnabled = true
                 textSize = 12f
@@ -188,30 +336,137 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
+    private fun updatePieChartWithTranslatedData(entries: List<PieEntry>, targetLanguageCode: String) {
+        val colorPalette = listOf(
+            Color.parseColor("#4d5b84"),
+            Color.parseColor("#677aa6"),
+            Color.parseColor("#8a9ac1"),
+            Color.parseColor("#acb8d5"),
+            Color.parseColor("#cfd6e8")
+        )
 
+        val dataSet = PieDataSet(entries, "").apply {
+            colors = colorPalette.take(entries.size)
+            setDrawValues(true)
+            valueTextSize = 12f
+            valueTextColor = Color.WHITE
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (toggle.onOptionsItemSelected(item)) {
-            return true
+            valueFormatter = object : ValueFormatter() {
+                override fun getFormattedValue(value: Float): String {
+                    return when (targetLanguageCode) {
+                        "hi" -> value.toString().map {
+                            if (it.isDigit()) {
+                                mapOf('0' to '०', '1' to '१', '2' to '२', '3' to '३', '4' to '४',
+                                    '5' to '५', '6' to '६', '7' to '७', '8' to '८', '9' to '९')[it] ?: it
+                            } else it
+                        }.joinToString("") + "%"
+                        "mr" -> value.toString().map {
+                            if (it.isDigit()) {
+                                mapOf('0' to '०', '1' to '१', '2' to '२', '3' to '३', '4' to '४',
+                                    '5' to '५', '6' to '६', '7' to '७', '8' to '८', '9' to '९')[it] ?: it
+                            } else it
+                        }.joinToString("") + "%"
+                        else -> "${value}%"
+                    }
+                }
+            }
         }
-        return super.onOptionsItemSelected(item)
+
+        val data = PieData(dataSet)
+        binding.pieChart.apply {
+            this.data = data
+            description.isEnabled = false
+            legend.apply {
+                textSize = 12f
+                when (targetLanguageCode) {
+                    "hi", "mr" -> {
+                        xOffset = if (resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) -10f else 10f
+                    }
+                }
+            }
+            invalidate()
+        }
+    }
+
+    private fun translateLogoutDialog() {
+        try {
+            translationHelper.translateText(
+                "Logout",
+                onSuccess = { translatedTitle ->
+                    translationHelper.translateText(
+                        "Are you sure you want to logout?",
+                        onSuccess = { translatedMessage ->
+                            translationHelper.translateText(
+                                "Yes",
+                                onSuccess = { translatedYes ->
+                                    translationHelper.translateText(
+                                        "No",
+                                        onSuccess = { translatedNo ->
+                                            logoutDialogTranslations = LogoutDialogTranslations(
+                                                title = translatedTitle,
+                                                message = translatedMessage,
+                                                yes = translatedYes,
+                                                no = translatedNo
+                                            )
+                                        },
+                                        onFailure = {
+                                            logoutDialogTranslations = LogoutDialogTranslations(
+                                                title = translatedTitle,
+                                                message = translatedMessage,
+                                                yes = translatedYes,
+                                                no = "No"
+                                            )
+                                        }
+                                    )
+                                },
+                                onFailure = {
+                                    logoutDialogTranslations = LogoutDialogTranslations(
+                                        title = translatedTitle,
+                                        message = translatedMessage,
+                                        yes = "Yes",
+                                        no = "No"
+                                    )
+                                }
+                            )
+                        },
+                        onFailure = {
+                            logoutDialogTranslations = LogoutDialogTranslations(
+                                title = translatedTitle,
+                                message = "Are you sure you want to logout?",
+                                yes = "Yes",
+                                no = "No"
+                            )
+                        }
+                    )
+                },
+                onFailure = {
+                    logoutDialogTranslations = LogoutDialogTranslations(
+                        title = "Logout",
+                        message = "Are you sure you want to logout?",
+                        yes = "Yes",
+                        no = "No"
+                    )
+                }
+            )
+        } catch (e: Exception) {
+            logoutDialogTranslations = LogoutDialogTranslations(
+                title = "Logout",
+                message = "Are you sure you want to logout?",
+                yes = "Yes",
+                no = "No"
+            )
+        }
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.nav_profile -> {
-                startActivity(Intent(this, ViewProfile::class.java))
-            }
-            R.id.nav_resetpassword -> {
-                startActivity(Intent(this, ResetNewPassword::class.java))
-            }
+            R.id.nav_profile -> startActivity(Intent(this, ViewProfile::class.java))
+            R.id.nav_resetpassword -> startActivity(Intent(this, ResetNewPassword::class.java))
             R.id.nav_settings -> {
                 startActivity(Intent(this, Settings::class.java))
                 Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show()
             }
-            R.id.nav_ITSupport -> {
-                Toast.makeText(this, "IT Support Clicked", Toast.LENGTH_SHORT).show()
-            }
+            R.id.nav_ITSupport -> Toast.makeText(this, "IT Support Clicked", Toast.LENGTH_SHORT).show()
             R.id.nav_voidTransactions -> {
                 startActivity(Intent(this, voidTransactions::class.java))
                 Toast.makeText(this, "Void Transactions Clicked", Toast.LENGTH_SHORT).show()
@@ -220,53 +475,54 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                 startActivity(Intent(this, FAQActivity::class.java))
                 Toast.makeText(this, "FAQs Clicked", Toast.LENGTH_SHORT).show()
             }
-            R.id.nav_logout -> {
-                AlertDialog.Builder(this)
-                    .setTitle("Logout")
-                    .setMessage("Are you sure you want to logout?")
-                    .setPositiveButton("Yes") { _, _ ->
-                        // Clear session data
-                        getSharedPreferences("UserSession", MODE_PRIVATE).edit().clear().apply()
-
-                        // Redirect to the login screen
-                        Intent(this, LoginActivity::class.java).apply {
-                            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                            startActivity(this)
-                        }
-                        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show()
-                    }
-                    .setNegativeButton("No") { dialog, _ -> dialog.dismiss() }
-                    .create()
-                    .show()
-            }
+            R.id.nav_logout -> showLogoutDialog()
         }
         binding.drawerLayout.closeDrawers()
         return true
     }
 
-    @Deprecated("This method has been deprecated in favor of using the\n      {@link OnBackPressedDispatcher} via {@link #getOnBackPressedDispatcher()}.")
-    override fun onBackPressed() {
-        // Create an AlertDialog builder
-        val builder = AlertDialog.Builder(this)
-        builder.setTitle("Exit")
-        builder.setMessage("Are you sure you want to exit?")
-
-        // Set positive button (Yes)
-        builder.setPositiveButton("Yes") { dialog, _ ->
-            dialog.dismiss()
-            super.onBackPressed() // Exit the activity
-            finishAffinity() // This will close all activities and exit the app
-            exitProcess(0)
-        }
-
-        // Set negative button (No)
-        builder.setNegativeButton("No") { dialog, _ ->
-            dialog.dismiss() // Dismiss the dialog
-        }
-        // Show the dialog
-        builder.create().show()
+    private fun showLogoutDialog() {
+        val translations = logoutDialogTranslations
+        AlertDialog.Builder(this)
+            .setTitle(translations?.title ?: "Logout")
+            .setMessage(translations?.message ?: "Are you sure you want to logout?")
+            .setPositiveButton(translations?.yes ?: "Yes") { _, _ ->
+                getSharedPreferences("UserSession", MODE_PRIVATE).edit().clear().apply()
+                Intent(this, LoginActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(this)
+                }
+                Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(translations?.no ?: "No") { dialog, _ -> dialog.dismiss() }
+            .create()
+            .show()
     }
 
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (toggle.onOptionsItemSelected(item)) {
+            return true
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        AlertDialog.Builder(this)
+            .setTitle("Exit")
+            .setMessage("Are you sure you want to exit?")
+            .setPositiveButton("Yes") { dialog, _ ->
+                dialog.dismiss()
+                super.onBackPressed()
+                finishAffinity()
+                exitProcess(0)
+            }
+            .setNegativeButton("No") { dialog, _ -> dialog.dismiss() }
+            .create()
+            .show()
+    }
+
+    // Click handlers for menu items
     fun onNewPaymentOptionClicked(view: View) {
         startActivity(Intent(this@DashboardActivity, Category_Selection::class.java))
     }
@@ -274,11 +530,27 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     fun onHistoryClicked(view: View) {
         startActivity(Intent(this@DashboardActivity, Transaction_History::class.java))
     }
+
     fun onSettingsClicked(view: View) {
         startActivity(Intent(this@DashboardActivity, Settings::class.java))
     }
-    fun onPrintReceiptClicked(view: View){
+
+    fun onPrintReceiptClicked(view: View) {
         startActivity(Intent(this@DashboardActivity, PrintRecipt::class.java))
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        if (progressDialog.isShowing) {
+            progressDialog.dismiss()
+        }
+        translationHelper.close()
+    }
+
+    private data class LogoutDialogTranslations(
+        val title: String,
+        val message: String,
+        val yes: String,
+        val no: String
+    )
 }
