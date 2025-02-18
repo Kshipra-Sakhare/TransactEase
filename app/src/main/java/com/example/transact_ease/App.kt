@@ -9,12 +9,24 @@ import com.example.transact_ease.utils.ThemePreferences
 import java.util.Locale
 
 class App : Application() {
+    // Make translationHelper a property of the Application
+    val translationHelper = TranslationHelper()
 
     override fun onCreate() {
         super.onCreate()
         val currentTheme = ThemePreferences.getThemeMode(this)
         AppCompatDelegate.setDefaultNightMode(currentTheme)
         updateResources(this, getLanguage(this))
+
+        // Initialize translator with the current language
+        translationHelper.initializeTranslator("en", getLanguage(this))
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // Re-initialize translator when configuration changes (including theme)
+        translationHelper.close()
+        translationHelper.initializeTranslator("en", getLanguage(this))
     }
 
     companion object {
@@ -30,6 +42,10 @@ class App : Application() {
             val prefs = context.getSharedPreferences(LANGUAGE_PREF, Context.MODE_PRIVATE)
             prefs.edit().putString(SELECTED_LANGUAGE, languageCode).apply()
             updateResources(context, languageCode)
+
+            // Re-initialize translator when language changes
+            (context.applicationContext as App).translationHelper.close()
+            (context.applicationContext as App).translationHelper.initializeTranslator("en", languageCode)
         }
 
         private fun updateResources(context: Context, language: String) {
@@ -46,5 +62,11 @@ class App : Application() {
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(LanguageContextWrapper.wrap(base, getLanguage(base)))
+    }
+
+    override fun onTerminate() {
+        super.onTerminate()
+        // Ensure translator is closed on application termination
+        translationHelper.close()
     }
 }

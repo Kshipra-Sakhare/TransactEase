@@ -7,11 +7,24 @@ import com.google.mlkit.nl.translate.TranslatorOptions
 
 class TranslationHelper {
     private var translator: Translator? = null
+    private var currentSourceLanguage: String = TranslateLanguage.ENGLISH
+    private var currentTargetLanguage: String = TranslateLanguage.ENGLISH
 
     fun initializeTranslator(sourceLanguage: String, targetLanguage: String) {
+        // Close existing translator before creating a new one
+        close()
+
+        // Use correct language codes
+        val sourceCode = getLanguageCode(sourceLanguage)
+        val targetCode = getLanguageCode(targetLanguage)
+
+        // Save current languages for potential recreations
+        currentSourceLanguage = sourceCode
+        currentTargetLanguage = targetCode
+
         val options = TranslatorOptions.Builder()
-            .setSourceLanguage(TranslateLanguage.ENGLISH)  // Use TranslateLanguage constants
-            .setTargetLanguage(getLanguageCode(targetLanguage))
+            .setSourceLanguage(sourceCode)
+            .setTargetLanguage(targetCode)
             .build()
         translator = Translation.getClient(options)
 
@@ -36,6 +49,11 @@ class TranslationHelper {
     }
 
     fun translateText(text: String, onSuccess: (String) -> Unit, onFailure: (Exception) -> Unit) {
+        // Check if translator is null or closed and reinitialize if needed
+        if (translator == null) {
+            initializeTranslator(currentSourceLanguage, currentTargetLanguage)
+        }
+
         translator?.downloadModelIfNeeded()
             ?.addOnSuccessListener {
                 // After ensuring model is downloaded, perform translation
@@ -44,15 +62,28 @@ class TranslationHelper {
                         onSuccess(translatedText)
                     }
                     ?.addOnFailureListener { exception ->
-                        onFailure(exception)
+                        if (exception.message?.contains("Translator has been closed") == true) {
+                            // Recreate translator and try again
+                            initializeTranslator(currentSourceLanguage, currentTargetLanguage)
+                            translateText(text, onSuccess, onFailure)
+                        } else {
+                            onFailure(exception)
+                        }
                     }
             }
             ?.addOnFailureListener { exception ->
-                onFailure(exception)
+                if (exception.message?.contains("Translator has been closed") == true) {
+                    // Recreate translator and try again
+                    initializeTranslator(currentSourceLanguage, currentTargetLanguage)
+                    translateText(text, onSuccess, onFailure)
+                } else {
+                    onFailure(exception)
+                }
             }
     }
 
     fun close() {
         translator?.close()
+        translator = null
     }
 }
