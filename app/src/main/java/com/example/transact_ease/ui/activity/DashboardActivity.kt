@@ -131,7 +131,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         translateTextView(binding.recentTransactionsTitle, "Recent Transactions")
 
         translateAndLocalizeNumbers(targetLanguageCode)
-        translatePieChartData(targetLanguageCode)
+        //translatePieChartData(targetLanguageCode)
 
         val menu = binding.navigationView.menu
         translateMenuItem(menu.findItem(R.id.nav_profile), "Profile")
@@ -214,68 +214,69 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
-    private fun translatePieChartData(targetLanguageCode: String) {
-        val entries = listOf(
-            "IzzyPay Smartcard" to 13f,
-            "IzzyPay QR" to 23f,
-            "Cash" to 27f,
-            "UPI" to 13f,
-            "Payment Gateway" to 10f
-        )
-
-        var translatedCount = 0
-        val translatedEntries = mutableListOf<PieEntry>()
-
-        entries.forEach { (label, value) ->
-            when (targetLanguageCode) {
-                "hi" -> {
-                    val hindiLabels = mapOf(
-                        "IzzyPay Smartcard" to "इज़ीपे स्मार्टकार्ड",
-                        "IzzyPay QR" to "इज़ीपे क्यूआर",
-                        "Cash" to "नकद",
-                        "UPI" to "यूपीआई",
-                        "Payment Gateway" to "पेमेंट गेटवे"
-                    )
-                    val translatedLabel = hindiLabels[label] ?: label
-                    translatedEntries.add(PieEntry(value, translatedLabel))
-                }
-                "mr" -> {
-                    val marathiLabels = mapOf(
-                        "IzzyPay Smartcard" to "इझीपे स्मार्टकार्ड",
-                        "IzzyPay QR" to "इझीपे क्यूआर",
-                        "Cash" to "रोख",
-                        "UPI" to "यूपीआय",
-                        "Payment Gateway" to "पेमेंट गेटवे"
-                    )
-                    val translatedLabel = marathiLabels[label] ?: label
-                    translatedEntries.add(PieEntry(value, translatedLabel))
-                }
-                else -> {
-                    translatedEntries.add(PieEntry(value, label))
-                }
-            }
-            translatedCount++
-
-            if (translatedCount == entries.size) {
-                updatePieChartWithTranslatedData(translatedEntries, targetLanguageCode)
-            }
-        }
-
-        val methodAmountFormat = when (targetLanguageCode) {
-            "hi" -> "विधि: %s\nराशि: %s"
-            "mr" -> "पद्धत: %s\nरक्कम: %s"
-            else -> "Method: %s\nAmount: %s"
-        }
-        binding.methodAmountTextView.tag = methodAmountFormat
-    }
+//    private fun translatePieChartData(targetLanguageCode: String) {
+//
+//        val entries = listOf(
+//            "IzzyPay Smartcard" to 13f,
+//            "IzzyPay QR" to 23f,
+//            "Cash" to 27f,
+//            "UPI" to 13f,
+//            "Payment Gateway" to 10f
+//        )
+//
+//        var translatedCount = 0
+//        val translatedEntries = mutableListOf<PieEntry>()
+//
+//        entries.forEach { (label, value) ->
+//            when (targetLanguageCode) {
+//                "hi" -> {
+//                    val hindiLabels = mapOf(
+//                        "IzzyPay Smartcard" to "इज़ीपे स्मार्टकार्ड",
+//                        "IzzyPay QR" to "इज़ीपे क्यूआर",
+//                        "Cash" to "नकद",
+//                        "UPI" to "यूपीआई",
+//                        "Payment Gateway" to "पेमेंट गेटवे"
+//                    )
+//                    val translatedLabel = hindiLabels[label] ?: label
+//                    translatedEntries.add(PieEntry(value, translatedLabel))
+//                }
+//                "mr" -> {
+//                    val marathiLabels = mapOf(
+//                        "IzzyPay Smartcard" to "इझीपे स्मार्टकार्ड",
+//                        "IzzyPay QR" to "इझीपे क्यूआर",
+//                        "Cash" to "रोख",
+//                        "UPI" to "यूपीआय",
+//                        "Payment Gateway" to "पेमेंट गेटवे"
+//                    )
+//                    val translatedLabel = marathiLabels[label] ?: label
+//                    translatedEntries.add(PieEntry(value, translatedLabel))
+//                }
+//                else -> {
+//                    translatedEntries.add(PieEntry(value, label))
+//                }
+//            }
+//            translatedCount++
+//
+//            if (translatedCount == entries.size) {
+//                updatePieChartWithTranslatedData(translatedEntries, targetLanguageCode)
+//            }
+//        }
+//
+//        val methodAmountFormat = when (targetLanguageCode) {
+//            "hi" -> "विधि: %s\nराशि: %s"
+//            "mr" -> "पद्धत: %s\nरक्कम: %s"
+//            else -> "Method: %s\nAmount: %s"
+//        }
+//        binding.methodAmountTextView.tag = methodAmountFormat
+//    }
 
     private fun setupSimplePieChart() {
         val simplePieChart = binding.pieChart
 
         val entries = listOf(
-            PieEntry(13f, "IzzyPay Smartcard"),
-            PieEntry(23f, "IzzyPay QR"),
-            PieEntry(27f, "Cash"),
+            PieEntry(10f, "IzzyPay Smartcard"),
+            PieEntry(20f, "IzzyPay QR"),
+            PieEntry(30f, "Cash"),
             PieEntry(13f, "UPI"),
             PieEntry(10f, "Payment Gateway")
         ).sortedByDescending { it.value }
@@ -297,6 +298,15 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
 
         val data = PieData(dataSet).apply {
             setValueTextSize(12f)
+            // Format values as percentages
+            setValueFormatter(object : ValueFormatter() {
+                override fun getFormattedValue(value: Float): String {
+                    // Calculate actual percentage based on total
+                    val total = entries.sumOf { it.value.toDouble() }
+                    val percentage = (value / total.toFloat()) * 100
+                    return String.format("%.1f%%", percentage)
+                }
+            })
         }
 
         with(simplePieChart) {
@@ -325,7 +335,9 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                     if (e is PieEntry) {
                         val method = e.label
                         val amount = e.value
-                        binding.methodAmountTextView.text = "Method: $method\nAmount: $amount"
+                        val total = entries.sumOf { it.value.toDouble() }
+                        val percentage = (amount / total.toFloat()) * 100
+                        binding.methodAmountTextView.text = "Method: $method\nAmount: $amount (${String.format("%.1f%%", percentage)})"
                     }
                 }
 
