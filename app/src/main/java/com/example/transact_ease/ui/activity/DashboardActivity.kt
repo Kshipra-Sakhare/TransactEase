@@ -43,6 +43,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     private var logoutDialogTranslations: LogoutDialogTranslations? = null
     private lateinit var salesAmountTextView: TextView
     private lateinit var totalOrdersTextView: TextView
+    private lateinit var pieChartEntries: List<PieEntry>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -273,7 +274,8 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     private fun setupSimplePieChart() {
         val simplePieChart = binding.pieChart
 
-        val entries = listOf(
+        // Define and store entries
+        pieChartEntries = listOf(
             PieEntry(10f, "IzzyPay Smartcard"),
             PieEntry(20f, "IzzyPay QR"),
             PieEntry(30f, "Cash"),
@@ -289,8 +291,8 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             Color.parseColor("#cfd6e8")
         )
 
-        val dataSet = PieDataSet(entries, "Payment Methods").apply {
-            colors = colorPalette.take(entries.size)
+        val dataSet = PieDataSet(pieChartEntries, "Payment Methods").apply {
+            colors = colorPalette.take(pieChartEntries.size)
             setDrawValues(true)
             valueTextSize = 12f
             valueTextColor = Color.WHITE
@@ -302,7 +304,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             setValueFormatter(object : ValueFormatter() {
                 override fun getFormattedValue(value: Float): String {
                     // Calculate actual percentage based on total
-                    val total = entries.sumOf { it.value.toDouble() }
+                    val total = pieChartEntries.sumOf { it.value.toDouble() }
                     val percentage = (value / total.toFloat()) * 100
                     return String.format("%.1f%%", percentage)
                 }
@@ -335,7 +337,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                     if (e is PieEntry) {
                         val method = e.label
                         val amount = e.value
-                        val total = entries.sumOf { it.value.toDouble() }
+                        val total = pieChartEntries.sumOf { it.value.toDouble() }
                         val percentage = (amount / total.toFloat()) * 100
                         binding.methodAmountTextView.text = "Method: $method\nAmount: $amount (${String.format("%.1f%%", percentage)})"
                     }
