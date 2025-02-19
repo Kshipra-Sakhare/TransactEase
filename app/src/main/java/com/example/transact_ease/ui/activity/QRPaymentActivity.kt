@@ -1,8 +1,7 @@
-package com.example.transact_ease.ui.payments
+package com.example.transact_ease.ui.activity
 
 import android.graphics.Bitmap
 import android.os.Bundle
-import android.widget.EditText
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.transact_ease.R

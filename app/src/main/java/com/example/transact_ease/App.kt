@@ -6,6 +6,7 @@ import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
 import com.example.transact_ease.utils.LanguageContextWrapper
 import com.example.transact_ease.utils.ThemePreferences
+import com.example.transact_ease.utils.TranslationHelper
 import java.util.Locale
 
 class App : Application() {

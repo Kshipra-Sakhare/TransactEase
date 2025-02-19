@@ -59,7 +59,7 @@ class LoginActivity : AppCompatActivity() {
         } catch (e: Exception) {
             withContext(Dispatchers.Main) {
                 Log.d("TransactEase", "JWT Error: ${e.message}")
-                Toast.makeText(this@LoginActivity, "JWT Authentication Failed: ${e.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@LoginActivity, "JWT Authentication Failed.", Toast.LENGTH_LONG).show()
             }
             null
         }
@@ -98,12 +98,12 @@ class LoginActivity : AppCompatActivity() {
         }  catch (e: HttpException) {
             withContext(Dispatchers.Main) {
                 Log.d("TransactEase", "Login Error: HTTP ${e.code()} - ${e.message()}")
-                Toast.makeText(this@LoginActivity, "Login Failed: ${e.code()} - ${e.message()}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@LoginActivity, "Login Failed. Please Try Again.", Toast.LENGTH_LONG).show()
             }
         } catch (e: Exception) {
             withContext(Dispatchers.Main) {
                 Log.d("TransactEase", "Login Error: ${e.message}")
-                Toast.makeText(this@LoginActivity, "Login Error: ${e.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@LoginActivity, "Login Error. Please Try Again.", Toast.LENGTH_LONG).show()
             }
         }
     }

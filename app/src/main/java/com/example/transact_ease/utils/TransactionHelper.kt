@@ -1,4 +1,4 @@
-package com.example.transact_ease
+package com.example.transact_ease.utils
 
 import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.Translation

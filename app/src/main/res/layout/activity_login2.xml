@@ -121,20 +121,6 @@
             android:inputType="textPassword" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!--    <TextView-->
-    <!--        android:id="@+id/tvForgotPassword"-->
-    <!--        android:layout_width="wrap_content"-->
-    <!--        android:layout_height="48dp"-->
-    <!--        android:layout_below="@id/tilPassword"-->
-    <!--        android:layout_alignParentEnd="true"-->
-    <!--        android:layout_marginTop="15dp"-->
-    <!--        android:layout_marginEnd="20dp"-->
-    <!--        android:textColor="@color/black"-->
-    <!--        android:clickable="true"-->
-    <!--        android:textStyle="bold"-->
-    <!--        android:text="Forgot Password?"-->
-    <!--        android:padding="5dp"/>-->
-
     <Button
         android:id="@+id/btnLogin"
         android:layout_width="match_parent"

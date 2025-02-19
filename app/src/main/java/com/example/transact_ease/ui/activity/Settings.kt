@@ -12,7 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.appcompat.app.AppCompatActivity
 import com.example.transact_ease.App
 import com.example.transact_ease.R
-import com.example.transact_ease.TranslationHelper
+import com.example.transact_ease.utils.TranslationHelper
 import com.example.transact_ease.utils.ThemePreferences
 
 class Settings : AppCompatActivity() {

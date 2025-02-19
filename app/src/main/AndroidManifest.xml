@@ -102,7 +102,7 @@
             android:name=".ui.activity.Select_Payment_Option"
             android:exported="false" />
         <activity
-            android:name=".ui.payments.QRPaymentActivity"
+            android:name=".ui.activity.QRPaymentActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activity.DashboardActivity"

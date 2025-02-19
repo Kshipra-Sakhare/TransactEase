@@ -16,7 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.App
 import com.example.transact_ease.R
-import com.example.transact_ease.TranslationHelper
+import com.example.transact_ease.utils.TranslationHelper
 import com.example.transact_ease.data.model.Transaction
 import com.example.transact_ease.databinding.ActivityDashboardBinding
 import com.example.transact_ease.ui.adapter.TransactionAdapter

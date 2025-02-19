@@ -9,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
-import com.example.transact_ease.ui.payments.QRPaymentActivity
 
 class Select_Payment_Option : AppCompatActivity() {
 
@@ -44,7 +43,7 @@ class Select_Payment_Option : AppCompatActivity() {
     fun onQRClicked(view: View) {
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
-        val intent = Intent(this,QRPaymentActivity::class.java)
+        val intent = Intent(this, QRPaymentActivity::class.java)
         intent.putExtra("Amount",amount.text.toString())
         startActivity(intent)
     }
