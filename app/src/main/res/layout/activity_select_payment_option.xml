@@ -42,7 +42,8 @@
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#EDF2F7">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -108,9 +109,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:clickable="true"
-
-                >
+                android:backgroundTint="#EDF2F7"
+                android:clickable="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -154,7 +154,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:clickable="true">
+                android:clickable="true"
+                android:backgroundTint="#EDF2F7">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -197,7 +198,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:clickable="true"
-                >
+                android:backgroundTint="#EDF2F7">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -286,8 +287,7 @@
                 android:onClick="onQRClicked"
                 android:layout_marginTop="8dp"
                 android:clickable="true"
-
-                >
+                android:backgroundTint="#EDF2F7">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -330,7 +330,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:clickable="true"
-                >
+                android:backgroundTint="#EDF2F7">
 
                 <LinearLayout
                     android:layout_width="match_parent"

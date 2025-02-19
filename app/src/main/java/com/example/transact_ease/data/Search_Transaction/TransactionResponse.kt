@@ -8,11 +8,15 @@ data class TransactionResponse(
 )
 
 data class TransactionData(
+    val uid:String,
+    val mid:String,
+    val tid:String,
     val transactionId: String,
     val transactionDate: String,
     val transactionType: String,
     val transactionMode: String,
     val transactionAmount: Double,
     val transactionStatus: Int,
-    val debitCredit: String
+    val debitCredit: String,
+    val rrn:String
 )

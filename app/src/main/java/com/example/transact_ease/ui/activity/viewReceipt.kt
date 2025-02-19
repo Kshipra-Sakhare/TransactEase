@@ -41,8 +41,26 @@ class viewReceipt : AppCompatActivity() {
         }
 
         val amount = findViewById<TextView>(R.id.amount)
+        val trxnIdText = findViewById<TextView>(R.id.trxnIdText)
+        val TidText = findViewById<TextView>(R.id.TidText)
+        val MidText = findViewById<TextView>(R.id.MidText)
+        val dateTime = findViewById<TextView>(R.id.dateTimeText)
+
         val transactionAmount = intent.getDoubleExtra("transactionAmount", 0.0)
-        amount.text = String.format("₹%.2f", transactionAmount)
+        val uid = intent.getStringExtra("uid")
+        val mid = intent.getStringExtra("mid")
+        val tid = intent.getStringExtra("tid")
+        val transactionMode = intent.getStringExtra("transactionMode")
+        val transactionType = intent.getStringExtra("transactionType")
+        val transactionTime = intent.getStringExtra("transactionTime")
+        val transactionNumber = intent.getStringExtra("transactionNumber")
+        val tmtext = intent.getStringExtra("transactionAmount")
+//        amount.text = String.format("₹%.2f", tmtext)
+        amount.text = tmtext
+        trxnIdText.text = transactionNumber
+        TidText.text = tid.toString()
+        MidText.text = mid.toString()
+        dateTime.text = transactionTime.toString()
     }
 
     fun onHomeButtonClicked(view: View) {

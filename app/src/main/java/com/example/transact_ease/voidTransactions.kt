@@ -32,8 +32,8 @@ class voidTransactions : AppCompatActivity() {
 
         // 3. Prepare the list of transactions
         val transactions = listOf(
-            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
-            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
+            Transaction("","","","Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct,""),
+            Transaction("","","","Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct,"")
         )
 
         // 4. Attach the adapter to the RecyclerView

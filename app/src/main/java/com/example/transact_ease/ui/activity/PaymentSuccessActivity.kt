@@ -75,7 +75,7 @@ class PaymentSuccessActivity : AppCompatActivity() {
             val amount = amount.text.toString()
 
             val intent = Intent(this, viewReceipt::class.java)
-            intent.putExtra("Amount", amount) // Pass the correct amount value
+            intent.putExtra("transactionAmount", amount) // Pass the correct amount value
             startActivity(intent)
             finish() // Close the current activity
         }, 3000)

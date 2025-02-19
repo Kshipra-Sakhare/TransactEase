@@ -1,8 +1,10 @@
 package com.example.transact_ease.ui.activity
 
+import android.app.DatePickerDialog
 import android.app.ProgressDialog
 import android.content.Intent
 import android.graphics.Color
+import android.icu.util.Calendar
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
@@ -30,6 +32,9 @@ import com.github.mikephil.charting.formatter.ValueFormatter
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
 import com.google.android.material.navigation.NavigationView
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlin.system.exitProcess
 
 class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
@@ -77,6 +82,25 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
 
         setupRecyclerView()
 
+        val dateButton: Button = findViewById(R.id.dateButton)
+        val currentDate = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+        dateButton.text = "Today"
+
+        dateButton.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            val datePickerDialog = DatePickerDialog(
+                this,
+                { _, year, month, day ->
+                    dateButton.text = "${day}/${month + 1}/$year"
+                },
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+            )
+            datePickerDialog.datePicker.maxDate = calendar.timeInMillis
+            datePickerDialog.show()
+        }
+
         salesAmountTextView = findViewById(R.id.sales_amount)
         totalOrdersTextView = findViewById(R.id.total_orders_count)
 
@@ -99,8 +123,8 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         recyclerView.layoutManager = LinearLayoutManager(this)
 
         val transactions = listOf(
-            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
-            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
+            Transaction("","","","Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct,""),
+            Transaction("","","","Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct,"")
         )
 
         recyclerView.adapter = TransactionAdapter(transactions) { transaction ->

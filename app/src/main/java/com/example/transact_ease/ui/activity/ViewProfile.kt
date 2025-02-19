@@ -33,6 +33,7 @@ class ViewProfile : AppCompatActivity() {
             findViewById<TextView>(R.id.tvMobile)?.text = profile.phonenumber
             findViewById<TextView>(R.id.tvEmail)?.text = profile.email
             findViewById<TextView>(R.id.tvEmployeeId)?.text = profile.employeeid
+            findViewById<TextView>(R.id.tvRole)?.text = profile.role
         } ?: run {
             Toast.makeText(this, "Profile data not available", Toast.LENGTH_SHORT).show()
         }
