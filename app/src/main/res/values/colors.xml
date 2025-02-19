@@ -16,8 +16,9 @@
 
 <!--    Transaction History Colors-->
     <color name="default_chip_bg">#E0E0E0</color> <!-- Default grey -->
-    <color name="selected_chip_bg">#35609D</color> <!-- Orange for selection -->
+    <color name="selected_chip_bg">#EDF2F7</color>
 
+    <color name="chip_stroke_color">#0c1743</color>
 
     <!-- Text colors for dark theme -->
     <color name="text_primary_dark">#FFFFFF</color>

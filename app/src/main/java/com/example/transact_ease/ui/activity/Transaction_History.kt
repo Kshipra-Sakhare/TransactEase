@@ -100,7 +100,9 @@ class Transaction_History : AppCompatActivity() {
                 selectedStatusFilters.clear()
                 hasStatusSelection = false
                 statusChip.text = defaultStatusText
-                statusChip.setChipBackgroundColorResource(R.color.default_chip_bg) // Reset to default
+                statusChip.setChipBackgroundColorResource(R.color.default_chip_bg)
+                statusChip.chipStrokeWidth = 0f
+                statusChip.setChipStrokeColorResource(android.R.color.transparent)
                 dialog.dismiss()
             }
             applyTs.setOnClickListener {
@@ -116,8 +118,12 @@ class Transaction_History : AppCompatActivity() {
                 // Change color if a filter is selected
                 if (hasStatusSelection) {
                     statusChip.setChipBackgroundColorResource(R.color.selected_chip_bg)
+                    statusChip.chipStrokeWidth = resources.getDimension(R.dimen.chip_stroke_width) // typically 1-2dp
+                    statusChip.setChipStrokeColorResource(R.color.chip_stroke_color)
                 } else {
                     statusChip.setChipBackgroundColorResource(R.color.default_chip_bg)
+                    statusChip.chipStrokeWidth = 0f
+                    statusChip.setChipStrokeColorResource(android.R.color.transparent)
                 }
 
                 dialog.dismiss()
