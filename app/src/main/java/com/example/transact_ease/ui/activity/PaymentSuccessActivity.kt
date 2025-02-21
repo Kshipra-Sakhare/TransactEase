@@ -40,11 +40,10 @@ class PaymentSuccessActivity : AppCompatActivity() {
         val checkIcon = findViewById<ImageView>(R.id.check_icon)
         val successText = findViewById<TextView>(R.id.successful)
         val amount = findViewById<TextView>(R.id.amount)
-
         amount.text = intent.getStringExtra("Amount")?:"N/A"
 
         
-        // Scale animation for check icon
+
         val scaleAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 1000 // 1 second
             addUpdateListener { animation ->
@@ -75,7 +74,7 @@ class PaymentSuccessActivity : AppCompatActivity() {
             val amount = amount.text.toString()
 
             val intent = Intent(this, viewReceipt::class.java)
-            intent.putExtra("transactionAmount", amount) // Pass the correct amount value
+            intent.putExtra("transactionAmount", amount)
             startActivity(intent)
             finish() // Close the current activity
         }, 3000)

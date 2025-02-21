@@ -39,6 +39,7 @@
         app:cardCornerRadius="10dp"
         android:layout_centerInParent="true"
         app:cardElevation="6dp"
+        android:backgroundTint="#EDF2F7"
         android:padding="20dp">
 
         <LinearLayout
