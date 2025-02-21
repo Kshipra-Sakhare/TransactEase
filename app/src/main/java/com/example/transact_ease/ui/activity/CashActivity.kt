@@ -100,4 +100,8 @@ class  CashActivity : AppCompatActivity() {
         }
     }
 
+    fun onBackButtonClicked(view: View) {
+        startActivity(Intent(this,DashboardActivity::class.java))
+    }
+
 }
