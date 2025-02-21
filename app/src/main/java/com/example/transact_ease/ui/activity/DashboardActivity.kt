@@ -123,8 +123,8 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         recyclerView.layoutManager = LinearLayoutManager(this)
 
         val transactions = listOf(
-            Transaction("","","","Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct,""),
-            Transaction("","","","Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct,"")
+            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
+            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
         )
 
         recyclerView.adapter = TransactionAdapter(transactions) { transaction ->

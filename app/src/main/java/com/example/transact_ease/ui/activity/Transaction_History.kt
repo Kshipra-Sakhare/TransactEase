@@ -100,9 +100,7 @@ class Transaction_History : AppCompatActivity() {
                 selectedStatusFilters.clear()
                 hasStatusSelection = false
                 statusChip.text = defaultStatusText
-                statusChip.setChipBackgroundColorResource(R.color.default_chip_bg)
-                statusChip.chipStrokeWidth = 0f
-                statusChip.setChipStrokeColorResource(android.R.color.transparent)
+                statusChip.setChipBackgroundColorResource(R.color.default_chip_bg) // Reset to default
                 dialog.dismiss()
             }
             applyTs.setOnClickListener {
@@ -118,12 +116,8 @@ class Transaction_History : AppCompatActivity() {
                 // Change color if a filter is selected
                 if (hasStatusSelection) {
                     statusChip.setChipBackgroundColorResource(R.color.selected_chip_bg)
-                    statusChip.chipStrokeWidth = resources.getDimension(R.dimen.chip_stroke_width) // typically 1-2dp
-                    statusChip.setChipStrokeColorResource(R.color.chip_stroke_color)
                 } else {
                     statusChip.setChipBackgroundColorResource(R.color.default_chip_bg)
-                    statusChip.chipStrokeWidth = 0f
-                    statusChip.setChipStrokeColorResource(android.R.color.transparent)
                 }
 
                 dialog.dismiss()
@@ -278,20 +272,12 @@ class Transaction_History : AppCompatActivity() {
 //            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 45.50, R.drawable.correct),
 //            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
 //        )
-        transactionAdapter = TransactionAdapter(transactionList) {transaction->
-            val intent = Intent(this, viewReceipt::class.java)
-
-            intent.putExtra("uid", transaction.uid)
-            intent.putExtra("tid", transaction.tid)
-            intent.putExtra("mid", transaction.mid)
-            intent.putExtra("transactionNumber", transaction.number)
-            intent.putExtra("transactionType", transaction.type)
-            intent.putExtra("transactionTime", transaction.time)
-            intent.putExtra("transactionAmount", transaction.amount)
-            startActivity(intent)
-        }
+        transactionAdapter = TransactionAdapter(transactionList) { /* Click Handler (if needed) */ }
         // 4. Attach the adapter to the RecyclerView
         recyclerView.adapter = transactionAdapter
+
+
+
 
         // Search Transaction
         val searchBar: EditText
@@ -311,11 +297,12 @@ class Transaction_History : AppCompatActivity() {
             true
         }
     }
-
     private fun searchTransaction(transactionId: String) {
         val sharedPreferences = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
         val token = sharedPreferences.getString("JWT_TOKEN", null)
         if (token.isNullOrEmpty()) {
+
+
             Toast.makeText(this, "User not authenticated", Toast.LENGTH_SHORT).show()
             return
         }
@@ -337,10 +324,6 @@ class Transaction_History : AppCompatActivity() {
                                     type = transaction.transactionMode ?: "Unknown",
                                     time = transaction.transactionDate ?: "N/A",
                                     amount = transaction.transactionAmount ?: 0.0,
-                                    uid = transaction.uid,
-                                    mid = transaction.mid,
-                                    tid = transaction.tid,
-                                    rrn = transaction.rrn,
                                     checkIcon = R.drawable.correct
                                 )
                             }

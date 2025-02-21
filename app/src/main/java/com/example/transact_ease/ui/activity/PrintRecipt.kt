@@ -31,8 +31,8 @@ class PrintRecipt : AppCompatActivity() {
 
         // 3. Prepare the list of transactions
         val transactions = listOf(
-            Transaction("UID","MID","TID","Payment #1233", "Card Payment", "Today, 2:30 PM", 50.50, R.drawable.correct,"RRN"),
-            Transaction("","","","Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct,"")
+            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 50.50, R.drawable.correct),
+            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
         )
 
         // 4. Attach the adapter to the RecyclerView
@@ -43,9 +43,9 @@ class PrintRecipt : AppCompatActivity() {
             intent.putExtra("transactionType", transaction.type)
             intent.putExtra("transactionTime", transaction.time)
             intent.putExtra("transactionAmount", transaction.amount)
-            intent.putExtra("uid", transaction.uid)
-            intent.putExtra("tid", transaction.tid)
-            intent.putExtra("mid", transaction.mid)
+//            intent.putExtra("uid", transaction.uid)
+//            intent.putExtra("tid", transaction.tid)
+//            intent.putExtra("mid", transaction.mid)
             startActivity(intent)
         }
 
