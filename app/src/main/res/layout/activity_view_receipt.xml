@@ -113,7 +113,7 @@
                                     android:textSize="14sp"/>
 
                                 <TextView
-                                    android:id="@+id/merchantNameEditText"
+                                    android:id="@+id/merchantName"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
@@ -138,7 +138,7 @@
                                     android:textSize="14sp"/>
 
                                 <TextView
-                                    android:id="@+id/addressEditText"
+                                    android:id="@+id/address"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
@@ -158,12 +158,12 @@
                                 <TextView
                                     android:layout_width="100dp"
                                     android:layout_height="wrap_content"
-                                    android:text="From Bank : "
+                                    android:text="From : "
                                     android:textStyle="bold"
                                     android:textSize="14sp"/>
 
                                 <TextView
-                                    android:id="@+id/bankNameEditText"
+                                    android:id="@+id/bankName"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
@@ -183,12 +183,12 @@
                                 <TextView
                                     android:layout_width="100dp"
                                     android:layout_height="wrap_content"
-                                    android:text="Card Type : "
+                                    android:text="Payment Mode : "
                                     android:textStyle="bold"
-                                    android:textSize="14sp"/>
+                                    android:textSize="13.9sp"/>
 
-                                <EditText
-                                    android:id="@+id/cardTypeEditText"
+                                <TextView
+                                    android:id="@+id/paymentMode"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
@@ -213,7 +213,7 @@
                                     android:textSize="14sp"/>
 
                                 <TextView
-                                    android:id="@+id/authCodeEditText"
+                                    android:id="@+id/authCode"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
@@ -238,7 +238,7 @@
                                     android:textSize="14sp"/>
 
                                 <TextView
-                                    android:id="@+id/dateTimeText"
+                                    android:id="@+id/dateTime"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
@@ -263,7 +263,7 @@
                                     android:textSize="14sp"/>
 
                                 <TextView
-                                    android:id="@+id/rrnEditText"
+                                    android:id="@+id/rrn"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"

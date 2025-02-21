@@ -44,7 +44,7 @@ class viewReceipt : AppCompatActivity() {
         val trxnIdText = findViewById<TextView>(R.id.trxnIdText)
         val TidText = findViewById<TextView>(R.id.TidText)
         val MidText = findViewById<TextView>(R.id.MidText)
-        val dateTime = findViewById<TextView>(R.id.dateTimeText)
+        val dateTime = findViewById<TextView>(R.id.dateTime)
 
         val transactionAmount = intent.getDoubleExtra("transactionAmount", 0.0)
         val uid = intent.getStringExtra("uid")
@@ -54,9 +54,7 @@ class viewReceipt : AppCompatActivity() {
         val transactionType = intent.getStringExtra("transactionType")
         val transactionTime = intent.getStringExtra("transactionTime")
         val transactionNumber = intent.getStringExtra("transactionNumber")
-        val tmtext = intent.getStringExtra("transactionAmount")
-//        amount.text = String.format("₹%.2f", tmtext)
-        amount.text = tmtext
+        amount.text= String.format("₹%.2f", transactionAmount)
         trxnIdText.text = transactionNumber
         TidText.text = tid.toString()
         MidText.text = mid.toString()
