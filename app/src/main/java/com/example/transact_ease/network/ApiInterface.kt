@@ -2,6 +2,8 @@ package com.example.transact_ease.network
 
 import com.example.transact_ease.data.JWT_Token.JwtRequest
 import com.example.transact_ease.data.JWT_Token.TokenResponse
+import com.example.transact_ease.data.OTPModels.OTPRequest
+import com.example.transact_ease.data.OTPModels.OTPResponse
 import com.example.transact_ease.data.Search_Transaction.TransactionRequest
 import com.example.transact_ease.data.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.UserLogin.LoginRequest
@@ -28,4 +30,10 @@ interface ApiInterface {
         @Header("Authorization") token: String,
         @Body request: TransactionRequest
     ): Call<TransactionResponse>
+
+    @POST("gateway/GetOtp")  // Replace with actual OTP API endpoint
+    suspend fun sendWhatsAppOTP(
+        @Header("Authorization") token: String,
+        @Body request: OTPRequest
+    ): OTPResponse
 }

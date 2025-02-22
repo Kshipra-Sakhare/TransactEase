@@ -374,57 +374,57 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
-    private fun updatePieChartWithTranslatedData(entries: List<PieEntry>, targetLanguageCode: String) {
-        val colorPalette = listOf(
-            Color.parseColor("#4d5b84"),
-            Color.parseColor("#677aa6"),
-            Color.parseColor("#8a9ac1"),
-            Color.parseColor("#acb8d5"),
-            Color.parseColor("#cfd6e8")
-        )
-
-        val dataSet = PieDataSet(entries, "").apply {
-            colors = colorPalette.take(entries.size)
-            setDrawValues(true)
-            valueTextSize = 12f
-            valueTextColor = Color.WHITE
-
-            valueFormatter = object : ValueFormatter() {
-                override fun getFormattedValue(value: Float): String {
-                    return when (targetLanguageCode) {
-                        "hi" -> value.toString().map {
-                            if (it.isDigit()) {
-                                mapOf('0' to '०', '1' to '१', '2' to '२', '3' to '३', '4' to '४',
-                                    '5' to '५', '6' to '६', '7' to '७', '8' to '८', '9' to '९')[it] ?: it
-                            } else it
-                        }.joinToString("") + "%"
-                        "mr" -> value.toString().map {
-                            if (it.isDigit()) {
-                                mapOf('0' to '०', '1' to '१', '2' to '२', '3' to '३', '4' to '४',
-                                    '5' to '५', '6' to '६', '7' to '७', '8' to '८', '9' to '९')[it] ?: it
-                            } else it
-                        }.joinToString("") + "%"
-                        else -> "${value}%"
-                    }
-                }
-            }
-        }
-
-        val data = PieData(dataSet)
-        binding.pieChart.apply {
-            this.data = data
-            description.isEnabled = false
-            legend.apply {
-                textSize = 12f
-                when (targetLanguageCode) {
-                    "hi", "mr" -> {
-                        xOffset = if (resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) -10f else 10f
-                    }
-                }
-            }
-            invalidate()
-        }
-    }
+//    private fun updatePieChartWithTranslatedData(entries: List<PieEntry>, targetLanguageCode: String) {
+//        val colorPalette = listOf(
+//            Color.parseColor("#4d5b84"),
+//            Color.parseColor("#677aa6"),
+//            Color.parseColor("#8a9ac1"),
+//            Color.parseColor("#acb8d5"),
+//            Color.parseColor("#cfd6e8")
+//        )
+//
+//        val dataSet = PieDataSet(entries, "").apply {
+//            colors = colorPalette.take(entries.size)
+//            setDrawValues(true)
+//            valueTextSize = 12f
+//            valueTextColor = Color.WHITE
+//
+//            valueFormatter = object : ValueFormatter() {
+//                override fun getFormattedValue(value: Float): String {
+//                    return when (targetLanguageCode) {
+//                        "hi" -> value.toString().map {
+//                            if (it.isDigit()) {
+//                                mapOf('0' to '०', '1' to '१', '2' to '२', '3' to '३', '4' to '४',
+//                                    '5' to '५', '6' to '६', '7' to '७', '8' to '८', '9' to '९')[it] ?: it
+//                            } else it
+//                        }.joinToString("") + "%"
+//                        "mr" -> value.toString().map {
+//                            if (it.isDigit()) {
+//                                mapOf('0' to '०', '1' to '१', '2' to '२', '3' to '३', '4' to '४',
+//                                    '5' to '५', '6' to '६', '7' to '७', '8' to '८', '9' to '९')[it] ?: it
+//                            } else it
+//                        }.joinToString("") + "%"
+//                        else -> "${value}%"
+//                    }
+//                }
+//            }
+//        }
+//
+//        val data = PieData(dataSet)
+//        binding.pieChart.apply {
+//            this.data = data
+//            description.isEnabled = false
+//            legend.apply {
+//                textSize = 12f
+//                when (targetLanguageCode) {
+//                    "hi", "mr" -> {
+//                        xOffset = if (resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) -10f else 10f
+//                    }
+//                }
+//            }
+//            invalidate()
+//        }
+//    }
 
     private fun translateLogoutDialog() {
         try {
@@ -499,7 +499,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.nav_profile -> startActivity(Intent(this, ViewProfile::class.java))
-            R.id.nav_resetpassword -> startActivity(Intent(this, ResetNewPassword::class.java))
+            R.id.nav_resetpassword -> startActivity(Intent(this, ResetPassword::class.java))
             R.id.nav_settings -> {
                 startActivity(Intent(this, Settings::class.java))
                 Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show()

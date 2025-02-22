@@ -1,96 +1,66 @@
 package com.example.transact_ease.ui.activity
 
-import android.Manifest
+import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.telephony.SmsManager
 import android.text.Editable
 import android.text.TextWatcher
-import android.util.Log
-import android.widget.EditText
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.util.Log
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import androidx.lifecycle.lifecycleScope
 import com.example.transact_ease.R
-import com.example.transact_ease.databinding.ActivityResetPasswordBinding
-import kotlin.random.Random
+import com.example.transact_ease.data.OTPModels.OTPRequest
+import com.example.transact_ease.network.ApiInterface
+import com.example.transact_ease.network.RetrofitClient
+import kotlinx.coroutines.launch
 
 class ResetPassword : AppCompatActivity() {
-    private lateinit var binding: ActivityResetPasswordBinding
-    private var generatedOTP: String = ""
     private lateinit var countDownTimer: CountDownTimer
-    private var otpEditTexts: List<EditText> = listOf()
-    private var isOTPVerified = false
-
-    private val smsPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted: Boolean ->
-        if (isGranted) {
-            Toast.makeText(this, "SMS permission granted", Toast.LENGTH_SHORT).show()
-            if (validateMobileNumber()) {
-                generateAndSendOTP()
-                startTimer()
-                binding.btnResendOTP.isEnabled = false
-                binding.btnSendOTP.isEnabled = false
-            }
-        } else {
-            showSMSPermissionRationaleDialog()
-        }
-    }
+    private lateinit var etMobile: EditText
+    private lateinit var tvTimer: TextView
+    private lateinit var btnSubmit: Button
+    private lateinit var btnCancel: Button
+    private lateinit var generatedOtp : String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        binding = ActivityResetPasswordBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(R.layout.activity_reset_password)
 
+        initializeViews()
         setupWindowInsets()
-        setupOTPEditTexts()
         setupClickListeners()
-
-        // Clear all fields when activity is created
+        setupOtpAutoMove()
         clearAllFields()
+    }
 
-        binding.btnSubmit.isEnabled = false
-        binding.btnResendOTP.isEnabled = false
+    private fun initializeViews() {
+        etMobile = findViewById(R.id.etMobile)
+        tvTimer = findViewById(R.id.tvTimer)
+        btnSubmit = findViewById(R.id.btnSubmit)
+        btnCancel = findViewById(R.id.btnCancel)
     }
 
     override fun onResume() {
         super.onResume()
-
-        // Check if we're coming back from ResetNewPassword activity
         if (isFinishing.not()) {
             clearAllFields()
         }
     }
 
     private fun clearAllFields() {
-        // Clear mobile number
-        binding.etMobile.text?.clear()
+        etMobile.text?.clear()
+        tvTimer.text = "00:00"
 
-        // Clear OTP fields
-        otpEditTexts.forEach { it.text?.clear() }
-
-        // Reset timer text
-        binding.tvTimer.text = "00:00"
-
-        // Reset flags and buttons
-        isOTPVerified = false
-        binding.btnSubmit.isEnabled = false
-        binding.btnResendOTP.isEnabled = false
-        binding.btnSendOTP.isEnabled = true
-
-        // Clear generated OTP
-        generatedOTP = ""
-
-        // Cancel any running timer
         if (::countDownTimer.isInitialized) {
             countDownTimer.cancel()
         }
@@ -109,168 +79,13 @@ class ResetPassword : AppCompatActivity() {
         }
     }
 
-    private fun checkSMSPermission(onPermissionGranted: () -> Unit) {
-        when {
-            ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.SEND_SMS
-            ) == PackageManager.PERMISSION_GRANTED -> {
-                onPermissionGranted()
-            }
-            shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS) -> {
-                showSMSPermissionRationaleDialog()
-            }
-            else -> {
-                requestSMSPermission()
-            }
-        }
-    }
-
-    private fun requestSMSPermission() {
-        smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
-    }
-
-    private fun showSMSPermissionRationaleDialog() {
-        AlertDialog.Builder(this)
-            .setTitle("SMS Permission Required")
-            .setMessage("This app needs SMS permission to send OTP. Without this, you cannot reset your password.")
-            .setPositiveButton("Request Permission") { _, _ ->
-                if (shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS)) {
-                    requestSMSPermission()
-                } else {
-                    openOptionsMenu()
-                }
-            }
-            .setNegativeButton("Cancel") { dialog, _ ->
-                dialog.dismiss()
-                Toast.makeText(
-                    this,
-                    "Cannot proceed without SMS permission",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-            .create()
-            .show()
-    }
-
-    private fun setupOTPEditTexts() {
-        otpEditTexts = listOf(
-            binding.etOtp1, binding.etOtp2, binding.etOtp3,
-            binding.etOtp4, binding.etOtp5, binding.etOtp6
-        )
-
-        otpEditTexts.forEachIndexed { index, editText ->
-            editText.addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-                override fun afterTextChanged(s: Editable?) {
-                    if (s?.length == 1 && index < otpEditTexts.size - 1) {
-                        otpEditTexts[index + 1].requestFocus()
-                    } else if (s?.length == 0 && index > 0) {
-                        otpEditTexts[index - 1].requestFocus()
-                    }
-                    checkOTPCompletion()
-                }
-            })
-        }
-    }
-
-    private fun checkOTPCompletion() {
-        val enteredOTP = otpEditTexts.joinToString("") { it.text.toString() }
-        if (enteredOTP.length == 6) {
-            validateOTP()
-        }
-    }
-
     private fun setupClickListeners() {
-        binding.btnSendOTP.setOnClickListener {
-            if (validateMobileNumber()) {
-                checkSMSPermission {
-                    generateAndSendOTP()
-                    startTimer()
-                    binding.btnResendOTP.isEnabled = false
-                    binding.btnSendOTP.isEnabled = false
-                }
-            }
-        }
 
-        binding.btnResendOTP.setOnClickListener {
-            if (validateMobileNumber()) {
-                checkSMSPermission {
-                    generateAndSendOTP()
-                    startTimer()
-                    binding.btnResendOTP.isEnabled = false
-                    clearOTPFields()
-                }
+        btnCancel.setOnClickListener {
+            if (::countDownTimer.isInitialized) {
+                countDownTimer.cancel()
             }
-        }
-
-        binding.btnSubmit.setOnClickListener {
-            if (isOTPVerified) {
-                try {
-                    val intent = Intent(this, ResetNewPassword::class.java).apply {
-                        putExtra("mobile_number", binding.etMobile.text.toString())
-                    }
-                    Log.d("ResetPassword", "Attempting to start ResetNewPassword activity")
-                    startActivity(intent)
-                    Log.d("ResetPassword", "Successfully started ResetNewPassword activity")
-                } catch (e: Exception) {
-                    Log.e("ResetPassword", "Error starting ResetNewPassword activity", e)
-                    Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
-                }
-            } else {
-                Log.d("ResetPassword", "OTP not verified yet")
-                Toast.makeText(this, "Please verify OTP first", Toast.LENGTH_SHORT).show()
-            }
-        }
-
-        binding.btnCancel.setOnClickListener {
             finish()
-        }
-    }
-
-    private fun clearOTPFields() {
-        otpEditTexts.forEach { it.text.clear() }
-        otpEditTexts[0].requestFocus()
-        binding.btnSubmit.isEnabled = false
-        isOTPVerified = false
-    }
-
-    private fun validateMobileNumber(): Boolean {
-        val mobileNumber = binding.etMobile.text.toString()
-        return if (mobileNumber.length == 10 && mobileNumber.all { it.isDigit() }) {
-            true
-        } else {
-            binding.etMobile.error = "Please enter a valid 10-digit mobile number"
-            false
-        }
-    }
-
-    private fun generateAndSendOTP() {
-        generatedOTP = Random.nextInt(100000, 999999).toString()
-        val mobileNumber = binding.etMobile.text.toString()
-
-        try {
-            val smsMessage = "Your OTP for password reset is: $generatedOTP. Valid for 1 minute."
-            val smsManager = SmsManager.getDefault()
-
-            val parts = smsManager.divideMessage(smsMessage)
-            smsManager.sendMultipartTextMessage(
-                "+91$mobileNumber",
-                null,
-                parts,
-                null,
-                null
-            )
-
-            Toast.makeText(this, "OTP sent successfully!", Toast.LENGTH_SHORT).show()
-        } catch (e: Exception) {
-            Toast.makeText(
-                this,
-                "Failed to send OTP: ${e.localizedMessage}",
-                Toast.LENGTH_LONG
-            ).show()
-            e.printStackTrace()
         }
     }
 
@@ -282,32 +97,26 @@ class ResetPassword : AppCompatActivity() {
         countDownTimer = object : CountDownTimer(60000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 val seconds = millisUntilFinished / 1000
-                binding.tvTimer.text = String.format("%02d:%02d", seconds / 60, seconds % 60)
+                tvTimer.text = String.format("%02d:%02d", seconds / 60, seconds % 60)
             }
 
             override fun onFinish() {
-                binding.tvTimer.text = "00:00"
-                binding.btnResendOTP.isEnabled = true
+                tvTimer.text = "00:00"
                 Toast.makeText(
                     this@ResetPassword,
-                    "OTP expired. Click Resend OTP to get a new one.",
+                    "Timer finished",
                     Toast.LENGTH_SHORT
                 ).show()
             }
         }.start()
     }
 
-    private fun validateOTP() {
-        val enteredOTP = otpEditTexts.joinToString("") { it.text.toString() }
-        if (enteredOTP == generatedOTP) {
-            isOTPVerified = true
-            binding.btnSubmit.isEnabled = true
-            Toast.makeText(this, "OTP verified successfully!", Toast.LENGTH_SHORT).show()
+    private fun validateMobileNumber(): Boolean {
+        val mobileNumber = etMobile.text.toString()
+        return if (mobileNumber.length == 10 && mobileNumber.all { it.isDigit() }) {
+            true
         } else {
-            isOTPVerified = false
-            binding.btnSubmit.isEnabled = false
-            Toast.makeText(this, "Invalid OTP, please try again", Toast.LENGTH_SHORT).show()
-            clearOTPFields()
+            false
         }
     }
 
@@ -317,4 +126,131 @@ class ResetPassword : AppCompatActivity() {
             countDownTimer.cancel()
         }
     }
+
+    fun onSendOTPButtonClicked(view: View) {
+        val mobileNumber = etMobile.text.toString()
+
+        if (!validateMobileNumber()) {
+            Toast.makeText(this@ResetPassword, "Please enter a valid mobile number.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        startTimer()
+
+        val requestId = generateRequestId()
+        val otp = generateOTP()
+
+        val otpRequest = OTPRequest(
+            requestid = requestId,
+            otp = otp,
+            userid = "Test@mail.com",
+            mobilenumber = mobileNumber,
+            purpose = "Mobile Number Verification",
+            enteredotp = "",
+            createdby = "Test@mail.com",
+            placeholder = "1234546323454536",
+            templateId = 11
+        )
+
+        sendOTPRequest(otpRequest)
+    }
+
+    private fun generateRequestId(): String {
+        return (1000..9999).random().toString()
+    }
+
+    private fun generateOTP(): String {
+        generatedOtp=(100000..999999).random().toString()
+        return generatedOtp
+    }
+
+    private fun getJwtToken(): String? {
+        val sharedPref = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
+        return sharedPref.getString("JWT_TOKEN", null)
+    }
+
+    private fun sendOTPRequest(otpRequest: OTPRequest) {
+        val apiService = RetrofitClient.instance
+
+        lifecycleScope.launch {
+            try {
+                val jwtToken : String? = getJwtToken()
+
+                if (jwtToken != null) {
+                    Log.d("JWT Token", jwtToken)
+                }
+
+                if (jwtToken == null) {
+                    Toast.makeText(this@ResetPassword, "JWT token not found. Please log in again.", Toast.LENGTH_SHORT).show()
+                }
+
+                val response = apiService.sendWhatsAppOTP("Bearer $jwtToken", otpRequest)
+
+                if (response != null) {
+                    Log.d("API_RESPONSE", "Full Response: $response")
+                    if (response.responseCode == "0") {
+                        Toast.makeText(this@ResetPassword, "OTP sent successfully!", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this@ResetPassword, "Failed: ${response.responseDesc}", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            } catch (e: Exception) {
+                Log.d("TransactEase","Error: ${e.message}")
+                Toast.makeText(this@ResetPassword, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun getEnteredOTP(): String {
+        val etOtp1 = findViewById<EditText>(R.id.etOtp1)
+        val etOtp2 = findViewById<EditText>(R.id.etOtp2)
+        val etOtp3 = findViewById<EditText>(R.id.etOtp3)
+        val etOtp4 = findViewById<EditText>(R.id.etOtp4)
+        val etOtp5 = findViewById<EditText>(R.id.etOtp5)
+        val etOtp6 = findViewById<EditText>(R.id.etOtp6)
+
+        return "${etOtp1.text}${etOtp2.text}${etOtp3.text}${etOtp4.text}${etOtp5.text}${etOtp6.text}"
+    }
+
+    fun validateAndProceed(view: View) {
+        val enteredOtp = getEnteredOTP()  // Get OTP entered by user
+
+        if (enteredOtp == generatedOtp) {  // Compare with generated OTP
+            Toast.makeText(this, "OTP Verified Successfully!", Toast.LENGTH_SHORT).show()
+
+            // Move to ResetNewPassword screen
+            val intent = Intent(this, ResetNewPassword::class.java)
+            startActivity(intent)
+        } else {
+            Toast.makeText(this, "Invalid OTP! Please try again.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun setupOtpAutoMove() {
+        val otpBoxes = listOf(
+            findViewById<EditText>(R.id.etOtp1),
+            findViewById<EditText>(R.id.etOtp2),
+            findViewById<EditText>(R.id.etOtp3),
+            findViewById<EditText>(R.id.etOtp4),
+            findViewById<EditText>(R.id.etOtp5),
+            findViewById<EditText>(R.id.etOtp6)
+        )
+
+        for (i in otpBoxes.indices) {
+            otpBoxes[i].addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    if (s?.length == 1 && i < otpBoxes.size - 1) {
+                        otpBoxes[i + 1].requestFocus() // Move to next OTP field
+                    } else if (s?.isEmpty() == true && i > 0) {
+                        otpBoxes[i - 1].requestFocus() // Move back on delete
+                    }
+                }
+
+                override fun afterTextChanged(s: Editable?) {}
+            })
+        }
+    }
+
 }

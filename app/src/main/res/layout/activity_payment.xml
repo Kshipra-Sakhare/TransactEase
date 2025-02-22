@@ -98,19 +98,14 @@
 
     <!-- Proceed Button -->
     <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
         android:text="Proceed"
         android:textSize="18sp"
         android:textColor="@color/white"
         android:backgroundTint="@color/button_bg"
-        android:layout_marginTop="30dp"
+        android:layout_margin="10dp"
         android:layout_gravity="center"
         android:onClick="onProceedButtonClicked"/>
 
 </LinearLayout>
-
-
-
-
-

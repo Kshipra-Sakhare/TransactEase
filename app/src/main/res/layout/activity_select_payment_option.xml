@@ -6,8 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".ui.activity.Select_Payment_Option"
-    android:id="@+id/main"
-    >
+    android:id="@+id/main">
 
 
     <androidx.cardview.widget.CardView
@@ -121,7 +120,8 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:padding="16dp"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:onClick="onIzzyPaySmartCardClicked">
 
                     <ImageView
                         android:layout_width="40dp"
