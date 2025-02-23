@@ -1,22 +1,35 @@
-package com.example.transact_ease.data.Search_Transaction
 data class TransactionRequest(
-    val headers: Headers,
-    val requestDetails: RequestDetails
+    val transaction: TransactionFilter
 )
 
-data class Headers(
-    val version: String = "1",
-    val participantId: String = "CORP001",
-    val channelId: String = "1"
+data class TransactionFilter(
+    val customerRefId: FilterValue<String>,
+    val transactionId: FilterValue<String>,
+    val transactionDate: DateRangeFilter,
+    val transactionAmount: AmountRangeFilter,
+    val transactionStatus: FilterValue<String>,
+    val paymentMode: FilterList<String>,
+    val debitCredit: FilterValue<String>
 )
 
-data class RequestDetails(
-    val filterType: String = "TransactionID",
-    val filterValue: String,
-    val debitCredit: String = "",
-    val status: String = "",
-    val walletId: String = "",
-    val walletAcNo: String = "",
-    val transactionFromDate: String = "2025-01-29T06:09:58.858Z",
-    val transactionToDate: String = "2025-01-31T06:09:58.858Z"
+data class FilterValue<T>(
+    val filterApplied: Boolean,
+    val value: T
+)
+
+data class FilterList<T>(
+    val filterApplied: Boolean,
+    val values: List<T>
+)
+
+data class DateRangeFilter(
+    val filterApplied: Boolean,
+    val fromValue: String,
+    val toValue: String
+)
+
+data class AmountRangeFilter(
+    val filterApplied: Boolean,
+    val minValue: Int,
+    val maxValue: Int
 )

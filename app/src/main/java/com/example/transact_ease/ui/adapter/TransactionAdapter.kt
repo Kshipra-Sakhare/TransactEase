@@ -39,7 +39,7 @@ class TransactionAdapter(
 
     override fun onBindViewHolder(holder: TransactionViewHolder, position: Int) {
         val transaction = transactions[position]
-        holder.paymentNumber.text = "Payment #${transaction.number}"
+        holder.paymentNumber.text = transaction.number
         holder.paymentType.text = transaction.type
         holder.paymentTime.text = transaction.time
         holder.amount.text = "₹${transaction.amount}" // Format amount properly
