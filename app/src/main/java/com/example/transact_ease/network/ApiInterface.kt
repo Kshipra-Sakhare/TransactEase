@@ -1,10 +1,11 @@
 package com.example.transact_ease.network
 
+import TransactionRequest
 import com.example.transact_ease.data.JWT_Token.JwtRequest
 import com.example.transact_ease.data.JWT_Token.TokenResponse
 import com.example.transact_ease.data.OTPModels.OTPRequest
 import com.example.transact_ease.data.OTPModels.OTPResponse
-import com.example.transact_ease.data.Search_Transaction.TransactionRequest
+
 import com.example.transact_ease.data.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.UserLogin.LoginRequest
 import com.example.transact_ease.data.UserLogin.UserResponse
