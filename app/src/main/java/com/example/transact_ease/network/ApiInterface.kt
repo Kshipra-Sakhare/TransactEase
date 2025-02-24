@@ -31,9 +31,15 @@ interface ApiInterface {
         @Body request: TransactionRequest
     ): Call<TransactionResponse>
 
-    @POST("gateway/GetOtp")  // Replace with actual OTP API endpoint
+    @POST("gateway/GetOtp")
     suspend fun sendWhatsAppOTP(
         @Header("Authorization") token: String,
         @Body request: OTPRequest
+    ): OTPResponse
+
+    @POST("gateway/ValidateOtp")
+    suspend fun validateOTP(
+        @Header("Authorization") authToken: String,
+        @Body otpValidationRequest: OTPRequest
     ): OTPResponse
 }
