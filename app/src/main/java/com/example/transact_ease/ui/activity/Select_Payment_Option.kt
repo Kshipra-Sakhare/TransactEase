@@ -55,9 +55,13 @@ class Select_Payment_Option : AppCompatActivity() {
         startActivity(intent)
     }
     fun onIzzyPaySmartCardClicked(view: View) {
-        startActivity(Intent(this@Select_Payment_Option,PinInputScreen::class.java))
+        val transactionAmount = intent.getStringExtra("Amount") ?: "N/A" // Get the amount from the received intent
+        val intent = Intent(this@Select_Payment_Option, PinInputScreen::class.java)
+        intent.putExtra("transactionAmount", transactionAmount) // Pass the amount correctly
+        startActivity(intent)
         finish()
     }
+
     fun onBackButtonClicked(view: View) {
         val intent = Intent(this@Select_Payment_Option, DashboardActivity::class.java)
         startActivity(intent)

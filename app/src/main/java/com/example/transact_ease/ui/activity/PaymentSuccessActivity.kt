@@ -17,6 +17,7 @@ import android.print.PrintDocumentAdapter
 import android.print.PrintDocumentInfo
 import android.print.PrintManager
 import android.speech.tts.TextToSpeech
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
@@ -45,7 +46,7 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         val checkIcon = findViewById<ImageView>(R.id.check_icon)
         val successText = findViewById<TextView>(R.id.successful)
         val amount = findViewById<TextView>(R.id.amount)
-        amount.text = intent.getStringExtra("Amount")?:"N/A"
+        amount.text = intent.getStringExtra("transactionAmount")?:"N/A"
 
         val scaleAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 1000 // 1 second
@@ -77,9 +78,10 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         speak("Transaction Successful")
 
         Handler(Looper.getMainLooper()).postDelayed({
-            val amount = amount.text.toString()
+            val transactionId = intent.getStringExtra("transactionId")?:"N/A"
             val intent = Intent(this, viewReceipt::class.java)
-            intent.putExtra("transactionAmount", amount)
+            Log.d("TRANSACTEASE", "received TID"+transactionId)
+            intent.putExtra("transactionId", transactionId)
             startActivity(intent)
             finish() // Close the current activity
         }, 3000)

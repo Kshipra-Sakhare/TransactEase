@@ -8,17 +8,30 @@ import android.util.Log
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.data.Payment_Confirm.PaymentConfirmRequest
+import com.example.transact_ease.data.Payment_Confirm.PaymentConfirmResponse
+import com.example.transact_ease.data.Payment_Confirm.TransactionConfirm
+import com.example.transact_ease.data.Payment_Confirm.Headers
+import com.example.transact_ease.network.RetrofitClient
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 
 class PaymentProcessing : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_payment_processing)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -26,32 +39,91 @@ class PaymentProcessing : AppCompatActivity() {
         }
 
         val progressBar = findViewById<ProgressBar>(R.id.progressBar)
+        val amountText = findViewById<TextView>(R.id.amountText)
 
-        val amounttext = findViewById<TextView>(R.id.amountText)
+        val amountPayable = intent.getStringExtra("transactionAmount")?.toDoubleOrNull() ?: 0.0
+        Log.d("TRANSACTEASE", "in paymentprocessing Received Amount: $amountPayable")
+        amountText.text = "₹ %.2f".format(amountPayable)
 
-        val amountPayable = intent.getStringExtra("Amount")?.toDoubleOrNull() ?: 0.0
-        amounttext.text = "₹ %.2f".format(amountPayable)
+        val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
+        Log.d("TRANSACTEASE", "in paymentprocessing Received Transaction ID: $transactionId")
 
-
-        // Show the progress bar
         progressBar.visibility = View.VISIBLE
 
-        // Simulate a delay and hide the progress bar
         Handler(Looper.getMainLooper()).postDelayed({
+            generateConfirmRequest(transactionId, amountPayable)
             progressBar.visibility = View.GONE
-            val amount = amounttext.text.toString()
-            Log.d("AMOUNT", amount)
-            val intent = Intent(this, PaymentSuccessActivity::class.java)
-            intent.putExtra("Amount", amount) // Pass the correct amount value
-            startActivity(intent)
-            finish()
         }, 3000)
+    }
 
+    private fun generateConfirmRequest(transactionId: String, amountPayable: Double) {
+        val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("JWT_TOKEN", null)
 
-//        Handler(Looper.getMainLooper()).postDelayed({
-//            val intent = Intent(this, PaymentSuccessActivity::class.java)
-//            startActivity(intent)
-//            finish() // Close the current activity
-//        }, 2000)
+        if (token == null) {
+            Log.e("TRANSACTEASE", "JWT Token not found in SharedPreferences")
+            Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
+            return
+        } else {
+            Log.d("TRANSACTEASE", "JWT Token: $token")
+        }
+
+        Log.d("TRANSACTEASE Token", intent.getStringExtra("responseToken") ?: "")
+
+        val currentDateTime = Instant.now()
+            .atOffset(ZoneOffset.UTC)
+            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSS'Z'"))
+
+        val request = PaymentConfirmRequest(
+            header = Headers(
+                requestId = "1234569",
+                requestTime = currentDateTime,
+                requestType = "CONFIRM",
+                version = "1",
+                channelId = "1"
+            ),
+            transaction = TransactionConfirm(
+                token = intent.getStringExtra("responseToken") ?: "",
+                transactionId = transactionId,
+                instrumentNumber = "11092345234",
+                instrumentType = "Card",
+                transactionStatus = "1",
+                orderId = "O1239876",
+                invoiceId = "I89872723",
+                paymentReferenceId = "pay-Gr3876Sy34",
+                paymentDate = currentDateTime,
+                paymentAddInfo = "payment details",
+                responseCode = "0",
+                responseMessage = "Payment Successful"
+            )
+        )
+
+        RetrofitClient.instance.generatePaymentConfirmRequest("Bearer $token", request)
+            .enqueue(object : Callback<PaymentConfirmResponse> {
+                override fun onResponse(call: Call<PaymentConfirmResponse>, response: Response<PaymentConfirmResponse>) {
+                    val intent = Intent(this@PaymentProcessing, PaymentSuccessActivity::class.java)
+                    intent.putExtra("transactionAmount", amountPayable.toString())
+                    intent.putExtra("transactionId", transactionId)
+
+                    if (response.isSuccessful) {
+                        response.body()?.let {
+                            if (it.responseCode == "0") {
+                                Toast.makeText(this@PaymentProcessing, "Payment Confirmed!", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    } else {
+                        val errorBody = response.errorBody()?.string() ?: "Unknown error"
+                        Log.e("TRANSACTEASE", "in paymentprocessing Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
+                    }
+
+                    startActivity(intent)
+                    finish()
+                }
+
+                override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
+                    Toast.makeText(this@PaymentProcessing, "Failed", Toast.LENGTH_SHORT).show()
+                    Log.d("TRANSACTASE", "in pininputscreen "+t.message)
+                }
+            })
     }
 }

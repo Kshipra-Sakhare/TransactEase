@@ -4,14 +4,24 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.data.Payment_Create.*
+import com.example.transact_ease.network.RetrofitClient
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 
 class PinInputScreen : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,6 +41,7 @@ class PinInputScreen : AppCompatActivity() {
             R.id.zero, R.id.one, R.id.two, R.id.three, R.id.four, R.id.five,
             R.id.six, R.id.seven, R.id.eight, R.id.nine
         )
+
         fun appendNumber(number: String) {
             val currentText = StringBuilder(PIN.text.toString())
             currentText.append(number)
@@ -41,7 +52,7 @@ class PinInputScreen : AppCompatActivity() {
         for (i in buttonIds.indices) {
             val button = findViewById<Button>(buttonIds[i])
             button.setOnClickListener {
-                appendNumber(i.toString())  // Append the number corresponding to the button index
+                appendNumber(i.toString())
             }
         }
 
@@ -53,16 +64,144 @@ class PinInputScreen : AppCompatActivity() {
                 PIN.setSelection(PIN.text.length)
             }
         }
+
+
     }
 
     fun onProceedButtonClicked(view: View) {
-        val intent = Intent(this@PinInputScreen, PaymentProcessing::class.java)
-        startActivity(intent)
-        finish()
+        val transactionId = generateTransactionId() // Generate a 22-digit transaction ID
+        generateCreateRequest(transactionId)
+
+
+
     }
+
     fun onBackButtonClicked(view: View) {
-        val intent = Intent(this@PinInputScreen, DashboardActivity::class.java)
-        startActivity(intent)
+        startActivity(Intent(this@PinInputScreen, DashboardActivity::class.java))
         finish()
     }
+
+    private fun generateCreateRequest(transactionId: String) {
+        val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("JWT_TOKEN", null)
+        if (token == null) {
+            Log.e("PinInputScreen", "User not authenticated. JWT token missing.")
+            Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val email = sharedPref.getString("user_email", null) ?: "unknown_user"
+        val currentDateTime = Instant.now().atOffset(ZoneOffset.UTC)
+            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSS'Z'"))
+
+        val amount = intent.getStringExtra("transactionAmount") ?: "0.0"
+        val doubleAmount = amount.toDoubleOrNull() ?: 0.0
+
+        // **Ensure amount is valid before proceeding**
+        if (doubleAmount <= 0) {
+            Log.e("PinInputScreen", "Invalid transaction amount: $doubleAmount")
+            Toast.makeText(this, "Invalid transaction amount", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        Log.d("DEBUG", "Received Amount: $amount, Converted Amount: $doubleAmount")
+
+        val request = PaymentCreateRequest(
+            header = Headers(
+                requestId = "1236",
+                requestTime = currentDateTime,
+                requestType = "CREATE",
+                version = "1.0",
+                channelId = "1",
+                participantId = "CORP001",
+                branchId = "",
+                mid = "030524100000069",
+                tid = "DT56789",
+                appID = "POS_APP_01",
+                appVersion = "1.2.3",
+                userId = email
+            ),
+            transaction = Transaction_Create(
+                transactionId = transactionId,
+                transactionDate = currentDateTime,
+                transactionType = "PAYMENT",
+                transactionMode = "IzzyPaySmartCard",
+                description = "Transaction for payment",
+                instrumentNumber = "9867432342341234",
+                instrumentType = "Card",
+                debitCredit = "Debit",
+                currency = "INR",
+                transactionAmount = doubleAmount,
+                chargeApplicable = false,
+                chargeDescription = "",
+                chargeAmount = 0.0,
+                gst = "",
+                gstAmount = 0.0,
+                totalAmount = doubleAmount,
+                transactionStatus = "0",
+                orderId = "O1234",
+                invoiceId = "I1234"
+            ),
+            partyDetails = PartyDetails(
+                debit = Party(
+                    partyType = "Customer",
+                    walletId = "111124000000024",
+                    walletAcNo = "12345"
+                ),
+                credit = Party(
+                    partyType = "Merchant",
+                    walletId = "150125000000067",
+                    walletAcNo = "34521",
+                    qrCode = "123"
+                )
+            )
+        )
+
+        Log.d("TRANSACTEASE", "in pininputscreen Sending Payment Create Request: $request")
+
+        RetrofitClient.instance.generatePaymentCreateRequest("Bearer $token", request)
+            .enqueue(object : Callback<PaymentCreateResponse> {
+                override fun onResponse(call: Call<PaymentCreateResponse>, response: Response<PaymentCreateResponse>) {
+                    if (response.isSuccessful) {
+                        response.body()?.let {
+                            Log.d("TRANSACTEASE", " in pininputscreen API Response: $it")
+                            if (it.responseCode == "0") {
+                                val responseToken = it.responseData.token
+                                Toast.makeText(this@PinInputScreen, "Transaction Successful", Toast.LENGTH_SHORT).show()
+
+                                // Delay the navigation by 2 seconds
+                                val handler = android.os.Handler(mainLooper)
+                                handler.postDelayed({
+                                    val intent = Intent(this@PinInputScreen, PaymentProcessing::class.java)
+                                    intent.putExtra("transactionAmount", amount)
+                                    intent.putExtra("transactionId", it.responseData.transactionId)
+                                    intent.putExtra("responseToken", responseToken)
+                                    startActivity(intent)
+                                    finish()
+                                }, 2000) // 2000 milliseconds = 2 seconds
+                            } else {
+                                Log.e("TRANSACTEASE", "in pininputscreen Transaction Failed: ${it}")
+                                Toast.makeText(this@PinInputScreen, "Transaction Failed", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    } else {
+                        val errorBody = response.errorBody()?.string()
+                        Log.e("TRANSACTEASE", "in pininputscreen API Response Failed: $errorBody")
+                        Toast.makeText(this@PinInputScreen, "Transaction Failed: $errorBody", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onFailure(call: Call<PaymentCreateResponse>, t: Throwable) {
+                    Log.e("TRANSACTEASE", "API Call Failure in pininputscreen: ${t.message}", t)
+                    Toast.makeText(this@PinInputScreen, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
+                }
+            })
+    }
+
+    fun generateTransactionId(): String {
+        val timestamp = System.currentTimeMillis().toString() // 13 digits
+        val randomPart = (1000000000..9999999999).random().toString() // 9 random digits
+        return timestamp + randomPart
+    }
+
 }

@@ -2,12 +2,12 @@ package com.example.transact_ease.data.Payment_Create
 
 
 data class PaymentCreateRequest(
-    val header: Header,
-    val transaction: Transaction,
+    val header: Headers,
+    val transaction: Transaction_Create,
     val partyDetails: PartyDetails
 )
 
-data class Header(
+data class Headers(
     val requestId: String,
     val requestTime: String,
     val requestType: String,
@@ -23,7 +23,7 @@ data class Header(
 )
 
 
-data class Transaction(
+data class Transaction_Create(
     val transactionId: String,
     val transactionDate: String,
     val transactionType: String,

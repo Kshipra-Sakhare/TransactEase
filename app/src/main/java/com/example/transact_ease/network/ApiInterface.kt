@@ -5,6 +5,10 @@ import com.example.transact_ease.data.JWT_Token.JwtRequest
 import com.example.transact_ease.data.JWT_Token.TokenResponse
 import com.example.transact_ease.data.OTPModels.OTPRequest
 import com.example.transact_ease.data.OTPModels.OTPResponse
+import com.example.transact_ease.data.Payment_Confirm.PaymentConfirmRequest
+import com.example.transact_ease.data.Payment_Confirm.PaymentConfirmResponse
+import com.example.transact_ease.data.Payment_Create.PaymentCreateRequest
+import com.example.transact_ease.data.Payment_Create.PaymentCreateResponse
 
 import com.example.transact_ease.data.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.UserLogin.LoginRequest
@@ -51,4 +55,20 @@ interface ApiInterface {
         @Header("Authorization") token: String,
         @Body request: viewReceiptRequest
     ):Call<viewReceiptResponse>
+
+    @POST("gateway/payment/create")
+    fun generatePaymentCreateRequest(
+        @Header("Authorization") token: String,
+        @Body request: PaymentCreateRequest
+    ):Call<PaymentCreateResponse>
+
+    @POST("gateway/payment/confirm")
+    fun generatePaymentConfirmRequest(
+        @Header("Authorization") token: String,
+        @Body request: PaymentConfirmRequest
+    ):Call<PaymentConfirmResponse>
+
+
+
+
 }

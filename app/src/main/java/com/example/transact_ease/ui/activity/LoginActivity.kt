@@ -89,6 +89,8 @@ class LoginActivity : AppCompatActivity() {
                     )
                     UserResponse.saveToPreferences(this@LoginActivity, userProfile)
 
+                    val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
+                    sharedPref.edit().putString("user_email",response.email).apply()
                     Toast.makeText(this@LoginActivity, "Welcome, ${response.fullname}", Toast.LENGTH_LONG).show()
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
                 } else {
