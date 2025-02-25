@@ -60,4 +60,9 @@ class PinInputScreen : AppCompatActivity() {
         startActivity(intent)
         finish()
     }
+    fun onBackButtonClicked(view: View) {
+        val intent = Intent(this@PinInputScreen, DashboardActivity::class.java)
+        startActivity(intent)
+        finish()
+    }
 }

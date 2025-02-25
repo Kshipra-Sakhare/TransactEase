@@ -54,11 +54,16 @@ class Select_Payment_Option : AppCompatActivity() {
         intent.putExtra("Amount",amount.text.toString())
         startActivity(intent)
     }
-
     fun onIzzyPaySmartCardClicked(view: View) {
         startActivity(Intent(this@Select_Payment_Option,PinInputScreen::class.java))
         finish()
     }
+    fun onBackButtonClicked(view: View) {
+        val intent = Intent(this@Select_Payment_Option, DashboardActivity::class.java)
+        startActivity(intent)
+        finish()
+    }
+
 //    fun onNFCClicked(view: View) {
 //        startActivity(Intent(this@PaymentActivity,DashboardActivity::class.java))
 //    }

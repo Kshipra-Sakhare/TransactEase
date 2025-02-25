@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.activity.viewReceipt"
-    >
+    tools:context=".ui.activity.viewReceipt">
+
     <!-- Top Bar -->
     <androidx.cardview.widget.CardView
         android:id="@+id/topBar"
@@ -30,439 +29,316 @@
 
     <ScrollView
         android:layout_below="@id/topBar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottom_layout"
         >
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:id="@+id/receiptLayout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:backgroundTint="#EDF2F7"
-            android:orientation="vertical">
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <!-- Header -->
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="8dp"
-                android:backgroundTint="#EDF2F7"
-                app:cardElevation="4dp">
+                android:text="IzzyPay"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
 
-                <LinearLayout
-                    android:id="@+id/receiptLayout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:backgroundTint="#EDF2F7"
-                    android:padding="16dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Payment Successful"
+                android:textSize="16sp"
+                android:layout_marginBottom="10dp"/>
 
-                    <!-- Header -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="APOS"
-                        android:textAlignment="center"
-                        android:textSize="18sp"
-                        android:textStyle="bold"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Payment Successful"
-                        android:textAlignment="center"
-                        android:textColor="@android:color/black"
-                        android:textStyle="bold"/>
-
-                    <!-- Amount Section -->
-                            <TextView
-                                android:id="@+id/amount"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:gravity="center"
-                                android:textSize="24sp"
-                                android:textStyle="bold"
-                                android:enabled="false"
-                                android:textColor="@android:color/black"
-                                android:background="@android:color/transparent"/>
-
-                    <!-- Transaction Details -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:cardCornerRadius="4dp"
-                        android:backgroundTint="#EDF2F7"
-                        app:cardElevation="2dp"
-                        android:layout_marginTop="8dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="12dp">
-
-                            <!-- Merchant Details -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="Paid at : "
-                                    android:textStyle="bold"
-                                    android:textSize="14sp"/>
-
-                                <TextView
-                                    android:id="@+id/merchantName"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-
-                            <!-- Address -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="Address : "
-                                    android:textStyle="bold"
-                                    android:textSize="14sp"/>
-
-                                <TextView
-                                    android:id="@+id/address"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-
-                            <!-- Bank Name -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="From : "
-                                    android:textStyle="bold"
-                                    android:textSize="14sp"/>
-
-                                <TextView
-                                    android:id="@+id/bankName"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-
-                            <!-- Card Type -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="Payment Mode : "
-                                    android:textStyle="bold"
-                                    android:textSize="13.9sp"/>
-
-                                <TextView
-                                    android:id="@+id/paymentMode"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-
-                            <!-- Auth Code -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="Auth Code : "
-                                    android:textStyle="bold"
-                                    android:textSize="14sp"/>
-
-                                <TextView
-                                    android:id="@+id/authCode"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-
-                            <!-- Date Time -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="Date Time : "
-                                    android:textStyle="bold"
-                                    android:textSize="14sp"/>
-
-                                <TextView
-                                    android:id="@+id/dateTime"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-
-                            <!-- RRN -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="RRN : "
-                                    android:textStyle="bold"
-                                    android:textSize="14sp"/>
-
-                                <TextView
-                                    android:id="@+id/rrn"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <!-- Payment Details Section -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Payment Details"
-                        android:textStyle="bold"
-                        android:textSize="16sp"
-                        android:layout_marginTop="16dp"/>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:cardCornerRadius="4dp"
-                        android:backgroundTint="#EDF2F7"
-                        app:cardElevation="2dp"
-                        android:layout_marginTop="8dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="12dp">
-
-                            <!-- Trxn ID -->
-                            <LinearLayout
-                                android:backgroundTint="#EDF2F7"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="Transaction ID : "
-                                    android:textStyle="bold"
-                                    android:textSize="14sp"/>
-
-                                <TextView
-                                    android:id="@+id/trxnIdText"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-
-                            <!-- Order ID -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="Order ID : "
-                                    android:textSize="14sp"
-                                    android:textStyle="bold"/>
-
-                                <TextView
-                                    android:id="@+id/orderIdText"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-
-                            <!-- Bank MID -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="MID : "
-                                    android:textStyle="bold"
-                                    android:textSize="14sp"/>
-
-                                <TextView
-                                    android:id="@+id/MidText"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-
-                            <!-- Bank TID -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="100dp"
-                                    android:layout_height="wrap_content"
-                                    android:text="TID : "
-                                    android:textStyle="bold"
-                                    android:textSize="14sp"/>
-
-                                <TextView
-                                    android:id="@+id/TidText"
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:textSize="14sp"
-                                    android:background="@null"
-                                    android:enabled="false"
-                                    android:textColor="@android:color/black"
-                                    android:padding="4dp"/>
-                            </LinearLayout>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <!-- Footer -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="I agree to pay as per card issuance agreement. Thank you. PIN Verified OK. Signature is not required."
-                        android:textSize="12sp"
-                        android:textAlignment="center"
-                        android:layout_marginTop="16dp"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Customer Copy"
-                        android:textAlignment="center"
-                        android:layout_marginTop="8dp"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="APOS Version 1.0.0.0"
-                        android:textAlignment="center"
-                        android:textSize="12sp"
-                        android:layout_marginTop="4dp"/>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
+            <!-- Amount -->
             <LinearLayout
-                android:id="@+id/bottom_layout"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                >
-                <Button
-                    android:id="@+id/home_vs"
-                    android:backgroundTint="@color/button_bg"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:text="Home"
-                    android:onClick="onHomeButtonClicked">
-                </Button>
-                <View
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1">
+                android:layout_marginBottom="16dp">
 
-                </View>
-                <Button
-                    android:id="@+id/printreceipt"
-                    android:backgroundTint="@color/button_bg"
+                <TextView
+                    android:id="@+id/amount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:text="Print Receipt"
-                    android:onClick="onPrintCustomerReceiptClicked">
-                </Button>
-
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="8dp"/>
             </LinearLayout>
-        </LinearLayout>
-    </ScrollView>
 
+            <!-- Payment Details -->
+            <TextView
+                android:id="@+id/merchantName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Paid at Sai Petroleum"
+                android:gravity="center"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="J.M. Road, Pune"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/bankName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="From Bank of Maharashtra"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/paymentMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RuPay Debit (RUPAY)"
+                android:gravity="center"
+                />
+            <TextView
+                android:id="@+id/authCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Auth Code"
+                android:gravity="center"
+                />
+            <TextView
+                android:id="@+id/dateTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Date and Time"
+                android:gravity="center"
+                />
+            <TextView
+                android:id="@+id/rrn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RRN"
+                android:gravity="center"
+                />
+
+
+            <!-- Transaction Details -->
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stretchColumns="1">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
+                    android:text="Payment Details"/>
+
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Transaction ID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/trxnIdText"
+                        android:text="6402593456789"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Order ID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/orderIdText"
+                        android:text="4567890"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Card Number"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/cardNumber"
+                        android:text="893191036976703757893"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Bank MID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/bankMID"
+                        android:text="YR7316"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Bank TID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/bankTID"
+                        android:text="YR7316"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="AID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/AID"
+                        android:text="YR7316"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="APPR Code"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/apprCode"
+                        android:text="YR7316"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Acquiring Bank"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/acquiringBank"
+                        android:text="IDFC Bank Limited"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Card Type"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/cardType"
+                        android:text="RuPay"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="App Label"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/appLabel"
+                        android:text="App Label"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Transaction Type"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/transactionType"
+                        android:text="Sale"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Serial Number"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/serialNumber"
+                        android:text="1490736380"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="MID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/MidText"
+                        android:text="HPCL987654345678"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="TID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/TidText"
+                        android:text="18004790"
+                        android:gravity="end"/>
+                </TableRow>
+
+            </TableLayout>
+
+            <!-- Footer -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="I agree to pay as per card issuance agreement. Thank you. PIN Verified OK. Signature is not required."
+                android:gravity="center"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Customer Copy"
+                android:gravity="center"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="APOS Version 10.0.0"
+                android:gravity="center"/>
+
+
+        </LinearLayout>
+
+        </ScrollView>
+    <LinearLayout
+        android:id="@+id/bottom_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:gravity="center"
+        android:layout_alignParentBottom="true">
+        <Button
+            android:id="@+id/home_vs"
+            android:backgroundTint="@color/button_bg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="Home"
+            android:onClick="onHomeButtonClicked">
+        </Button>
+        <View
+            android:layout_width="16dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"/>
+
+        <Button
+            android:id="@+id/printreceipt"
+            android:backgroundTint="@color/button_bg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="Print Receipt"
+            >
+        </Button>
+
+    </LinearLayout>
 
 </RelativeLayout>
-

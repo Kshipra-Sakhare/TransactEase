@@ -12,110 +12,99 @@ import android.print.PrintAttributes
 import android.print.PrintDocumentAdapter
 import android.print.PrintDocumentInfo
 import android.print.PrintManager
-import android.view.LayoutInflater
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
-import com.example.transact_ease.databinding.ActivityConfirmNewPasswordBinding
-import com.example.transact_ease.databinding.ActivityViewReceiptBinding
+import com.example.transact_ease.data.viewReceipt.Headers
+import com.example.transact_ease.data.viewReceipt.requestDetails
+import com.example.transact_ease.data.viewReceipt.viewReceiptRequest
+import com.example.transact_ease.data.viewReceipt.viewReceiptResponse
+import com.example.transact_ease.network.RetrofitClient
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class viewReceipt : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_view_receipt)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        getTransactionDetails("7585997137472724994")
+
+        findViewById<Button>(R.id.printreceipt).setOnClickListener {
+            printReceipt(findViewById(R.id.receiptLayout))
         }
-
-        val amount = findViewById<TextView>(R.id.amount)
-        val trxnIdText = findViewById<TextView>(R.id.trxnIdText)
-        val TidText = findViewById<TextView>(R.id.TidText)
-        val MidText = findViewById<TextView>(R.id.MidText)
-        val dateTime = findViewById<TextView>(R.id.dateTime)
-
-        val transactionAmount = intent.getDoubleExtra("transactionAmount", 0.0)
-        val uid = intent.getStringExtra("uid")
-        val mid = intent.getStringExtra("mid")
-        val tid = intent.getStringExtra("tid")
-        val transactionMode = intent.getStringExtra("transactionMode")
-        val transactionType = intent.getStringExtra("transactionType")
-        val transactionTime = intent.getStringExtra("transactionTime")
-        val transactionNumber = intent.getStringExtra("transactionNumber")
-        amount.text= String.format("₹%.2f", transactionAmount)
-        trxnIdText.text = transactionNumber
-        TidText.text = tid.toString()
-        MidText.text = mid.toString()
-        dateTime.text = transactionTime.toString()
     }
 
     fun onHomeButtonClicked(view: View) {
-        startActivity(Intent(this@viewReceipt, DashboardActivity::class.java))
+        startActivity(Intent(this, DashboardActivity::class.java))
         finish()
     }
 
-    fun onPrintCustomerReceiptClicked(view: View) {
-        try {
-            // Get the transaction amount from intent
-            val transactionAmount = intent.getDoubleExtra("transactionAmount", 0.0)
-
-            // Inflate the view_receipt.xml layout
-            val inflater = LayoutInflater.from(this)
-            val receiptView = inflater.inflate(R.layout.activity_view_receipt, null)
-
-            // Set the amount in the new view
-            val amountTextView = receiptView.findViewById<TextView>(R.id.amount)
-            amountTextView.text = String.format("₹%.2f", transactionAmount)
-
-            // Find the LinearLayout containing the buttons
-            val buttonsLayout = receiptView.findViewById<LinearLayout>(R.id.bottom_layout)
-            val topBar = receiptView.findViewById<CardView>(R.id.topBar)
-
-            // Hide the LinearLayout before rendering the receipt
-            buttonsLayout.visibility = View.GONE
-            topBar.visibility = View.GONE
-
-            // Measure and layout the receipt view
-            receiptView.measure(
-                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-            )
-            receiptView.layout(0, 0, receiptView.measuredWidth, receiptView.measuredHeight)
-
-            // Render the receipt view to a Bitmap
-            val receiptBitmap = Bitmap.createBitmap(
-                receiptView.measuredWidth,
-                receiptView.measuredHeight,
-                Bitmap.Config.ARGB_8888
-            )
-            val canvas = Canvas(receiptBitmap)
-            receiptView.draw(canvas)
-
-            // Make the LinearLayout visible again if needed
-            buttonsLayout.visibility = View.VISIBLE
-            topBar.visibility = View.VISIBLE
-
-            // Use the Bitmap for printing
-            printReceipt(receiptBitmap)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Toast.makeText(this, "Error preparing receipt: ${e.message}", Toast.LENGTH_SHORT).show()
+    private fun getTransactionDetails(transactionId: String) {
+        val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("JWT_TOKEN", null) ?: run {
+            Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
+            return
         }
+
+        val request = viewReceiptRequest(
+            headers = Headers("1", "CORP001", "1"),
+            requestDetails = requestDetails("TransactionID", transactionId, "", "", "", "", "2025-01-29T06:09:58.858Z", "2025-01-31T06:09:58.858Z")
+        )
+
+        RetrofitClient.instance.getTransactionDetails("Bearer $token", request).enqueue(object : Callback<viewReceiptResponse> {
+            override fun onResponse(call: Call<viewReceiptResponse>, response: Response<viewReceiptResponse>) {
+                if (response.isSuccessful) {
+                    response.body()?.let {
+                        if (it.responseCode == "0") {
+                            it.responseData.firstOrNull { txn -> txn.debitCredit == "Credit" }?.let { txn ->
+                                runOnUiThread {
+                                    findViewById<TextView>(R.id.amount).text = "₹${txn.transactionAmount}"
+                                    findViewById<TextView>(R.id.merchantName).text = "Sai Petroleum"
+                                    findViewById<TextView>(R.id.address).text = "JM ROAD PUNE"
+                                    findViewById<TextView>(R.id.bankName).text = txn.bankName
+                                    findViewById<TextView>(R.id.paymentMode).text = txn.transactionMode
+                                    findViewById<TextView>(R.id.authCode).text = txn.apprCode
+                                    findViewById<TextView>(R.id.dateTime).text = txn.transactionDate
+                                    findViewById<TextView>(R.id.rrn).text = txn.rrn
+                                    findViewById<TextView>(R.id.trxnIdText).text = txn.transactionId
+                                    findViewById<TextView>(R.id.orderIdText).text = txn.orderId
+                                    findViewById<TextView>(R.id.cardNumber).text = txn.instrumentNumber
+                                    findViewById<TextView>(R.id.bankMID).text = txn.bankMID
+                                    findViewById<TextView>(R.id.bankTID).text = txn.bankTID
+                                    findViewById<TextView>(R.id.AID).text = txn.appid
+                                    findViewById<TextView>(R.id.acquiringBank).text = txn.bankName
+                                    findViewById<TextView>(R.id.cardType).text = txn.instrumentType
+                                    findViewById<TextView>(R.id.appLabel).text = "IzzyPay"
+                                    findViewById<TextView>(R.id.transactionType).text = txn.transactionType
+                                    findViewById<TextView>(R.id.serialNumber).text = txn.serialNumber
+                                    findViewById<TextView>(R.id.MidText).text = txn.mid
+                                    findViewById<TextView>(R.id.TidText).text = txn.tid
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    Log.e("API_ERROR", "Response failed: ${response.errorBody()?.string()}")
+                }
+            }
+
+            override fun onFailure(call: Call<viewReceiptResponse>, t: Throwable) {
+                Log.e("API_ERROR", "Request failed: ${t.message}")
+            }
+        })
     }
 
-    private fun printReceipt(bitmap: Bitmap) {
+    private fun printReceipt(view: View) {
+        val bitmap = getBitmapFromView(view) ?: return
         val printManager = getSystemService(PRINT_SERVICE) as PrintManager
 
         val printAdapter = object : PrintDocumentAdapter() {
@@ -129,8 +118,7 @@ class viewReceipt : AppCompatActivity() {
                 callback?.onLayoutFinished(
                     PrintDocumentInfo.Builder("CustomerReceipt.pdf")
                         .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
-                        .build(),
-                    true
+                        .build(), true
                 )
             }
 
@@ -140,44 +128,30 @@ class viewReceipt : AppCompatActivity() {
                 cancellationSignal: CancellationSignal?,
                 callback: WriteResultCallback?
             ) {
-                destination?.let { parcelFileDescriptor ->
-                    try {
-                        val pdfDocument = PdfDocument()
+                try {
+                    val pdfDocument = PdfDocument()
+                    val pageInfo = PdfDocument.PageInfo.Builder(bitmap.width, bitmap.height, 1).create()
+                    val page = pdfDocument.startPage(pageInfo)
+                    val canvas = page.canvas
+                    canvas.drawBitmap(bitmap, 0f, 0f, null)
+                    pdfDocument.finishPage(page)
 
-                        // Create PDF page with appropriate scaling
-                        val pageInfo = PdfDocument.PageInfo.Builder(
-                            bitmap.width,
-                            bitmap.height,
-                            1
-                        ).create()
-
-                        val page = pdfDocument.startPage(pageInfo)
-                        val canvas = page.canvas
-
-                        // Draw bitmap with scaling if needed
-                        val scaleX = pageInfo.pageWidth.toFloat() / bitmap.width
-                        val scaleY = pageInfo.pageHeight.toFloat() / bitmap.height
-                        canvas.scale(scaleX, scaleY)
-                        canvas.drawBitmap(bitmap, 0f, 0f, null)
-
-                        pdfDocument.finishPage(page)
-
-                        val outputStream = ParcelFileDescriptor.AutoCloseOutputStream(parcelFileDescriptor)
-                        pdfDocument.writeTo(outputStream)
-
-                        pdfDocument.close()
-                        outputStream.close()
-
-                        callback?.onWriteFinished(arrayOf(PageRange.ALL_PAGES))
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                        callback?.onWriteFinished(null)
-                        Toast.makeText(this@viewReceipt, "Error printing receipt: ${e.message}", Toast.LENGTH_SHORT).show()
-                    }
+                    destination?.let { pdfDocument.writeTo(ParcelFileDescriptor.AutoCloseOutputStream(it)) }
+                    pdfDocument.close()
+                    callback?.onWriteFinished(arrayOf(PageRange.ALL_PAGES))
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Toast.makeText(this@viewReceipt, "Error printing receipt: ${e.message}", Toast.LENGTH_SHORT).show()
                 }
             }
         }
-
         printManager.print("Customer Receipt", printAdapter, null)
+    }
+
+    private fun getBitmapFromView(view: View): Bitmap? {
+        return Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).apply {
+            val canvas = Canvas(this)
+            view.draw(canvas)
+        }
     }
 }

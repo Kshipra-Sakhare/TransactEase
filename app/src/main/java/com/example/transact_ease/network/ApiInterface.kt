@@ -9,6 +9,8 @@ import com.example.transact_ease.data.OTPModels.OTPResponse
 import com.example.transact_ease.data.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.UserLogin.LoginRequest
 import com.example.transact_ease.data.UserLogin.UserResponse
+import com.example.transact_ease.data.viewReceipt.viewReceiptRequest
+import com.example.transact_ease.data.viewReceipt.viewReceiptResponse
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.Header
@@ -43,4 +45,10 @@ interface ApiInterface {
         @Header("Authorization") authToken: String,
         @Body otpValidationRequest: OTPRequest
     ): OTPResponse
+
+    @POST("gateway/payment/receipt")
+    fun getTransactionDetails(
+        @Header("Authorization") token: String,
+        @Body request: viewReceiptRequest
+    ):Call<viewReceiptResponse>
 }
