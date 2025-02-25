@@ -16,18 +16,23 @@ import android.print.PrintAttributes
 import android.print.PrintDocumentAdapter
 import android.print.PrintDocumentInfo
 import android.print.PrintManager
+import android.speech.tts.TextToSpeech
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import java.util.Locale
 
-class PaymentSuccessActivity : AppCompatActivity() {
+class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
+    private lateinit var tts: TextToSpeech
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -41,8 +46,6 @@ class PaymentSuccessActivity : AppCompatActivity() {
         val successText = findViewById<TextView>(R.id.successful)
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount")?:"N/A"
-
-        
 
         val scaleAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 1000 // 1 second
@@ -70,15 +73,45 @@ class PaymentSuccessActivity : AppCompatActivity() {
         }
         scaleAnimator.start()
 
+        tts = TextToSpeech(this, this)
+        speak("Transaction Successful")
+
         Handler(Looper.getMainLooper()).postDelayed({
             val amount = amount.text.toString()
-
             val intent = Intent(this, viewReceipt::class.java)
             intent.putExtra("transactionAmount", amount)
             startActivity(intent)
             finish() // Close the current activity
         }, 3000)
 
+    }
+    override fun onInit(status: Int) {
+        if (status == TextToSpeech.SUCCESS) {
+            // Set language to US English
+            val result = tts.setLanguage(Locale.US)
+
+            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                println("TTS: Language not supported")
+            } else {
+                // Speak only after TTS is initialized
+                speak("Transaction Successful")
+            }
+        } else {
+            println("TTS: Initialization failed")
+        }
+    }
+
+    private fun speak(text: String) {
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, null)
+    }
+
+    override fun onDestroy() {
+        // Release TTS resources
+        if (::tts.isInitialized) {
+            tts.stop()
+            tts.shutdown()
+        }
+        super.onDestroy()
     }
 
 
