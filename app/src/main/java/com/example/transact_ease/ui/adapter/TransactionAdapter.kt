@@ -1,17 +1,19 @@
 package com.example.transact_ease.ui.adapter
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.Transaction
 
 class TransactionAdapter(
     private val transactions: List<Transaction>,
-    private val onItemClicked: (Transaction) -> Unit
+    private val onItemClicked: (String) -> Unit
 ) : RecyclerView.Adapter<TransactionAdapter.TransactionViewHolder>() {
 
     inner class TransactionViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -25,9 +27,15 @@ class TransactionAdapter(
             itemView.setOnClickListener {
                 val position = adapterPosition
                 if (position != RecyclerView.NO_POSITION) {
-                    onItemClicked(transactions[position])
+                    onItemClicked(transactions[position].number)
                 }
             }
+        }
+        private val transactionId: TextView = itemView.findViewById(R.id.tvPaymentNumber)
+
+        fun bind(transaction: Transaction) {
+            transactionId.text = "Transaction ID: ${transaction.number}"
+            amount.text = "₹${transaction.amount}"
         }
     }
 
@@ -44,7 +52,17 @@ class TransactionAdapter(
         holder.paymentTime.text = transaction.time
         holder.amount.text = "₹${transaction.amount}" // Format amount properly
         holder.checkmark.setImageResource(transaction.checkIcon)
+
+        holder.bind(transaction)
+        holder.itemView.setOnClickListener {
+//            Toast.makeText(this@TransactionAdapter, "ID : ${transaction.number}", Toast.LENGTH_SHORT).show()
+            Log.d("TRANSACTEASE", "in view adapter ID : ${transaction.number}")
+            onItemClicked(transaction.number)  // Pass transaction ID when clicked
+
+        }
     }
 
     override fun getItemCount(): Int = transactions.size
+
+
 }

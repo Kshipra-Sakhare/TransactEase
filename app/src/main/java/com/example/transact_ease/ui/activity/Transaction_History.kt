@@ -29,6 +29,8 @@ import com.example.transact_ease.data.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.model.Transaction
 import com.example.transact_ease.network.RetrofitClient
 import com.example.transact_ease.ui.adapter.TransactionAdapter
+import com.example.transact_ease.ui.adapter.TransactionHelper
+import com.example.transact_ease.ui.adapter.TransactionHelper.searchTransaction
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
 import com.google.gson.Gson
@@ -59,6 +61,33 @@ class Transaction_History : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+
+        // Initialize RecyclerView
+        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        transactionAdapter = TransactionAdapter(transactionList) {transactionId ->
+            val intent = Intent(this, viewReceipt::class.java)
+            intent.putExtra("transactionId",transactionId)
+            startActivity(intent)
+        }
+        recyclerView.adapter = transactionAdapter
+
+        // Load all transactions by default
+        searchTransaction(
+            this,
+            customerRefIdClass = FilterValue(filterApplied = false, value = ""),
+            transactionIdClass = FilterValue(filterApplied = false, value = ""),
+            transactionDateClass = DateRangeFilter(filterApplied = false, fromValue = "2025-01-22T23:36:30.162281", toValue = "2025-02-25T23:36:30.162281"),
+            transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
+            transactionStatusClass = FilterValue(filterApplied = false, value = ""),
+            paymentModeClass = FilterList(filterApplied = false, values = listOf("IzzyPaySmartCard")),
+            debitCreditClass = FilterValue(filterApplied = false, value = ""),
+            transactionList = transactionList,  // Pass your list
+            transactionAdapter = transactionAdapter // Pass your adapter
+        )
+
+
 
         val statusChip: Chip = findViewById(R.id.statusFilterChip)
         val TransactionMode: Chip = findViewById(R.id.paymentModeFilterChip)
@@ -377,11 +406,11 @@ class Transaction_History : AppCompatActivity() {
             finish()
         }
 
-        // Recyclerview
-        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        transactionAdapter = TransactionAdapter(transactionList) { /* Click Handler (if needed) */ }
-        recyclerView.adapter = transactionAdapter
+//        // Recyclerview
+//        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
+//        recyclerView.layoutManager = LinearLayoutManager(this)
+//        transactionAdapter = TransactionAdapter(transactionList) { /* Click Handler (if needed) */ }
+//        recyclerView.adapter = transactionAdapter
 
 
         // Search Transaction
@@ -461,7 +490,18 @@ class Transaction_History : AppCompatActivity() {
                 paymentModeClass = FilterList(filterApplied = false, values = selectedPaymentModes)
             }
 
-            searchTransaction(customerRefIdClass, transactionIdClass, transactionDateClass, transactionAmountClass, transactionStatusClass, paymentModeClass, debitCreditClass)
+            TransactionHelper.searchTransaction(
+                this,
+                customerRefIdClass = FilterValue(filterApplied = false, value = ""),
+                transactionIdClass = FilterValue(filterApplied = true, value = "12345"),
+                transactionDateClass = DateRangeFilter(filterApplied = false, fromValue = "", toValue = ""),
+                transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
+                transactionStatusClass = FilterValue(filterApplied = false, value = ""),
+                paymentModeClass = FilterList(filterApplied = true, values = listOf("IzzyPaySmartCard")),
+                debitCreditClass = FilterValue(filterApplied = false, value = ""),
+                transactionList = transactionList,  // Pass your list
+                transactionAdapter = transactionAdapter // Pass your adapter
+            )
 
         }
 
@@ -520,110 +560,6 @@ class Transaction_History : AppCompatActivity() {
 
         datePickerDialog.datePicker.maxDate = calendar.timeInMillis // Restrict future dates
         datePickerDialog.show()
-    }
-
-    private fun searchTransaction(customerRefIdClass: FilterValue<String>,
-                                  transactionIdClass: FilterValue<String>,
-                                  transactionDateClass: DateRangeFilter,
-                                  transactionAmountClass: AmountRangeFilter,
-                                  transactionStatusClass: FilterValue<String>,
-                                  paymentModeClass: FilterList<String>,
-                                  debitCreditClass: FilterValue<String>) {
-        val sharedPreferences = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
-        val token = sharedPreferences.getString("JWT_TOKEN", null)
-        if (token.isNullOrEmpty()) {
-            Toast.makeText(this, "User not authenticated", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        // Construct the request object
-        val request = TransactionRequest(
-            transaction = TransactionFilter(
-                customerRefId = customerRefIdClass,
-                transactionId = transactionIdClass,
-                transactionDate = transactionDateClass,
-                transactionAmount = transactionAmountClass,
-                transactionStatus = transactionStatusClass,
-                paymentMode = paymentModeClass,
-                debitCredit = debitCreditClass
-//                customerRefId = FilterValue(filterApplied = false, value = ""),
-//                transactionId = FilterValue(filterApplied = true, value = transactionId),
-//                transactionDate = DateRangeFilter(
-//                    filterApplied = false,
-//                    fromValue = "2025-01-22T05:20:00.247Z",
-//                    toValue = "2025-02-22T05:20:00.247Z"
-//                ),
-//                transactionAmount = AmountRangeFilter(
-//                    filterApplied = false,
-//                    minValue = 0,
-//                    maxValue = 50
-//                ),
-//                transactionStatus = FilterValue(filterApplied = false, value = "2"),
-//                paymentMode = FilterList(filterApplied = true, values = listOf("IzzyPaySmartCard")),
-//                debitCredit = FilterValue(filterApplied = false, value = "")
-            )
-        )
-
-        val call = RetrofitClient.instance.getTransactionHistory("Bearer $token", request)
-        call.enqueue(object : Callback<TransactionResponse> {
-            override fun onResponse(
-                call: Call<TransactionResponse>,
-                response: Response<TransactionResponse>
-            ) {
-                var debitorcredit="Credit"
-                if(debitCreditClass.filterApplied){
-                    debitorcredit=debitCreditClass.value
-                }
-                if (response.isSuccessful) {
-                    response.body()?.let {
-                        if (it.responseCode == "0") {
-                            val transactions = it.responseData
-                                .filter { transaction -> transaction.debitCredit == debitorcredit } // Filter only Credit transactions
-                                .map { transaction ->
-                                    Transaction(
-                                        number = transaction.transactionId,
-                                        type = transaction.transactionMode ?: "Unknown",
-                                        time = transaction.transactionDate ?: "N/A",
-                                        amount = transaction.transactionAmount ?: 0.0,
-                                        checkIcon = R.drawable.correct
-                                    )
-                                }
-
-                            if (transactions.isEmpty()) {
-                                Toast.makeText(
-                                    applicationContext,
-                                    "No transactions found for this ID",
-                                    Toast.LENGTH_LONG
-                                ).show()
-                            } else {
-                                // Update RecyclerView Data
-                                Toast.makeText(this@Transaction_History, "LOADED", Toast.LENGTH_SHORT).show()
-                                transactionList.clear()
-                                transactionList.addAll(transactions)
-                                transactionAdapter.notifyDataSetChanged()
-                            }
-                        } else {
-                            Toast.makeText(
-                                applicationContext,
-                                "Error: ${it.responseDesc}",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-                    }
-                } else {
-                    Toast.makeText(
-                        applicationContext,
-                        "API Error: ${response.code()}",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-            }
-
-            override fun onFailure(call: Call<TransactionResponse>, t: Throwable) {
-                Toast.makeText(applicationContext, "Network Error: ${t.message}", Toast.LENGTH_LONG)
-                    .show()
-            }
-        })
     }
 
 

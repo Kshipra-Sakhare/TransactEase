@@ -1,5 +1,9 @@
 package com.example.transact_ease.ui.activity
 
+import AmountRangeFilter
+import DateRangeFilter
+import FilterList
+import FilterValue
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
@@ -13,8 +17,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.Transaction
 import com.example.transact_ease.ui.adapter.TransactionAdapter
+import com.example.transact_ease.ui.adapter.TransactionHelper.searchTransaction
 
 class PrintRecipt : AppCompatActivity() {
+
+    private lateinit var transactionAdapter: TransactionAdapter
+    private val transactionList = mutableListOf<Transaction>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -25,31 +34,43 @@ class PrintRecipt : AppCompatActivity() {
             insets
         }
 
-        // 1. Find the RecyclerView in the layout
+//        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
+//        recyclerView.layoutManager = LinearLayoutManager(this)
+//        val transactions = listOf(
+//            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 50.50, R.drawable.correct),
+//            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
+//        )
+//        transactionAdapter = TransactionAdapter(transactions) {transactionId ->
+//            val intent = Intent(this, viewReceipt::class.java)
+//            intent.putExtra("transactionId",transactionId)
+//            startActivity(intent)
+//        }
+//        recyclerView.adapter = transactionAdapter
+
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
-
-        // 2. Set the LayoutManager
         recyclerView.layoutManager = LinearLayoutManager(this)
-
-        // 3. Prepare the list of transactions
-        val transactions = listOf(
-            Transaction("Payment #1233", "Card Payment", "Today, 2:30 PM", 50.50, R.drawable.correct),
-            Transaction("Payment #1234", "UPI Payment", "Yesterday, 1:00 PM", 120.00, R.drawable.correct)
-        )
-
-        // 4. Attach the adapter to the RecyclerView
-        recyclerView.adapter = TransactionAdapter(transactions) { transaction ->
-            // Navigate to the viewReceipt activity
+        transactionAdapter = TransactionAdapter(transactionList) {transactionId ->
             val intent = Intent(this, viewReceipt::class.java)
-            intent.putExtra("transactionNumber", transaction.number)
-            intent.putExtra("transactionType", transaction.type)
-            intent.putExtra("transactionTime", transaction.time)
-            intent.putExtra("transactionAmount", transaction.amount)
-//            intent.putExtra("uid", transaction.uid)
-//            intent.putExtra("tid", transaction.tid)
-//            intent.putExtra("mid", transaction.mid)
+            intent.putExtra("transactionId",transactionId)
             startActivity(intent)
         }
+        recyclerView.adapter = transactionAdapter
+
+        // Load all transactions by default
+        searchTransaction(
+            this,
+            customerRefIdClass = FilterValue(filterApplied = false, value = ""),
+            transactionIdClass = FilterValue(filterApplied = false, value = ""),
+            transactionDateClass = DateRangeFilter(filterApplied = false, fromValue = "2025-01-22T23:36:30.162281", toValue = "2025-02-25T23:36:30.162281"),
+            transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
+            transactionStatusClass = FilterValue(filterApplied = false, value = ""),
+            paymentModeClass = FilterList(filterApplied = false, values = listOf("IzzyPaySmartCard")),
+            debitCreditClass = FilterValue(filterApplied = false, value = ""),
+            transactionList = transactionList,  // Pass your list
+            transactionAdapter = transactionAdapter // Pass your adapter
+        )
+
+
 
         val backarr=findViewById<ImageView>(R.id.backarrow)
         backarr.setOnClickListener {
