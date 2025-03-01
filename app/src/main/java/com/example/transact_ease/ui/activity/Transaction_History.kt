@@ -13,6 +13,7 @@ import android.content.Intent
 import android.icu.util.Calendar
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
@@ -399,13 +400,6 @@ class Transaction_History : AppCompatActivity() {
             dialog.show()
         }
 
-
-        val backarr = findViewById<ImageView>(R.id.backarrow)
-        backarr.setOnClickListener {
-            startActivity(Intent(this@Transaction_History, DashboardActivity::class.java))
-            finish()
-        }
-
 //        // Recyclerview
 //        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
 //        recyclerView.layoutManager = LinearLayoutManager(this)
@@ -562,5 +556,10 @@ class Transaction_History : AppCompatActivity() {
         datePickerDialog.show()
     }
 
-
+    fun onBackButtonClicked(view: View) {
+        val intent = Intent(this@Transaction_History, DashboardActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+        startActivity(intent)
+        finish()
+    }
 }

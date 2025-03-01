@@ -69,16 +69,10 @@
             android:name=".ui.activity.viewReceipt"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.ConfirmNewPassword"
-            android:exported="false" />
-        <activity
             android:name=".ui.activity.ResetPassword"
             android:exported="false" />
         <activity
             android:name=".ui.activity.ViewProfile"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.Analytics"
             android:exported="false" />
         <activity
             android:name=".ui.activity.Transaction_History"

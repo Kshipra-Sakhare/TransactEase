@@ -33,12 +33,12 @@
         android:layout_below="@id/topBar">
         <ImageButton
             android:id="@+id/backButton"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_gravity="start|top"
             android:background="?attr/selectableItemBackground"
             android:src="@drawable/baseline_arrow_back_24"
-            android:layout_margin="5dp"
+            android:layout_margin="10dp"
             android:onClick="onBackButtonClicked"/>
 
         <TextView
@@ -50,7 +50,7 @@
             android:layout_gravity="center_vertical"
             android:textSize="25dp"
             android:textColor="@color/button_bg"
-            />
+            android:layout_margin="10dp"/>
     </LinearLayout>
 
 
@@ -61,10 +61,10 @@
        android:backgroundTint="@color/button_bg"
        android:text="Category 1"
        android:layout_below="@+id/backarrow_title"
-       android:layout_margin="25dp"
+       android:layout_margin="28dp"
        android:drawableEnd="@drawable/arrow_right_white"
        android:textColor="@color/white"
-       android:textSize="25dp"
+       android:textSize="20dp"
        android:textStyle="bold"
        />
     <Button
@@ -74,7 +74,7 @@
         android:backgroundTint="@color/button_bg"
         android:text="Category 2"
         android:layout_below="@+id/hospital"
-        android:layout_margin="30dp"
+        android:layout_margin="28dp"
         android:drawableEnd="@drawable/arrow_right_white"
         android:textColor="@color/white"
         android:textSize="20dp"
@@ -88,7 +88,7 @@
         android:text="Category 3"
         android:drawableEnd="@drawable/arrow_right_white"
         android:layout_below="@+id/education"
-        android:layout_margin="30dp"
+        android:layout_margin="28dp"
         android:textColor="@color/white"
         android:textSize="20dp"
         android:textStyle="bold"
@@ -101,7 +101,7 @@
         android:text="Category 4"
         android:drawableEnd="@drawable/arrow_right_white"
         android:layout_below="@+id/ecommerce"
-        android:layout_margin="30dp"
+        android:layout_margin="28dp"
         android:textColor="@color/white"
         android:textSize="20dp"
         android:textStyle="bold"
@@ -114,7 +114,7 @@
         android:text="Category 5"
         android:drawableEnd="@drawable/arrow_right_white"
         android:layout_below="@+id/Category4"
-        android:layout_margin="30dp"
+        android:layout_margin="28dp"
         android:textColor="@color/white"
         android:textSize="20dp"
         android:textStyle="bold"

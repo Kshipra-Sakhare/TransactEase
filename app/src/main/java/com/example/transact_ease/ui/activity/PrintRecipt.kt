@@ -6,6 +6,7 @@ import FilterList
 import FilterValue
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -69,13 +70,12 @@ class PrintRecipt : AppCompatActivity() {
             transactionList = transactionList,  // Pass your list
             transactionAdapter = transactionAdapter // Pass your adapter
         )
+    }
 
-
-
-        val backarr=findViewById<ImageView>(R.id.backarrow)
-        backarr.setOnClickListener {
-            startActivity(Intent(this@PrintRecipt,DashboardActivity::class.java))
-            finish()
-        }
+    fun onBackButtonClicked(view: View) {
+        val intent = Intent(this@PrintRecipt, DashboardActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+        startActivity(intent)
+        finish()
     }
 }

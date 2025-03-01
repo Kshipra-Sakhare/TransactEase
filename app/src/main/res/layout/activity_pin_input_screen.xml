@@ -29,12 +29,12 @@ android:orientation="vertical">
 <!-- Back button in the top left corner -->
 <ImageButton
     android:id="@+id/backButton"
-    android:layout_width="50dp"
-    android:layout_height="50dp"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
     android:layout_gravity="start|top"
     android:background="?attr/selectableItemBackground"
     android:src="@drawable/baseline_arrow_back_24"
-    android:layout_margin="5dp"
+    android:layout_margin="10dp"
     android:onClick="onBackButtonClicked"/>
 
 <!-- Horizontal layout for Rs symbol and amount EditText -->

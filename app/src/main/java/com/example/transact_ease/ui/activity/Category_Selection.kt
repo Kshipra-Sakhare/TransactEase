@@ -72,4 +72,11 @@ class Category_Selection : AppCompatActivity() {
             startActivity(intent)
         }
     }
+
+    fun onBackButtonClicked(view: View) {
+        val intent = Intent(this@Category_Selection, DashboardActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+        startActivity(intent)
+        finish()
+    }
 }
