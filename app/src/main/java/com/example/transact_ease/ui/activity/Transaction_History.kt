@@ -152,9 +152,12 @@ class Transaction_History : AppCompatActivity() {
             }
 
             applyTs.setOnClickListener {
-                selectedStatus = checkBoxes.find { it?.isChecked == true }?.text.toString()
+                val selectedCheckBox = checkBoxes.find { it?.isChecked == true }
+                selectedStatus = selectedCheckBox?.text.toString()
                 hasStatusSelection = selectedStatus != null
-                statusChip.text = if (hasStatusSelection) "Status Selected" else defaultStatusText
+
+                // Update the chip text to show the selected status name
+                statusChip.text = if (hasStatusSelection) selectedStatus else defaultStatusText
 
                 // Change color if a filter is selected
                 if (hasStatusSelection) {
@@ -284,7 +287,7 @@ class Transaction_History : AppCompatActivity() {
                 val selectedCheckBox = checkBoxes.find { it?.isChecked == true }
                 selectedAmountRange = selectedCheckBox?.text.toString()
 
-                // Extract max value from selected range
+                // Extract max value from selected range for filtering logic
                 selectedAmountMaxValue = when (selectedAmountRange) {
                     "0-500" -> 500
                     "500-1000" -> 1000
@@ -294,8 +297,15 @@ class Transaction_History : AppCompatActivity() {
                 }
 
                 hasAmountSelection = selectedAmountRange != null
-                amountFilterChip.text =
-                    if (hasAmountSelection) "Amount Selected" else defaultAmountText
+
+                // Update chip text to show the complete selected range
+                // Use the text directly from the checkbox
+                amountFilterChip.text = if (hasAmountSelection) {
+                    // Get the text directly from the selected checkbox
+                    selectedCheckBox?.text.toString()
+                } else {
+                    defaultAmountText
+                }
 
                 // Change color if selected
                 if (hasAmountSelection) {
@@ -382,8 +392,13 @@ class Transaction_History : AppCompatActivity() {
                 selectedTransactionType = selectedCheckBox?.text.toString()
 
                 debit_credit = selectedTransactionType != null
-                debit_creditChip.text =
-                    if (debit_credit) "Type Selected" else "Debit/Credit"
+
+                // Update chip text to show the selected transaction type
+                debit_creditChip.text = if (debit_credit) {
+                    selectedCheckBox?.text.toString() // Displays "Debit" or "Credit"
+                } else {
+                    "Debit/Credit" // Default text
+                }
 
                 // Change color if selected
                 if (debit_credit) {
