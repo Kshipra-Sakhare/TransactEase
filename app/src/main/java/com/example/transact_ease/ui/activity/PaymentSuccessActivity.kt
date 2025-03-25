@@ -115,7 +115,4 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         }
         super.onDestroy()
     }
-
-
-
 }

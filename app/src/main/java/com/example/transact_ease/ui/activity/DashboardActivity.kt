@@ -36,6 +36,7 @@ import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.navigation.NavigationView
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -112,6 +113,34 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         totalOrdersTextView = findViewById(R.id.total_orders_count)
 
         translateUI(currentLanguage)
+
+        // Find the BottomNavigationView
+        val bottomNavigationView = findViewById<BottomNavigationView>(R.id.bottom_navigation)
+        bottomNavigationView.visibility = View.VISIBLE
+        bottomNavigationView.bringToFront()
+
+// Set the item selection listener
+        bottomNavigationView.setOnItemSelectedListener { item ->
+            when(item.itemId) {
+                R.id.newPayment -> {
+                    startActivity(Intent(this@DashboardActivity, Category_Selection::class.java))
+                    true
+                }
+                R.id.history -> {
+                    startActivity(Intent(this@DashboardActivity, Transaction_History::class.java))
+                    true
+                }
+                R.id.printReceipt -> {
+                    startActivity(Intent(this@DashboardActivity, PrintRecipt::class.java))
+                    true
+                }
+                R.id.settings -> {
+                    startActivity(Intent(this@DashboardActivity, Settings::class.java))
+                    true
+                }
+                else -> false
+            }
+        }
     }
 
     private fun setupDrawer() {
@@ -161,10 +190,10 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         translateTextView(binding.appTitle, "APOS SmartCard")
         translateTextView(binding.todaySales, "Today's Sales")
         translateTextView(binding.totalOrders, "Total Orders")
-        translateTextView(binding.newPaymentText, "New Payment")
-        translateTextView(binding.historyText, "History")
-        translateTextView(binding.printReceiptText, "Print Receipt")
-        translateTextView(binding.settingsText, "Settings")
+//        translateTextView(binding.newPaymentText, "New Payment")
+//        translateTextView(binding.historyText, "History")
+//        translateTextView(binding.printReceiptText, "Print Receipt")
+//        translateTextView(binding.settingsText, "Settings")
         translateTextView(binding.recentTransactionsTitle, "Recent Transactions")
 
         translateAndLocalizeNumbers(targetLanguageCode)
@@ -572,22 +601,22 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             .show()
     }
 
-    // Click handlers for menu items
-    fun onNewPaymentOptionClicked(view: View) {
-        startActivity(Intent(this@DashboardActivity, Category_Selection::class.java))
-    }
-
-    fun onHistoryClicked(view: View) {
-        startActivity(Intent(this@DashboardActivity, Transaction_History::class.java))
-    }
-
-    fun onSettingsClicked(view: View) {
-        startActivity(Intent(this@DashboardActivity, Settings::class.java))
-    }
-
-    fun onPrintReceiptClicked(view: View) {
-        startActivity(Intent(this@DashboardActivity, PrintRecipt::class.java))
-    }
+//    // Click handlers for menu items
+//    fun onNewPaymentOptionClicked(view: View) {
+//        startActivity(Intent(this@DashboardActivity, Category_Selection::class.java))
+//    }
+//
+//    fun onHistoryClicked(view: View) {
+//        startActivity(Intent(this@DashboardActivity, Transaction_History::class.java))
+//    }
+//
+//    fun onSettingsClicked(view: View) {
+//        startActivity(Intent(this@DashboardActivity, Settings::class.java))
+//    }
+//
+//    fun onPrintReceiptClicked(view: View) {
+//        startActivity(Intent(this@DashboardActivity, PrintRecipt::class.java))
+//    }
 
     override fun onDestroy() {
         super.onDestroy()

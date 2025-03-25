@@ -13,6 +13,7 @@ import java.util.Locale
 
 class PaymentFailureActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
     private lateinit var tts: TextToSpeech
+    private var messageToSpeak: String = "Transaction Failed"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,8 +26,6 @@ class PaymentFailureActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         }
 
         tts = TextToSpeech(this, this)
-        speak("Transaction Failed")
-
     }
 
     fun onBackToDashboardClicked(view: View) {
@@ -39,14 +38,13 @@ class PaymentFailureActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            // Set language to US English
             val result = tts.setLanguage(Locale.US)
 
             if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                 println("TTS: Language not supported")
             } else {
                 // Speak only after TTS is initialized
-                speak("Transaction Successful")
+                speak(messageToSpeak)
             }
         } else {
             println("TTS: Initialization failed")
@@ -58,12 +56,10 @@ class PaymentFailureActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
     }
 
     override fun onDestroy() {
-        // Release TTS resources
         if (::tts.isInitialized) {
             tts.stop()
             tts.shutdown()
         }
         super.onDestroy()
     }
-
 }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/newPayment"
+        android:enabled="true"
+        android:icon="@drawable/newpaymenticon"
+        android:title="New Payment" />
+    <item
+        android:id="@+id/history"
+        android:enabled="true"
+        android:icon="@drawable/baseline_history_24"
+        android:title="History"/>
+    <item
+        android:id="@+id/printReceipt"
+        android:enabled="true"
+        android:icon="@drawable/print_receipt_icon"
+        android:title="Print Receipt"/>
+    <item
+        android:id="@+id/settings"
+        android:enabled="true"
+        android:icon="@drawable/ic_settings_foreground"
+        android:title="Settings"/>
+
+</menu>

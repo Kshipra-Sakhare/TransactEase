@@ -25,6 +25,7 @@ import retrofit2.Response
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import kotlin.random.Random
 
 class PaymentProcessing : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,15 +49,18 @@ class PaymentProcessing : AppCompatActivity() {
         val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
         Log.d("TRANSACTEASE", "in paymentprocessing Received Transaction ID: $transactionId")
 
+        val requestId = intent.getStringExtra("requestId") ?: "N/A"
+        Log.d("TRANSACTEASE", "in paymentprocessing Received Request ID: $requestId")
+
         progressBar.visibility = View.VISIBLE
 
         Handler(Looper.getMainLooper()).postDelayed({
-            generateConfirmRequest(transactionId, amountPayable)
+            generateConfirmRequest(transactionId, amountPayable, requestId)
             progressBar.visibility = View.GONE
         }, 3000)
     }
 
-    private fun generateConfirmRequest(transactionId: String, amountPayable: Double) {
+    private fun generateConfirmRequest(transactionId: String, amountPayable: Double, requestId: String) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
 
@@ -76,7 +80,7 @@ class PaymentProcessing : AppCompatActivity() {
 
         val request = PaymentConfirmRequest(
             header = Headers(
-                requestId = "1234569",
+                requestId = requestId,
                 requestTime = currentDateTime,
                 requestType = "CONFIRM",
                 version = "1",
@@ -87,10 +91,10 @@ class PaymentProcessing : AppCompatActivity() {
                 transactionId = transactionId,
                 instrumentNumber = "11092345234",
                 instrumentType = "Card",
-                transactionStatus = "1",
-                orderId = "O1239876",
-                invoiceId = "I89872723",
-                paymentReferenceId = "pay-Gr3876Sy34",
+                transactionStatus = "2",
+                orderId = null.toString(),
+                invoiceId = null.toString(),
+                paymentReferenceId = generatePaymentReferenceId(),
                 paymentDate = currentDateTime,
                 paymentAddInfo = "payment details",
                 responseCode = "0",
@@ -108,7 +112,8 @@ class PaymentProcessing : AppCompatActivity() {
                     if (response.isSuccessful) {
                         response.body()?.let {
                             if (it.responseCode == "0") {
-                                Toast.makeText(this@PaymentProcessing, "Payment Confirmed!", Toast.LENGTH_SHORT).show()
+                                //Toast.makeText(this@PaymentProcessing, "Payment Confirmed!", Toast.LENGTH_SHORT).show()
+                                Log.d("Payment Confirm", "Payment in confirmed.")
                             }
                         }
                     } else {
@@ -125,5 +130,12 @@ class PaymentProcessing : AppCompatActivity() {
                     Log.d("TRANSACTASE", "in pininputscreen "+t.message)
                 }
             })
+    }
+
+    fun generatePaymentReferenceId(): String {
+        val prefix = "IZ" // Fixed 2-letter prefix
+        val timestamp = System.currentTimeMillis().toString().take(10) // First 10 digits
+        val randomPart = (1..13).map { Random.nextInt(0, 10) }.joinToString("") // 13 random digits
+        return prefix + timestamp + randomPart // Ensures exactly 25-character reference ID
     }
 }

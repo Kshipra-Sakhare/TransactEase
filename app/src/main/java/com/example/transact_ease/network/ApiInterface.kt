@@ -9,6 +9,8 @@ import com.example.transact_ease.data.Payment_Confirm.PaymentConfirmRequest
 import com.example.transact_ease.data.Payment_Confirm.PaymentConfirmResponse
 import com.example.transact_ease.data.Payment_Create.PaymentCreateRequest
 import com.example.transact_ease.data.Payment_Create.PaymentCreateResponse
+import com.example.transact_ease.data.ResetPassword.ResetPasswordRequest
+import com.example.transact_ease.data.ResetPassword.ResetPasswordResponse
 
 import com.example.transact_ease.data.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.UserLogin.LoginRequest
@@ -50,6 +52,12 @@ interface ApiInterface {
         @Body otpValidationRequest: OTPRequest
     ): OTPResponse
 
+    @POST("gateway/ResetPasswordBySelf")
+    suspend fun ResetPassword(
+        @Header("Authorization") token: String,
+        @Body request: ResetPasswordRequest
+    ): ResetPasswordResponse
+
     @POST("gateway/payment/receipt")
     fun getTransactionDetails(
         @Header("Authorization") token: String,
@@ -67,8 +75,4 @@ interface ApiInterface {
         @Header("Authorization") token: String,
         @Body request: PaymentConfirmRequest
     ):Call<PaymentConfirmResponse>
-
-
-
-
 }

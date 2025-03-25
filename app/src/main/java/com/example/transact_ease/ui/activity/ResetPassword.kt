@@ -19,6 +19,7 @@ import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
 import com.example.transact_ease.R
 import com.example.transact_ease.data.OTPModels.OTPRequest
+import com.example.transact_ease.data.UserLogin.UserResponse
 import com.example.transact_ease.network.ApiInterface
 import com.example.transact_ease.network.RetrofitClient
 import kotlinx.coroutines.CoroutineScope
@@ -28,7 +29,7 @@ import kotlinx.coroutines.withContext
 
 class ResetPassword : AppCompatActivity() {
     private lateinit var countDownTimer: CountDownTimer
-    private lateinit var etMobile: EditText
+    private lateinit var etMobile: TextView
     private lateinit var tvTimer: TextView
     private lateinit var btnSubmit: Button
     private lateinit var btnCancel: Button
@@ -45,10 +46,15 @@ class ResetPassword : AppCompatActivity() {
         setupClickListeners()
         setupOtpAutoMove()
         clearAllFields()
+
+        val userProfile = UserResponse.getFromPreferences(this)
+        if (userProfile != null) {
+            etMobile.text=userProfile.phonenumber
+        }
     }
 
     private fun initializeViews() {
-        etMobile = findViewById(R.id.etMobile)
+        etMobile = findViewById(R.id.tvMobileNumber)
         tvTimer = findViewById(R.id.tvTimer)
         btnSubmit = findViewById(R.id.btnSubmit)
         btnCancel = findViewById(R.id.btnCancel)
@@ -62,7 +68,6 @@ class ResetPassword : AppCompatActivity() {
     }
 
     private fun clearAllFields() {
-        etMobile.text?.clear()
         tvTimer.text = "00:00"
         generatedOtp = null
         generatedRequestID = null
@@ -137,7 +142,7 @@ class ResetPassword : AppCompatActivity() {
         val mobileNumber = etMobile.text.toString()
 
         if (!validateMobileNumber()) {
-            Toast.makeText(this@ResetPassword, "Please enter a valid mobile number.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this@ResetPassword, "Invalid Mobile Number", Toast.LENGTH_SHORT).show()
             return
         }
 

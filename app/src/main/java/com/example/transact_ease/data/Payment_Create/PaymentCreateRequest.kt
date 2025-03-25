@@ -31,6 +31,7 @@ data class Transaction_Create(
     val description: String?,
     val instrumentNumber: String,
     val instrumentType: String,
+    val instrumentPIN: String,
     val debitCredit: String,
     val currency: String,
     val transactionAmount: Double,
