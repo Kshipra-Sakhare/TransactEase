@@ -168,6 +168,7 @@ class ResetPassword : AppCompatActivity() {
             templateId = 11
         )
 
+        Log.d("API_RESPONSE", otpRequest.toString())
         sendOTPRequest(otpRequest)
     }
 
@@ -217,7 +218,7 @@ class ResetPassword : AppCompatActivity() {
                     }
                 }
             } catch (e: Exception) {
-                Log.d("TransactEase","Error: ${e.message}")
+                Log.d("API_RESPONSE","Error: ${e.message}")
                 withContext(Dispatchers.Main){
                     Toast.makeText(this@ResetPassword, "Error: ${e.message}", Toast.LENGTH_LONG).show()
                 }
@@ -243,16 +244,18 @@ class ResetPassword : AppCompatActivity() {
         }
 
         val enteredOtp = getEnteredOTP()  // Get OTP entered by user
+        val userProfile = UserResponse.getFromPreferences(this)
+        val userId = userProfile!!.username
 
         val otpValidationRequest = OTPRequest(
             requestid = generatedRequestID!!,
             otp = generatedOtp!!,
-            userid = "Test@mail.com",
+            userid = userId,
             mobilenumber = etMobile.text.toString(),
             purpose = "Mobile Number Verification",
             enteredotp = enteredOtp,
             createdby = "Test@mail.com",
-            placeholder = "1234546323454536",
+            placeholder = userId,
             templateId = 11
         )
 
@@ -285,7 +288,7 @@ class ResetPassword : AppCompatActivity() {
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main){
-                    Log.e("TransactEase", "Error: ${e.message}")
+                    Log.d("API_RESPONSE", "Error: ${e.message}")
                     Toast.makeText(this@ResetPassword, "Error: ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }

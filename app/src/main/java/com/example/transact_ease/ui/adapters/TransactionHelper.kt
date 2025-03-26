@@ -7,6 +7,7 @@ import FilterValue
 import TransactionFilter
 import TransactionRequest
 import android.content.Context
+import android.util.Log
 import android.widget.Toast
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.Search_Transaction.TransactionResponse
@@ -99,6 +100,7 @@ object TransactionHelper {
                         "API Error: ${response.code()}",
                         Toast.LENGTH_LONG
                     ).show()
+                    Log.d("TRANSACTEASE","API Error: ${response}")
                 }
             }
 
