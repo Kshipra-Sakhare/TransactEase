@@ -88,7 +88,7 @@ class  CashActivity : AppCompatActivity() {
                 } else if (recipientAmountValue >= payableAmountValue) {
                     Log.d("PaymentActivity", "Proceed button clicked, starting PaymentProcessing: $recipientAmountValue")
                     val intent = Intent(this@CashActivity, PaymentProcessing::class.java)
-                    intent.putExtra("Amount", payableAmount)
+                    intent.putExtra("transactionAmount", payableAmount)
                     startActivity(intent)
                 } else {
                     Toast.makeText(this, "Entered amount must be greater than or equal to the payable amount", Toast.LENGTH_SHORT).show()

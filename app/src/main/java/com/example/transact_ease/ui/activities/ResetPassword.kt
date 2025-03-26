@@ -137,7 +137,14 @@ class ResetPassword : AppCompatActivity() {
     }
 
     fun onSendOTPButtonClicked(view: View) {
+        view.visibility = View.GONE
+        getOTPOnScreen()
+    }
+
+    private fun getOTPOnScreen(){
         val mobileNumber = etMobile.text.toString()
+        val userProfile = UserResponse.getFromPreferences(this)
+        val userId = userProfile!!.username
 
         if (!validateMobileNumber()) {
             Toast.makeText(this@ResetPassword, "Invalid Mobile Number", Toast.LENGTH_SHORT).show()
@@ -152,12 +159,12 @@ class ResetPassword : AppCompatActivity() {
         val otpRequest = OTPRequest(
             requestid = requestId,
             otp = otp,
-            userid = "Test@mail.com",
+            userid = userId,
             mobilenumber = mobileNumber,
             purpose = "Mobile Number Verification",
             enteredotp = "",
             createdby = "Test@mail.com",
-            placeholder = "1234546323454536",
+            placeholder = userId,
             templateId = 11
         )
 
@@ -200,7 +207,7 @@ class ResetPassword : AppCompatActivity() {
 
                 withContext(Dispatchers.Main){
                     if (response != null) {
-                        //Log.d("API_RESPONSE", "Full Response: $response")
+                        Log.d("API_RESPONSE", "Full Response: $response")
                         if (response.responseCode == "0") {
                             Toast.makeText(this@ResetPassword, "OTP sent successfully!", Toast.LENGTH_SHORT).show()
                         }
@@ -313,7 +320,7 @@ class ResetPassword : AppCompatActivity() {
     }
 
     fun onResendOTPButtonClicked(view: View) {
-
+        getOTPOnScreen()
     }
 
 }

@@ -78,7 +78,7 @@ class PaymentActivity : AppCompatActivity() {
         } else {
             Log.d("PaymentActivity", "Proceed button clicked, starting Category Selection List: $amountText")
             val intent = Intent(this@PaymentActivity, Select_Payment_Option::class.java)
-            intent.putExtra("Amount", amountText)
+            intent.putExtra("Amount",amountText)
             startActivity(intent)
         }
     }
