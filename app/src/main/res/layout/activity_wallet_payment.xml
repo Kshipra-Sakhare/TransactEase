@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:layout_margin="40dp"
     android:id="@+id/main"
-    tools:context=".ui.activity.wallet_payment"
+    tools:context=".ui.activities.wallet_payment"
     >
 
     <TextView

@@ -29,26 +29,26 @@
         android:theme="@style/Theme.TransactEase"
         tools:targetApi="31">
         <activity
-            android:name=".ui.activity.PinInputScreen"
+            android:name=".ui.activities.PinInputScreen"
             android:exported="false" />
 
         <activity
-            android:name=".ui.activity.PaymentProcessing"
+            android:name=".ui.activities.PaymentProcessing"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.wallet_payment"
+            android:name=".ui.activities.wallet_payment"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.net_banking"
+            android:name=".ui.activities.net_banking"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.credit_debit_card"
+            android:name=".ui.activities.credit_debit_card"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.PrintRecipt"
+            android:name=".ui.activities.PrintRecipt"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.ResetNewPassword"
+            android:name=".ui.activities.ResetNewPassword"
             android:exported="false" />
         <activity
             android:name=".voidTransactionProcessingActivity"
@@ -57,58 +57,58 @@
             android:name=".voidTransactions"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.FAQActivity"
+            android:name=".ui.activities.FAQActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.Settings"
+            android:name=".ui.activities.Settings"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.Category_Selection"
+            android:name=".ui.activities.Category_Selection"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.viewReceipt"
+            android:name=".ui.activities.viewReceipt"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.ResetPassword"
+            android:name=".ui.activities.ResetPassword"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.ViewProfile"
+            android:name=".ui.activities.ViewProfile"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.Transaction_History"
+            android:name=".ui.activities.Transaction_History"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.PaymentFailureActivity"
+            android:name=".ui.activities.PaymentFailureActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.PaymentSuccessActivity"
+            android:name=".ui.activities.PaymentSuccessActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.PaymentActivity"
+            android:name=".ui.activities.PaymentActivity"
             android:exported="false"
             android:theme="@style/Theme.TransactEase" />
         <activity
-            android:name=".ui.activity.PaymentGateway"
+            android:name=".ui.activities.PaymentGateway"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.UpiPayment"
+            android:name=".ui.activities.UpiPayment"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.CashActivity"
+            android:name=".ui.activities.CashActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.Select_Payment_Option"
+            android:name=".ui.activities.Select_Payment_Option"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.QRPaymentActivity"
+            android:name=".ui.activities.QRPaymentActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.DashboardActivity"
+            android:name=".ui.activities.DashboardActivity"
             android:exported="true">
 
         </activity>
         <activity
-            android:name=".ui.activity.LoginActivity"
+            android:name=".ui.activities.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

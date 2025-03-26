@@ -6,7 +6,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:id="@+id/main"
-    tools:context=".ui.activity.UpiPayment"
+    tools:context=".ui.activities.UpiPayment"
     android:background="#F5F5F5">
 
     <!-- Top Bar -->

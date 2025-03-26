@@ -7,7 +7,7 @@
     android:layout_gravity="center"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.activity.PaymentSuccessActivity"
+    tools:context=".ui.activities.PaymentSuccessActivity"
     android:orientation="vertical">
 
     <!-- Top Bar -->

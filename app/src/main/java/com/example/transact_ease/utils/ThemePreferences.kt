@@ -4,7 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatDelegate
-import com.example.transact_ease.ui.activity.DashboardActivity
+import com.example.transact_ease.ui.activities.DashboardActivity
 
 object ThemePreferences {
     private const val PREF_NAME = "theme_preferences"
