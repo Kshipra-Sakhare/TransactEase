@@ -410,12 +410,6 @@ class Transaction_History : AppCompatActivity() {
 //        recyclerView.adapter = transactionAdapter
 
 
-        // Search Transaction
-        val searchBar: EditText
-        val hitsearch: ImageView
-        searchBar = findViewById(R.id.searchbar)
-        hitsearch = findViewById(R.id.hitsearch)
-
         val applyFilters = findViewById<Button>(R.id.applyFiltersButton)
         applyFilters.setOnClickListener {
             val customerRefIdClass: FilterValue<String>
@@ -428,12 +422,12 @@ class Transaction_History : AppCompatActivity() {
 
             customerRefIdClass = FilterValue(filterApplied = false, value = "")
 
-            val transactionId = searchBar.text.toString().trim()
-            if (transactionId.isNotEmpty()) {
-                transactionIdClass = FilterValue(filterApplied = true, value = transactionId)
-            } else {
-                transactionIdClass = FilterValue(filterApplied = false, value = "")
-            }
+//            val transactionId = searchBar.text.toString().trim()
+//            if (transactionId.isNotEmpty()) {
+//                transactionIdClass = FilterValue(filterApplied = true, value = transactionId)
+//            } else {
+//                transactionIdClass = FilterValue(filterApplied = false, value = "")
+//            }
 
 
             if(fromDate!="" && toDate !=""){
