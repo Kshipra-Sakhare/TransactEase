@@ -3,10 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools">
     <!-- Permissions for NFC and SMS handling -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.NFC" />
-    <uses-permission android:name="android.permission.READ_SMS" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
-    <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.INTERNET" /> <!-- Features declaration -->
     <uses-feature
         android:name="android.hardware.nfc"
