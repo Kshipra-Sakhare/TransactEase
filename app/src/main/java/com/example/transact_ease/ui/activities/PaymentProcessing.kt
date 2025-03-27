@@ -52,15 +52,31 @@ class PaymentProcessing : AppCompatActivity() {
         val requestId = intent.getStringExtra("requestId") ?: "N/A"
         Log.d("TRANSACTEASE", "in paymentprocessing Received Request ID: $requestId")
 
+        val orderId = intent.getStringExtra("orderId") ?: "N/A"
+        Log.d("TRANSACTEASE", "in paymentprocessing Received Transaction ID: $orderId")
+
+        val invoiceId = intent.getStringExtra("invoiceId") ?: "N/A"
+        Log.d("TRANSACTEASE", "in paymentprocessing Received Request ID: $invoiceId")
+
+        val paymentMode = intent.getStringExtra("PAYMENT_MODE") ?: "N/A"
+        Log.d("TRANSACTEASE", "in paymentprocessing Received PAYMENT_MODE: $paymentMode")
+
         progressBar.visibility = View.VISIBLE
 
-        Handler(Looper.getMainLooper()).postDelayed({
-            generateConfirmRequest(transactionId, amountPayable, requestId)
-            progressBar.visibility = View.GONE
-        }, 3000)
+        when(paymentMode){
+            "Cash"-> Handler(Looper.getMainLooper()).postDelayed({
+                generateConfirmRequest(transactionId, amountPayable, requestId, orderId, invoiceId, null, null)
+                progressBar.visibility = View.GONE
+            }, 3000)
+
+            "IzzyPaySmartCard"-> Handler(Looper.getMainLooper()).postDelayed({
+                generateConfirmRequest(transactionId, amountPayable, requestId, orderId, invoiceId, "2345678901234567", "Card")
+                progressBar.visibility = View.GONE
+            }, 3000)
+        }
     }
 
-    private fun generateConfirmRequest(transactionId: String, amountPayable: Double, requestId: String) {
+    private fun generateConfirmRequest(transactionId: String, amountPayable:Double, requestId:String, orderId: String, invoiceId: String, instrumentNumber:String?, instrumentType:String?) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
 
@@ -89,11 +105,11 @@ class PaymentProcessing : AppCompatActivity() {
             transaction = TransactionConfirm(
                 token = intent.getStringExtra("responseToken") ?: "",
                 transactionId = transactionId,
-                instrumentNumber = "2345678901234567",
-                instrumentType = "Card",
+                instrumentNumber = instrumentNumber.toString(),
+                instrumentType = instrumentType.toString(),
                 transactionStatus = "2",
-                orderId = null.toString(),
-                invoiceId = null.toString(),
+                orderId = orderId,
+                invoiceId = invoiceId,
                 paymentReferenceId = generatePaymentReferenceId(),
                 paymentDate = currentDateTime,
                 paymentAddInfo = "payment details",
@@ -121,7 +137,7 @@ class PaymentProcessing : AppCompatActivity() {
                         }
                     } else {
                         val errorBody = response.errorBody()?.string() ?: "Unknown error"
-                        Log.e("TRANSACTEASE", "in paymentprocessing Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
+                        Log.e("TRANSACTEASE", "In Payment Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
                     }
 
                     startActivity(intent)
@@ -130,7 +146,7 @@ class PaymentProcessing : AppCompatActivity() {
 
                 override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
                     Toast.makeText(this@PaymentProcessing, "Failed", Toast.LENGTH_SHORT).show()
-                    Log.d("TRANSACTASE", "in pininputscreen "+t.message)
+                    Log.d("TRANSACTASE", "In Payment Processing "+t.message)
                 }
             })
     }

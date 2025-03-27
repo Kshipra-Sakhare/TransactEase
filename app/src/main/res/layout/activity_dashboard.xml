@@ -473,6 +473,7 @@
             android:clipToPadding="false"
             android:paddingBottom="64dp"
             tools:listitem="@layout/item_transaction_summary" />
+
     </LinearLayout>
 
         <com.google.android.material.bottomnavigation.BottomNavigationView

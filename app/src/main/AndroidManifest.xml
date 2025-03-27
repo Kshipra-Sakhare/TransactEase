@@ -41,7 +41,7 @@
             android:name=".ui.activities.credit_debit_card"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.PrintRecipt"
+            android:name=".ui.activities.PrintReceipt"
             android:exported="false" />
         <activity
             android:name=".ui.activities.ResetNewPassword"

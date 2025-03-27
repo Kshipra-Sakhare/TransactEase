@@ -86,7 +86,7 @@ class Transaction_History : AppCompatActivity() {
 
         // Default values for chips
         val defaultStatusText = "Status"
-        val defaultPaymentModeText = "Transaction Method"
+        val defaultPaymentModeText = "Transaction Mode"
         val defaultAmountText = "Amount"
         val defaultdebit_creditText = "Debit/Credit"
 

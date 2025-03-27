@@ -18,7 +18,7 @@ import com.example.transact_ease.data.model.TransactionSummary.Transaction
 import com.example.transact_ease.ui.adapters.TransactionAdapter
 import com.example.transact_ease.ui.adapters.TransactionHelper.searchTransaction
 
-class PrintRecipt : AppCompatActivity() {
+class PrintReceipt : AppCompatActivity() {
 
     private lateinit var transactionAdapter: TransactionAdapter
     private val transactionList = mutableListOf<Transaction>()
@@ -71,7 +71,7 @@ class PrintRecipt : AppCompatActivity() {
     }
 
     fun onBackButtonClicked(view: View) {
-        val intent = Intent(this@PrintRecipt, DashboardActivity::class.java)
+        val intent = Intent(this@PrintReceipt, DashboardActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
         startActivity(intent)
         finish()

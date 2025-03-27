@@ -23,6 +23,7 @@ import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse
 import com.example.transact_ease.data.model.Payment_Create.Transaction_Create
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.utils.TransactionUtils
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -77,9 +78,11 @@ class PinInputScreen : AppCompatActivity() {
     }
 
     fun onProceedButtonClicked(view: View) {
-        val transactionId = generateTransactionId() // Generate a 25-digit transaction ID
-        val requestId = generateRequestId() // Generate a 25-digit transaction ID
-        generateCreateRequest(transactionId,requestId)
+        val transactionId = TransactionUtils.generateTransactionId() // Generate a 25-digit transaction ID
+        val requestId = TransactionUtils.generateRequestId() // Generate a 25-digit transaction ID
+        val orderId = TransactionUtils.generateOrderId()
+        val invoiceId = TransactionUtils.generateInvoiceId()
+        generateCreateRequest(transactionId,requestId, orderId, invoiceId)
     }
 
     fun onBackButtonClicked(view: View) {
@@ -87,7 +90,7 @@ class PinInputScreen : AppCompatActivity() {
         finish()
     }
 
-    private fun generateCreateRequest(transactionId: String, requestId: String) {
+    private fun generateCreateRequest(transactionId: String, requestId: String, orderId: String, invoiceId: String) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
         if (token == null) {
@@ -148,8 +151,8 @@ class PinInputScreen : AppCompatActivity() {
                 gstAmount = 0.0,
                 totalAmount = doubleAmount,
                 transactionStatus = "0",
-                orderId = null.toString(),
-                invoiceId = null.toString()
+                orderId = orderId,
+                invoiceId = invoiceId
             ),
             partyDetails = PartyDetails(
                 debit = Party(
@@ -185,6 +188,9 @@ class PinInputScreen : AppCompatActivity() {
                                     intent.putExtra("transactionAmount", amount)
                                     intent.putExtra("transactionId", it.responseData.transactionId)
                                     intent.putExtra("requestId", requestId)
+                                    intent.putExtra("orderId", orderId)
+                                    intent.putExtra("invoiceId", orderId)
+                                    intent.putExtra("PAYMENT_MODE","IzzyPaySmartCard")
                                     intent.putExtra("responseToken", responseToken)
                                     startActivity(intent)
                                     finish()
@@ -209,17 +215,4 @@ class PinInputScreen : AppCompatActivity() {
                 }
             })
     }
-
-    fun generateTransactionId(): String {
-        val timestamp = System.currentTimeMillis().toString().take(13) // First 13 digits
-        val randomPart = (1000000000000..9999999999999).random().toString() // 12 random digits
-        return timestamp + randomPart // 25-digit numeric string
-    }
-
-    fun generateRequestId(): String {
-        val timestamp = System.currentTimeMillis().toString().take(8) // First 8 digits
-        val randomPart = (1..17).map { Random.nextInt(0, 10) }.joinToString("") // 17 random digits
-        return timestamp + randomPart // 25-digit numeric string
-    }
-
 }

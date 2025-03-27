@@ -131,7 +131,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                     true
                 }
                 R.id.printReceipt -> {
-                    startActivity(Intent(this@DashboardActivity, PrintRecipt::class.java))
+                    startActivity(Intent(this@DashboardActivity, PrintReceipt::class.java))
                     true
                 }
                 R.id.settings -> {
