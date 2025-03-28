@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.view.View
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -26,6 +27,15 @@ class PaymentFailureActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         }
 
         tts = TextToSpeech(this, this)
+
+        val transactionAmount=intent.getStringExtra("transactionAmount")
+        val transactionId=intent.getStringExtra("transactionId")
+        
+        val tvTransactionAmount=findViewById<TextView>(R.id.tvTransactionAmount)
+        tvTransactionAmount.text=transactionAmount
+
+        val tvTransactionId=findViewById<TextView>(R.id.tvTransactionId)
+        tvTransactionId.text=transactionId
     }
 
     fun onBackToDashboardClicked(view: View) {

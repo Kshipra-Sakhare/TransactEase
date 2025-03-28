@@ -198,20 +198,34 @@ class PinInputScreen : AppCompatActivity() {
                             } else {
                                 Log.e("TRANSACTEASE", "Transaction Failed: ${it}")
                                 //Toast.makeText(this@PinInputScreen, "Transaction Failed", Toast.LENGTH_SHORT).show()
-                                startActivity(Intent(this@PinInputScreen, PaymentFailureActivity::class.java))
+                                val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
+                                intent.putExtra("transactionAmount", doubleAmount.toString())
+                                intent.putExtra("transactionId", transactionId)
+                                startActivity(intent)
+                                finish()
                             }
                         }
                     } else {
                         val errorBody = response.errorBody()?.string()
                         Log.e("TRANSACTEASE", "Transaction Failed: $errorBody")
                         //Toast.makeText(this@PinInputScreen, "Transaction Failed: $errorBody", Toast.LENGTH_SHORT).show()
-                        startActivity(Intent(this@PinInputScreen, PaymentFailureActivity::class.java))
+                        val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
+                        intent.putExtra("transactionAmount", doubleAmount.toString())
+                        intent.putExtra("transactionId", transactionId)
+                        startActivity(intent)
+                        finish()
+
                     }
                 }
 
                 override fun onFailure(call: Call<PaymentCreateResponse>, t: Throwable) {
                     Log.e("TRANSACTEASE", "Transaction Failed: ${t.message}", t)
                     //Toast.makeText(this@PinInputScreen, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
+                    intent.putExtra("transactionAmount", doubleAmount.toString())
+                    intent.putExtra("transactionId", transactionId)
+                    startActivity(intent)
+                    finish()
                 }
             })
     }

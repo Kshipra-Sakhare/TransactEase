@@ -4,11 +4,16 @@ import AmountRangeFilter
 import DateRangeFilter
 import FilterList
 import FilterValue
+import TransactionFilter
+import TransactionRequest
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Intent
+import android.icu.text.SimpleDateFormat
 import android.icu.util.Calendar
+import android.icu.util.TimeZone
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
@@ -27,6 +32,8 @@ import com.example.transact_ease.ui.adapters.TransactionHelper
 import com.example.transact_ease.ui.adapters.TransactionHelper.searchTransaction
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
+import com.google.gson.Gson
+import java.util.Locale
 
 
 class Transaction_History : AppCompatActivity() {
@@ -181,6 +188,15 @@ class Transaction_History : AppCompatActivity() {
                 view.findViewById<CheckBox>(R.id.checkbox_debit_credit_card)
             )
 
+            // Map to clean payment mode values
+            val paymentModeMap = mapOf(
+                "IzzyPay QR" to "IzzyPayQR",
+                "IzzyPay SmartCard" to "IzzyPaySmartCard",
+                "Cash" to "Cash",
+                "UPI" to "UPI",
+                "Debit/Credit Card" to "DebitCreditCard"
+            )
+
             // Restore previous selections
             checkBoxes.forEach { checkBox ->
                 checkBox?.isChecked = selectedPaymentModes.contains(checkBox?.text.toString())
@@ -200,7 +216,10 @@ class Transaction_History : AppCompatActivity() {
                 selectedPaymentModes.clear()
                 checkBoxes.forEach { checkBox ->
                     if (checkBox?.isChecked == true) {
-                        selectedPaymentModes.add(checkBox.text.toString())
+                        // Use mapped clean value
+                        paymentModeMap[checkBox.text.toString()]?.let { cleanValue ->
+                            selectedPaymentModes.add(cleanValue)
+                        }
                     }
                 }
 
@@ -412,88 +431,67 @@ class Transaction_History : AppCompatActivity() {
 
         val applyFilters = findViewById<Button>(R.id.applyFiltersButton)
         applyFilters.setOnClickListener {
-            val customerRefIdClass: FilterValue<String>
-            val transactionIdClass: FilterValue<String>
-            val transactionDateClass: DateRangeFilter
-            val transactionAmountClass: AmountRangeFilter
-            val transactionStatusClass: FilterValue<String>
-            val paymentModeClass: FilterList<String>
-            val debitCreditClass: FilterValue<String>
-
-            customerRefIdClass = FilterValue(filterApplied = false, value = "")
-
-//            val transactionId = searchBar.text.toString().trim()
-//            if (transactionId.isNotEmpty()) {
-//                transactionIdClass = FilterValue(filterApplied = true, value = transactionId)
-//            } else {
-//                transactionIdClass = FilterValue(filterApplied = false, value = "")
-//            }
-
-
-            if(fromDate!="" && toDate !=""){
-                transactionDateClass = DateRangeFilter(filterApplied = true, fromValue=fromDate, toValue = toDate)
-            }else if(fromDate != "" && toDate ==""){
-                transactionDateClass = DateRangeFilter(filterApplied = true, fromValue=fromDate, toValue = "")
-            }else if(fromDate == "" && toDate !=""){
-                transactionDateClass = DateRangeFilter(filterApplied = true, fromValue="", toValue = toDate)
-            }else{
-                transactionDateClass = DateRangeFilter(filterApplied = false, fromValue="", toValue = "")
-            }
-
-            if (selectedAmountMaxValue != null) {
-                transactionAmountClass = AmountRangeFilter(
-                    filterApplied = true,
-                    minValue = 0,
-                    maxValue = selectedAmountMaxValue!!
+            val request = TransactionRequest(
+                transaction = TransactionFilter(
+                    customerRefId = FilterValue(filterApplied = false, value = ""),
+                    transactionId = FilterValue(filterApplied = false, value = ""),
+                    transactionDate = DateRangeFilter(
+                        filterApplied = fromDate.isNotEmpty() || toDate.isNotEmpty(),
+                        fromValue = fromDate.ifEmpty { "" },
+                        toValue = toDate.ifEmpty { "" }
+                    ),
+                    transactionAmount = AmountRangeFilter(
+                        filterApplied = selectedAmountMaxValue != null,
+                        minValue = 0,
+                        maxValue = selectedAmountMaxValue ?: Int.MAX_VALUE
+                    ),
+                    transactionStatus = FilterValue(
+                        filterApplied = selectedStatus != null,
+                        value = selectedStatus ?: ""
+                    ),
+                    paymentMode = FilterList(
+                        filterApplied = selectedPaymentModes.isNotEmpty(),
+                        values = selectedPaymentModes
+                    ),
+                    debitCredit = FilterValue(
+                        filterApplied = selectedTransactionType != null,
+                        value = selectedTransactionType ?: ""
+                    )
                 )
-            } else {
-                transactionAmountClass =
-                    AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE)
-            }
+            )
 
-            if (selectedStatus != null) {
-                transactionStatusClass = FilterValue(
-                    filterApplied = true,
-                    value = selectedStatus!!
-                )
-            } else {
-                transactionStatusClass = FilterValue(
-                    filterApplied = false,
-                    value = "2"
-                )
-            }
-
-            if(selectedTransactionType!=null){
-                debitCreditClass = FilterValue(
-                    filterApplied = true,
-                    value = selectedTransactionType.toString()
-                )
-            }else{
-                debitCreditClass = FilterValue(
-                    filterApplied = false,
-                    value = "Credit"
-                )
-            }
-
-            if(selectedPaymentModes.size != 0){
-                paymentModeClass = FilterList(filterApplied = true, values = selectedPaymentModes)
-            }else{
-                paymentModeClass = FilterList(filterApplied = false, values = selectedPaymentModes)
-            }
+            // Add logging to see exact payload
+            Log.d("TransactionRequest", "Request Payload: ${Gson().toJson(request)}")
 
             TransactionHelper.searchTransaction(
                 this,
                 customerRefIdClass = FilterValue(filterApplied = false, value = ""),
-                transactionIdClass = FilterValue(filterApplied = true, value = "12345"),
-                transactionDateClass = DateRangeFilter(filterApplied = false, fromValue = "", toValue = ""),
-                transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
-                transactionStatusClass = FilterValue(filterApplied = false, value = ""),
-                paymentModeClass = FilterList(filterApplied = true, values = listOf("IzzyPaySmartCard")),
-                debitCreditClass = FilterValue(filterApplied = false, value = ""),
-                transactionList = transactionList,  // Pass your list
-                transactionAdapter = transactionAdapter // Pass your adapter
+                transactionIdClass = FilterValue(filterApplied = false, value = ""),
+                transactionDateClass = DateRangeFilter(
+                    filterApplied = fromDate.isNotEmpty() || toDate.isNotEmpty(),
+                    fromValue = fromDate.ifEmpty { "" },
+                    toValue = toDate.ifEmpty { "" }
+                ),
+                transactionAmountClass = AmountRangeFilter(
+                    filterApplied = selectedAmountMaxValue != null,
+                    minValue = 0,
+                    maxValue = selectedAmountMaxValue ?: Int.MAX_VALUE
+                ),
+                transactionStatusClass = FilterValue(
+                    filterApplied = selectedStatus != null,
+                    value = selectedStatus ?: ""
+                ),
+                paymentModeClass = FilterList(
+                    filterApplied = selectedPaymentModes.isNotEmpty(),
+                    values = selectedPaymentModes
+                ),
+                debitCreditClass = FilterValue(
+                    filterApplied = selectedTransactionType != null,
+                    value = selectedTransactionType ?: ""
+                ),
+                transactionList = transactionList,
+                transactionAdapter = transactionAdapter
             )
-
         }
 
 
@@ -512,7 +510,6 @@ class Transaction_History : AppCompatActivity() {
     private fun pickDateTime(onDateTimeSelected: (String) -> Unit) {
         val calendar = Calendar.getInstance()
 
-        // Show Date Picker
         val datePickerDialog = DatePickerDialog(
             this,
             { _, year, month, day ->
@@ -520,22 +517,21 @@ class Transaction_History : AppCompatActivity() {
                 calendar.set(Calendar.MONTH, month)
                 calendar.set(Calendar.DAY_OF_MONTH, day)
 
-                // Show Time Picker after selecting the date
                 val timePickerDialog = TimePickerDialog(
                     this,
                     { _, hour, minute ->
                         calendar.set(Calendar.HOUR_OF_DAY, hour)
                         calendar.set(Calendar.MINUTE, minute)
 
-                        // Format Date & Time in required format: "yyyy-MM-ddTHH:mm:ss.SSS"
-                        val formattedDateTime = String.format(
-                            "%04d-%02d-%02dT%02d:%02d:%02d.%03d",
-                            year, month + 1, day, hour, minute, 0, 0
-                        )
+                        // Use ISO 8601 format with 'Z' for UTC
+                        val formattedDateTime = SimpleDateFormat(
+                            "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
+                            Locale.getDefault()
+                        ).apply {
+                            timeZone = TimeZone.getTimeZone("UTC")
+                        }.format(calendar.time)
 
-                        // Pass the selected DateTime back
                         onDateTimeSelected(formattedDateTime)
-
                     },
                     calendar.get(Calendar.HOUR_OF_DAY),
                     calendar.get(Calendar.MINUTE),
@@ -549,7 +545,7 @@ class Transaction_History : AppCompatActivity() {
             calendar.get(Calendar.DAY_OF_MONTH)
         )
 
-        datePickerDialog.datePicker.maxDate = calendar.timeInMillis // Restrict future dates
+        datePickerDialog.datePicker.maxDate = calendar.timeInMillis
         datePickerDialog.show()
     }
 

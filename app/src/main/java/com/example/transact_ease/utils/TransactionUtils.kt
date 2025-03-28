@@ -26,4 +26,11 @@ object TransactionUtils {
         val randomPart = (1..17).map { Random.nextInt(0, 10) }.joinToString("") // 17 random digits
         return timestamp + randomPart // 25-digit numeric string
     }
+
+    fun generatePaymentReferenceId(): String {
+        val prefix = "IZ" // Fixed 2-letter prefix
+        val timestamp = System.currentTimeMillis().toString().take(10) // First 10 digits
+        val randomPart = (1..13).map { Random.nextInt(0, 10) }.joinToString("") // 13 random digits
+        return prefix + timestamp + randomPart // Ensures exactly 25-character reference ID
+    }
 }

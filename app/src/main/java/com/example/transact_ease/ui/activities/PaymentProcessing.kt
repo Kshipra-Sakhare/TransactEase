@@ -19,13 +19,13 @@ import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmRespon
 import com.example.transact_ease.data.model.Payment_Confirm.TransactionConfirm
 import com.example.transact_ease.data.model.Payment_Confirm.Headers
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.utils.TransactionUtils
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
-import kotlin.random.Random
 
 class PaymentProcessing : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,6 +94,8 @@ class PaymentProcessing : AppCompatActivity() {
             .atOffset(ZoneOffset.UTC)
             .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSS'Z'"))
 
+        val paymentReferenceId=TransactionUtils.generatePaymentReferenceId()
+
         val request = PaymentConfirmRequest(
             header = Headers(
                 requestId = requestId,
@@ -110,7 +112,7 @@ class PaymentProcessing : AppCompatActivity() {
                 transactionStatus = "2",
                 orderId = orderId,
                 invoiceId = invoiceId,
-                paymentReferenceId = generatePaymentReferenceId(),
+                paymentReferenceId = paymentReferenceId,
                 paymentDate = currentDateTime,
                 paymentAddInfo = "payment details",
                 responseCode = "0",
@@ -123,9 +125,7 @@ class PaymentProcessing : AppCompatActivity() {
         RetrofitClient.instance.generatePaymentConfirmRequest("Bearer $token", request)
             .enqueue(object : Callback<PaymentConfirmResponse> {
                 override fun onResponse(call: Call<PaymentConfirmResponse>, response: Response<PaymentConfirmResponse>) {
-                    val intent = Intent(this@PaymentProcessing, PaymentSuccessActivity::class.java)
-                    intent.putExtra("transactionAmount", amountPayable.toString())
-                    intent.putExtra("transactionId", transactionId)
+
 
                     if (response.isSuccessful) {
                         response.body()?.let {
@@ -133,28 +133,41 @@ class PaymentProcessing : AppCompatActivity() {
                                 //Toast.makeText(this@PaymentProcessing, "Payment Confirmed!", Toast.LENGTH_SHORT).show()
                                 Log.d("TRANSACTEASE","Payment Confirm Response: $response")
                                 Log.d("Payment Confirm", "Payment in confirmed.")
+
+                                val intent = Intent(this@PaymentProcessing, PaymentSuccessActivity::class.java)
+                                intent.putExtra("transactionAmount", amountPayable.toString())
+                                intent.putExtra("transactionId", transactionId)
+                                startActivity(intent)
+                                finish()
+                            }
+                            else{
+                                val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
+                                intent.putExtra("transactionAmount", amountPayable.toString())
+                                intent.putExtra("transactionId", transactionId)
+                                startActivity(intent)
+                                finish()
                             }
                         }
                     } else {
                         val errorBody = response.errorBody()?.string() ?: "Unknown error"
-                        Log.e("TRANSACTEASE", "In Payment Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
+                        Log.d("TRANSACTEASE", "In Payment Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
+                        val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
+                        intent.putExtra("transactionAmount", amountPayable.toString())
+                        intent.putExtra("transactionId", transactionId)
+                        startActivity(intent)
+                        finish()
                     }
-
-                    startActivity(intent)
-                    finish()
                 }
 
                 override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
                     Toast.makeText(this@PaymentProcessing, "Failed", Toast.LENGTH_SHORT).show()
                     Log.d("TRANSACTASE", "In Payment Processing "+t.message)
+                    val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
+                    intent.putExtra("transactionAmount", amountPayable.toString())
+                    intent.putExtra("transactionId", transactionId)
+                    startActivity(intent)
+                    finish()
                 }
             })
-    }
-
-    fun generatePaymentReferenceId(): String {
-        val prefix = "IZ" // Fixed 2-letter prefix
-        val timestamp = System.currentTimeMillis().toString().take(10) // First 10 digits
-        val randomPart = (1..13).map { Random.nextInt(0, 10) }.joinToString("") // 13 random digits
-        return prefix + timestamp + randomPart // Ensures exactly 25-character reference ID
     }
 }
