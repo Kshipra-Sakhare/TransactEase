@@ -101,7 +101,6 @@
                 android:id="@+id/paymentMode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="RuPay Debit (RUPAY)"
                 android:gravity="center"
                 />
             <TextView
@@ -147,7 +146,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/trxnIdText"
-                        android:text="6402593456789"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -157,7 +155,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/orderIdText"
-                        android:text="4567890"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -167,7 +164,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/cardNumber"
-                        android:text="893191036976703757893"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -177,7 +173,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/bankMID"
-                        android:text="YR7316"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -187,7 +182,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/bankTID"
-                        android:text="YR7316"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -197,7 +191,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/AID"
-                        android:text="YR7316"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -207,7 +200,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/apprCode"
-                        android:text="YR7316"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -217,7 +209,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/acquiringBank"
-                        android:text="IDFC Bank Limited"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -227,7 +218,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/cardType"
-                        android:text="RuPay"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -237,7 +227,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/appLabel"
-                        android:text="App Label"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -257,7 +246,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/serialNumber"
-                        android:text="1490736380"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -267,7 +255,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/MidText"
-                        android:text="HPCL987654345678"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -277,7 +264,6 @@
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/TidText"
-                        android:text="18004790"
                         android:gravity="end"/>
                 </TableRow>
 
