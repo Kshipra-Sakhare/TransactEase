@@ -34,6 +34,8 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         val successText = findViewById<TextView>(R.id.successful)
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("transactionAmount")?:"N/A"
+        val transactionId=findViewById<TextView>(R.id.tvTransactionId)
+        transactionId.text=intent.getStringExtra("transactionId")
 
         val scaleAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 1000 // 1 second
