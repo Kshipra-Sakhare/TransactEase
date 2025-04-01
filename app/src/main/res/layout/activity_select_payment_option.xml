@@ -18,7 +18,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="16dp"
-            android:text="APOS SmartCard"
+            android:text="APOS"
             android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
