@@ -273,7 +273,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="I agree to pay as per card issuance agreement. Thank you. PIN Verified OK. Signature is not required."
+                android:text="I agree to pay as per the service agreement."
                 android:gravity="center"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"/>
@@ -288,7 +288,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="APOS Version 10.0.0"
+                android:text="APOS Version 1.0.0"
                 android:gravity="center"/>
 
 
