@@ -7,7 +7,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context="ui.activities.PaymentFailureActivity"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#EDF2F7">
 
     <!-- Top Bar -->
     <androidx.cardview.widget.CardView
@@ -47,7 +48,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:background="#EDF2F7">
 
             <TextView
                 android:layout_width="match_parent"
@@ -132,7 +134,8 @@
             app:rippleColor="@color/cardview_light_background"
             app:strokeColor="@color/button_bg"
             app:strokeWidth="2dp"
-            android:onClick="onRetryOptionClicked">
+            android:onClick="onPrintReceiptOptionClicked"
+            android:backgroundTint="@color/chip_stroke_color">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -142,20 +145,21 @@
                 android:padding="12dp">
 
                 <ImageView
-                    android:id="@+id/retryIcon"
+                    android:id="@+id/receiptIcon"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@drawable/reload"
+                    android:src="@drawable/invoice"
                     android:contentDescription="Retry icon"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Retry\nPayment"
+                    android:text="Print\nReceipt"
                     android:textAlignment="center"
                     android:textSize="18sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/white"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -173,7 +177,8 @@
             app:rippleColor="@color/cardview_light_background"
             app:strokeColor="@color/button_bg"
             app:strokeWidth="2dp"
-            android:onClick="onBackToDashboardClicked">
+            android:onClick="onBackToDashboardClicked"
+            android:backgroundTint="@color/chip_stroke_color">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -193,10 +198,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Back to\nDashboard"
+                    android:text="\nHome"
                     android:textAlignment="center"
                     android:textSize="18sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/white"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

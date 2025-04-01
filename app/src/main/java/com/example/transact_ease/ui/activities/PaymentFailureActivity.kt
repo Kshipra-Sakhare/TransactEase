@@ -15,6 +15,7 @@ import java.util.Locale
 class PaymentFailureActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
     private lateinit var tts: TextToSpeech
     private var messageToSpeak: String = "Payment Failed"
+    private lateinit var transactionID : String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,14 +37,17 @@ class PaymentFailureActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
 
         val tvTransactionId=findViewById<TextView>(R.id.tvTransactionId)
         tvTransactionId.text=transactionId
+        transactionID= transactionId.toString()
     }
 
     fun onBackToDashboardClicked(view: View) {
         startActivity(Intent(this@PaymentFailureActivity,DashboardActivity::class.java))
     }
 
-    fun onRetryOptionClicked(view: View) {
-
+    fun onPrintReceiptOptionClicked(view: View) {
+        val intent=Intent(this@PaymentFailureActivity,viewReceipt::class.java)
+        intent.putExtra("transactionId",transactionID)
+        startActivity(intent)
     }
 
     override fun onInit(status: Int) {

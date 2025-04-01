@@ -80,6 +80,8 @@ class viewReceipt : AppCompatActivity() {
     private fun populateReceipt(receipt: viewReceiptResponse) {
         val txn = receipt.responseData.firstOrNull { it.debitCredit == "Credit" } ?: return
 
+        Log.d("TRANSACTEASE", txn.toString())
+
         runOnUiThread {
             findViewById<TextView>(R.id.amount).text = "₹${txn.transactionAmount}"
             findViewById<TextView>(R.id.merchantName).text = "Sai Petroleum"
