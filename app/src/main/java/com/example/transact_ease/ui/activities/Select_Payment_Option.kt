@@ -63,7 +63,7 @@ class Select_Payment_Option : AppCompatActivity() {
     }
 
     fun onBackButtonClicked(view: View) {
-        val intent = Intent(this@Select_Payment_Option, DashboardActivity::class.java)
+        val intent = Intent(this@Select_Payment_Option, PaymentActivity::class.java)
         startActivity(intent)
         finish()
     }
