@@ -136,7 +136,7 @@
     <Button
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Submit And Print Receipt"
+        android:text="Proceed"
         android:backgroundTint="#0C1743"
         android:layout_below="@+id/change_to_be_returned"
         android:layout_marginTop="50dp"
