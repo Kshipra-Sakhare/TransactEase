@@ -14,7 +14,7 @@ import java.util.Locale
 
 class PaymentFailureActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
     private lateinit var tts: TextToSpeech
-    private var messageToSpeak: String = "Transaction Failed"
+    private var messageToSpeak: String = "Payment Failed"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

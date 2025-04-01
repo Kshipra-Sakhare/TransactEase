@@ -64,7 +64,7 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         scaleAnimator.start()
 
         tts = TextToSpeech(this, this)
-        speak("Transaction Successful")
+        speak("Payment Successful")
 
         Handler(Looper.getMainLooper()).postDelayed({
             val transactionId = intent.getStringExtra("transactionId")?:"N/A"
