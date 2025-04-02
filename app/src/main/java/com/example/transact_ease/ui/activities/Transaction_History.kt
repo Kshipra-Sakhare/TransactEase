@@ -77,7 +77,7 @@ class Transaction_History : AppCompatActivity() {
             transactionDateClass = DateRangeFilter(filterApplied = false, fromValue = "2025-01-22T23:36:30.162281", toValue = "2025-02-25T23:36:30.162281"),
             transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
             transactionStatusClass = FilterValue(filterApplied = false, value = ""),
-            paymentModeClass = FilterList(filterApplied = false, values = listOf("IzzyPaySmartCard")),
+            paymentModeClass = FilterList(filterApplied = false, values = listOf("")),
             debitCreditClass = FilterValue(filterApplied = false, value = ""),
             transactionList = transactionList,  // Pass your list
             transactionAdapter = transactionAdapter // Pass your adapter

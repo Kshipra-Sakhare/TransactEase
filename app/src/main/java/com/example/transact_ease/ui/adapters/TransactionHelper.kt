@@ -77,7 +77,7 @@ object TransactionHelper {
                             if (transactions.isEmpty()) {
                                 Toast.makeText(
                                     context,
-                                    "No transactions found for this ID",
+                                    "No transactions found for such filters.",
                                     Toast.LENGTH_LONG
                                 ).show()
                             } else {
@@ -97,7 +97,7 @@ object TransactionHelper {
                 } else {
                     Toast.makeText(
                         context,
-                        "API Error: ${response.code()}",
+                        "API Error: ${response.message()}",
                         Toast.LENGTH_LONG
                     ).show()
                     Log.d("TRANSACTEASE","API Error: ${response}")
