@@ -21,6 +21,8 @@ import com.example.transact_ease.network.api.RetrofitClient
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 class viewReceipt : AppCompatActivity() {
 
@@ -82,6 +84,10 @@ class viewReceipt : AppCompatActivity() {
 
         Log.d("TRANSACTEASE", txn.toString())
 
+        // Parse the original date string
+        val originalFormat = DateTimeFormatter.ISO_DATE_TIME
+        val targetFormat = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss")
+
         runOnUiThread {
             findViewById<TextView>(R.id.amount).text = "₹${txn.transactionAmount}"
             findViewById<TextView>(R.id.merchantName).text = "Sai Petroleum"
@@ -89,7 +95,9 @@ class viewReceipt : AppCompatActivity() {
             findViewById<TextView>(R.id.bankName).text = txn.bankName
             findViewById<TextView>(R.id.paymentMode).text = txn.transactionMode
             findViewById<TextView>(R.id.authCode).text = txn.apprCode
-            findViewById<TextView>(R.id.dateTime).text = txn.transactionDate
+            // Convert and format the date
+            val dateTime = LocalDateTime.parse(txn.transactionDate, originalFormat)
+            findViewById<TextView>(R.id.dateTime).text = dateTime.format(targetFormat)
             findViewById<TextView>(R.id.rrn).text = txn.rrn
             findViewById<TextView>(R.id.trxnIdText).text = txn.transactionId
             findViewById<TextView>(R.id.orderIdText).text = txn.orderId

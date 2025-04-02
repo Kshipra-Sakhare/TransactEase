@@ -543,16 +543,16 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             R.id.nav_resetpassword -> startActivity(Intent(this, ResetPassword::class.java))
             R.id.nav_settings -> {
                 startActivity(Intent(this, Settings::class.java))
-                Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show()
+                //Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show()
             }
             R.id.nav_ITSupport -> Toast.makeText(this, "IT Support Clicked", Toast.LENGTH_SHORT).show()
             R.id.nav_voidTransactions -> {
                 startActivity(Intent(this, voidTransactions::class.java))
-                Toast.makeText(this, "Void Transactions Clicked", Toast.LENGTH_SHORT).show()
+                //Toast.makeText(this, "Void Transactions Clicked", Toast.LENGTH_SHORT).show()
             }
             R.id.nav_FAQs -> {
                 startActivity(Intent(this, FAQActivity::class.java))
-                Toast.makeText(this, "FAQs Clicked", Toast.LENGTH_SHORT).show()
+                //Toast.makeText(this, "FAQs Clicked", Toast.LENGTH_SHORT).show()
             }
             R.id.nav_logout -> showLogoutDialog()
         }

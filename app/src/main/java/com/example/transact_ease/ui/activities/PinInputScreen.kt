@@ -129,7 +129,7 @@ class PinInputScreen : AppCompatActivity() {
                 mid = "030524100000069",
                 tid = "DT56789",
                 appID = "POS_APP_01",
-                appVersion = "1.2.3",
+                appVersion = "1.0.0",
                 userId = email.toString()
             ),
             transaction = Transaction_Create(
