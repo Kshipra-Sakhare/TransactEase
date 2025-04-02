@@ -8,6 +8,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.View
+import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
@@ -31,9 +32,13 @@ import retrofit2.Response
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import kotlin.random.Random
 
 class  CashActivity : AppCompatActivity() {
+
+    private lateinit var proceedButton: Button
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -44,6 +49,9 @@ class  CashActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        proceedButton=findViewById(R.id.proceedButton)
+        proceedButton.isClickable=true
 
         // Get references to the views
         val amountPayableTextView = findViewById<TextView>(R.id.amount_payable)
@@ -85,6 +93,7 @@ class  CashActivity : AppCompatActivity() {
     }
 
     fun onSubmitButtonClicked(view: View) {
+
         try {
             val recipientAmountText = findViewById<EditText>(R.id.amount_enter_by_recipient)
             val payableAmountText = findViewById<TextView>(R.id.amount_payable)
@@ -103,6 +112,9 @@ class  CashActivity : AppCompatActivity() {
                 if (recipientAmountValue == null || payableAmountValue == null) {
                     Toast.makeText(this, "Invalid amount entered", Toast.LENGTH_SHORT).show()
                 } else if (recipientAmountValue >= payableAmountValue) {
+
+                    proceedButton.isClickable=false
+
                     Log.d("PaymentActivity", "Proceed button clicked, starting PaymentProcessing: $recipientAmountValue")
                     val transactionId = TransactionUtils.generateTransactionId() // Generate a 25-digit transaction ID
                     val requestId = TransactionUtils.generateRequestId() // Generate a 25-digit transaction ID
@@ -130,8 +142,7 @@ class  CashActivity : AppCompatActivity() {
 
         val userProfile = UserResponse.getFromPreferences(this)
         val email = userProfile?.email
-        val currentDateTime = Instant.now().atOffset(ZoneOffset.UTC)
-            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSS'Z'"))
+        val currentDateTime = TransactionUtils.createTimestamp()
 
         // Ensure amount is valid before proceeding
         if (doubleAmount <= 0) {
@@ -145,7 +156,7 @@ class  CashActivity : AppCompatActivity() {
         val request = PaymentCreateRequest(
             header = Headers(
                 requestId = requestId,
-                requestTime = currentDateTime,
+                requestTime = currentDateTime.toString(),
                 requestType = "CREATE",
                 version = "1.0",
                 channelId = "1",
@@ -159,7 +170,7 @@ class  CashActivity : AppCompatActivity() {
             ),
             transaction = Transaction_Create(
                 transactionId = transactionId,
-                transactionDate = currentDateTime,
+                transactionDate = currentDateTime.toString(),
                 transactionType = "PAYMENT",
                 transactionMode = "Cash",
                 description = "Transaction for payment",
@@ -223,14 +234,22 @@ class  CashActivity : AppCompatActivity() {
                             } else {
                                 Log.e("TRANSACTEASE", "Transaction Failed: ${it}")
                                 //Toast.makeText(this@PinInputScreen, "Transaction Failed", Toast.LENGTH_SHORT).show()
-                                startActivity(Intent(this@CashActivity, PaymentFailureActivity::class.java))
+                                val intent = Intent(this@CashActivity, PaymentFailureActivity::class.java)
+                                intent.putExtra("transactionAmount", doubleAmount.toString())
+                                intent.putExtra("transactionId", transactionId)
+                                startActivity(intent)
+                                finish()
                             }
                         }
                     } else {
                         val errorBody = response.errorBody()?.string()
                         Log.e("TRANSACTEASE", "Transaction Failed: $errorBody")
                         //Toast.makeText(this@PinInputScreen, "Transaction Failed: $errorBody", Toast.LENGTH_SHORT).show()
-                        startActivity(Intent(this@CashActivity, PaymentFailureActivity::class.java))
+                        val intent = Intent(this@CashActivity, PaymentFailureActivity::class.java)
+                        intent.putExtra("transactionAmount", doubleAmount.toString())
+                        intent.putExtra("transactionId", transactionId)
+                        startActivity(intent)
+                        finish()
                     }
                 }
 

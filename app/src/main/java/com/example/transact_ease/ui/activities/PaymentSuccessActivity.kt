@@ -85,7 +85,7 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
                 println("TTS: Language not supported")
             } else {
                 // Speak only after TTS is initialized
-                speak("Transaction Successful")
+                speak("Payment Successful")
             }
         } else {
             println("TTS: Initialization failed")

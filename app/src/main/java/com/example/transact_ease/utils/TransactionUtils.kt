@@ -1,5 +1,9 @@
 package com.example.transact_ease.utils
 
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import kotlin.random.Random
 
 object TransactionUtils {
@@ -32,5 +36,13 @@ object TransactionUtils {
         val timestamp = System.currentTimeMillis().toString().take(10) // First 10 digits
         val randomPart = (1..13).map { Random.nextInt(0, 10) }.joinToString("") // 13 random digits
         return prefix + timestamp + randomPart // Ensures exactly 25-character reference ID
+    }
+
+    fun createTimestamp(): String? {
+        val currentDateTime = Instant.now()
+            .minusMillis(500)
+            .atOffset(ZoneOffset.UTC)
+            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'"))
+        return currentDateTime
     }
 }

@@ -26,6 +26,7 @@ import retrofit2.Response
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 
 class PaymentProcessing : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,16 +91,14 @@ class PaymentProcessing : AppCompatActivity() {
 
         Log.d("TRANSACTEASE Token", intent.getStringExtra("responseToken") ?: "")
 
-        val currentDateTime = Instant.now()
-            .atOffset(ZoneOffset.UTC)
-            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSS'Z'"))
+        val currentDateTime = TransactionUtils.createTimestamp()
 
         val paymentReferenceId=TransactionUtils.generatePaymentReferenceId()
 
         val request = PaymentConfirmRequest(
             header = Headers(
                 requestId = requestId,
-                requestTime = currentDateTime,
+                requestTime = currentDateTime.toString(),
                 requestType = "CONFIRM",
                 version = "1",
                 channelId = "1"
@@ -113,7 +112,7 @@ class PaymentProcessing : AppCompatActivity() {
                 orderId = orderId,
                 invoiceId = invoiceId,
                 paymentReferenceId = paymentReferenceId,
-                paymentDate = currentDateTime,
+                paymentDate = currentDateTime.toString(),
                 paymentAddInfo = "payment details",
                 responseCode = "0",
                 responseMessage = "Payment Successful"
@@ -128,6 +127,7 @@ class PaymentProcessing : AppCompatActivity() {
 
 
                     if (response.isSuccessful) {
+                        Log.d("TRANSACTEASE",response.toString())
                         response.body()?.let {
                             if (it.responseCode == "0") {
                                 //Toast.makeText(this@PaymentProcessing, "Payment Confirmed!", Toast.LENGTH_SHORT).show()

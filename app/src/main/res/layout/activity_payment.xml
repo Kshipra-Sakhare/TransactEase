@@ -98,6 +98,7 @@
 
     <!-- Proceed Button -->
     <Button
+        android:id="@+id/proceedButton"
         android:layout_width="200dp"
         android:layout_height="60dp"
         android:text="Proceed"
@@ -106,6 +107,6 @@
         android:backgroundTint="@color/button_bg"
         android:layout_margin="10dp"
         android:layout_gravity="center"
-        android:onClick="onProceedButtonClicked"/>
+        android:onClick="onProceedButtonClicked" />
 
 </LinearLayout>

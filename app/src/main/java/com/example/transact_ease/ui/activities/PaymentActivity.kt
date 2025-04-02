@@ -29,6 +29,8 @@ class PaymentActivity : AppCompatActivity() {
     // Minimum transaction amount
     private val MIN_TRANSACTION_AMOUNT = 1.0
 
+    private lateinit var proceedButton:Button
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -38,6 +40,9 @@ class PaymentActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        proceedButton=findViewById(R.id.proceedButton)
+        proceedButton.isClickable=true
 
         val amount = findViewById<EditText>(R.id.amountText)
         amount.setRawInputType(Configuration.KEYBOARD_12KEY or InputType.TYPE_NUMBER_FLAG_DECIMAL)
@@ -158,6 +163,7 @@ class PaymentActivity : AppCompatActivity() {
     }
 
     fun onProceedButtonClicked(view: View) {
+
         val amount = findViewById<EditText>(R.id.amountText)
         val amountText = amount.text.toString().trim()
 
@@ -181,6 +187,8 @@ class PaymentActivity : AppCompatActivity() {
                 Toast.makeText(this, "Entered amount exceeds the payment limit of 5 Lakhs.", Toast.LENGTH_SHORT).show()
                 return
             }
+
+            proceedButton.isClickable=false
 
             // Format the amount to ensure it has at most 2 decimal places
             val formattedAmount = String.format("%.2f", amountValue)

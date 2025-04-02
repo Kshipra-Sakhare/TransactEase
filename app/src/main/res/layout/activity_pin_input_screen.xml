@@ -123,6 +123,7 @@ android:orientation="vertical">
 
 <!-- Proceed Button -->
 <Button
+    android:id="@+id/proceedButton"
     android:layout_width="200dp"
     android:layout_height="60dp"
     android:text="Proceed"
