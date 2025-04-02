@@ -113,7 +113,7 @@ class Settings : AppCompatActivity() {
         translateTextView(R.id.switchCashDrawer, "Enable Cash Drawer")
         translateTextView(R.id.switchTwoFactor, "Two-Factor Authentication")
         translateTextView(R.id.switchBiometricLogin, "Biometric Login")
-        translateTextView(R.id.textViewAppName, "APOS SmartCard")
+        translateTextView(R.id.textViewAppName, "APOS")
 
         // Dismiss progress dialog after all translations are initiated
         progressDialog.dismiss()

@@ -187,7 +187,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
 
         translationHelper.initializeTranslator("en", targetLanguageCode)
 
-        translateTextView(binding.appTitle, "APOS SmartCard")
+        translateTextView(binding.appTitle, "APOS")
         translateTextView(binding.todaySales, "Today's Sales")
         translateTextView(binding.totalOrders, "Total Orders")
 //        translateTextView(binding.newPaymentText, "New Payment")
@@ -356,7 +356,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             Color.parseColor("#cfd6e8")
         )
 
-        val dataSet = PieDataSet(pieChartEntries, "Payment Methods").apply {
+        val dataSet = PieDataSet(pieChartEntries, "").apply {
             colors = colorPalette.take(pieChartEntries.size)
             setDrawValues(true)
             valueTextSize = 12f

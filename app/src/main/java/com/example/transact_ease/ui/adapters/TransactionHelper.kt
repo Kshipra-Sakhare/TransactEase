@@ -81,7 +81,7 @@ object TransactionHelper {
                                     Toast.LENGTH_LONG
                                 ).show()
                             } else {
-                                Toast.makeText(context, "LOADED", Toast.LENGTH_SHORT).show()
+                                //Toast.makeText(context, "LOADED", Toast.LENGTH_SHORT).show()
                                 transactionList.clear()
                                 transactionList.addAll(transactions)
                                 transactionAdapter.notifyDataSetChanged()
