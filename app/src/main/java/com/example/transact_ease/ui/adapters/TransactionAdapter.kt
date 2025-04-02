@@ -6,6 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
@@ -48,7 +50,15 @@ class TransactionAdapter(
         val transaction = transactions[position]
         holder.paymentNumber.text = transaction.number
         holder.paymentType.text = transaction.type
-        holder.paymentTime.text = transaction.time
+
+        // Parse and format the time
+        val originalFormat = DateTimeFormatter.ISO_DATE_TIME
+        val targetFormat = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss")
+
+        // Convert and format the time
+        val dateTime = LocalDateTime.parse(transaction.time, originalFormat)
+        holder.paymentTime.text = dateTime.format(targetFormat)
+
         holder.amount.text = "₹${transaction.amount}" // Format amount properly
         holder.checkmark.setImageResource(transaction.checkIcon)
 
