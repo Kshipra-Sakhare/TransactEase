@@ -6,10 +6,11 @@
 
     <ImageView
         android:id="@+id/menuclose_tm"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
         android:src="@drawable/menu_close"
-        android:layout_gravity="end" />
+        android:layout_gravity="end"
+        android:layout_margin="10dp"/>
 
     <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/checkbox_izzypay_qr"

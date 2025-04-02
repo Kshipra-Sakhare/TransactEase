@@ -6,11 +6,11 @@
 
     <ImageView
         android:id="@+id/menuclose_DC"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_margin="5dp"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
         android:src="@drawable/menu_close"
-        android:layout_gravity="end" />
+        android:layout_gravity="end"
+        android:layout_margin="10dp"/>
 
     <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/Debit"
