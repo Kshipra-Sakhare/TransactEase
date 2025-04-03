@@ -42,7 +42,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="10dp"
         android:gravity="center">
 
         <!-- Rs. Symbol Image -->
@@ -80,7 +80,7 @@
         android:layout_gravity="center"
         android:columnCount="3"
         android:rowCount="4"
-        android:layout_margin="20dp">
+        android:layout_margin="18dp">
 
         <Button android:id="@+id/one" android:text="1" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white" />
         <Button android:id="@+id/two" android:text="2" android:backgroundTint="@color/button_bg" style="@style/NumberPadButton" android:textColor="@color/white"/>
@@ -105,8 +105,14 @@
         android:textSize="18sp"
         android:textColor="@color/white"
         android:backgroundTint="@color/button_bg"
-        android:layout_margin="10dp"
+        android:layout_marginTop="5dp"
         android:layout_gravity="center"
         android:onClick="onProceedButtonClicked" />
+
+    <include
+        android:id="@+id/footer"
+        layout="@layout/footer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
 
 </LinearLayout>

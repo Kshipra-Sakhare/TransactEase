@@ -101,4 +101,11 @@
         android:backgroundTint="#0C1743"
         android:onClick="onBackButtonClicked" />
 
+    <include
+        android:id="@+id/footer"
+        layout="@layout/footer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"/>
+
 </RelativeLayout>
