@@ -60,7 +60,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/back_search"
-        android:layout_marginTop="12dp"
+        android:layout_margin="12dp"
         tools:listitem="@layout/item_transaction_summary" />
 
 </RelativeLayout>

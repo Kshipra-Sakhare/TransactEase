@@ -40,7 +40,6 @@ object TransactionUtils {
 
     fun createTimestamp(): String? {
         val currentDateTime = Instant.now()
-            .minusMillis(500)
             .atOffset(ZoneOffset.UTC)
             .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'"))
         return currentDateTime

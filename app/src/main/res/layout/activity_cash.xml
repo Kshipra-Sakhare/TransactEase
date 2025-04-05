@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -13,6 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:backgroundTint="#0C1743"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
@@ -30,126 +31,126 @@
         android:id="@+id/backButton"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:layout_below="@id/topBar"
-        android:layout_margin="10dp"
         android:layout_gravity="start|top"
+        android:layout_margin="10dp"
         android:background="?attr/selectableItemBackground"
+        android:onClick="onBackButtonClicked"
         android:src="@drawable/baseline_arrow_back_24"
-        android:onClick="onBackButtonClicked"/>
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar" />
 
     <TextView
         android:id="@+id/timer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="02:00"
-        android:layout_alignParentEnd="true"
         android:layout_margin="10dp"
-        android:textSize="26dp"
-        android:layout_below="@+id/topBar"
+        android:text="02:00"
         android:textColor="#0C1743"
-        />
+        android:textSize="26dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/topBar" />
 
     <TextView
         android:id="@+id/paying_cash"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Paying Via Cash"
-        android:layout_below="@+id/backButton"
-        android:layout_centerHorizontal="true"
         android:textColor="#0C1743"
         android:textSize="20dp"
         android:textStyle="bold"
-        />
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/backButton" />
 
     <TextView
         android:id="@+id/amount_payable_by_customer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Payment Amount: "
-        android:layout_below="@+id/paying_cash"
+        android:layout_marginLeft="20dp"
         android:layout_marginTop="30dp"
-        android:layout_marginLeft="30dp"
+        android:text="Payment Amount: "
         android:textColor="#0C1743"
         android:textSize="17dp"
-        />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/paying_cash" />
 
     <TextView
         android:id="@+id/amount_payable"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/paying_cash"
-        android:layout_alignRight="@+id/amount_payable_by_customer"
         android:layout_marginLeft="50dp"
         android:layout_marginTop="29dp"
         android:layout_marginRight="-67dp"
         android:textColor="#0C1743"
-        android:textSize="17dp" />
+        android:textSize="17dp"
+        app:layout_constraintRight_toRightOf="@+id/amount_payable_by_customer"
+        app:layout_constraintTop_toBottomOf="@+id/paying_cash" />
 
     <TextView
         android:id="@+id/amount_paid_by_customer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Amount Paid by Customer :"
-        android:layout_below="@+id/amount_payable_by_customer"
+        android:layout_marginLeft="20dp"
         android:layout_marginTop="30dp"
-        android:layout_marginLeft="30dp"
+        android:text="Amount Paid by Customer :"
         android:textColor="#0C1743"
         android:textSize="17dp"
-        />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/amount_payable_by_customer" />
 
     <EditText
         android:id="@+id/amount_enter_by_recipient"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
-        android:inputType="number"
-        android:layout_toRightOf="@+id/amount_paid_by_customer"
-        android:hint="Enter the Amount"
         android:layout_marginLeft="15dp"
         android:layout_marginTop="14dp"
-        android:layout_below="@+id/amount_payable_by_customer"
-        />
+        android:hint="Enter the Amount"
+        android:inputType="number"
+        app:layout_constraintLeft_toRightOf="@+id/amount_paid_by_customer"
+        app:layout_constraintTop_toBottomOf="@+id/amount_payable_by_customer" />
 
     <TextView
         android:id="@+id/change_to_be_returned"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Change to be Returned to Customer :"
-        android:layout_below="@+id/amount_paid_by_customer"
+        android:layout_marginLeft="20dp"
         android:layout_marginTop="30dp"
-        android:layout_marginLeft="30dp"
+        android:text="Change to be Returned to Customer :"
         android:textColor="#0C1743"
         android:textSize="17dp"
-        />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/amount_paid_by_customer" />
 
     <TextView
         android:id="@+id/change_returned"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/amount_enter_by_recipient"
-        android:layout_alignRight="@+id/change_to_be_returned"
         android:layout_marginLeft="50dp"
         android:layout_marginTop="20dp"
         android:layout_marginRight="-67dp"
         android:textColor="#0C1743"
-        android:textSize="17dp" />
+        android:textSize="17dp"
+        app:layout_constraintRight_toRightOf="@+id/change_to_be_returned"
+        app:layout_constraintTop_toBottomOf="@+id/amount_enter_by_recipient" />
 
     <Button
         android:id="@+id/proceedButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Proceed"
-        android:backgroundTint="#0C1743"
-        android:layout_below="@+id/change_to_be_returned"
         android:layout_marginTop="50dp"
-        android:layout_centerHorizontal="true"
+        android:backgroundTint="#0C1743"
         android:onClick="onSubmitButtonClicked"
-        />
+        android:text="Proceed"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/change_to_be_returned" />
 
     <include
         android:id="@+id/footer"
         layout="@layout/footer_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"/>
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-</RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

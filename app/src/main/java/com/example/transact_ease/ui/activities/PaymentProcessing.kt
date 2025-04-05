@@ -125,14 +125,13 @@ class PaymentProcessing : AppCompatActivity() {
             .enqueue(object : Callback<PaymentConfirmResponse> {
                 override fun onResponse(call: Call<PaymentConfirmResponse>, response: Response<PaymentConfirmResponse>) {
 
-
                     if (response.isSuccessful) {
                         Log.d("TRANSACTEASE",response.toString())
                         response.body()?.let {
                             if (it.responseCode == "0") {
                                 //Toast.makeText(this@PaymentProcessing, "Payment Confirmed!", Toast.LENGTH_SHORT).show()
                                 Log.d("TRANSACTEASE","Payment Confirm Response: $response")
-                                Log.d("Payment Confirm", "Payment in confirmed.")
+                                Log.d("Payment Confirm", "Payment is confirmed.")
 
                                 val intent = Intent(this@PaymentProcessing, PaymentSuccessActivity::class.java)
                                 intent.putExtra("transactionAmount", amountPayable.toString())
