@@ -66,7 +66,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 app:cardElevation="4dp"
-                app:cardCornerRadius="8dp">
+                app:cardCornerRadius="8dp"
+                android:backgroundTint="#EDF2F7">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -153,7 +154,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 app:cardElevation="4dp"
-                app:cardCornerRadius="8dp">
+                app:cardCornerRadius="8dp"
+                android:backgroundTint="#EDF2F7">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -206,7 +208,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 app:cardElevation="4dp"
-                app:cardCornerRadius="8dp">
+                app:cardCornerRadius="8dp"
+                android:backgroundTint="#EDF2F7">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -266,7 +269,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 app:cardElevation="4dp"
-                app:cardCornerRadius="8dp">
+                app:cardCornerRadius="8dp"
+                android:backgroundTint="#EDF2F7">
 
                 <LinearLayout
                     android:layout_width="match_parent"

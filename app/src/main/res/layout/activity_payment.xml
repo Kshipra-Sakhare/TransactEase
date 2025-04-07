@@ -40,9 +40,9 @@
 
     <ImageView
         android:id="@+id/rupeeSymbol"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_marginTop="18dp"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        android:layout_marginTop="24dp"
         android:layout_marginStart="18dp"
         android:src="@drawable/rupee_indian"
         app:layout_constraintEnd_toStartOf="@+id/amountText"
@@ -73,7 +73,7 @@
         android:id="@+id/numberPad"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="18dp"
+        android:layout_margin="12dp"
         android:columnCount="3"
         android:rowCount="4"
         app:layout_constraintEnd_toEndOf="parent"
@@ -162,8 +162,7 @@
             style="@style/NumberPadButton"
             android:backgroundTint="@color/button_bg"
             android:text="."
-            android:textColor="@color/white"
-            android:textSize="40dp" />
+            android:textColor="@color/white"/>
     </GridLayout>
 
     <Button
