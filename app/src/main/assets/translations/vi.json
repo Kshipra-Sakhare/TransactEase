@@ -72,5 +72,28 @@
     "error": "Lỗi",
     "generate_otp_first": "Vui lòng tạo OTP trước",
     "otp_verified_success": "OTP đã được xác minh thành công!"
+  },
+  "faq": {
+    "title": "Câu hỏi thường gặp",
+    "question_1": "Tại sao ứng dụng POS của tôi bị sập?",
+    "answer_1": "Ứng dụng có thể bị sập do cơ sở dữ liệu bị hỏng, thiếu dung lượng lưu trữ hoặc phiên bản ứng dụng quá cũ. Hãy thử xóa bộ nhớ cache của ứng dụng hoặc cài đặt lại.",
+    "question_2": "Tại sao POS không chấp nhận thẻ?",
+    "answer_2": "Đảm bảo rằng đầu đọc thẻ được kết nối đúng cách. Kiểm tra các vấn đề phần mềm hoặc phần cứng.",
+    "question_3": "Tại sao giá thanh toán không chính xác?",
+    "answer_3": "Xác minh rằng cơ sở dữ liệu sản phẩm được đồng bộ hóa chính xác và kiểm tra cấu hình thuế sai.",
+    "question_4": "Tại sao POS không thể xử lý UPI?",
+    "answer_4": "Kiểm tra xem tích hợp UPI có hoạt động đúng không và xem có vấn đề kết nối internet không.",
+    "question_5": "Tại sao POS không in biên lai?",
+    "answer_5": "Đảm bảo rằng máy in được kết nối đúng cách và kiểm tra cuộn giấy và cài đặt máy in.",
+    "question_6": "Tại sao máy quét mã vạch không được phát hiện?",
+    "answer_6": "Kiểm tra kết nối giữa máy quét và thiết bị POS. Kiểm tra máy quét với các thiết bị khác.",
+    "question_7": "Nếu ứng dụng bị đứng trong quá trình giao dịch thì sao?",
+    "answer_7": "Khởi động lại ứng dụng, xóa bộ nhớ cache và đảm bảo thiết bị có đủ khả năng xử lý.",
+    "question_8": "Tại sao dữ liệu bán hàng không đồng bộ?",
+    "answer_8": "Đảm bảo thiết bị của bạn được kết nối internet và kiểm tra các vấn đề máy chủ đám mây.",
+    "question_9": "Tại sao POS không chấp nhận ví điện tử?",
+    "answer_9": "Kiểm tra cài đặt tích hợp ví và xác minh dịch vụ ví di động trong khu vực của bạn.",
+    "question_10": "Tại sao thanh toán luôn bị từ chối?",
+    "answer_10": "Đây có thể là vấn đề với cổng thanh toán hoặc xác thực người dùng. Kiểm tra các vấn đề với nhà cung cấp."
   }
 }

@@ -1,3 +1,4 @@
+
 {
   "settings": {
     "title": "Settings",
@@ -72,5 +73,28 @@
     "error": "Error",
     "generate_otp_first": "Please generate OTP first",
     "otp_verified_success": "OTP Verified Successfully!"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "question_1": "Why does my POS app crash?",
+    "answer_1": "The app may be crashing due to a corrupted database, insufficient storage, or an outdated app version. Try clearing the app's cache or reinstalling it.",
+    "question_2": "Why isn’t the POS accepting cards?",
+    "answer_2": "Ensure that your card reader is properly connected. Check for software or hardware issues.",
+    "question_3": "Why are checkout prices incorrect?",
+    "answer_3": "Verify that the product database is correctly synced, and check for tax misconfigurations.",
+    "question_4": "Why can’t the POS process UPI?",
+    "answer_4": "Check if the UPI integration is working properly and if there’s an internet connectivity issue.",
+    "question_5": "Why doesn’t the POS print receipts?",
+    "answer_5": "Ensure that the printer is correctly connected and check the paper roll and printer settings.",
+    "question_6": "Why isn’t the barcode scanner detected?",
+    "answer_6": "Check the connection between the scanner and the POS device. Test the scanner with other devices.",
+    "question_7": "What if the app freezes during transactions?",
+    "answer_7": "Restart the app, clear its cache, and ensure the device has enough processing power.",
+    "question_8": "Why isn’t sales data syncing?",
+    "answer_8": "Ensure your device is connected to the internet and check for cloud server issues.",
+    "question_9": "Why won’t the POS accept wallets?",
+    "answer_9": "Check the wallet integration settings and verify the mobile wallet service in your region.",
+    "question_10": "Why are payments always declined?",
+    "answer_10": "This could be a problem with the payment gateway or user authentication. Check for issues with the provider."
   }
 }

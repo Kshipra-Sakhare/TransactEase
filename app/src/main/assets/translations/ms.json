@@ -72,5 +72,28 @@
     "error": "Ralat",
     "generate_otp_first": "Sila jana OTP terlebih dahulu",
     "otp_verified_success": "OTP Disahkan Dengan Jaya!"
+  },
+  "faq": {
+    "title": "Soalan Lazim",
+    "question_1": "Mengapa aplikasi POS saya rosak?",
+    "answer_1": "Punca aplikasi rosak mungkin disebabkan pangkalan data rosak, storan tidak mencukupi atau versi aplikasi lama. Cuba kosongkan cache atau pasang semula aplikasi.",
+    "question_2": "Mengapa POS tidak menerima kad?",
+    "answer_2": "Pastikan pembaca kad disambung dengan betul. Periksa masalah perisian atau perkakasan.",
+    "question_3": "Mengapa harga daftar keluar salah?",
+    "answer_3": "Pastikan pangkalan data produk disegerakkan dengan betul dan periksa konfigurasi cukai.",
+    "question_4": "Mengapa POS tidak memproses UPI?",
+    "answer_4": "Periksa sama ada integrasi UPI berfungsi dengan betul dan ada masalah sambungan internet.",
+    "question_5": "Mengapa POS tidak mencetak resit?",
+    "answer_5": "Pastikan pencetak disambung dengan betul dan periksa kertas serta tetapan pencetak.",
+    "question_6": "Mengapa pengimbas kod bar tidak mengesan?",
+    "answer_6": "Periksa sama ada pengimbas dan peranti POS disambung dengan betul. Periksa tetapan pengimbas, kabel sambungan dan pemacu.",
+    "question_7": "Mengapa aplikasi beku semasa transaksi?",
+    "answer_7": "Mulakan semula aplikasi, kosongkan cache dan pastikan peranti mempunyai kuasa pemprosesan yang mencukupi.",
+    "question_8": "Mengapa data jualan tidak disegerakkan?",
+    "answer_8": "Pastikan peranti anda bersambung ke internet dan periksa masalah pelayan awan.",
+    "question_9": "Mengapa POS tidak menerima dompet?",
+    "answer_9": "Periksa tetapan integrasi dompet dan sahkan perkhidmatan dompet mudah alih tersedia di kawasan anda.",
+    "question_10": "Mengapa pembayaran ditolak?",
+    "answer_10": "Ini mungkin masalah pintu pembayaran atau pengesahan pengguna. Periksa masalah dengan pembekal."
   }
 }

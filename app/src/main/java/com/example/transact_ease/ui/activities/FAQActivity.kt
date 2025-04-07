@@ -10,35 +10,88 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.FAQ.FAQ
 import com.example.transact_ease.ui.adapters.FAQAdapter
+import com.example.transact_ease.utils.LanguageUtils
+import android.widget.TextView
 
 class FAQActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_faqactivity)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        val faqList = listOf(
-            FAQ("Why does my POS app crash?", "The app may be crashing due to a corrupted database, insufficient storage, or an outdated app version. Try clearing the app's cache or reinstalling it."),
-            FAQ("Why isn’t the POS accepting cards?", "Ensure that your card reader is properly connected. Check for software or hardware issues."),
-            FAQ("Why are checkout prices incorrect?", "Verify that the product database is correctly synced, and check for tax misconfigurations."),
-            FAQ("Why can’t the POS process UPI?", "Check if the UPI integration is working properly and if there’s an internet connectivity issue."),
-            FAQ("Why doesn’t the POS print receipts?", "Ensure that the printer is correctly connected and check the paper roll and printer settings."),
-            FAQ("Why isn’t the barcode scanner detected?", "Check the connection between the scanner and the POS device. Test the scanner with other devices."),
-            FAQ("What if the app freezes during transactions?", "Restart the app, clear its cache, and ensure the device has enough processing power."),
-            FAQ("Why isn’t sales data syncing?", "Ensure your device is connected to the internet and check for cloud server issues."),
-            FAQ("Why won’t the POS accept wallets?", "Check the wallet integration settings and verify the mobile wallet service in your region."),
-            FAQ("Why are payments always declined?", "This could be a problem with the payment gateway or user authentication. Check for issues with the provider.")
+        // Update UI with translations
+        updateUITexts()
 
-        )
+        // Initialize FAQ list with translated content
+        val faqList = getTranslatedFAQList()
 
+        // Set up RecyclerView
         val recyclerView: RecyclerView = findViewById(R.id.recyclerViewFAQs)
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = FAQAdapter(faqList)
+    }
 
+    private fun updateUITexts() {
+        // Update the title TextView with translated text
+        findViewById<TextView>(R.id.FAQTitle).text = LanguageUtils.getString(this, "faq.title")
+    }
+
+    private fun getTranslatedFAQList(): List<FAQ> {
+        return listOf(
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_1"),
+                LanguageUtils.getString(this, "faq.answer_1")
+            ),
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_2"),
+                LanguageUtils.getString(this, "faq.answer_2")
+            ),
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_3"),
+                LanguageUtils.getString(this, "faq.answer_3")
+            ),
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_4"),
+                LanguageUtils.getString(this, "faq.answer_4")
+            ),
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_5"),
+                LanguageUtils.getString(this, "faq.answer_5")
+            ),
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_6"),
+                LanguageUtils.getString(this, "faq.answer_6")
+            ),
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_7"),
+                LanguageUtils.getString(this, "faq.answer_7")
+            ),
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_8"),
+                LanguageUtils.getString(this, "faq.answer_8")
+            ),
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_9"),
+                LanguageUtils.getString(this, "faq.answer_9")
+            ),
+            FAQ(
+                LanguageUtils.getString(this, "faq.question_10"),
+                LanguageUtils.getString(this, "faq.answer_10")
+            )
+        )
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Refresh UI with translations when activity resumes
+        updateUITexts()
+        val recyclerView: RecyclerView = findViewById(R.id.recyclerViewFAQs)
+        recyclerView.adapter = FAQAdapter(getTranslatedFAQList())
     }
 }
