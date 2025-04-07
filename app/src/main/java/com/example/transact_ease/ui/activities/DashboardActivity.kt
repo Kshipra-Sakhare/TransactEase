@@ -326,14 +326,13 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         val currentLocale = Locale(LanguageUtils.getCurrentLanguage())
 
         // Format numbers according to locale for sales amount and total orders
-        val salesAmountValue = 1234.56 // Replace with your actual sales amount value
+        val salesAmountValue = 5263 // Replace with your actual sales amount value
         val totalOrdersValue = 42 // Replace with your actual total orders value
 
         val numberFormat = NumberFormat.getNumberInstance(currentLocale)
-        val currencyFormat = NumberFormat.getCurrencyInstance(currentLocale)
 
-        // Apply formatted values
-        binding.salesAmount.text = currencyFormat.format(salesAmountValue)
+        // Use manual formatting for currency instead of currencyFormat
+        binding.salesAmount.text = "${numberFormat.format(salesAmountValue)}"
         binding.totalOrdersCount.text = numberFormat.format(totalOrdersValue)
 
         // Update date button
