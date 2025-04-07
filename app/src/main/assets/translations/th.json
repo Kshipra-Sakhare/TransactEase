@@ -55,5 +55,22 @@
     "cash": "เงินสด",
     "upi": "UPI",
     "payment_gateway": "เกตเวย์การชำระเงิน"
+  },
+  "reset_password": {
+    "title": "รีเซ็ตรหัสผ่าน",
+    "request_security_code": "ขอรหัสความปลอดภัย!",
+    "request_security_code_whatsapp": "ขอรหัสความปลอดภัยผ่าน WhatsApp",
+    "send_otp": "ส่ง OTP",
+    "resend_otp": "ส่ง OTP อีกครั้ง",
+    "submit": "ส่ง",
+    "cancel": "ยกเลิก",
+    "timer_finished": "ตัวจับเวลาหมด",
+    "invalid_mobile_number": "หมายเลขโทรศัพท์ไม่ถูกต้อง",
+    "jwt_token_not_found": "ไม่พบโทเค็น JWT กรุณาเข้าสู่ระบบอีกครั้ง",
+    "otp_sent_success": "ส่ง OTP สำเร็จแล้ว!",
+    "failed": "ล้มเหลว",
+    "error": "ข้อผิดพลาด",
+    "generate_otp_first": "กรุณาสร้าง OTP ก่อน",
+    "otp_verified_success": "ยืนยัน OTP สำเร็จ!"
   }
 }

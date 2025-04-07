@@ -51,9 +51,26 @@
   },
   "payment_method": {
     "izzy_smartcard": "IzzyPay 智能卡",
-    "izzy_qr": "IzzyPay QR碼",
+    "izzy_qr": "IzzyPay QR",
     "cash": "現金",
     "upi": "UPI",
     "payment_gateway": "支付閘道"
+  },
+  "reset_password": {
+    "title": "重設密碼",
+    "request_security_code": "請求安全碼！",
+    "request_security_code_whatsapp": "透過WhatsApp請求安全碼",
+    "send_otp": "發送OTP",
+    "resend_otp": "重新發送OTP",
+    "submit": "提交",
+    "cancel": "取消",
+    "timer_finished": "計時器結束",
+    "invalid_mobile_number": "無效的手機號碼",
+    "jwt_token_not_found": "未找到JWT令牌。請重新登錄。",
+    "otp_sent_success": "OTP已成功發送！",
+    "failed": "失敗",
+    "error": "錯誤",
+    "generate_otp_first": "請先生成OTP",
+    "otp_verified_success": "OTP驗證成功！"
   }
 }

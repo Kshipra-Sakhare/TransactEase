@@ -55,5 +55,22 @@
     "cash": "Tunai",
     "upi": "UPI",
     "payment_gateway": "Gerbang Pembayaran"
+  },
+  "reset_password": {
+    "title": "Tetapkan Semula Kata Laluan",
+    "request_security_code": "Minta kod keselamatan!",
+    "request_security_code_whatsapp": "Minta kod keselamSambilkan melalui WhatsApp",
+    "send_otp": "Hantar OTP",
+    "resend_otp": "Hantar Semula OTP",
+    "submit": "Hantar",
+    "cancel": "Batal",
+    "timer_finished": "Pemasa tamat",
+    "invalid_mobile_number": "Nombor telefon tidak sah",
+    "jwt_token_not_found": "Token JWT tidak ditemui. Sila log masuk semula.",
+    "otp_sent_success": "OTP dihantar dengan jayanya!",
+    "failed": "Gagal",
+    "error": "Ralat",
+    "generate_otp_first": "Sila jana OTP terlebih dahulu",
+    "otp_verified_success": "OTP Disahkan Dengan Jaya!"
   }
 }

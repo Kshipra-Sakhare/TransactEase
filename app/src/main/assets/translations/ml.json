@@ -55,5 +55,22 @@
     "cash": "ക്യാഷ്",
     "upi": "UPI",
     "payment_gateway": "പേയ്‌മെന്റ് ഗേറ്റ്‌വേ"
+  },
+  "reset_password": {
+    "title": "പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുക",
+    "request_security_code": "സുരക്ഷാ കോഡ് അഭ്യർത്ഥിക്കുക!",
+    "request_security_code_whatsapp": "വാട്ട്‌സ്ആപ്പ് വഴി സുരക്ഷാ കോഡ് അഭ്യർത്ഥിക്കുക",
+    "send_otp": "OTP അയക്കുക",
+    "resend_otp": "OTP വീണ്ടും അയക്കുക",
+    "submit": "സമർപ്പിക്കുക",
+    "cancel": "റദ്ദാക്കുക",
+    "timer_finished": "ടൈമർ പൂർത്തിയായി",
+    "invalid_mobile_number": "അസാധുവായ മൊബൈൽ നമ്പർ",
+    "jwt_token_not_found": "JWT ടോക്കൺ കണ്ടെത്തിയില്ല. ദയവായി വീണ്ടും ലോഗിൻ ചെയ്യുക.",
+    "otp_sent_success": "OTP വിജയകരമായി അയച്ചു!",
+    "failed": "പരാജയപ്പെട്ടു",
+    "error": "പിശക്",
+    "generate_otp_first": "ദയവായി ആദ്യം OTP ജനറേറ്റ് ചെയ്യുക",
+    "otp_verified_success": "OTP വിജയകരമായി സ്ഥിരീകരിച്ചു!"
   }
 }

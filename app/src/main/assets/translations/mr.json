@@ -55,5 +55,22 @@
     "cash": "रोख",
     "upi": "यूपीआई",
     "payment_gateway": "पेमेंट गेटवे"
+  },
+  "reset_password": {
+    "title": "पासवर्ड रीसेट करा",
+    "request_security_code": "सुरक्षा कोडाची विनंती करा!",
+    "request_security_code_whatsapp": "व्हॉट्सअॅपद्वारे सुरक्षा कोडाची विनंती करा",
+    "send_otp": "OTP पाठवा",
+    "resend_otp": "OTP पुन्हा पाठवा",
+    "submit": "सबमिट करा",
+    "cancel": "रद्द करा",
+    "timer_finished": "टायमर संपला",
+    "invalid_mobile_number": "अवैध मोबाइल नंबर",
+    "jwt_token_not_found": "JWT टोकन सापडले नाही. कृपया पुन्हा लॉग इन करा.",
+    "otp_sent_success": "OTP यशस्वीरित्या पाठवला!",
+    "failed": "अयशस्वी",
+    "error": "त्रुटी",
+    "generate_otp_first": "कृपया प्रथम OTP तयार करा",
+    "otp_verified_success": "OTP यशस्वीरित्या सत्यापित झाला!"
   }
 }

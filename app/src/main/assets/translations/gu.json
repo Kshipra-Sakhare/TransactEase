@@ -55,5 +55,22 @@
     "cash": "નાણાં",
     "upi": "UPI",
     "payment_gateway": "પેમેન્ટ ગેટવે"
+  },
+  "reset_password": {
+    "title": "પાસવર્ડ રીસેટ કરો",
+    "request_security_code": "સુરક્ષા કોડની વિનંતી કરો!",
+    "request_security_code_whatsapp": "વોટ્સએપ દ્વારા સુરક્ષા કોડની વિનંતી કરો",
+    "send_otp": "OTP મોકલો",
+    "resend_otp": "OTP ફરીથી મોકલો",
+    "submit": "સબમિટ કરો",
+    "cancel": "રદ કરો",
+    "timer_finished": "ટાઈમર પૂર્ણ થયું",
+    "invalid_mobile_number": "અમાન્ય મોબાઈલ નંબર",
+    "jwt_token_not_found": "JWT ટોકન મળ્યું નથી. કૃપા કરીને ફરીથી લોગિન કરો.",
+    "otp_sent_success": "OTP સફળતાપૂર્વક મોકલાયો!",
+    "failed": "નિષ્ફળ",
+    "error": "ભૂલ",
+    "generate_otp_first": "કૃપા કરીને પહેલા OTP જનરેટ કરો",
+    "otp_verified_success": "OTP સફળતાપૂર્વક ચકાસાયો!"
   }
 }

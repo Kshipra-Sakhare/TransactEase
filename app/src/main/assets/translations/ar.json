@@ -55,5 +55,22 @@
     "cash": "نقدي",
     "upi": "UPI",
     "payment_gateway": "بوابة الدفع"
+  },
+  "reset_password": {
+    "title": "إعادة تعيين كلمة المرور",
+    "request_security_code": "طلب رمز الأمان!",
+    "request_security_code_whatsapp": "طلب رمز الأمان عبر WhatsApp",
+    "send_otp": "إرسال OTP",
+    "resend_otp": "إعادة إرسال OTP",
+    "submit": "إرسال",
+    "cancel": "إلغاء",
+    "timer_finished": "انتهى المؤقت",
+    "invalid_mobile_number": "رقم الهاتف غير صالح",
+    "jwt_token_not_found": "لم يتم العثور على رمز JWT. الرجاء تسجيل الدخول مرة أخرى.",
+    "otp_sent_success": "تم إرسال OTP بنجاح!",
+    "failed": "فشل",
+    "error": "خطأ",
+    "generate_otp_first": "الرجاء إنشاء OTP أولاً",
+    "otp_verified_success": "تم التحقق من OTP بنجاح!"
   }
 }

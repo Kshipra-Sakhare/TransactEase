@@ -55,5 +55,22 @@
     "cash": "பணம்",
     "upi": "UPI",
     "payment_gateway": "கட்டண நுழைவாயில்"
+  },
+  "reset_password": {
+    "title": "கடவுச்சொல்லை மீட்டமைக்கவும்",
+    "request_security_code": "பாதுகாப்பு குறியீட்டைக் கோரவும்!",
+    "request_security_code_whatsapp": "வாட்ஸ்அப் மூலம் பாதுகாப்பு குறியீட்டைக் கோரவும்",
+    "send_otp": "OTP அனுப்பு",
+    "resend_otp": "OTP மீண்டும் அனுப்பு",
+    "submit": "சமர்ப்பிக்கவும்",
+    "cancel": "ரத்து செய்",
+    "timer_finished": "நேரம் முடிந்தது",
+    "invalid_mobile_number": "தவறான மொபைல் எண்",
+    "jwt_token_not_found": "JWT டோக்கன் கிடைக்கவில்லை. மீண்டும் உள்நுழையவும்.",
+    "otp_sent_success": "OTP வெற்றிகரமாக அனுப்பப்பட்டது!",
+    "failed": "தோல்வியடைந்தது",
+    "error": "பிழை",
+    "generate_otp_first": "முதலில் OTP உருவாக்கவும்",
+    "otp_verified_success": "OTP வெற்றிகரமாக சரிபார்க்கப்பட்டது!"
   }
 }

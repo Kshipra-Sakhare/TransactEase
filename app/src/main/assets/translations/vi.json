@@ -55,5 +55,22 @@
     "cash": "Tiền mặt",
     "upi": "UPI",
     "payment_gateway": "Cổng thanh toán"
+  },
+  "reset_password": {
+    "title": "Đặt lại mật khẩu",
+    "request_security_code": "Yêu cầu mã bảo mật!",
+    "request_security_code_whatsapp": "Yêu cầu mã bảo mật qua WhatsApp",
+    "send_otp": "Gửi OTP",
+    "resend_otp": "Gửi lại OTP",
+    "submit": "Gửi",
+    "cancel": "Hủy",
+    "timer_finished": "Hết thời gian",
+    "invalid_mobile_number": "Số điện thoại không hợp lệ",
+    "jwt_token_not_found": "Không tìm thấy mã JWT. Vui lòng đăng nhập lại.",
+    "otp_sent_success": "OTP đã được gửi thành công!",
+    "failed": "Thất bại",
+    "error": "Lỗi",
+    "generate_otp_first": "Vui lòng tạo OTP trước",
+    "otp_verified_success": "OTP đã được xác minh thành công!"
   }
 }

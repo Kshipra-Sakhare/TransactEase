@@ -20,6 +20,7 @@ import com.example.transact_ease.R
 import com.example.transact_ease.data.model.OTPModels.OTPRequest
 import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.utils.LanguageUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -31,6 +32,11 @@ class ResetPassword : AppCompatActivity() {
     private lateinit var tvTimer: TextView
     private lateinit var btnSubmit: Button
     private lateinit var btnCancel: Button
+    private lateinit var btnSendOTP: Button
+    private lateinit var btnResendOTP: Button
+    private lateinit var tvResetPassword: TextView
+    private lateinit var tvMobileLabel1: TextView
+    private lateinit var tvMobileLabel2: TextView
     private var generatedOtp: String? = null
     private var generatedRequestID: String? = null
 
@@ -44,10 +50,11 @@ class ResetPassword : AppCompatActivity() {
         setupClickListeners()
         setupOtpAutoMove()
         clearAllFields()
+        updateUITexts() // Update UI with translations
 
         val userProfile = UserResponse.getFromPreferences(this)
         if (userProfile != null) {
-            etMobile.text=userProfile.phonenumber
+            etMobile.text = userProfile.phonenumber
         }
     }
 
@@ -56,12 +63,29 @@ class ResetPassword : AppCompatActivity() {
         tvTimer = findViewById(R.id.tvTimer)
         btnSubmit = findViewById(R.id.btnSubmit)
         btnCancel = findViewById(R.id.btnCancel)
+        btnSendOTP = findViewById(R.id.btnSendOTP)
+        btnResendOTP = findViewById(R.id.btnResendOTP)
+        tvResetPassword = findViewById(R.id.tvResetPassword)
+        tvMobileLabel1 = findViewById(R.id.tvMobileLabel1)
+        tvMobileLabel2 = findViewById(R.id.tvMobileLabel2)
+    }
+
+    private fun updateUITexts() {
+        // Update UI elements with translated text
+        tvResetPassword.text = LanguageUtils.getString(this, "reset_password.title")
+        tvMobileLabel1.text = LanguageUtils.getString(this, "reset_password.request_security_code")
+        tvMobileLabel2.text = LanguageUtils.getString(this, "reset_password.request_security_code_whatsapp")
+        btnSendOTP.text = LanguageUtils.getString(this, "reset_password.send_otp")
+        btnResendOTP.text = LanguageUtils.getString(this, "reset_password.resend_otp")
+        btnSubmit.text = LanguageUtils.getString(this, "reset_password.submit")
+        btnCancel.text = LanguageUtils.getString(this, "reset_password.cancel")
     }
 
     override fun onResume() {
         super.onResume()
-        if (isFinishing.not()) {
+        if (!isFinishing) {
             clearAllFields()
+            updateUITexts() // Refresh translations on resume
         }
     }
 
@@ -89,7 +113,6 @@ class ResetPassword : AppCompatActivity() {
     }
 
     private fun setupClickListeners() {
-
         btnCancel.setOnClickListener {
             if (::countDownTimer.isInitialized) {
                 countDownTimer.cancel()
@@ -113,7 +136,7 @@ class ResetPassword : AppCompatActivity() {
                 tvTimer.text = "00:00"
                 Toast.makeText(
                     this@ResetPassword,
-                    "Timer finished",
+                    LanguageUtils.getString(this@ResetPassword, "reset_password.timer_finished"),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -141,13 +164,17 @@ class ResetPassword : AppCompatActivity() {
         getOTPOnScreen()
     }
 
-    private fun getOTPOnScreen(){
+    private fun getOTPOnScreen() {
         val mobileNumber = etMobile.text.toString()
         val userProfile = UserResponse.getFromPreferences(this)
         val userId = userProfile!!.username
 
         if (!validateMobileNumber()) {
-            Toast.makeText(this@ResetPassword, "Invalid Mobile Number", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "reset_password.invalid_mobile_number"),
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -192,35 +219,51 @@ class ResetPassword : AppCompatActivity() {
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val jwtToken : String? = getJwtToken()
+                val jwtToken: String? = getJwtToken()
 
                 if (jwtToken != null) {
                     Log.d("JWT Token", jwtToken)
                 }
 
                 if (jwtToken == null) {
-                    withContext(Dispatchers.Main){
-                        Toast.makeText(this@ResetPassword, "JWT token not found. Please log in again.", Toast.LENGTH_SHORT).show()
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(
+                            this@ResetPassword,
+                            LanguageUtils.getString(this@ResetPassword, "reset_password.jwt_token_not_found"),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
+                    return@launch
                 }
 
                 val response = apiService.sendWhatsAppOTP("Bearer $jwtToken", otpRequest)
 
-                withContext(Dispatchers.Main){
+                withContext(Dispatchers.Main) {
                     if (response != null) {
                         Log.d("API_RESPONSE", "Full Response: $response")
                         if (response.responseCode == "0") {
-                            Toast.makeText(this@ResetPassword, "OTP sent successfully!", Toast.LENGTH_SHORT).show()
-                        }
-                        else {
-                            Toast.makeText(this@ResetPassword, "Failed: ${response.responseDesc}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(
+                                this@ResetPassword,
+                                LanguageUtils.getString(this@ResetPassword, "reset_password.otp_sent_success"),
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        } else {
+                            Toast.makeText(
+                                this@ResetPassword,
+                                "${LanguageUtils.getString(this@ResetPassword, "reset_password.failed")}: ${response.responseDesc}",
+                                Toast.LENGTH_SHORT
+                            ).show()
                         }
                     }
                 }
             } catch (e: Exception) {
-                Log.d("API_RESPONSE","Error: ${e.message}")
-                withContext(Dispatchers.Main){
-                    Toast.makeText(this@ResetPassword, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                Log.d("API_RESPONSE", "Error: ${e.message}")
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(
+                        this@ResetPassword,
+                        "${LanguageUtils.getString(this@ResetPassword, "reset_password.error")}: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }
@@ -239,11 +282,15 @@ class ResetPassword : AppCompatActivity() {
 
     fun validateAndProceed(view: View) {
         if (generatedRequestID == null || generatedOtp == null) {
-            Toast.makeText(this, "Please generate OTP first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "reset_password.generate_otp_first"),
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
-        val enteredOtp = getEnteredOTP()  // Get OTP entered by user
+        val enteredOtp = getEnteredOTP()
         val userProfile = UserResponse.getFromPreferences(this)
         val userId = userProfile!!.username
 
@@ -270,26 +317,43 @@ class ResetPassword : AppCompatActivity() {
                 val jwtToken: String? = getJwtToken()
 
                 if (jwtToken == null) {
-                    Toast.makeText(this@ResetPassword, "JWT token not found. Please log in again.", Toast.LENGTH_SHORT).show()
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(
+                            this@ResetPassword,
+                            LanguageUtils.getString(this@ResetPassword, "reset_password.jwt_token_not_found"),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                     return@launch
                 }
 
                 val response = apiService.validateOTP("Bearer $jwtToken", otpValidationRequest)
 
-                withContext(Dispatchers.Main){
+                withContext(Dispatchers.Main) {
                     if (response.responseCode == "0") {
-                        Toast.makeText(this@ResetPassword, "OTP Verified Successfully!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this@ResetPassword,
+                            LanguageUtils.getString(this@ResetPassword, "reset_password.otp_verified_success"),
+                            Toast.LENGTH_SHORT
+                        ).show()
                         val intent = Intent(this@ResetPassword, ResetNewPassword::class.java)
                         startActivity(intent)
-                    }
-                    else {
-                        Toast.makeText(this@ResetPassword, "Failed: ${response.responseDesc}", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(
+                            this@ResetPassword,
+                            "${LanguageUtils.getString(this@ResetPassword, "reset_password.failed")}: ${response.responseDesc}",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                 }
             } catch (e: Exception) {
-                withContext(Dispatchers.Main){
+                withContext(Dispatchers.Main) {
                     Log.d("API_RESPONSE", "Error: ${e.message}")
-                    Toast.makeText(this@ResetPassword, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this@ResetPassword,
+                        "${LanguageUtils.getString(this@ResetPassword, "reset_password.error")}: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }
@@ -311,9 +375,9 @@ class ResetPassword : AppCompatActivity() {
 
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                     if (s?.length == 1 && i < otpBoxes.size - 1) {
-                        otpBoxes[i + 1].requestFocus() // Move to next OTP field
+                        otpBoxes[i + 1].requestFocus()
                     } else if (s?.isEmpty() == true && i > 0) {
-                        otpBoxes[i - 1].requestFocus() // Move back on delete
+                        otpBoxes[i - 1].requestFocus()
                     }
                 }
 
@@ -325,5 +389,4 @@ class ResetPassword : AppCompatActivity() {
     fun onResendOTPButtonClicked(view: View) {
         getOTPOnScreen()
     }
-
 }

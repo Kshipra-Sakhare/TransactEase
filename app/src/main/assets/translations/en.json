@@ -55,5 +55,22 @@
     "cash": "Cash",
     "upi": "UPI",
     "payment_gateway": "Payment Gateway"
+  },
+  "reset_password": {
+    "title": "Reset Password",
+    "request_security_code": "Request a security code!",
+    "request_security_code_whatsapp": "Request a security code via WhatsApp",
+    "send_otp": "Send OTP",
+    "resend_otp": "Resend OTP",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "timer_finished": "Timer finished",
+    "invalid_mobile_number": "Invalid Mobile Number",
+    "jwt_token_not_found": "JWT token not found. Please log in again.",
+    "otp_sent_success": "OTP sent successfully!",
+    "failed": "Failed",
+    "error": "Error",
+    "generate_otp_first": "Please generate OTP first",
+    "otp_verified_success": "OTP Verified Successfully!"
   }
 }
