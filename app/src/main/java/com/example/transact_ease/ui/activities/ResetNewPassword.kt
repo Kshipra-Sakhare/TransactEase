@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
 import com.example.transact_ease.network.api.RetrofitClient
+import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.withContext
 
 class ResetNewPassword : AppCompatActivity() {
@@ -35,9 +36,13 @@ class ResetNewPassword : AppCompatActivity() {
     }
 
     fun onContinueButtonClicked(view: View) {
-        val oldPassword = findViewById<EditText>(R.id.etOldPassword).text.toString()
-        val newPassword = findViewById<EditText>(R.id.etNewPassword).text.toString()
-        val confirmPassword = findViewById<EditText>(R.id.etConfirmPassword).text.toString()
+        val oldPassword = findViewById<TextInputLayout>(R.id.etOldPassword).editText?.text.toString()
+        val newPassword = findViewById<TextInputLayout>(R.id.etNewPassword).editText?.text.toString()
+        val confirmPassword = findViewById<TextInputLayout>(R.id.etConfirmPassword).editText?.text.toString()
+
+
+        Log.d("APOS", newPassword)
+        Log.d("APOS", confirmPassword)
 
         // Validate input fields
         if (!validateInputs(oldPassword, newPassword, confirmPassword)) {
@@ -71,7 +76,7 @@ class ResetNewPassword : AppCompatActivity() {
                     Toast.makeText(this@ResetNewPassword, response.message, Toast.LENGTH_SHORT).show()
                 }
 
-                val intent = Intent(this@ResetNewPassword, DashboardActivity::class.java)
+                val intent = Intent(this@ResetNewPassword, LoginActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
                 //finish()

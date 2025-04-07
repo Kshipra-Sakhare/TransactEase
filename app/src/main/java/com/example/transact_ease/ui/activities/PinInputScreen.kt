@@ -95,7 +95,7 @@ class PinInputScreen : AppCompatActivity() {
     }
 
     fun onBackButtonClicked(view: View) {
-        startActivity(Intent(this@PinInputScreen, DashboardActivity::class.java))
+        startActivity(Intent(this@PinInputScreen, Select_Payment_Option::class.java))
         finish()
     }
 
