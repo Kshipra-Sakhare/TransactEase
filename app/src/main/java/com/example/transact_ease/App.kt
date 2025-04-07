@@ -3,71 +3,98 @@ package com.example.transact_ease
 import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
+import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
-import com.example.transact_ease.utils.LanguageContextWrapper
+import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.ThemePreferences
-import com.example.transact_ease.utils.TranslationHelper
 import java.util.Locale
 
 class App : Application() {
-    // Make translationHelper a property of the Application
-    val translationHelper = TranslationHelper()
 
     override fun onCreate() {
         super.onCreate()
+        // Set theme from preferences
         val currentTheme = ThemePreferences.getThemeMode(this)
         AppCompatDelegate.setDefaultNightMode(currentTheme)
-        updateResources(this, getLanguage(this))
 
-        // Initialize translator with the current language
-        translationHelper.initializeTranslator("en", getLanguage(this))
+        // Initialize with saved language
+        val languageCode = getLanguage(this)
+        setLanguage(this, languageCode)
+
+        // Debug asset files
+        try {
+            val rootAssets = assets.list("")
+            Log.d("App", "Root assets: ${rootAssets?.joinToString() ?: "None"}")
+
+            if (rootAssets?.contains("translations") == true) {
+                val files = assets.list("translations")
+                Log.d("App", "Translation files: ${files?.joinToString() ?: "None"}")
+                val inputStream = assets.open("translations/en.json")
+                Log.d("App", "en.json size: ${inputStream.available()} bytes")
+                inputStream.close()
+            } else {
+                Log.e("App", "No translations directory found!")
+            }
+        } catch (e: Exception) {
+            Log.e("App", "Error checking assets: ${e.message}", e)
+        }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        // Re-initialize translator when configuration changes (including theme)
-        translationHelper.close()
-        translationHelper.initializeTranslator("en", getLanguage(this))
+        // Reapply language when configuration changes
+        setLanguage(this, getLanguage(this))
     }
 
     companion object {
-        private const val LANGUAGE_PREF = "LanguagePref"
-        private const val SELECTED_LANGUAGE = "SelectedLanguage"
+        private const val LANGUAGE_PREFS = "LanguagePrefs"
+        private const val LANGUAGE_CODE_KEY = "language_code"
 
         fun getLanguage(context: Context): String {
-            val prefs = context.getSharedPreferences(LANGUAGE_PREF, Context.MODE_PRIVATE)
-            return prefs.getString(SELECTED_LANGUAGE, "en") ?: "en"
+            val sharedPreferences = context.getSharedPreferences(LANGUAGE_PREFS, Context.MODE_PRIVATE)
+            return sharedPreferences.getString(LANGUAGE_CODE_KEY, Locale.getDefault().language) ?: "en"
         }
 
         fun setLanguage(context: Context, languageCode: String) {
-            val prefs = context.getSharedPreferences(LANGUAGE_PREF, Context.MODE_PRIVATE)
-            prefs.edit().putString(SELECTED_LANGUAGE, languageCode).apply()
-            updateResources(context, languageCode)
+            // Save to preferences
+            val sharedPreferences = context.getSharedPreferences(LANGUAGE_PREFS, Context.MODE_PRIVATE)
+            sharedPreferences.edit().putString(LANGUAGE_CODE_KEY, languageCode).apply()
 
-            // Re-initialize translator when language changes
-            (context.applicationContext as App).translationHelper.close()
-            (context.applicationContext as App).translationHelper.initializeTranslator("en", languageCode)
+            // Use LanguageUtils to set the language and load translations
+            LanguageUtils.setLanguage(context, languageCode)
+
+            // Also update resources for system-level changes
+            updateResources(context, languageCode)
         }
 
-        private fun updateResources(context: Context, language: String) {
-            val locale = Locale(language)
+        private fun updateResources(context: Context, languageCode: String) {
+            val locale = Locale(languageCode)
             Locale.setDefault(locale)
 
-            val configuration = context.resources.configuration
+            val resources = context.resources
+            val configuration = Configuration(resources.configuration)
             configuration.setLocale(locale)
             configuration.setLayoutDirection(locale)
 
             context.createConfigurationContext(configuration)
+            resources.updateConfiguration(configuration, resources.displayMetrics)
         }
     }
 
     override fun attachBaseContext(base: Context) {
-        super.attachBaseContext(LanguageContextWrapper.wrap(base, getLanguage(base)))
+        // Apply language before attaching base context
+        val languageCode = getLanguage(base)
+        super.attachBaseContext(updateBaseContext(base, languageCode))
     }
 
-    override fun onTerminate() {
-        super.onTerminate()
-        // Ensure translator is closed on application termination
-        translationHelper.close()
+    private fun updateBaseContext(context: Context, languageCode: String): Context {
+        val locale = Locale(languageCode)
+        Locale.setDefault(locale)
+
+        val configuration = context.resources.configuration
+        configuration.setLocale(locale)
+        configuration.setLayoutDirection(locale)
+
+        return context.createConfigurationContext(configuration)
     }
 }

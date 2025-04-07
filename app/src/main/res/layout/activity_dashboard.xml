@@ -84,7 +84,7 @@
                 android:padding="16dp">
 
                 <TextView
-                    android:id="@+id/todaySales"
+                    android:id="@+id/salesAmountLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Today's Sales"
@@ -131,7 +131,7 @@
                 android:padding="16dp">
 
                 <TextView
-                    android:id="@+id/totalOrders"
+                    android:id="@+id/totalOrdersLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Total Orders"

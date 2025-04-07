@@ -4,21 +4,20 @@
         android:id="@+id/newPayment"
         android:enabled="true"
         android:icon="@drawable/newpaymenticon"
-        android:title="New Payment" />
+        android:title="@string/dashboard_new_payment" />
     <item
         android:id="@+id/history"
         android:enabled="true"
         android:icon="@drawable/baseline_history_24"
-        android:title="History"/>
+        android:title="@string/dashboard_history" />
     <item
         android:id="@+id/printReceipt"
         android:enabled="true"
         android:icon="@drawable/print_receipt_icon"
-        android:title="Print Receipt"/>
+        android:title="@string/dashboard_print_receipt" />
     <item
         android:id="@+id/settings"
         android:enabled="true"
         android:icon="@drawable/ic_settings_foreground"
-        android:title="Settings"/>
-
+        android:title="@string/dashboard_settings" />
 </menu>

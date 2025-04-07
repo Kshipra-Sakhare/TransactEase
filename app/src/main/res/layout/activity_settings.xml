@@ -60,7 +60,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-
             <!-- Language Settings Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -98,6 +97,48 @@
                             android:textColor="#0c1743"
                             android:layout_marginBottom="8dp" />
                     </LinearLayout>
+
+                    <!-- Added Language Category Selection -->
+                    <TextView
+                        android:id="@+id/textViewLanguageCategory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Language Category"
+                        android:textSize="16sp"
+                        android:textColor="#555555"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="4dp" />
+
+                    <RadioGroup
+                        android:id="@+id/radioGroupLanguageCategory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="12dp">
+
+                        <RadioButton
+                            android:id="@+id/radioDomesticLanguages"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Domestic" />
+
+                        <RadioButton
+                            android:id="@+id/radioInternationalLanguages"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="International" />
+                    </RadioGroup>
+
+                    <TextView
+                        android:id="@+id/textViewSelectLanguage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Select Language"
+                        android:textSize="16sp"
+                        android:textColor="#555555"
+                        android:layout_marginBottom="4dp" />
 
                     <Spinner
                         android:id="@+id/spinnerLanguage"
@@ -273,5 +314,4 @@
                 android:backgroundTint="#0c1743" />
         </LinearLayout>
     </ScrollView>
-
 </RelativeLayout>
