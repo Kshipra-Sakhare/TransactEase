@@ -1,4 +1,6 @@
 {
+  "language_info": "Vietnamese",
+
   "settings": {
     "title": "Cài đặt",
     "language_settings": "Cài đặt ngôn ngữ",
@@ -95,5 +97,20 @@
     "answer_9": "Kiểm tra cài đặt tích hợp ví và xác minh dịch vụ ví di động trong khu vực của bạn.",
     "question_10": "Tại sao thanh toán luôn bị từ chối?",
     "answer_10": "Đây có thể là vấn đề với cổng thanh toán hoặc xác thực người dùng. Kiểm tra các vấn đề với nhà cung cấp."
+  },
+  "login": {
+    "welcome": "Chào mừng!",
+    "login_to_account": "Đăng nhập vào tài khoản của bạn",
+    "user_id": "ID Người dùng/Số điện thoại",
+    "user_id_hint": "ID Người dùng/Số điện thoại",
+    "password": "Mật khẩu",
+    "password_hint": "Mật khẩu",
+    "login_button": "Đăng nhập",
+    "required_fields": "Email và Mật khẩu là bắt buộc!",
+    "invalid_credentials": "Thông tin đăng nhập không hợp lệ. Vui lòng thử lại.",
+    "jwt_failed": "Xác thực JWT thất bại!",
+    "login_failed": "Đăng nhập thất bại. Vui lòng thử lại.",
+    "login_error": "Lỗi đăng nhập. Vui lòng thử lại.",
+    "welcome_message": "Chào mừng, %s"
   }
 }

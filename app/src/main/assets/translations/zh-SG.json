@@ -1,4 +1,6 @@
 {
+  "language_info": "Singaporean",
+
   "settings": {
     "title": "设置",
     "language_settings": "语言设置",
@@ -95,5 +97,20 @@
     "answer_9": "检查钱包集成设置，并确认您所在地区的支付方式如PayNow、NETS等是否正常运作。",
     "question_10": "为什么付款总是被拒绝？",
     "answer_10": "这可能是支付网关或用户验证的问题。检查服务提供商的问题。"
+  },
+  "login": {
+    "welcome": "欢迎 lah!",
+    "login_to_account": "登录你的账户",
+    "user_id": "用户ID/手机号码",
+    "user_id_hint": "用户ID/手机号码",
+    "password": "密码",
+    "password_hint": "密码",
+    "login_button": "登录",
+    "required_fields": "电邮和密码一定要填 lah!",
+    "invalid_credentials": "凭证不对，请再试一次。",
+    "jwt_failed": "JWT认证失败 lah!",
+    "login_failed": "登录失败，请再试一次。",
+    "login_error": "登录出错 lah，请再试一次。",
+    "welcome_message": "欢迎, %s"
   }
 }

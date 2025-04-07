@@ -1,4 +1,6 @@
 {
+  "language_info": "Mandarin",
+
   "settings": {
     "title": "设置",
     "language_settings": "语言设置",
@@ -95,5 +97,20 @@
     "answer_9": "检查钱包集成设置，并确认您所在地区的移动钱包服务。",
     "question_10": "为什么付款总是被拒绝？",
     "answer_10": "这可能是支付网关或用户验证的问题。检查服务提供商的问题。"
+  },
+  "login": {
+    "welcome": "欢迎!",
+    "login_to_account": "登录您的账户",
+    "user_id": "用户ID/手机号",
+    "user_id_hint": "用户ID/手机号",
+    "password": "密码",
+    "password_hint": "密码",
+    "login_button": "登录",
+    "required_fields": "电子邮件和密码为必填项!",
+    "invalid_credentials": "无效的凭证。请再试一次。",
+    "jwt_failed": "JWT验证失败!",
+    "login_failed": "登录失败。请再试一次。",
+    "login_error": "登录错误。请再试一次。",
+    "welcome_message": "欢迎, %s"
   }
 }

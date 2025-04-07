@@ -1,4 +1,6 @@
 {
+  "language_info": "Taiwanese",
+
   "settings": {
     "title": "設定",
     "language_settings": "語言設定",
@@ -95,5 +97,20 @@
     "answer_9": "請檢查電子錢包整合設定，並確認您所在地區的行動錢包服務狀態。",
     "question_10": "為什麼付款總是被拒絕？",
     "answer_10": "這可能是支付閘道或使用者認證的問題。請檢查服務提供商是否有問題。"
+  },
+  "login": {
+    "welcome": "歡迎!",
+    "login_to_account": "登入您的帳戶",
+    "user_id": "用戶ID/手機號碼",
+    "user_id_hint": "用戶ID/手機號碼",
+    "password": "密碼",
+    "password_hint": "密碼",
+    "login_button": "登入",
+    "required_fields": "電子郵件和密碼為必填項!",
+    "invalid_credentials": "無效的憑證。請再試一次。",
+    "jwt_failed": "JWT驗證失敗!",
+    "login_failed": "登入失敗。請再試一次。",
+    "login_error": "登入錯誤。請再試一次。",
+    "welcome_message": "歡迎, %s"
   }
 }

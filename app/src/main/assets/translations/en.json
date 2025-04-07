@@ -1,5 +1,7 @@
 
 {
+  "language_info": "English",
+
   "settings": {
     "title": "Settings",
     "language_settings": "Language Settings",
@@ -96,5 +98,20 @@
     "answer_9": "Check the wallet integration settings and verify the mobile wallet service in your region.",
     "question_10": "Why are payments always declined?",
     "answer_10": "This could be a problem with the payment gateway or user authentication. Check for issues with the provider."
+  },
+  "login": {
+    "welcome": "Welcome!",
+    "login_to_account": "Login to your account",
+    "user_id": "User id/Mobile Number",
+    "user_id_hint": "User id/Mobile Number",
+    "password": "Password",
+    "password_hint": "Password",
+    "login_button": "Login",
+    "required_fields": "Email and Password are required!",
+    "invalid_credentials": "Invalid credentials. Please try again.",
+    "jwt_failed": "JWT Authentication Failed!",
+    "login_failed": "Login Failed. Please Try Again.",
+    "login_error": "Login Error. Please Try Again.",
+    "welcome_message": "Welcome, %s"
   }
 }

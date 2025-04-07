@@ -5,6 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -16,6 +18,7 @@ import com.example.transact_ease.data.model.JWT_Token.JwtRequest
 import com.example.transact_ease.data.model.UserLogin.LoginRequest
 import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.utils.LanguageUtils
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -40,6 +43,24 @@ class LoginActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // Update UI texts with translations
+        updateUITexts()
+    }
+
+    private fun updateUITexts() {
+        // Update all UI elements with translated text
+        findViewById<TextView>(R.id.tvWelcome).text = LanguageUtils.getString(this, "login.welcome")
+        findViewById<TextView>(R.id.tvlogintoaccount).text = LanguageUtils.getString(this, "login.login_to_account")
+        findViewById<TextView>(R.id.email).text = LanguageUtils.getString(this, "login.user_id")
+        findViewById<TextView>(R.id.password).text = LanguageUtils.getString(this, "login.password")
+        findViewById<Button>(R.id.btnLogin).text = LanguageUtils.getString(this, "login.login_button")
+
+        // Update text input hints
+        findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.tilEmail).hint =
+            LanguageUtils.getString(this, "login.user_id_hint")
+        findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.tilPassword).hint =
+            LanguageUtils.getString(this, "login.password_hint")
     }
 
     private suspend fun authenticateJwt(): String? {
@@ -53,14 +74,22 @@ class LoginActivity : AppCompatActivity() {
                 response.token
             } else {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@LoginActivity, "Invalid credentials. Please try again.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@LoginActivity,
+                        LanguageUtils.getString(this@LoginActivity, "login.invalid_credentials"),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
                 null
             }
         } catch (e: Exception) {
             withContext(Dispatchers.Main) {
                 Log.d("TransactEase", "JWT Error: ${e.message}")
-                Toast.makeText(this@LoginActivity, "JWT Authentication Failed.", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this@LoginActivity,
+                    LanguageUtils.getString(this@LoginActivity, "login.jwt_failed"),
+                    Toast.LENGTH_LONG
+                ).show()
             }
             null
         }
@@ -92,21 +121,37 @@ class LoginActivity : AppCompatActivity() {
 
                     val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
                     sharedPref.edit() { putString("user_email", response.email) }
-                    Toast.makeText(this@LoginActivity, "Welcome, ${response.fullname}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this@LoginActivity,
+                        LanguageUtils.getString(this@LoginActivity, "login.welcome_message", response.fullname),
+                        Toast.LENGTH_LONG
+                    ).show()
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
                 } else {
-                    Toast.makeText(this@LoginActivity, "Invalid credentials. Please try again.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@LoginActivity,
+                        LanguageUtils.getString(this@LoginActivity, "login.invalid_credentials"),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
-        }  catch (e: HttpException) {
+        } catch (e: HttpException) {
             withContext(Dispatchers.Main) {
                 Log.d("TransactEase", "Login Error: HTTP ${e.code()} - ${e.message()}")
-                Toast.makeText(this@LoginActivity, "Login Failed. Please Try Again.", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this@LoginActivity,
+                    LanguageUtils.getString(this@LoginActivity, "login.login_failed"),
+                    Toast.LENGTH_LONG
+                ).show()
             }
         } catch (e: Exception) {
             withContext(Dispatchers.Main) {
                 Log.d("TransactEase", "Login Error: ${e.message}")
-                Toast.makeText(this@LoginActivity, "Login Error. Please Try Again.", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this@LoginActivity,
+                    LanguageUtils.getString(this@LoginActivity, "login.login_error"),
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
     }
@@ -129,7 +174,11 @@ class LoginActivity : AppCompatActivity() {
         val password = passwordInput.text.toString()
 
         if (userid.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Email and Password are required!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "login.required_fields"),
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -139,7 +188,11 @@ class LoginActivity : AppCompatActivity() {
                 loginUser(userid, password, token)
             } else {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@LoginActivity, "JWT Authentication Failed!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@LoginActivity,
+                        LanguageUtils.getString(this@LoginActivity, "login.jwt_failed"),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         }

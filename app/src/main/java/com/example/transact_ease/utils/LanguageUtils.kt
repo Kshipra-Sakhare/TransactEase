@@ -14,9 +14,9 @@ class LanguageUtils {
         private var translations: HashMap<String, JSONObject> = HashMap()
         private var currentLanguage = "en"
 
-        // Get translation string for the specified key
-        fun getString(context: Context, key: String): String {
-            Log.d(TAG, "Translation request - Key: '$key', Language: '$currentLanguage'")
+        // Updated getString to support formatting with vararg
+        fun getString(context: Context, key: String, vararg formatArgs: Any): String {
+            Log.d(TAG, "Translation request - Key: '$key', Language: '$currentLanguage', FormatArgs: ${formatArgs.size}")
 
             // 1. First try: Load from JSON translations if available
             try {
@@ -38,7 +38,13 @@ class LanguageUtils {
 
                         val translation = currentObj.getString(parts.last())
                         Log.d(TAG, "Found translation: '$translation'")
-                        return translation
+
+                        // Apply formatting if arguments are provided
+                        return if (formatArgs.isNotEmpty()) {
+                            String.format(translation, *formatArgs)
+                        } else {
+                            translation
+                        }
                     } catch (e: Exception) {
                         Log.w(TAG, "JSON navigation failed: ${e.message}")
                     }
@@ -56,7 +62,11 @@ class LanguageUtils {
                 )
 
                 if (resourceId != 0) {
-                    val androidTranslation = context.getString(resourceId)
+                    val androidTranslation = if (formatArgs.isNotEmpty()) {
+                        context.getString(resourceId, *formatArgs) // Use Android's formatting
+                    } else {
+                        context.getString(resourceId)
+                    }
                     Log.d(TAG, "Using Android resource fallback: '$androidTranslation'")
                     return androidTranslation
                 }
@@ -66,7 +76,12 @@ class LanguageUtils {
 
             // 3. Final fallback: Use key with warning
             Log.w(TAG, "No translation found for key: '$key'")
-            return key.split(".").last().replace("_", " ").replaceFirstChar { it.uppercase() }
+            val fallback = key.split(".").last().replace("_", " ").replaceFirstChar { it.uppercase() }
+            return if (formatArgs.isNotEmpty()) {
+                String.format(fallback, *formatArgs) // Apply formatting even to fallback
+            } else {
+                fallback
+            }
         }
 
         // Load translations from JSON file

@@ -1,4 +1,6 @@
 {
+  "language_info": "Malay",
+
   "settings": {
     "title": "Tetapan",
     "language_settings": "Tetapan Bahasa",
@@ -95,5 +97,20 @@
     "answer_9": "Periksa tetapan integrasi dompet dan sahkan perkhidmatan dompet mudah alih tersedia di kawasan anda.",
     "question_10": "Mengapa pembayaran ditolak?",
     "answer_10": "Ini mungkin masalah pintu pembayaran atau pengesahan pengguna. Periksa masalah dengan pembekal."
+  },
+  "login": {
+    "welcome": "Selamat Datang!",
+    "login_to_account": "Log masuk ke akaun anda",
+    "user_id": "ID Pengguna/Nombor Telefon",
+    "user_id_hint": "ID Pengguna/Nombor Telefon",
+    "password": "Kata Laluan",
+    "password_hint": "Kata Laluan",
+    "login_button": "Log Masuk",
+    "required_fields": "Emel dan Kata Laluan diperlukan!",
+    "invalid_credentials": "Maklumat tidak sah. Sila cuba lagi.",
+    "jwt_failed": "Pengesahan JWT Gagal!",
+    "login_failed": "Log Masuk Gagal. Sila Cuba Lagi.",
+    "login_error": "Ralat Log Masuk. Sila Cuba Lagi.",
+    "welcome_message": "Selamat Datang, %s"
   }
 }
