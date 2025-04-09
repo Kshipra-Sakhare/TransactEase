@@ -105,23 +105,12 @@ dependencies {
 
     implementation(libs.android.activation)
 
+    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+
     implementation ("com.github.PhilJay:MPAndroidChart:v3.1.0")
     implementation ("androidx.cardview:cardview:1.0.0")
     implementation ("com.google.mlkit:translate:17.0.2")
 
     implementation ("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.1")
     implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.6.1")
-
-
-    // implementation("com.google.android.gms:play-services-nfc:18.0.0") // Uncomment if needed
-
-//    implementation("io.ktor:ktor-server-core:2.0.0")
-//    implementation("io.ktor:ktor-server-netty:2.0.0")
-//    implementation("io.ktor:ktor-server-auth:2.0.0")
-//    implementation("io.ktor:ktor-server-auth-jwt:2.0.0")
-//    implementation("org.jetbrains.exposed:exposed-core:0.37.3")
-//    implementation("org.jetbrains.exposed:exposed-dao:0.37.3")
-//    implementation("org.jetbrains.exposed:exposed-jdbc:0.37.3")
-//    implementation("org.postgresql:postgresql:42.2.5")
-//    implementation("org.mindrot:jbcrypt:0.4")
 }

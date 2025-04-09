@@ -29,6 +29,8 @@ import androidx.core.content.edit
 
 class LoginActivity : AppCompatActivity() {
 
+    private lateinit var loginButton: Button
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -44,6 +46,8 @@ class LoginActivity : AppCompatActivity() {
             insets
         }
 
+        loginButton=findViewById(R.id.btnLogin)
+        loginButton.isClickable=true
         // Update UI texts with translations
         updateUITexts()
     }
@@ -128,6 +132,7 @@ class LoginActivity : AppCompatActivity() {
                     ).show()
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
                 } else {
+                    loginButton.isClickable=true
                     Toast.makeText(
                         this@LoginActivity,
                         LanguageUtils.getString(this@LoginActivity, "login.invalid_credentials"),
@@ -137,6 +142,7 @@ class LoginActivity : AppCompatActivity() {
             }
         } catch (e: HttpException) {
             withContext(Dispatchers.Main) {
+                loginButton.isClickable=true
                 Log.d("TransactEase", "Login Error: HTTP ${e.code()} - ${e.message()}")
                 Toast.makeText(
                     this@LoginActivity,
@@ -145,6 +151,7 @@ class LoginActivity : AppCompatActivity() {
                 ).show()
             }
         } catch (e: Exception) {
+            loginButton.isClickable=true
             withContext(Dispatchers.Main) {
                 Log.d("TransactEase", "Login Error: ${e.message}")
                 Toast.makeText(
@@ -182,6 +189,7 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
+        loginButton.isClickable=false
         CoroutineScope(Dispatchers.IO).launch {
             val token = authenticateJwt()
             if (token != null) {

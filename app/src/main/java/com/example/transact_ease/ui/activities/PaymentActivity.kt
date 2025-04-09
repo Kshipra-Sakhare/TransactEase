@@ -84,6 +84,12 @@ class PaymentActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        proceedButton.isClickable = true
+    }
+
+
     private fun appendNumberIfValid(number: String, amountField: EditText) {
         val currentText = amountField.text.toString()
         val newText = currentText + number
