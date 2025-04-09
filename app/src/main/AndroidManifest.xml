@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
+    <uses-feature android:name="android.hardware.nfc" android:required="true" />
+    <uses-permission android:name="android.permission.NFC" />
+
 
     <!-- Features declaration -->
     <uses-feature
@@ -37,6 +40,9 @@
             android:exported="false" />
         <activity
             android:name=".ui.activities.wallet_payment"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.Card_Capture"
             android:exported="false" />
         <activity
             android:name=".ui.activities.net_banking"

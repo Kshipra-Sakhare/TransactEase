@@ -33,9 +33,6 @@ import java.time.format.DateTimeFormatter
 import kotlin.random.Random
 
 class PinInputScreen : AppCompatActivity() {
-
-    private lateinit var proceedButton: Button
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -45,9 +42,6 @@ class PinInputScreen : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-        proceedButton=findViewById(R.id.proceedButton)
-        proceedButton.isClickable=true
 
         val PIN = findViewById<EditText>(R.id.PIN)
         PIN.setRawInputType(Configuration.KEYBOARD_12KEY or InputType.TYPE_NUMBER_FLAG_DECIMAL)
@@ -84,9 +78,6 @@ class PinInputScreen : AppCompatActivity() {
     }
 
     fun onProceedButtonClicked(view: View) {
-
-        proceedButton.isClickable=false
-
         val transactionId = TransactionUtils.generateTransactionId() // Generate a 25-digit transaction ID
         val requestId = TransactionUtils.generateRequestId() // Generate a 25-digit transaction ID
         val orderId = TransactionUtils.generateOrderId()
@@ -110,7 +101,8 @@ class PinInputScreen : AppCompatActivity() {
 
         val userProfile = UserResponse.getFromPreferences(this)
         val email = userProfile?.email
-        val currentDateTime = TransactionUtils.createTimestamp()
+        val currentDateTime = Instant.now().atOffset(ZoneOffset.UTC)
+            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSS'Z'"))
 
         val amount = intent.getStringExtra("transactionAmount") ?: "0.0"
         val doubleAmount = amount.toDoubleOrNull() ?: 0.0
@@ -122,13 +114,14 @@ class PinInputScreen : AppCompatActivity() {
             return
         }
 
-        Log.d("DEBUG", "Received Amount: $amount, Converted Amount: $doubleAmount")
+        Log.d("TransactEase", "Received Amount: $amount, Converted Amount: $doubleAmount")
         val PIN = findViewById<EditText>(R.id.PIN).text.toString()
+        val instrument_number = intent.getStringExtra("Instrument_Number") ?: "N/A" // Get the amount from the received intent
 
         val request = PaymentCreateRequest(
             header = Headers(
                 requestId = requestId,
-                requestTime = currentDateTime.toString(),
+                requestTime = currentDateTime,
                 requestType = "CREATE",
                 version = "1.0",
                 channelId = "1",
@@ -142,11 +135,11 @@ class PinInputScreen : AppCompatActivity() {
             ),
             transaction = Transaction_Create(
                 transactionId = transactionId,
-                transactionDate = currentDateTime.toString(),
+                transactionDate = currentDateTime,
                 transactionType = "PAYMENT",
                 transactionMode = "IzzyPaySmartCard",
                 description = "Transaction for payment",
-                instrumentNumber = "2345678901234567",
+                instrumentNumber = instrument_number,
                 instrumentType = "SmartCard",
                 instrumentPIN = PIN ,
                 debitCredit = "Debit",

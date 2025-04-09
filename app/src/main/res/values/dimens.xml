@@ -1,4 +1,9 @@
 <resources>
     <dimen name="fab_margin">16dp</dimen>
     <dimen name="chip_stroke_width">1dp</dimen>
+    <dimen name="button_width">200dp</dimen>
+    <dimen name="button_height">60dp</dimen>
+    <dimen name="topbar_height">56dp</dimen>
+    <dimen name="padding_large">16dp</dimen>
+    <dimen name="padding_small">8dp</dimen>
 </resources>

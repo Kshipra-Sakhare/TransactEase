@@ -2,6 +2,7 @@ package com.example.transact_ease.ui.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -56,7 +57,8 @@ class Select_Payment_Option : AppCompatActivity() {
     }
     fun onIzzyPaySmartCardClicked(view: View) {
         val transactionAmount = intent.getStringExtra("Amount") ?: "N/A" // Get the amount from the received intent
-        val intent = Intent(this@Select_Payment_Option, PinInputScreen::class.java)
+        val intent = Intent(this@Select_Payment_Option, Card_Capture::class.java)
+        Log.d("Transactease", "Transaction Amount in select payment option $transactionAmount")
         intent.putExtra("transactionAmount", transactionAmount) // Pass the amount correctly
         startActivity(intent)
         finish()
