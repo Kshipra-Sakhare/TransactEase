@@ -34,6 +34,8 @@ class PaymentProcessing : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_payment_processing)
 
+        Log.d("TRANSACTEASE", "Payment Processing Started")
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -71,7 +73,9 @@ class PaymentProcessing : AppCompatActivity() {
             }, 3000)
 
             "IzzyPaySmartCard"-> Handler(Looper.getMainLooper()).postDelayed({
-                generateConfirmRequest(transactionId, amountPayable, requestId, orderId, invoiceId, "2345678901234567", "Card")
+                val instrumentNumber = intent.getStringExtra("instrumentNumber")
+                generateConfirmRequest(transactionId, amountPayable, requestId, orderId, invoiceId, instrumentNumber.toString(), "IzzyPay SmartCard")
+                Log.d("TRANSACTEASE", "Instrument number in PaymentProcessing $instrumentNumber")
                 progressBar.visibility = View.GONE
             }, 3000)
         }
@@ -89,7 +93,7 @@ class PaymentProcessing : AppCompatActivity() {
             Log.d("TRANSACTEASE", "JWT Token: $token")
         }
 
-        Log.d("TRANSACTEASE Token", intent.getStringExtra("responseToken") ?: "")
+        Log.d("TRANSACTEASE", intent.getStringExtra("responseToken") ?: "")
 
         val currentDateTime = TransactionUtils.createTimestamp()
 
@@ -160,7 +164,7 @@ class PaymentProcessing : AppCompatActivity() {
 
                 override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
                     Toast.makeText(this@PaymentProcessing, "Failed", Toast.LENGTH_SHORT).show()
-                    Log.d("TRANSACTASE", "In Payment Processing "+t.message)
+                    Log.d("TRANSACTEASE", "In Payment Processing "+t.message)
                     val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
                     intent.putExtra("transactionAmount", amountPayable.toString())
                     intent.putExtra("transactionId", transactionId)

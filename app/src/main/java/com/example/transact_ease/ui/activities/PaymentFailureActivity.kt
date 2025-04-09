@@ -3,6 +3,7 @@ package com.example.transact_ease.ui.activities
 import android.content.Intent
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -38,6 +39,9 @@ class PaymentFailureActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         val tvTransactionId=findViewById<TextView>(R.id.tvTransactionId)
         tvTransactionId.text=transactionId
         transactionID= transactionId.toString()
+
+        val instrumentnumber = intent.getStringExtra("instrumentNumber") ?: "N/A"
+        Log.d("TRANSACTEASE", "In payment failure activity instrument number : $instrumentnumber")
     }
 
     fun onBackToDashboardClicked(view: View) {

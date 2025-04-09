@@ -116,7 +116,7 @@ class PinInputScreen : AppCompatActivity() {
 
         Log.d("TransactEase", "Received Amount: $amount, Converted Amount: $doubleAmount")
         val PIN = findViewById<EditText>(R.id.PIN).text.toString()
-        val instrument_number = intent.getStringExtra("Instrument_Number") ?: "N/A" // Get the amount from the received intent
+        val instrument_number = intent.getStringExtra("instrumentNumber") ?: "N/A" // Get the amount from the received intent
 
         val request = PaymentCreateRequest(
             header = Headers(
@@ -186,20 +186,23 @@ class PinInputScreen : AppCompatActivity() {
                                 val handler = Handler(mainLooper)
                                 handler.postDelayed({
                                     val intent = Intent(this@PinInputScreen, PaymentProcessing::class.java)
-                                    intent.putExtra("transactionAmount", amount)
+                                    intent.putExtra("transactionAmount", doubleAmount.toString())
+                                    intent.putExtra("instrumentNumber", instrument_number)
                                     intent.putExtra("transactionId", it.responseData.transactionId)
                                     intent.putExtra("requestId", requestId)
                                     intent.putExtra("orderId", orderId)
                                     intent.putExtra("invoiceId", orderId)
-                                    intent.putExtra("PAYMENT_MODE","IzzyPaySmartCard")
                                     intent.putExtra("responseToken", responseToken)
+                                    intent.putExtra("PAYMENT_MODE","IzzyPay SmartCard")
                                     startActivity(intent)
                                     finish()
+
                                 }, 2000) // 2000 milliseconds = 2 seconds
                             } else {
-                                Log.e("TRANSACTEASE", "Transaction Failed: ${it}")
+                                Log.e("TRANSACTEASE", "Transaction Failed in pininputscreen: ${it}")
                                 //Toast.makeText(this@PinInputScreen, "Transaction Failed", Toast.LENGTH_SHORT).show()
                                 val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
+                                intent.putExtra("instrumentNumber",instrument_number)
                                 intent.putExtra("transactionAmount", doubleAmount.toString())
                                 intent.putExtra("transactionId", transactionId)
                                 startActivity(intent)
@@ -209,9 +212,12 @@ class PinInputScreen : AppCompatActivity() {
                     } else {
                         val errorBody = response.errorBody()?.string()
                         Log.e("TRANSACTEASE", "Transaction Failed: $errorBody")
+                        Log.d("TRANSACTEASE", "Instrument Number in PinInput: ${instrument_number}")
+
                         //Toast.makeText(this@PinInputScreen, "Transaction Failed: $errorBody", Toast.LENGTH_SHORT).show()
                         val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
                         intent.putExtra("transactionAmount", doubleAmount.toString())
+                        intent.putExtra("instrumentNumber", instrument_number)
                         intent.putExtra("transactionId", transactionId)
                         startActivity(intent)
                         finish()
@@ -220,11 +226,11 @@ class PinInputScreen : AppCompatActivity() {
                 }
 
                 override fun onFailure(call: Call<PaymentCreateResponse>, t: Throwable) {
-                    Log.e("TRANSACTEASE", "Transaction Failed: ${t.message}", t)
-                    //Toast.makeText(this@PinInputScreen, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
+                    Log.e("TRANSACTEASE", "Transaction Failed due to network failure: ${t.message}", t)
                     val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
                     intent.putExtra("transactionAmount", doubleAmount.toString())
                     intent.putExtra("transactionId", transactionId)
+                    intent.putExtra("instrumentNumber", instrument_number)
                     startActivity(intent)
                     finish()
                 }

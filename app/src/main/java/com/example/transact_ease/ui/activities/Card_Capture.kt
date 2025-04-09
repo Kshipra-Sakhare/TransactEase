@@ -127,7 +127,7 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
                             val intent = Intent(this@Card_Capture, PinInputScreen::class.java)
                             Log.d("Transactease", "Transaction Amount in card capture $transactionAmount")
                             intent.putExtra("transactionAmount", transactionAmount) // Pass the amount correctly
-                            intent.putExtra("Instrument_Number",cardNumber)
+                            intent.putExtra("instrumentNumber",cardNumber)
                             startActivity(intent)
                         } else {
                             Toast.makeText(this, "Card reading failed", Toast.LENGTH_SHORT).show()
