@@ -17,8 +17,8 @@ import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
-import android.widget.EditText
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -28,12 +28,18 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
 import com.example.transact_ease.ui.adapters.TransactionAdapter
-import com.example.transact_ease.ui.adapters.TransactionHelper
-import com.example.transact_ease.ui.adapters.TransactionHelper.searchTransaction
+import com.example.transact_ease.utils.TransactionHelper
+import com.example.transact_ease.utils.TransactionHelper.searchTransaction
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.gson.Gson
 import java.util.Locale
+import android.view.inputmethod.InputMethodManager
+import android.content.Context
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
 
 class Transaction_History : AppCompatActivity() {
@@ -42,6 +48,9 @@ class Transaction_History : AppCompatActivity() {
     private var hasPaymentModeSelection = false
     private var hasAmountSelection = false
     private var debit_credit = false
+    private lateinit var fromDateTime:String
+    private lateinit var toDateTime:String
+
     private val transactionList = mutableListOf<Transaction>()
     private var isFromDate = true
     private var isToDate = true
@@ -58,6 +67,14 @@ class Transaction_History : AppCompatActivity() {
             insets
         }
 
+        val formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+
+        // From: Today at 00:00
+        fromDateTime = LocalDateTime.now().with(LocalTime.MIDNIGHT).format(formatter)
+
+        // To: Current time
+        toDateTime = LocalDateTime.now().format(formatter)
+
 
         // Initialize RecyclerView
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
@@ -69,21 +86,7 @@ class Transaction_History : AppCompatActivity() {
         }
         recyclerView.adapter = transactionAdapter
 
-        // Load all transactions by default
-        searchTransaction(
-            this,
-            customerRefIdClass = FilterValue(filterApplied = false, value = ""),
-            transactionIdClass = FilterValue(filterApplied = false, value = ""),
-            transactionDateClass = DateRangeFilter(filterApplied = false, fromValue = "2025-01-22T23:36:30.162281", toValue = "2025-02-25T23:36:30.162281"),
-            transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
-            transactionStatusClass = FilterValue(filterApplied = false, value = ""),
-            paymentModeClass = FilterList(filterApplied = false, values = listOf("")),
-            debitCreditClass = FilterValue(filterApplied = false, value = ""),
-            transactionList = transactionList,  // Pass your list
-            transactionAdapter = transactionAdapter // Pass your adapter
-        )
-
-
+        loadDefaultTransactions()
 
         val statusChip: Chip = findViewById(R.id.statusFilterChip)
         val TransactionMode: Chip = findViewById(R.id.paymentModeFilterChip)
@@ -92,7 +95,7 @@ class Transaction_History : AppCompatActivity() {
 
 
         // Default values for chips
-        val defaultStatusText = "Status"
+        val defaultStatusText = "Transaction Status"
         val defaultPaymentModeText = "Transaction Mode"
         val defaultAmountText = "Amount"
         val defaultdebit_creditText = "Debit/Credit"
@@ -437,8 +440,8 @@ class Transaction_History : AppCompatActivity() {
                     transactionId = FilterValue(filterApplied = false, value = ""),
                     transactionDate = DateRangeFilter(
                         filterApplied = fromDate.isNotEmpty() || toDate.isNotEmpty(),
-                        fromValue = fromDate.ifEmpty { "" },
-                        toValue = toDate.ifEmpty { "" }
+                        fromValue = fromDate.ifEmpty { fromDateTime },
+                        toValue = toDate.ifEmpty { toDateTime }
                     ),
                     transactionAmount = AmountRangeFilter(
                         filterApplied = selectedAmountMaxValue != null,
@@ -469,8 +472,8 @@ class Transaction_History : AppCompatActivity() {
                 transactionIdClass = FilterValue(filterApplied = false, value = ""),
                 transactionDateClass = DateRangeFilter(
                     filterApplied = fromDate.isNotEmpty() || toDate.isNotEmpty(),
-                    fromValue = fromDate.ifEmpty { "" },
-                    toValue = toDate.ifEmpty { "" }
+                    fromValue = fromDate.ifEmpty { fromDateTime },
+                    toValue = toDate.ifEmpty { toDateTime }
                 ),
                 transactionAmountClass = AmountRangeFilter(
                     filterApplied = selectedAmountMaxValue != null,
@@ -494,18 +497,94 @@ class Transaction_History : AppCompatActivity() {
             )
         }
 
+        // Trigger API when the user clicks the search icon
+        val searchBarCard = findViewById<MaterialCardView>(R.id.searchBarCard)
+        val searchView = findViewById<androidx.appcompat.widget.SearchView>(R.id.searchView)
 
-//        // Trigger API when the user clicks the search icon
-//        hitsearch.setOnClickListener {
-//            val transactionId = searchBar.text.toString().trim()
-//            if (transactionId.isNotEmpty()) {
-//                searchTransaction(customerRefIdClass = )
-//            } else {
-//                Toast.makeText(this, "Enter Transaction ID", Toast.LENGTH_SHORT).show()
-//            }
-//            true
-//        }
+// Set search view properties without automatically showing keyboard
+        searchView.isIconified = false
+        searchView.clearFocus() // This prevents automatic keyboard popup
+
+// Make the card clickable to focus the search view
+        searchBarCard.setOnClickListener {
+            searchView.requestFocus()
+            // Show keyboard when explicitly clicked
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            imm.showSoftInput(searchView, InputMethodManager.SHOW_IMPLICIT)
+        }
+
+// Set proper search query listener
+        searchView.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                if (!query.isNullOrEmpty()) {
+                    searchTransaction(
+                        context = this@Transaction_History,
+                        customerRefIdClass = FilterValue(filterApplied = false, value = ""),
+                        transactionIdClass = FilterValue(filterApplied = true, value = query),
+                        transactionDateClass = DateRangeFilter(filterApplied = false, fromValue = fromDateTime, toValue = toDateTime),
+                        transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
+                        transactionStatusClass = FilterValue(filterApplied = false, value = ""),
+                        paymentModeClass = FilterList(filterApplied = false, values = listOf("")),
+                        debitCreditClass = FilterValue(filterApplied = false, value = ""),
+                        transactionList = transactionList,
+                        transactionAdapter = transactionAdapter
+                    )
+
+                    // Hide keyboard after submitting search
+                    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                    imm.hideSoftInputFromWindow(searchView.windowToken, 0)
+                } else {
+                    Toast.makeText(this@Transaction_History, "Enter Transaction ID", Toast.LENGTH_SHORT).show()
+                }
+                return true
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                // Handle the clear button (X) being clicked
+                if (newText.isNullOrEmpty()) {
+                    // Reset to normal state if X is clicked and SearchView is cleared
+                    loadDefaultTransactions()
+                }
+                return true
+            }
+        })
+
+// Handle the close button explicitly
+        val closeButton = searchView.findViewById<ImageView>(androidx.appcompat.R.id.search_close_btn)
+        closeButton?.setOnClickListener {
+            // Clear the text
+            searchView.setQuery("", false)
+
+            // Clear focus and hide keyboard
+            searchView.clearFocus()
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            imm.hideSoftInputFromWindow(searchView.windowToken, 0)
+
+            // Reset to normal state - load default transactions
+            loadDefaultTransactions()
+        }
     }
+
+    private fun loadDefaultTransactions() {
+
+
+        Log.d("DATETIME", "From Date time : $fromDateTime \n To Date time: $toDateTime")
+
+        // Load all transactions by default
+        searchTransaction(
+            this,
+            customerRefIdClass = FilterValue(filterApplied = false, value = ""),
+            transactionIdClass = FilterValue(filterApplied = false, value = ""),
+            transactionDateClass = DateRangeFilter(filterApplied = true, fromValue = fromDateTime, toValue = toDateTime),
+            transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
+            transactionStatusClass = FilterValue(filterApplied = false, value = ""),
+            paymentModeClass = FilterList(filterApplied = false, values = listOf("")),
+            debitCreditClass = FilterValue(filterApplied = false, value = ""),
+            transactionList = transactionList,  // Pass your list
+            transactionAdapter = transactionAdapter // Pass your adapter
+        )
+    }
+
 
     private fun pickDateTime(onDateTimeSelected: (String) -> Unit) {
         val calendar = Calendar.getInstance()

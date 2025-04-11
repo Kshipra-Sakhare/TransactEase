@@ -25,6 +25,46 @@
             android:textStyle="bold" />
     </androidx.cardview.widget.CardView>
 
+    <!-- Search Bar Row with Back Button -->
+    <RelativeLayout
+        android:id="@+id/searchRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/topBar"
+        android:layout_marginTop="10dp">
+
+        <!-- Back Button -->
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackground"
+            android:onClick="onBackButtonClicked"
+            android:src="@drawable/baseline_arrow_back_24" />
+
+        <!-- Search Bar -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/searchBarCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toEndOf="@+id/backButton"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="2dp">
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/searchView"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:iconifiedByDefault="false"
+                android:queryHint="Search transactions..."
+                app:queryBackground="@android:color/transparent" />
+        </com.google.android.material.card.MaterialCardView>
+    </RelativeLayout>
+
     <!-- 2x2 Grid for Filters -->
     <GridLayout
         android:id="@+id/filterGridLayout"
@@ -33,7 +73,7 @@
         android:columnCount="2"
         android:layout_margin="10dp"
         android:alignmentMode="alignMargins"
-        android:layout_below="@+id/topBar"
+        android:layout_below="@+id/searchRow"
         android:layout_gravity="center">
 
         <!-- Status Filter Chip -->
@@ -143,8 +183,6 @@
             app:chipIconSize="24dp"
             app:closeIconEnabled="false"/>
     </GridLayout>
-
-
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/applyFiltersButton"

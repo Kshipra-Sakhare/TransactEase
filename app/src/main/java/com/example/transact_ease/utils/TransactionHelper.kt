@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.adapters
+package com.example.transact_ease.utils
 
 import AmountRangeFilter
 import DateRangeFilter
@@ -13,6 +13,7 @@ import com.example.transact_ease.R
 import com.example.transact_ease.data.model.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.ui.adapters.TransactionAdapter
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response

@@ -66,10 +66,6 @@ android {
             assets.srcDirs("src/main/assets")
         }
     }
-
-    aaptOptions {
-        noCompress.add("json")
-    }
 }
 
 dependencies {

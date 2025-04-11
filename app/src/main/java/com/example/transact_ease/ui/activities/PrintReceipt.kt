@@ -16,7 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
 import com.example.transact_ease.ui.adapters.TransactionAdapter
-import com.example.transact_ease.ui.adapters.TransactionHelper.searchTransaction
+import com.example.transact_ease.utils.TransactionHelper.searchTransaction
 
 class PrintReceipt : AppCompatActivity() {
 

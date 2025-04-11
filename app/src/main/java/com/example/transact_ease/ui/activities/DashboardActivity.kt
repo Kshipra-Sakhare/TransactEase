@@ -9,6 +9,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.icu.util.Calendar
 import android.os.Bundle
+import android.util.Log
 import android.view.MenuItem
 import android.view.View
 import android.widget.*
@@ -18,12 +19,11 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
 import com.example.transact_ease.databinding.ActivityDashboardBinding
 import com.example.transact_ease.ui.adapters.TransactionAdapter
-import com.example.transact_ease.ui.adapters.TransactionHelper.searchTransaction
+import com.example.transact_ease.utils.TransactionHelper.searchTransaction
 import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.voidTransactions
 import com.github.mikephil.charting.components.Legend
@@ -34,10 +34,12 @@ import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.navigation.NavigationView
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 import kotlin.system.exitProcess
@@ -152,19 +154,35 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         recyclerView.adapter = transactionAdapter
 
         // Load all transactions by default
+        loadDefaultTransactions()
+    }
+
+    private fun loadDefaultTransactions() {
+        val formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+
+        // From: Today at 00:00
+        val fromDateTime = LocalDateTime.now().with(LocalTime.MIDNIGHT).format(formatter)
+
+        // To: Current time
+        val toDateTime = LocalDateTime.now().format(formatter)
+
+        Log.d("DATETIME", "From Date time : $fromDateTime \n To Date time: $toDateTime")
+
+        // Load all transactions by default
         searchTransaction(
             this,
             customerRefIdClass = FilterValue(filterApplied = false, value = ""),
             transactionIdClass = FilterValue(filterApplied = false, value = ""),
-            transactionDateClass = DateRangeFilter(filterApplied = false, fromValue = "2025-01-22T23:36:30.162281", toValue = "2025-02-25T23:36:30.162281"),
+            transactionDateClass = DateRangeFilter(filterApplied = true, fromValue = fromDateTime, toValue = toDateTime),
             transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
             transactionStatusClass = FilterValue(filterApplied = false, value = ""),
-            paymentModeClass = FilterList(filterApplied = false, values = listOf("IzzyPaySmartCard")),
+            paymentModeClass = FilterList(filterApplied = false, values = listOf("")),
             debitCreditClass = FilterValue(filterApplied = false, value = ""),
-            transactionList = transactionList,
-            transactionAdapter = transactionAdapter
+            transactionList = transactionList,  // Pass your list
+            transactionAdapter = transactionAdapter // Pass your adapter
         )
     }
+
 
     private fun setupSimplePieChart() {
         val simplePieChart = binding.pieChart

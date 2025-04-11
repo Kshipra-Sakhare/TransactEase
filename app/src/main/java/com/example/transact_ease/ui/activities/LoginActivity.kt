@@ -201,6 +201,8 @@ class LoginActivity : AppCompatActivity() {
                         LanguageUtils.getString(this@LoginActivity, "login.jwt_failed"),
                         Toast.LENGTH_SHORT
                     ).show()
+
+                    loginButton.isClickable=true
                 }
             }
         }
