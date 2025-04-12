@@ -28,8 +28,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
 import com.example.transact_ease.ui.adapters.TransactionAdapter
+import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.TransactionHelper
 import com.example.transact_ease.utils.TransactionHelper.searchTransaction
+import com.example.transact_ease.utils.LanguageManager
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
@@ -41,26 +43,35 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
-
 class Transaction_History : AppCompatActivity() {
     // Track selection state for each filter type
     private var hasStatusSelection = false
     private var hasPaymentModeSelection = false
     private var hasAmountSelection = false
     private var debit_credit = false
-    private lateinit var fromDateTime:String
-    private lateinit var toDateTime:String
+    private lateinit var fromDateTime: String
+    private lateinit var toDateTime: String
 
     private val transactionList = mutableListOf<Transaction>()
-    private var isFromDate = true
-    private var isToDate = true
     private lateinit var transactionAdapter: TransactionAdapter
+    private lateinit var languageManager: LanguageManager
+    private lateinit var currentLanguage: String
 
+    private val TAG = "Transaction_History"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_transaction_history)
+
+        // Initialize LanguageManager
+        languageManager = LanguageManager(this)
+        currentLanguage = languageManager.getLanguageCode()
+        Log.d(TAG, "Current language: $currentLanguage")
+
+        // Update UI texts with translations
+        updateUITexts()
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -68,20 +79,15 @@ class Transaction_History : AppCompatActivity() {
         }
 
         val formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
-
-        // From: Today at 00:00
         fromDateTime = LocalDateTime.now().with(LocalTime.MIDNIGHT).format(formatter)
-
-        // To: Current time
         toDateTime = LocalDateTime.now().format(formatter)
-
 
         // Initialize RecyclerView
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
-        transactionAdapter = TransactionAdapter(transactionList) {transactionId ->
+        transactionAdapter = TransactionAdapter(transactionList) { transactionId ->
             val intent = Intent(this, viewReceipt::class.java)
-            intent.putExtra("transactionId",transactionId)
+            intent.putExtra("transactionId", transactionId)
             startActivity(intent)
         }
         recyclerView.adapter = transactionAdapter
@@ -89,22 +95,9 @@ class Transaction_History : AppCompatActivity() {
         loadDefaultTransactions()
 
         val statusChip: Chip = findViewById(R.id.statusFilterChip)
-        val TransactionMode: Chip = findViewById(R.id.paymentModeFilterChip)
+        val transactionMode: Chip = findViewById(R.id.paymentModeFilterChip)
         val amountFilterChip: Chip = findViewById(R.id.amountFilterChip)
-        val debit_creditChip: Chip = findViewById(R.id.debit_creditChip)
-
-
-        // Default values for chips
-        val defaultStatusText = "Transaction Status"
-        val defaultPaymentModeText = "Transaction Mode"
-        val defaultAmountText = "Amount"
-        val defaultdebit_creditText = "Debit/Credit"
-
-        // Initialize chips with default text
-        statusChip.text = defaultStatusText
-        TransactionMode.text = defaultPaymentModeText
-        amountFilterChip.text = defaultAmountText
-        debit_creditChip.text = defaultdebit_creditText
+        val debitCreditChip: Chip = findViewById(R.id.debit_creditChip)
 
         // Set up Status Filter
         var selectedStatus: String? = null
@@ -115,6 +108,16 @@ class Transaction_History : AppCompatActivity() {
             val cancel = view.findViewById<ImageView>(R.id.menuclose_ts)
             val cancelTs = view.findViewById<Button>(R.id.cancel_ts)
             val applyTs = view.findViewById<Button>(R.id.apply_ts)
+
+            // Update bottom sheet texts with translations
+            view.findViewById<CheckBox>(R.id.checkbox_successful).text =
+                LanguageUtils.getString(this, "transaction_history.status.successful")
+            view.findViewById<CheckBox>(R.id.checkbox_failed).text =
+                LanguageUtils.getString(this, "transaction_history.status.failed")
+            view.findViewById<CheckBox>(R.id.checkbox_cancelled).text =
+                LanguageUtils.getString(this, "transaction_history.status.cancelled")
+            cancelTs.text = LanguageUtils.getString(this, "transaction_history.cancel")
+            applyTs.text = LanguageUtils.getString(this, "transaction_history.apply")
 
             val checkBoxes = listOf(
                 view.findViewById<CheckBox>(R.id.checkbox_successful),
@@ -144,8 +147,8 @@ class Transaction_History : AppCompatActivity() {
             cancelTs.setOnClickListener {
                 selectedStatus = null
                 hasStatusSelection = false
-                statusChip.text = defaultStatusText
-                statusChip.setChipBackgroundColorResource(R.color.default_chip_bg) // Reset to default
+                statusChip.text = LanguageUtils.getString(this, "transaction_history.status_filter")
+                statusChip.setChipBackgroundColorResource(R.color.default_chip_bg)
                 dialog.dismiss()
             }
 
@@ -153,17 +156,10 @@ class Transaction_History : AppCompatActivity() {
                 val selectedCheckBox = checkBoxes.find { it?.isChecked == true }
                 selectedStatus = selectedCheckBox?.text.toString()
                 hasStatusSelection = selectedStatus != null
-
-                // Update the chip text to show the selected status name
-                statusChip.text = if (hasStatusSelection) selectedStatus else defaultStatusText
-
-                // Change color if a filter is selected
-                if (hasStatusSelection) {
-                    statusChip.setChipBackgroundColorResource(R.color.selected_chip_bg)
-                } else {
-                    statusChip.setChipBackgroundColorResource(R.color.default_chip_bg)
-                }
-
+                statusChip.text = if (hasStatusSelection) selectedStatus else LanguageUtils.getString(this, "transaction_history.status_filter")
+                statusChip.setChipBackgroundColorResource(
+                    if (hasStatusSelection) R.color.selected_chip_bg else R.color.default_chip_bg
+                )
                 dialog.dismiss()
             }
 
@@ -172,16 +168,29 @@ class Transaction_History : AppCompatActivity() {
             dialog.show()
         }
 
-
         // Set up Payment Mode Filter
         var selectedPaymentModes: MutableList<String> = mutableListOf()
-        TransactionMode.setOnClickListener {
+        transactionMode.setOnClickListener {
             val dialog = BottomSheetDialog(this)
             val view = layoutInflater.inflate(R.layout.transaction_mode, null)
 
             val cancel = view.findViewById<ImageView>(R.id.menuclose_tm)
             val cancelTm = view.findViewById<Button>(R.id.cancel_tm)
             val applyTm = view.findViewById<Button>(R.id.apply_tm)
+
+            // Update bottom sheet texts with translations
+            view.findViewById<CheckBox>(R.id.checkbox_izzypay_qr).text =
+                LanguageUtils.getString(this, "transaction_history.payment_mode.izzypay_qr")
+            view.findViewById<CheckBox>(R.id.checkbox_izzypay_smartcard).text =
+                LanguageUtils.getString(this, "transaction_history.payment_mode.izzypay_smartcard")
+            view.findViewById<CheckBox>(R.id.checkbox_cash).text =
+                LanguageUtils.getString(this, "transaction_history.payment_mode.cash")
+            view.findViewById<CheckBox>(R.id.checkbox_upi).text =
+                LanguageUtils.getString(this, "transaction_history.payment_mode.upi")
+            view.findViewById<CheckBox>(R.id.checkbox_debit_credit_card).text =
+                LanguageUtils.getString(this, "transaction_history.payment_mode.debit_credit_card")
+            cancelTm.text = LanguageUtils.getString(this, "transaction_history.cancel")
+            applyTm.text = LanguageUtils.getString(this, "transaction_history.apply")
 
             val checkBoxes = listOf(
                 view.findViewById<CheckBox>(R.id.checkbox_izzypay_qr),
@@ -193,25 +202,24 @@ class Transaction_History : AppCompatActivity() {
 
             // Map to clean payment mode values
             val paymentModeMap = mapOf(
-                "IzzyPay QR" to "IzzyPayQR",
-                "IzzyPay SmartCard" to "IzzyPaySmartCard",
-                "Cash" to "Cash",
-                "UPI" to "UPI",
-                "Debit/Credit Card" to "DebitCreditCard"
+                LanguageUtils.getString(this, "transaction_history.payment_mode.izzypay_qr") to "IzzyPayQR",
+                LanguageUtils.getString(this, "transaction_history.payment_mode.izzypay_smartcard") to "IzzyPaySmartCard",
+                LanguageUtils.getString(this, "transaction_history.payment_mode.cash") to "Cash",
+                LanguageUtils.getString(this, "transaction_history.payment_mode.upi") to "UPI",
+                LanguageUtils.getString(this, "transaction_history.payment_mode.debit_credit_card") to "DebitCreditCard"
             )
 
             // Restore previous selections
             checkBoxes.forEach { checkBox ->
-                checkBox?.isChecked = selectedPaymentModes.contains(checkBox?.text.toString())
+                checkBox?.isChecked = selectedPaymentModes.contains(paymentModeMap[checkBox?.text.toString()])
             }
 
             cancel.setOnClickListener { dialog.dismiss() }
-
             cancelTm.setOnClickListener {
                 selectedPaymentModes.clear()
                 hasPaymentModeSelection = false
-                TransactionMode.text = defaultPaymentModeText
-                TransactionMode.setChipBackgroundColorResource(R.color.default_chip_bg)
+                transactionMode.text = LanguageUtils.getString(this, "transaction_history.payment_mode_filter")
+                transactionMode.setChipBackgroundColorResource(R.color.default_chip_bg)
                 dialog.dismiss()
             }
 
@@ -219,24 +227,16 @@ class Transaction_History : AppCompatActivity() {
                 selectedPaymentModes.clear()
                 checkBoxes.forEach { checkBox ->
                     if (checkBox?.isChecked == true) {
-                        // Use mapped clean value
                         paymentModeMap[checkBox.text.toString()]?.let { cleanValue ->
                             selectedPaymentModes.add(cleanValue)
                         }
                     }
                 }
-
                 hasPaymentModeSelection = selectedPaymentModes.isNotEmpty()
-                TransactionMode.text =
-                    if (hasPaymentModeSelection) selectedPaymentModes.joinToString(", ") else defaultPaymentModeText
-
-                // Change color if selected
-                if (hasPaymentModeSelection) {
-                    TransactionMode.setChipBackgroundColorResource(R.color.selected_chip_bg)
-                } else {
-                    TransactionMode.setChipBackgroundColorResource(R.color.default_chip_bg)
-                }
-
+                transactionMode.text = if (hasPaymentModeSelection) selectedPaymentModes.joinToString(", ") else LanguageUtils.getString(this, "transaction_history.payment_mode_filter")
+                transactionMode.setChipBackgroundColorResource(
+                    if (hasPaymentModeSelection) R.color.selected_chip_bg else R.color.default_chip_bg
+                )
                 dialog.dismiss()
             }
 
@@ -245,11 +245,9 @@ class Transaction_History : AppCompatActivity() {
             dialog.show()
         }
 
-
-
         // Set up Amount Filter
         var selectedAmountRange: String? = null
-        var selectedAmountMaxValue: Int? = null // Store the max value
+        var selectedAmountMaxValue: Int? = null
         amountFilterChip.setOnClickListener {
             val dialog = BottomSheetDialog(this)
             val view = layoutInflater.inflate(R.layout.amount_layout, null)
@@ -258,11 +256,31 @@ class Transaction_History : AppCompatActivity() {
             val cancelAm = view.findViewById<Button>(R.id.cancel_Am)
             val applyAm = view.findViewById<Button>(R.id.apply_Am)
 
+            // Update bottom sheet texts with translations
+            view.findViewById<CheckBox>(R.id.upto500).text =
+                LanguageUtils.getString(this, "transaction_history.amount.upto500")
+            view.findViewById<CheckBox>(R.id.upto1000).text =
+                LanguageUtils.getString(this, "transaction_history.amount.upto1000")
+            view.findViewById<CheckBox>(R.id.upto2000).text =
+                LanguageUtils.getString(this, "transaction_history.amount.upto2000")
+            view.findViewById<CheckBox>(R.id.above2000).text =
+                LanguageUtils.getString(this, "transaction_history.amount.above2000")
+            cancelAm.text = LanguageUtils.getString(this, "transaction_history.cancel")
+            applyAm.text = LanguageUtils.getString(this, "transaction_history.apply")
+
             val checkBoxes = listOf(
                 view.findViewById<CheckBox>(R.id.upto500),
                 view.findViewById<CheckBox>(R.id.upto1000),
                 view.findViewById<CheckBox>(R.id.upto2000),
                 view.findViewById<CheckBox>(R.id.above2000)
+            )
+
+            // Map translated text to range values
+            val amountRangeMap = mapOf(
+                LanguageUtils.getString(this, "transaction_history.amount.upto500") to 500,
+                LanguageUtils.getString(this, "transaction_history.amount.upto1000") to 1000,
+                LanguageUtils.getString(this, "transaction_history.amount.upto2000") to 2000,
+                LanguageUtils.getString(this, "transaction_history.amount.above2000") to Int.MAX_VALUE
             )
 
             // Restore previous selection
@@ -288,7 +306,7 @@ class Transaction_History : AppCompatActivity() {
                 selectedAmountRange = null
                 selectedAmountMaxValue = null
                 hasAmountSelection = false
-                amountFilterChip.text = defaultAmountText
+                amountFilterChip.text = LanguageUtils.getString(this, "transaction_history.amount_filter")
                 amountFilterChip.setChipBackgroundColorResource(R.color.default_chip_bg)
                 dialog.dismiss()
             }
@@ -296,34 +314,12 @@ class Transaction_History : AppCompatActivity() {
             applyAm.setOnClickListener {
                 val selectedCheckBox = checkBoxes.find { it?.isChecked == true }
                 selectedAmountRange = selectedCheckBox?.text.toString()
-
-                // Extract max value from selected range for filtering logic
-                selectedAmountMaxValue = when (selectedAmountRange) {
-                    "0-500" -> 500
-                    "500-1000" -> 1000
-                    "1000-2000" -> 2000
-                    "Above 2000" -> Int.MAX_VALUE // No limit for "Above 2000"
-                    else -> null
-                }
-
+                selectedAmountMaxValue = amountRangeMap[selectedAmountRange]
                 hasAmountSelection = selectedAmountRange != null
-
-                // Update chip text to show the complete selected range
-                // Use the text directly from the checkbox
-                amountFilterChip.text = if (hasAmountSelection) {
-                    // Get the text directly from the selected checkbox
-                    selectedCheckBox?.text.toString()
-                } else {
-                    defaultAmountText
-                }
-
-                // Change color if selected
-                if (hasAmountSelection) {
-                    amountFilterChip.setChipBackgroundColorResource(R.color.selected_chip_bg)
-                } else {
-                    amountFilterChip.setChipBackgroundColorResource(R.color.default_chip_bg)
-                }
-
+                amountFilterChip.text = if (hasAmountSelection) selectedAmountRange else LanguageUtils.getString(this, "transaction_history.amount_filter")
+                amountFilterChip.setChipBackgroundColorResource(
+                    if (hasAmountSelection) R.color.selected_chip_bg else R.color.default_chip_bg
+                )
                 dialog.dismiss()
             }
 
@@ -332,38 +328,23 @@ class Transaction_History : AppCompatActivity() {
             dialog.show()
         }
 
-        val fromDateButton = findViewById<Button>(R.id.fromDateButton)
-        val toDateButton = findViewById<Button>(R.id.toDateButton)
-
-        // Date Picker
-        var fromDate = ""
-        var toDate = ""
-
-// Date Picker for From Date
-        fromDateButton.setOnClickListener {
-            pickDateTime { selectedDateTime ->
-                fromDate = selectedDateTime
-                fromDateButton.text = selectedDateTime
-            }
-        }
-
-// Date Picker for To Date
-        toDateButton.setOnClickListener {
-            pickDateTime { selectedDateTime ->
-                toDate = selectedDateTime
-                toDateButton.text = selectedDateTime
-            }
-        }
-
         // Set up Debit/Credit Filter
         var selectedTransactionType: String? = null
-        debit_creditChip.setOnClickListener {
+        debitCreditChip.setOnClickListener {
             val dialog = BottomSheetDialog(this)
             val view = layoutInflater.inflate(R.layout.debit_credit_layout, null)
 
             val cancel = view.findViewById<ImageView>(R.id.menuclose_DC)
             val cancelDC = view.findViewById<Button>(R.id.cancel_DC)
             val applyDC = view.findViewById<Button>(R.id.apply_DC)
+
+            // Update bottom sheet texts with translations
+            view.findViewById<CheckBox>(R.id.Debit).text =
+                LanguageUtils.getString(this, "transaction_history.debit")
+            view.findViewById<CheckBox>(R.id.Credit).text =
+                LanguageUtils.getString(this, "transaction_history.credit")
+            cancelDC.text = LanguageUtils.getString(this, "transaction_history.cancel")
+            applyDC.text = LanguageUtils.getString(this, "transaction_history.apply")
 
             val checkBoxes = listOf(
                 view.findViewById<CheckBox>(R.id.Debit),
@@ -392,31 +373,19 @@ class Transaction_History : AppCompatActivity() {
             cancelDC.setOnClickListener {
                 selectedTransactionType = null
                 debit_credit = false
-                debit_creditChip.text = "Debit/Credit"
-                debit_creditChip.setChipBackgroundColorResource(R.color.default_chip_bg)
+                debitCreditChip.text = LanguageUtils.getString(this, "transaction_history.debit_credit_filter")
+                debitCreditChip.setChipBackgroundColorResource(R.color.default_chip_bg)
                 dialog.dismiss()
             }
 
             applyDC.setOnClickListener {
                 val selectedCheckBox = checkBoxes.find { it?.isChecked == true }
                 selectedTransactionType = selectedCheckBox?.text.toString()
-
                 debit_credit = selectedTransactionType != null
-
-                // Update chip text to show the selected transaction type
-                debit_creditChip.text = if (debit_credit) {
-                    selectedCheckBox?.text.toString() // Displays "Debit" or "Credit"
-                } else {
-                    "Debit/Credit" // Default text
-                }
-
-                // Change color if selected
-                if (debit_credit) {
-                    debit_creditChip.setChipBackgroundColorResource(R.color.selected_chip_bg)
-                } else {
-                    debit_creditChip.setChipBackgroundColorResource(R.color.default_chip_bg)
-                }
-
+                debitCreditChip.text = if (debit_credit) selectedTransactionType else LanguageUtils.getString(this, "transaction_history.debit_credit_filter")
+                debitCreditChip.setChipBackgroundColorResource(
+                    if (debit_credit) R.color.selected_chip_bg else R.color.default_chip_bg
+                )
                 dialog.dismiss()
             }
 
@@ -425,12 +394,26 @@ class Transaction_History : AppCompatActivity() {
             dialog.show()
         }
 
-//        // Recyclerview
-//        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
-//        recyclerView.layoutManager = LinearLayoutManager(this)
-//        transactionAdapter = TransactionAdapter(transactionList) { /* Click Handler (if needed) */ }
-//        recyclerView.adapter = transactionAdapter
+        val fromDateButton = findViewById<Button>(R.id.fromDateButton)
+        val toDateButton = findViewById<Button>(R.id.toDateButton)
 
+        // Date Picker
+        var fromDate = ""
+        var toDate = ""
+
+        fromDateButton.setOnClickListener {
+            pickDateTime { selectedDateTime ->
+                fromDate = selectedDateTime
+                fromDateButton.text = selectedDateTime
+            }
+        }
+
+        toDateButton.setOnClickListener {
+            pickDateTime { selectedDateTime ->
+                toDate = selectedDateTime
+                toDateButton.text = selectedDateTime
+            }
+        }
 
         val applyFilters = findViewById<Button>(R.id.applyFiltersButton)
         applyFilters.setOnClickListener {
@@ -463,7 +446,6 @@ class Transaction_History : AppCompatActivity() {
                 )
             )
 
-            // Add logging to see exact payload
             Log.d("TransactionRequest", "Request Payload: ${Gson().toJson(request)}")
 
             TransactionHelper.searchTransaction(
@@ -497,23 +479,18 @@ class Transaction_History : AppCompatActivity() {
             )
         }
 
-        // Trigger API when the user clicks the search icon
         val searchBarCard = findViewById<MaterialCardView>(R.id.searchBarCard)
         val searchView = findViewById<androidx.appcompat.widget.SearchView>(R.id.searchView)
 
-// Set search view properties without automatically showing keyboard
         searchView.isIconified = false
-        searchView.clearFocus() // This prevents automatic keyboard popup
+        searchView.clearFocus()
 
-// Make the card clickable to focus the search view
         searchBarCard.setOnClickListener {
             searchView.requestFocus()
-            // Show keyboard when explicitly clicked
             val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
             imm.showSoftInput(searchView, InputMethodManager.SHOW_IMPLICIT)
         }
 
-// Set proper search query listener
         searchView.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 if (!query.isNullOrEmpty()) {
@@ -529,48 +506,58 @@ class Transaction_History : AppCompatActivity() {
                         transactionList = transactionList,
                         transactionAdapter = transactionAdapter
                     )
-
-                    // Hide keyboard after submitting search
                     val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
                     imm.hideSoftInputFromWindow(searchView.windowToken, 0)
                 } else {
-                    Toast.makeText(this@Transaction_History, "Enter Transaction ID", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@Transaction_History,
+                        LanguageUtils.getString(this@Transaction_History, "transaction_history.enter_transaction_id"),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
                 return true
             }
 
             override fun onQueryTextChange(newText: String?): Boolean {
-                // Handle the clear button (X) being clicked
                 if (newText.isNullOrEmpty()) {
-                    // Reset to normal state if X is clicked and SearchView is cleared
                     loadDefaultTransactions()
                 }
                 return true
             }
         })
 
-// Handle the close button explicitly
         val closeButton = searchView.findViewById<ImageView>(androidx.appcompat.R.id.search_close_btn)
         closeButton?.setOnClickListener {
-            // Clear the text
             searchView.setQuery("", false)
-
-            // Clear focus and hide keyboard
             searchView.clearFocus()
             val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
             imm.hideSoftInputFromWindow(searchView.windowToken, 0)
-
-            // Reset to normal state - load default transactions
             loadDefaultTransactions()
         }
     }
 
+    private fun updateUITexts() {
+        // Update main layout texts
+        findViewById<Chip>(R.id.statusFilterChip).text =
+            LanguageUtils.getString(this, "transaction_history.status_filter")
+        findViewById<Chip>(R.id.paymentModeFilterChip).text =
+            LanguageUtils.getString(this, "transaction_history.payment_mode_filter")
+        findViewById<Chip>(R.id.amountFilterChip).text =
+            LanguageUtils.getString(this, "transaction_history.amount_filter")
+        findViewById<Chip>(R.id.debit_creditChip).text =
+            LanguageUtils.getString(this, "transaction_history.debit_credit_filter")
+        findViewById<Button>(R.id.fromDateButton).text =
+            LanguageUtils.getString(this, "transaction_history.from_date")
+        findViewById<Button>(R.id.toDateButton).text =
+            LanguageUtils.getString(this, "transaction_history.to_date")
+        findViewById<Button>(R.id.applyFiltersButton).text =
+            LanguageUtils.getString(this, "transaction_history.apply_filters")
+        findViewById<androidx.appcompat.widget.SearchView>(R.id.searchView).queryHint =
+            LanguageUtils.getString(this, "transaction_history.search_hint")
+    }
+
     private fun loadDefaultTransactions() {
-
-
         Log.d("DATETIME", "From Date time : $fromDateTime \n To Date time: $toDateTime")
-
-        // Load all transactions by default
         searchTransaction(
             this,
             customerRefIdClass = FilterValue(filterApplied = false, value = ""),
@@ -580,50 +567,42 @@ class Transaction_History : AppCompatActivity() {
             transactionStatusClass = FilterValue(filterApplied = false, value = ""),
             paymentModeClass = FilterList(filterApplied = false, values = listOf("")),
             debitCreditClass = FilterValue(filterApplied = false, value = ""),
-            transactionList = transactionList,  // Pass your list
-            transactionAdapter = transactionAdapter // Pass your adapter
+            transactionList = transactionList,
+            transactionAdapter = transactionAdapter
         )
     }
 
-
     private fun pickDateTime(onDateTimeSelected: (String) -> Unit) {
         val calendar = Calendar.getInstance()
-
         val datePickerDialog = DatePickerDialog(
             this,
             { _, year, month, day ->
                 calendar.set(Calendar.YEAR, year)
                 calendar.set(Calendar.MONTH, month)
                 calendar.set(Calendar.DAY_OF_MONTH, day)
-
                 val timePickerDialog = TimePickerDialog(
                     this,
                     { _, hour, minute ->
                         calendar.set(Calendar.HOUR_OF_DAY, hour)
                         calendar.set(Calendar.MINUTE, minute)
-
-                        // Use ISO 8601 format with 'Z' for UTC
                         val formattedDateTime = SimpleDateFormat(
                             "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
                             Locale.getDefault()
                         ).apply {
                             timeZone = TimeZone.getTimeZone("UTC")
                         }.format(calendar.time)
-
                         onDateTimeSelected(formattedDateTime)
                     },
                     calendar.get(Calendar.HOUR_OF_DAY),
                     calendar.get(Calendar.MINUTE),
                     true
                 )
-
                 timePickerDialog.show()
             },
             calendar.get(Calendar.YEAR),
             calendar.get(Calendar.MONTH),
             calendar.get(Calendar.DAY_OF_MONTH)
         )
-
         datePickerDialog.datePicker.maxDate = calendar.timeInMillis
         datePickerDialog.show()
     }

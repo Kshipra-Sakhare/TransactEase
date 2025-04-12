@@ -113,5 +113,39 @@
     "login_failed": "登入失敗。請再試一次。",
     "login_error": "登入錯誤。請再試一次。",
     "welcome_message": "歡迎, %s"
+  },
+  "transaction_history": {
+    "title": "交易歷史",
+    "status_filter": "交易狀態",
+    "payment_mode_filter": "交易方式",
+    "amount_filter": "金額",
+    "debit_credit_filter": "借記/貸記",
+    "from_date": "開始日期",
+    "to_date": "結束日期",
+    "apply_filters": "應用篩選",
+    "search_hint": "搜尋交易...",
+    "enter_transaction_id": "輸入交易ID",
+    "cancel": "取消",
+    "apply": "應用",
+    "status": {
+      "successful": "成功",
+      "failed": "失敗",
+      "cancelled": "已取消"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "現金",
+      "upi": "UPI",
+      "debit_credit_card": "借記卡/信用卡"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000以上"
+    },
+    "debit": "借記",
+    "credit": "貸記"
   }
 }

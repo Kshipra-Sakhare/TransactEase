@@ -113,5 +113,39 @@
     "login_failed": "ಲಾಗಿನ್ ವಿಫಲ ಆಂಡ್. ದಯವಾಯಿನಂಚ ಮತ್ತೊಂಜಿ ಪ್ರಯತ್ನ ಮಲ್ಪು.",
     "login_error": "ಲಾಗಿನ್ ತಪ್ಪು. ದಯವಾಯಿನಂಚ ಮತ್ತೊಂಜಿ ಪ್ರಯತ್ನ ಮಲ್ಪು.",
     "welcome_message": "ಸುಸ್ವಾಗತ, %s"
+  },
+  "transaction_history": {
+    "title": "ವ್ಯವಹಾರದ ಇತಿಹಾಸ",
+    "status_filter": "ವ್ಯವಹಾರದ ಸ್ಥಿತಿ",
+    "payment_mode_filter": "ವ್ಯವಹಾರದ ವಿಧಾನ",
+    "amount_filter": "ಮೊತ್ತ",
+    "debit_credit_filter": "ಡೆಬಿಟ್/ಕ್ರೆಡಿಟ್",
+    "from_date": "ಶುರುವಾಯಿನ ದಿನಾಂಕ",
+    "to_date": "ಕಡೆಯ ದಿನಾಂಕ",
+    "apply_filters": "ಫಿಲ್ಟರ್‌ಲೆನ್ ಉಪಯೋಗಿಸಾಲೆ",
+    "search_hint": "ವ್ಯವಹಾರಲೆನ್ ಶೋಧನೆ ಮಾಲ್ಪುಲೆ...",
+    "enter_transaction_id": "ವ್ಯವಹಾರದ ಐಡಿ ಹಾಕುಲೆ",
+    "cancel": "ರದ್ದ್ ಮಾಲ್ಪುಲೆ",
+    "apply": "ಉಪಯೋಗಿಸಾಲೆ",
+    "status": {
+      "successful": "ಯಶಸ್ವಿ",
+      "failed": "ವಿಫಲ",
+      "cancelled": "ರದ್ದಾತುಂಡು"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "ಕಾಸ್",
+      "upi": "UPI",
+      "debit_credit_card": "ಡೆಬಿಟ್/ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000 ತಕ ಕಿಂಚ"
+    },
+    "debit": "ಡೆಬಿಟ್",
+    "credit": "ಕ್ರೆಡಿಟ್"
   }
 }

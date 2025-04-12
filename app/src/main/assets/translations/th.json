@@ -113,5 +113,39 @@
     "login_failed": "การเข้าสู่ระบบล้มเหลว กรุณาลองอีกครั้ง",
     "login_error": "ข้อผิดพลาดในการเข้าสู่ระบบ กรุณาลองอีกครั้ง",
     "welcome_message": "ยินดีต้อนรับ, %s"
+  },
+  "transaction_history": {
+    "title": "ประวัติการทำธุรกรรม",
+    "status_filter": "สถานะการทำธุรกรรม",
+    "payment_mode_filter": "วิธีการทำธุรกรรม",
+    "amount_filter": "จำนวนเงิน",
+    "debit_credit_filter": "เดบิต/เครดิต",
+    "from_date": "วันที่เริ่มต้น",
+    "to_date": "วันที่สิ้นสุด",
+    "apply_filters": "ใช้ตัวกรอง",
+    "search_hint": "ค้นหาการทำธุรกรรม...",
+    "enter_transaction_id": "กรอกรหัสธุรกรรม",
+    "cancel": "ยกเลิก",
+    "apply": "นำไปใช้",
+    "status": {
+      "successful": "สำเร็จ",
+      "failed": "ล้มเหลว",
+      "cancelled": "ยกเลิก"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "เงินสด",
+      "upi": "UPI",
+      "debit_credit_card": "บัตรเดบิต/เครดิต"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "มากกว่า 2000"
+    },
+    "debit": "เดบิต",
+    "credit": "เครดิต"
   }
 }

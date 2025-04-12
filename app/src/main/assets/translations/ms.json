@@ -113,5 +113,39 @@
     "login_failed": "Log Masuk Gagal. Sila Cuba Lagi.",
     "login_error": "Ralat Log Masuk. Sila Cuba Lagi.",
     "welcome_message": "Selamat Datang, %s"
+  },
+  "transaction_history": {
+    "title": "Sejarah Transaksi",
+    "status_filter": "Status Transaksi",
+    "payment_mode_filter": "Mod Transaksi",
+    "amount_filter": "Jumlah",
+    "debit_credit_filter": "Debit/Kredit",
+    "from_date": "Tarikh Mula",
+    "to_date": "Tarikh Tamat",
+    "apply_filters": "Gunakan Penapis",
+    "search_hint": "Cari transaksi...",
+    "enter_transaction_id": "Masukkan ID Transaksi",
+    "cancel": "Batal",
+    "apply": "Gunakan",
+    "status": {
+      "successful": "Berjaya",
+      "failed": "Gagal",
+      "cancelled": "Dibatalkan"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "Tunai",
+      "upi": "UPI",
+      "debit_credit_card": "Kad Debit/Kredit"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "Melebihi 2000"
+    },
+    "debit": "Debit",
+    "credit": "Kredit"
   }
 }

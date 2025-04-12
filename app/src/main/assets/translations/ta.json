@@ -113,5 +113,39 @@
     "login_failed": "உள்நுழைவு தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.",
     "login_error": "உள்நுழைவு பிழை. மீண்டும் முயற்சிக்கவும்.",
     "welcome_message": "வரவேற்பு, %s"
+  },
+  "transaction_history": {
+    "title": "பரிவர்த்தனை வரலாறு",
+    "status_filter": "பரிவர்த்தனை நிலை",
+    "payment_mode_filter": "பரிவர்த்தனை முறை",
+    "amount_filter": "தொகை",
+    "debit_credit_filter": "டெபிட்/கிரெடிட்",
+    "from_date": "தொடக்க தேதி",
+    "to_date": "முடிவு தேதி",
+    "apply_filters": "வடிகட்டிகளைப் பயன்படுத்து",
+    "search_hint": "பரிவர்த்தனைகளைத் தேடு...",
+    "enter_transaction_id": "பரிவர்த்தனை ஐடி உள்ளிடவும்",
+    "cancel": "ரத்து செய்",
+    "apply": "பயன்படுத்து",
+    "status": {
+      "successful": "வெற்றிகரம்",
+      "failed": "தோல்வி",
+      "cancelled": "ரத்து செய்யப்பட்டது"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "பணம்",
+      "upi": "UPI",
+      "debit_credit_card": "டெபிட்/கிரெடிட் கார்டு"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000 க்கு மேல்"
+    },
+    "debit": "டெபிட்",
+    "credit": "கிரெடிட்"
   }
 }

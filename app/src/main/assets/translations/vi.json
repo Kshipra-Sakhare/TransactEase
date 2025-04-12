@@ -113,5 +113,39 @@
     "login_failed": "Đăng nhập thất bại. Vui lòng thử lại.",
     "login_error": "Lỗi đăng nhập. Vui lòng thử lại.",
     "welcome_message": "Chào mừng, %s"
+  },
+  "transaction_history": {
+    "title": "Lịch sử giao dịch",
+    "status_filter": "Trạng thái giao dịch",
+    "payment_mode_filter": "Phương thức giao dịch",
+    "amount_filter": "Số tiền",
+    "debit_credit_filter": "Ghi nợ/Ghi có",
+    "from_date": "Từ ngày",
+    "to_date": "Đến ngày",
+    "apply_filters": "Áp dụng bộ lọc",
+    "search_hint": "Tìm kiếm giao dịch...",
+    "enter_transaction_id": "Nhập ID giao dịch",
+    "cancel": "Hủy",
+    "apply": "Áp dụng",
+    "status": {
+      "successful": "Thành công",
+      "failed": "Thất bại",
+      "cancelled": "Đã hủy"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "Tiền mặt",
+      "upi": "UPI",
+      "debit_credit_card": "Thẻ ghi nợ/Thẻ tín dụng"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "Trên 2000"
+    },
+    "debit": "Ghi nợ",
+    "credit": "Ghi có"
   }
 }

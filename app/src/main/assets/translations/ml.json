@@ -113,5 +113,39 @@
     "login_failed": "ലോഗിൻ പരാജയപ്പെട്ടു. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
     "login_error": "ലോഗിൻ പിശക്. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
     "welcome_message": "സ്വാഗതം, %s"
+  },
+  "transaction_history": {
+    "title": "ഇടപാട് ചരിത്രം",
+    "status_filter": "ഇടപാടിന്റെ സ്ഥിതി",
+    "payment_mode_filter": "ഇടപാടിന്റെ രീതി",
+    "amount_filter": "തുക",
+    "debit_credit_filter": "ഡെബിറ്റ്/ക്രെഡിറ്റ്",
+    "from_date": "ആരംഭ തീയതി",
+    "to_date": "അവസാന തീയതി",
+    "apply_filters": "ഫിൽട്ടറുകൾ പ്രയോഗിക്കുക",
+    "search_hint": "ഇടപാടുകൾ തിരയുക...",
+    "enter_transaction_id": "ഇടപാട് ഐഡി നൽകുക",
+    "cancel": "റദ്ദാക്കുക",
+    "apply": "പ്രയോഗിക്കുക",
+    "status": {
+      "successful": "വിജയകരം",
+      "failed": "പരാജയപ്പെട്ടു",
+      "cancelled": "റദ്ദാക്കപ്പെട്ടു"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "പണം",
+      "upi": "UPI",
+      "debit_credit_card": "ഡെബിറ്റ്/ക്രെഡിറ്റ് കാർഡ്"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000-ന് മുകളിൽ"
+    },
+    "debit": "ഡെബിറ്റ്",
+    "credit": "ക്രെഡിറ്റ്"
   }
 }

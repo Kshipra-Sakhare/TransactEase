@@ -114,5 +114,39 @@
     "login_failed": "लॉगिन विफल। कृपया पुनः प्रयास करें।",
     "login_error": "लॉगिन त्रुटि। कृपया पुनः प्रयास करें।",
     "welcome_message": "स्वागत है, %s"
+  },
+  "transaction_history": {
+    "title": "लेनदेन इतिहास",
+    "status_filter": "लेनदेन की स्थिति",
+    "payment_mode_filter": "लेनदेन का तरीका",
+    "amount_filter": "राशि",
+    "debit_credit_filter": "डेबिट/क्रेडिट",
+    "from_date": "प्रारंभ तिथि",
+    "to_date": "अंतिम तिथि",
+    "apply_filters": "फ़िल्टर लागू करें",
+    "search_hint": "लेनदेन खोजें...",
+    "enter_transaction_id": "लेनदेन आईडी दर्ज करें",
+    "cancel": "रद्द करें",
+    "apply": "लागू करें",
+    "status": {
+      "successful": "सफल",
+      "failed": "असफल",
+      "cancelled": "रद्द"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "नकद",
+      "upi": "UPI",
+      "debit_credit_card": "डेबिट/क्रेडिट कार्ड"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000 से अधिक"
+    },
+    "debit": "डेबिट",
+    "credit": "क्रेडिट"
   }
 }

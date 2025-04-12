@@ -114,5 +114,39 @@
     "login_failed": "Login Failed. Please Try Again.",
     "login_error": "Login Error. Please Try Again.",
     "welcome_message": "Welcome, %s"
+  },
+  "transaction_history": {
+    "title": "Transaction History",
+    "status_filter": "Transaction Status",
+    "payment_mode_filter": "Transaction Mode",
+    "amount_filter": "Amount",
+    "debit_credit_filter": "Debit/Credit",
+    "from_date": "From Date",
+    "to_date": "To Date",
+    "apply_filters": "Apply Filters",
+    "search_hint": "Search transactions...",
+    "enter_transaction_id": "Enter Transaction ID",
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "status": {
+      "successful": "Successful",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "Cash",
+      "upi": "UPI",
+      "debit_credit_card": "Debit/Credit Card"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "Above 2000"
+    },
+    "debit": "Debit",
+    "credit": "Credit"
   }
 }

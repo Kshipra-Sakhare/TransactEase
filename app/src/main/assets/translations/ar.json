@@ -113,5 +113,39 @@
     "login_failed": "فشل تسجيل الدخول. الرجاء المحاولة مرة أخرى.",
     "login_error": "خطأ في تسجيل الدخول. الرجاء المحاولة مرة أخرى.",
     "welcome_message": "مرحبًا, %s"
+  },
+  "transaction_history": {
+    "title": "سجل المعاملات",
+    "status_filter": "حالة المعاملة",
+    "payment_mode_filter": "طريقة المعاملة",
+    "amount_filter": "المبلغ",
+    "debit_credit_filter": "الخصم/الائتمان",
+    "from_date": "من تاريخ",
+    "to_date": "إلى تاريخ",
+    "apply_filters": "تطبيق الفلاتر",
+    "search_hint": "البحث عن المعاملات...",
+    "enter_transaction_id": "أدخل معرف المعاملة",
+    "cancel": "إلغاء",
+    "apply": "تطبيق",
+    "status": {
+      "successful": "ناجح",
+      "failed": "فشل",
+      "cancelled": "ملغى"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "نقدي",
+      "upi": "UPI",
+      "debit_credit_card": "بطاقة خصم/ائتمان"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "أكثر من 2000"
+    },
+    "debit": "الخصم",
+    "credit": "الائتمان"
   }
 }

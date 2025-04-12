@@ -113,5 +113,39 @@
     "login_failed": "लॉगिन अयशस्वी. कृपया पुन्हा प्रयत्न करा.",
     "login_error": "लॉगिन त्रुटी. कृपया पुन्हा प्रयत्न करा.",
     "welcome_message": "स्वागत आहे, %s"
+  },
+  "transaction_history": {
+    "title": " व्यवहार इतिहास",
+    "status_filter": " व्यवहाराची स्थिती",
+    "payment_mode_filter": " व्यवहाराचा प्रकार",
+    "amount_filter": "रक्कम",
+    "debit_credit_filter": "डेबिट/क्रेडिट",
+    "from_date": "प्रारंभ तारीख",
+    "to_date": "अंतिम तारीख",
+    "apply_filters": "फिल्टर लागू करा",
+    "search_hint": " व्यवहार शोधा...",
+    "enter_transaction_id": " व्यवहार आयडी प्रविष्ट करा",
+    "cancel": "रद्द करा",
+    "apply": "लागू करा",
+    "status": {
+      "successful": "यशस्वी",
+      "failed": "अयशस्वी",
+      "cancelled": "रद्द"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "रोख",
+      "upi": "UPI",
+      "debit_credit_card": "डेबिट/क्रेडिट कार्ड"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000 पेक्षा जास्त"
+    },
+    "debit": "डेबिट",
+    "credit": "क्रेडिट"
   }
 }
