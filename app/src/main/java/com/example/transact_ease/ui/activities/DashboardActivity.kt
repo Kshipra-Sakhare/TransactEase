@@ -369,6 +369,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         binding.navigationView.menu.findItem(R.id.nav_ITSupport)?.title = LanguageUtils.getString(this, "dashboard.it_support")
         binding.navigationView.menu.findItem(R.id.nav_voidTransactions)?.title = LanguageUtils.getString(this, "dashboard.void_transactions")
         binding.navigationView.menu.findItem(R.id.nav_FAQs)?.title = LanguageUtils.getString(this, "dashboard.faqs")
+        binding.navigationView.menu.findItem(R.id.nav_about)?.title = LanguageUtils.getString(this, "dashboard.about")
         binding.navigationView.menu.findItem(R.id.nav_logout)?.title = LanguageUtils.getString(this, "dashboard.logout")
 
         // Update BottomNavigationView menu items
