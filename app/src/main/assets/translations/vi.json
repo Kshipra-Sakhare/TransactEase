@@ -165,5 +165,14 @@
     "cash": "Thanh toán Tiền mặt",
     "qr": "Thanh toán QR",
     "card": "Thanh toán Thẻ"
+  },
+  "wallet_payment": {
+    "title": "Chọn Ví",
+    "paytm": "Paytm",
+    "google_pay": "Google Pay",
+    "phone_pe": "PhonePe",
+    "pay": "Thanh toán",
+    "paying_via": "Thanh toán qua %s",
+    "none": "Không có"
   }
 }

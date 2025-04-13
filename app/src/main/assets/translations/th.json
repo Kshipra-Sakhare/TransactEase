@@ -165,5 +165,14 @@
     "cash": "การชำระเงินด้วยเงินสด",
     "qr": "การชำระเงินด้วยคิวอาร์",
     "card": "การชำระเงินด้วยบัตร"
+  },
+  "wallet_payment": {
+    "title": "เลือกกระเป๋าเงิน",
+    "paytm": "Paytm",
+    "google_pay": "Google Pay",
+    "phone_pe": "PhonePe",
+    "pay": "ชำระเงิน",
+    "paying_via": "ชำระเงินผ่าน %s",
+    "none": "ไม่มี"
   }
 }

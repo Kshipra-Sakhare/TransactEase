@@ -165,5 +165,14 @@
     "cash": "Bayaran Tunai",
     "qr": "Bayaran QR",
     "card": "Bayaran Kad"
+  },
+  "wallet_payment": {
+    "title": "Pilih Dompet",
+    "paytm": "Paytm",
+    "google_pay": "Google Pay",
+    "phone_pe": "PhonePe",
+    "pay": "Bayar",
+    "paying_via": "Membayar melalui %s",
+    "none": "Tiada"
   }
 }

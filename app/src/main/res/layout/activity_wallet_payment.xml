@@ -6,14 +6,12 @@
     android:orientation="vertical"
     android:layout_margin="40dp"
     android:id="@+id/main"
-    tools:context=".ui.activities.wallet_payment"
-    >
+    tools:context=".ui.activities.wallet_payment">
 
     <TextView
         android:id="@+id/titleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Select Wallet"
         android:textSize="20sp"
         android:textStyle="bold"
         android:paddingBottom="10dp" />
@@ -26,29 +24,24 @@
         <RadioButton
             android:id="@+id/paytmWallet"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Paytm" />
+            android:layout_height="wrap_content" />
 
         <RadioButton
             android:id="@+id/googlePayWallet"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Google Pay" />
+            android:layout_height="wrap_content" />
 
         <RadioButton
             android:id="@+id/phonePeWallet"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="PhonePe" />
+            android:layout_height="wrap_content" />
     </RadioGroup>
 
     <Button
         android:id="@+id/walletPayBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Pay"
         android:backgroundTint="@color/black"
         android:textColor="@color/white"
         android:layout_marginTop="20dp"/>
-
 </LinearLayout>

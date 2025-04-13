@@ -165,5 +165,14 @@
     "cash": "现金支付",
     "qr": "二维码支付",
     "card": "卡支付"
+  },
+  "wallet_payment": {
+    "title": "选择钱包",
+    "paytm": "Paytm",
+    "google_pay": "Google Pay",
+    "phone_pe": "PhonePe",
+    "pay": "支付",
+    "paying_via": "通过 %s 支付",
+    "none": "无"
   }
 }

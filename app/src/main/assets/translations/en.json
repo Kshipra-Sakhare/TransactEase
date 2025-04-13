@@ -166,5 +166,14 @@
     "cash": "Cash Payment",
     "qr": "QR Payment",
     "card": "Card Payment"
+  },
+  "wallet_payment": {
+    "title": "Select Wallet",
+    "paytm": "Paytm",
+    "google_pay": "Google Pay",
+    "phone_pe": "PhonePe",
+    "pay": "Pay",
+    "paying_via": "Paying via %s",
+    "none": "None"
   }
 }
