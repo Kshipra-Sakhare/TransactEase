@@ -150,11 +150,21 @@
     "credit": "Credit"
   },
   "category_selection": {
-    "title": "भुगतान श्रेणी चुनें",
-    "category1": "श्रेणी 1",
-    "category2": "श्रेणी 2",
-    "category3": "श्रेणी 3",
-    "category4": "श्रेणी 4",
-    "category5": "श्रेणी 5"
+    "title": "Select Payment Category",
+    "category1": "Category 1",
+    "category2": "Category 2",
+    "category3": "Category 3",
+    "category4": "Category 4",
+    "category5": "Category 5"
+  },
+  "payment_option": {
+    "app_title": "APOS",
+    "title": "Select Payment Method",
+    "amount_label": "AMOUNT",
+    "izzy_smartcard": "IzzyPay SmartCard",
+    "izzy_qr": "IzzyPay QR",
+    "cash": "Cash Payment",
+    "qr": "QR Payment",
+    "card": "Card Payment"
   }
 }

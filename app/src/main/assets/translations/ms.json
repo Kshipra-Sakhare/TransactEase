@@ -155,5 +155,15 @@
     "category3": "Kategori 3",
     "category4": "Kategori 4",
     "category5": "Kategori 5"
+  },
+  "payment_option": {
+    "app_title": "APOS",
+    "title": "Pilih Kaedah Pembayaran",
+    "amount_label": "JUMLAH",
+    "izzy_smartcard": "Kad Pintar IzzyPay",
+    "izzy_qr": "QR IzzyPay",
+    "cash": "Bayaran Tunai",
+    "qr": "Bayaran QR",
+    "card": "Bayaran Kad"
   }
 }

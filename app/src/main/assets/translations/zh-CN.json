@@ -155,5 +155,15 @@
     "category3": "类别 3",
     "category4": "类别 4",
     "category5": "类别 5"
+  },
+  "payment_option": {
+    "app_title": "APOS",
+    "title": "选择支付方式",
+    "amount_label": "金额",
+    "izzy_smartcard": "IzzyPay 智能卡",
+    "izzy_qr": "IzzyPay 二维码",
+    "cash": "现金支付",
+    "qr": "二维码支付",
+    "card": "卡支付"
   }
 }

@@ -155,5 +155,15 @@
     "category3": "Danh mục 3",
     "category4": "Danh mục 4",
     "category5": "Danh mục 5"
+  },
+  "payment_option": {
+    "app_title": "APOS",
+    "title": "Chọn Phương thức Thanh toán",
+    "amount_label": "SỐ TIỀN",
+    "izzy_smartcard": "Thẻ Thông minh IzzyPay",
+    "izzy_qr": "QR IzzyPay",
+    "cash": "Thanh toán Tiền mặt",
+    "qr": "Thanh toán QR",
+    "card": "Thanh toán Thẻ"
   }
 }
