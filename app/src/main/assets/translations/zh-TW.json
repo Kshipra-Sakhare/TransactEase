@@ -147,5 +147,13 @@
     },
     "debit": "借記",
     "credit": "貸記"
+  },
+  "category_selection": {
+    "title": "選擇支付類別",
+    "category1": "類別 1",
+    "category2": "類別 2",
+    "category3": "類別 3",
+    "category4": "類別 4",
+    "category5": "類別 5"
   }
 }

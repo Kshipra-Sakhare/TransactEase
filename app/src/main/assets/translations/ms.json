@@ -147,5 +147,13 @@
     },
     "debit": "Debit",
     "credit": "Kredit"
+  },
+  "category_selection": {
+    "title": "Pilih Kategori Pembayaran",
+    "category1": "Kategori 1",
+    "category2": "Kategori 2",
+    "category3": "Kategori 3",
+    "category4": "Kategori 4",
+    "category5": "Kategori 5"
   }
 }

@@ -147,5 +147,13 @@
     },
     "debit": "Ghi nợ",
     "credit": "Ghi có"
+  },
+  "category_selection": {
+    "title": "Chọn Danh mục Thanh toán",
+    "category1": "Danh mục 1",
+    "category2": "Danh mục 2",
+    "category3": "Danh mục 3",
+    "category4": "Danh mục 4",
+    "category5": "Danh mục 5"
   }
 }

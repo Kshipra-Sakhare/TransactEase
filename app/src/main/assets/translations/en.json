@@ -148,5 +148,13 @@
     },
     "debit": "Debit",
     "credit": "Credit"
+  },
+  "category_selection": {
+    "title": "भुगतान श्रेणी चुनें",
+    "category1": "श्रेणी 1",
+    "category2": "श्रेणी 2",
+    "category3": "श्रेणी 3",
+    "category4": "श्रेणी 4",
+    "category5": "श्रेणी 5"
   }
 }

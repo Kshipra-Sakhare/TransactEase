@@ -147,5 +147,13 @@
     },
     "debit": "الخصم",
     "credit": "الائتمان"
+  },
+  "category_selection": {
+    "title": "اختر فئة الدفع",
+    "category1": "الفئة 1",
+    "category2": "الفئة 2",
+    "category3": "الفئة 3",
+    "category4": "الفئة 4",
+    "category5": "الفئة 5"
   }
 }

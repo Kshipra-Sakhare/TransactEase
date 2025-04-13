@@ -147,5 +147,13 @@
     },
     "debit": "ડેબિટ",
     "credit": "ક્રેડિટ"
+  },
+  "category_selection": {
+    "title": "ચુકવણી શ્રેણી પસંદ કરો",
+    "category1": "શ્રેણી 1",
+    "category2": "શ્રેણી 2",
+    "category3": "શ્રેણી 3",
+    "category4": "શ્રેણી 4",
+    "category5": "શ્રેણી 5"
   }
 }

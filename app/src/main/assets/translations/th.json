@@ -147,5 +147,13 @@
     },
     "debit": "เดบิต",
     "credit": "เครดิต"
+  },
+  "category_selection": {
+    "title": "เลือกหมวดหมู่การชำระเงิน",
+    "category1": "หมวดหมู่ 1",
+    "category2": "หมวดหมู่ 2",
+    "category3": "หมวดหมู่ 3",
+    "category4": "หมวดหมู่ 4",
+    "category5": "หมวดหมู่ 5"
   }
 }

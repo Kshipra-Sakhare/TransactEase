@@ -147,5 +147,13 @@
     },
     "debit": "借记",
     "credit": "贷记"
+  },
+  "category_selection": {
+    "title": "选择支付类别",
+    "category1": "类别 1",
+    "category2": "类别 2",
+    "category3": "类别 3",
+    "category4": "类别 4",
+    "category5": "类别 5"
   }
 }

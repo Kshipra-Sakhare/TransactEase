@@ -147,5 +147,13 @@
     },
     "debit": "ಡೆಬಿಟ್",
     "credit": "ಕ್ರೆಡಿಟ್"
+  },
+  "category_selection": {
+    "title": "ಪಾವತಿ ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "category1": "ವರ್ಗ 1",
+    "category2": "ವರ್ಗ 2",
+    "category3": "ವರ್ಗ 3",
+    "category4": "ವರ್ಗ 4",
+    "category5": "ವರ್ಗ 5"
   }
 }

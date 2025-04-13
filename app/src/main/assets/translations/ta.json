@@ -147,5 +147,13 @@
     },
     "debit": "டெபிட்",
     "credit": "கிரெடிட்"
+  },
+  "category_selection": {
+    "title": "கட்டண வகையைத் தேர்ந்தெடு",
+    "category1": "வகை 1",
+    "category2": "வகை 2",
+    "category3": "வகை 3",
+    "category4": "வகை 4",
+    "category5": "வகை 5"
   }
 }
