@@ -174,5 +174,11 @@
     "pay": "Bayar",
     "paying_via": "Membayar melalui %s",
     "none": "Tiada"
+  },
+  "net_banking": {
+    "select_bank": "Pilih Bank",
+    "proceed_to_payment": "Teruskan ke Pembayaran",
+    "redirecting_to_bank": "Mengarahkan semula ke Bank",
+    "select_bank_option": "Pilih Bank"
   }
 }

@@ -174,5 +174,11 @@
     "pay": "Thanh toán",
     "paying_via": "Thanh toán qua %s",
     "none": "Không có"
+  },
+  "net_banking": {
+    "select_bank": "Chọn Ngân hàng",
+    "proceed_to_payment": "Tiến hành Thanh toán",
+    "redirecting_to_bank": "Đang chuyển hướng đến Ngân hàng",
+    "select_bank_option": "Chọn Ngân hàng"
   }
 }

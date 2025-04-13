@@ -174,5 +174,11 @@
     "pay": "ಪಾವತಿ ಮಲ್ಪು",
     "paying_via": "%s ರ ಮೂಲಕ ಪಾವತಿ ಮಲ್ಪುವೆ",
     "none": "ಒಂಜಿ ಇಜ್ಜಿ"
+  },
+  "net_banking": {
+    "select_bank": "ಬ್ಯಾಂಕ್ ಆಯ್ಕೆ ಮಾಡ್",
+    "proceed_to_payment": "ಪಾವತಿಗ್ ಮುಂದುವರಿ",
+    "redirecting_to_bank": "ಬ್ಯಾಂಕ್‌ಗ್ ಮರುನಿರ್ದೇಶನ ಆವೊಂದುಂಡು",
+    "select_bank_option": "ಬ್ಯಾಂಕ್ ಆಯ್ಕೆ ಮಾಡ್"
   }
 }

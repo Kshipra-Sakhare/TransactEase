@@ -175,5 +175,11 @@
     "pay": "Pay",
     "paying_via": "Paying via %s",
     "none": "None"
+  },
+  "net_banking": {
+    "select_bank": "Select Bank",
+    "proceed_to_payment": "Proceed to Payment",
+    "redirecting_to_bank": "Redirecting to Bank",
+    "select_bank_option": "Select Bank"
   }
 }

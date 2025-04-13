@@ -63,5 +63,9 @@
     <string name="category_4">Category 4</string>
     <string name="category_5">Category 5</string>
 
+    <string name="select_bank">Select Bank</string>
+    <string name="proceed_to_payment">Proceed to Payment</string>
+    <string name="redirecting_to_bank">Redirecting to Bank</string>
+    <string name="select_bank_option">Select Bank</string>
 
 </resources>

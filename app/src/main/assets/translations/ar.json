@@ -174,5 +174,11 @@
     "pay": "ادفع",
     "paying_via": "الدفع عبر %s",
     "none": "لا شيء"
+  },
+  "net_banking": {
+    "select_bank": "اختر البنك",
+    "proceed_to_payment": "المتابعة للدفع",
+    "redirecting_to_bank": "جارٍ إعادة التوجيه إلى البنك",
+    "select_bank_option": "اختر البنك"
   }
 }

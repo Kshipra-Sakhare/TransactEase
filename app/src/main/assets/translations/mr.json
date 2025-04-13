@@ -174,5 +174,11 @@
     "pay": "पैसे द्या",
     "paying_via": "%s मार्गे पैसे देत आहे",
     "none": "काहीही नाही"
+  },
+  "net_banking": {
+    "select_bank": "बँक निवडा",
+    "proceed_to_payment": "पेमेंटसाठी पुढे जा",
+    "redirecting_to_bank": "बँकेकडे रीडायरेक्ट होत आहे",
+    "select_bank_option": "बँक निवडा"
   }
 }

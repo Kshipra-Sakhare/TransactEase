@@ -174,5 +174,11 @@
     "pay": "ชำระเงิน",
     "paying_via": "ชำระเงินผ่าน %s",
     "none": "ไม่มี"
+  },
+  "net_banking": {
+    "select_bank": "เลือกธนาคาร",
+    "proceed_to_payment": "ดำเนินการชำระเงิน",
+    "redirecting_to_bank": "กำลังเปลี่ยนเส้นทางไปยังธนาคาร",
+    "select_bank_option": "เลือกธนาคาร"
   }
 }

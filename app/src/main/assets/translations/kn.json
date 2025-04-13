@@ -174,5 +174,11 @@
     "pay": "ಪಾವತಿಸಿ",
     "paying_via": "%s ಮೂಲಕ ಪಾವತಿಸುತ್ತಿದೆ",
     "none": "ಯಾವುದೂ ಇಲ್ಲ"
+  },
+  "net_banking": {
+    "select_bank": "ಬ್ಯಾಂಕ್ ಆಯ್ಕೆಮಾಡಿ",
+    "proceed_to_payment": "ಪಾವತಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+    "redirecting_to_bank": "ಬ್ಯಾಂಕ್‌ಗೆ ಮರುನಿರ್ದೇಶನಗೊಳ್ಳುತ್ತಿದೆ",
+    "select_bank_option": "ಬ್ಯಾಂಕ್ ಆಯ್ಕೆಮಾಡಿ"
   }
 }

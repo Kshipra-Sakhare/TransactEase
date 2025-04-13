@@ -174,5 +174,11 @@
     "pay": "ચૂકવણી કરો",
     "paying_via": "%s મારફતે ચૂકવણી",
     "none": "કંઈ નહીં"
+  },
+  "net_banking": {
+    "select_bank": "બેંક પસંદ કરો",
+    "proceed_to_payment": "ચુકવણી માટે આગળ વધો",
+    "redirecting_to_bank": "બેંક તરફ રીડાયરેક્ટ થઈ રહ્યું છે",
+    "select_bank_option": "બેંક પસંદ કરો"
   }
 }

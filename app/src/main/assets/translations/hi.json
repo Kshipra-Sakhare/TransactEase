@@ -175,5 +175,11 @@
     "pay": "भुगतान करें",
     "paying_via": "%s के माध्यम से भुगतान",
     "none": "कोई नहीं"
+  },
+  "net_banking": {
+    "select_bank": "बैंक चुनें",
+    "proceed_to_payment": "भुगतान के लिए आगे बढ़ें",
+    "redirecting_to_bank": "बैंक की ओर रीडायरेक्ट हो रहा है",
+    "select_bank_option": "बैंक चुनें"
   }
 }

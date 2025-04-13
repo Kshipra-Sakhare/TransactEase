@@ -174,5 +174,11 @@
     "pay": "支付",
     "paying_via": "通过 %s 支付",
     "none": "无"
+  },
+  "net_banking": {
+    "select_bank": "选择银行",
+    "proceed_to_payment": "继续付款",
+    "redirecting_to_bank": "正在重定向到银行",
+    "select_bank_option": "选择银行"
   }
 }
