@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "തുടരുക",
     "amount_hint": "തുക നൽകുക"
+  },
+  "profile": {
+    "banner": "എപിഒഎസ്",
+    "back_button": "തിരികെ",
+    "data_not_available": "പ്രൊഫൈൽ ഡാറ്റ ലഭ്യമല്ല"
+  },
+  "it_support": {
+    "banner": "എപിഒഎസ്",
+    "title": "ഐടി പിന്തുണ അഭ്യർത്ഥന",
+    "submit_button": "അഭ്യർത്ഥന സമർപ്പിക്കുക",
+    "attach_screenshot": "സ്ക്രീൻഷോട്ട് ഘടിപ്പിക്കുക",
+    "description_hint": "നിന്റെ പ്രശ്നം ഇവിടെ വിവരിക്കുക...",
+    "recent_tickets": "സമീപകാല പിന്തുണ ടിക്കറ്റുകൾ",
+    "issue_type": "പ്രശ്നത്തിന്റെ തരം തിരഞ്ഞെടുക്കുക",
+    "priority": "മുൻഗണന",
+    "priority_low": "കുറവ്",
+    "priority_medium": "ഇടത്തരം",
+    "priority_high": "ഉയർന്ന"
   }
 }

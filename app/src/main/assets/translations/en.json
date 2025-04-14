@@ -228,5 +228,23 @@
   "payment": {
     "proceed_button": "Proceed",
     "amount_hint": "Enter amount"
+  },
+  "profile": {
+    "banner": "APOS",
+    "back_button": "Back",
+    "data_not_available": "Profile data not available"
+  },
+  "it_support": {
+    "banner": "APOS",
+    "title": "IT Support Request",
+    "submit_button": "Submit Request",
+    "attach_screenshot": "Attach Screenshot",
+    "description_hint": "Describe your issue here...",
+    "recent_tickets": "Recent Support Tickets",
+    "issue_type": "Select Issue Type",
+    "priority": "Priority",
+    "priority_low": "Low",
+    "priority_medium": "Medium",
+    "priority_high": "High"
   }
 }

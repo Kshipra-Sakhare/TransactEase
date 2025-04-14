@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "पुढे जा",
     "amount_hint": "रक्कम टाका"
+  },
+  "profile": {
+    "banner": "एपीओएस",
+    "back_button": "मागे जा",
+    "data_not_available": "प्रोफाइल डेटा उपलब्ध नाही"
+  },
+  "it_support": {
+    "banner": "एपीओएस",
+    "title": "आयटी समर्थन विनंती",
+    "submit_button": "विनंती सबमिट करा",
+    "attach_screenshot": "स्क्रीनशॉट जोडा",
+    "description_hint": "येथे तुमची समस्या वर्णन करा...",
+    "recent_tickets": "अलीकडील समर्थन तिकिटे",
+    "issue_type": "समस्येचा प्रकार निवडा",
+    "priority": "प्राधान्य",
+    "priority_low": "कमी",
+    "priority_medium": "मध्यम",
+    "priority_high": "उच्च"
   }
 }

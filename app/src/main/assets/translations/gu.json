@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "આગળ વધો",
     "amount_hint": "રકમ દાખલ કરો"
+  },
+  "profile": {
+    "banner": "એપીઓએસ",
+    "back_button": "પાછળ",
+    "data_not_available": "પ્રોફાઇલ ડેટા ઉપલબ્ધ નથી"
+  },
+  "it_support": {
+    "banner": "એપીઓએસ",
+    "title": "આઈટી સપોર્ટ વિનંતી",
+    "submit_button": "વિનંતી સબમિટ કરો",
+    "attach_screenshot": "સ્ક્રીનશોટ જોડો",
+    "description_hint": "અહીં તમારી સમસ્યાનું વર્ણન કરો...",
+    "recent_tickets": "તાજેતરની સપોર્ટ ટિકિટ",
+    "issue_type": "મુદ્દાનો પ્રકાર પસંદ કરો",
+    "priority": "પ્રાથમિકતા",
+    "priority_low": "નીચું",
+    "priority_medium": "મધ્યમ",
+    "priority_high": "ઉચ્ચ"
   }
 }

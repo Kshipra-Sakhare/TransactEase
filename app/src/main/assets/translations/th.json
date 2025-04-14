@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "ดำเนินการต่อ",
     "amount_hint": "ป้อนจำนวนเงิน"
+  },
+  "profile": {
+    "banner": "เอพีโอเอส",
+    "back_button": "ย้อนกลับ",
+    "data_not_available": "ข้อมูลโปรไฟล์ไม่พร้อมใช้งาน"
+  },
+  "it_support": {
+    "banner": "เอพีโอเอส",
+    "title": "คำขอสนับสนุนไอที",
+    "submit_button": "ส่งคำขอ",
+    "attach_screenshot": "แนบภาพหน้าจอ",
+    "description_hint": "อธิบายปัญหาของคุณที่นี่...",
+    "recent_tickets": "ตั๋วสนับสนุนล่าสุด",
+    "issue_type": "เลือกประเภทปัญหา",
+    "priority": "ลำดับความสำคัญ",
+    "priority_low": "ต่ำ",
+    "priority_medium": "ปานกลาง",
+    "priority_high": "สูง"
   }
 }

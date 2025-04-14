@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "Tiếp tục",
     "amount_hint": "Nhập số tiền"
+  },
+  "profile": {
+    "banner": "APOS",
+    "back_button": "Quay lại",
+    "data_not_available": "Dữ liệu hồ sơ không khả dụng"
+  },
+  "it_support": {
+    "banner": "APOS",
+    "title": "Yêu cầu Hỗ trợ IT",
+    "submit_button": "Gửi Yêu Cầu",
+    "attach_screenshot": "Đính kèm Ảnh chụp màn hình",
+    "description_hint": "Mô tả vấn đề của bạn tại đây...",
+    "recent_tickets": "Vé Hỗ trợ Gần đây",
+    "issue_type": "Chọn Loại Vấn đề",
+    "priority": "Ưu tiên",
+    "priority_low": "Thấp",
+    "priority_medium": "Trung bình",
+    "priority_high": "Cao"
   }
 }

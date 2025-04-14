@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "ಮುಂದುವರಿಯಿರಿ",
     "amount_hint": "ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ"
+  },
+  "profile": {
+    "banner": "ಎಪಿಒಎಸ್",
+    "back_button": "ಹಿಂದೆ",
+    "data_not_available": "ಪ್ರೊಫೈಲ್ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "it_support": {
+    "banner": "ಎಪಿಒಎಸ್",
+    "title": "ಐಟಿ ಬೆಂಬಲ ವಿನಂತಿ",
+    "submit_button": "ವಿನಂತಿಯನ್ನು ಸಲ್ಲಿಸಿ",
+    "attach_screenshot": "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಲಗತ್ತಿಸಿ",
+    "description_hint": "ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ಇಲ್ಲಿ ವಿವರಿಸಿ...",
+    "recent_tickets": "ಇತ್ತೀಚಿನ ಬೆಂಬಲ ಟಿಕೆಟ್‌ಗಳು",
+    "issue_type": "ಸಮಸ್ಯೆಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "priority": "ಆದ್ಯತೆ",
+    "priority_low": "ಕಡಿಮೆ",
+    "priority_medium": "ಮಧ್ಯಮ",
+    "priority_high": "ಹೆಚ್ಚು"
   }
 }

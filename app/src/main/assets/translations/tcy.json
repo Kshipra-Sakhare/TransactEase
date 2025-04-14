@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "ಮುಂದುವರಿ",
     "amount_hint": "ಮೊತ್ತ ದಾಖಲು ಮಲ್ಪು"
+  },
+  "profile": {
+    "banner": "ಎಪಿಒಎಸ್",
+    "back_button": "ಬ್ಯಾಕ್",
+    "data_not_available": "ಪ್ರೊಫೈಲ್ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "it_support": {
+    "banner": "ಎಪಿಒಎಸ್",
+    "title": "ಐಟಿ ಸಪೋರ್ಟ್ ಅರ್ಜಿ",
+    "submit_button": "ಅರ್ಜಿ ಸುದಾರಿಪು",
+    "attach_screenshot": "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಸೇರಾಲೆ",
+    "description_hint": "ನಿನ್ನ ಸಮಸ್ಯೆನ್ ಇಲ್ಲಿ ವಿವರಿಪು...",
+    "recent_tickets": "ಕಡೆತ ಆದೇಶದ ಟಿಕೆಟ್‌ಲು",
+    "issue_type": "ಸಮಸ್ಯೆದ ಬಗೆ ಆಯ್ಕೆ ಮಾಲ್ಪು",
+    "priority": "ಪ್ರಾಮುಖ್ಯತೆ",
+    "priority_low": "ಕಮ್ಮಿ",
+    "priority_medium": "ಮದ್ಯಮ",
+    "priority_high": "ಜಾಸ್ತಿ"
   }
 }

@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.UserLogin.UserResponse
+import com.example.transact_ease.utils.LanguageUtils
 
 class ViewProfile : AppCompatActivity() {
 
@@ -23,7 +24,13 @@ class ViewProfile : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        applyTranslations()
         loadUserProfile()
+    }
+
+    private fun applyTranslations() {
+        findViewById<TextView>(R.id.tvBanner).text = LanguageUtils.getString(this, "profile.banner")
+        findViewById<TextView>(R.id.btnBack).text = LanguageUtils.getString(this, "profile.back_button")
     }
 
     private fun loadUserProfile() {
@@ -35,11 +42,16 @@ class ViewProfile : AppCompatActivity() {
             findViewById<TextView>(R.id.tvEmployeeId)?.text = profile.employeeid
             findViewById<TextView>(R.id.tvRole)?.text = profile.role
         } ?: run {
-            Toast.makeText(this, "Profile data not available", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, LanguageUtils.getString(this, "profile.data_not_available"), Toast.LENGTH_SHORT).show()
         }
     }
 
-    fun onBackButtonClicked(view: View){
-        startActivity(Intent(this,DashboardActivity::class.java))
+    fun onBackButtonClicked(view: View) {
+        startActivity(Intent(this, DashboardActivity::class.java))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyTranslations()
     }
 }

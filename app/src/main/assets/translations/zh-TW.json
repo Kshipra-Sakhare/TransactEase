@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "繼續",
     "amount_hint": "輸入金額"
+  },
+  "profile": {
+    "banner": "APOS",
+    "back_button": "返回",
+    "data_not_available": "個人資料不可用"
+  },
+  "it_support": {
+    "banner": "APOS",
+    "title": "IT支援請求",
+    "submit_button": "提交請求",
+    "attach_screenshot": "附加螢幕截圖",
+    "description_hint": "在此描述您的問題...",
+    "recent_tickets": "最近的支援票",
+    "issue_type": "選擇問題類型",
+    "priority": "優先級",
+    "priority_low": "低",
+    "priority_medium": "中",
+    "priority_high": "高"
   }
 }

@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "தொடரவும்",
     "amount_hint": "தொகையை உள்ளிடவும்"
+  },
+  "profile": {
+    "banner": "ஏபிஓஎஸ்",
+    "back_button": "பின்னால்",
+    "data_not_available": "சுயவிவரத் தரவு கிடைக்கவில்லை"
+  },
+  "it_support": {
+    "banner": "ஏபிஓஎஸ்",
+    "title": "ஐடி ஆதரவு கோரிக்கை",
+    "submit_button": "கோரிக்கையை சமர்ப்பிக்கவும்",
+    "attach_screenshot": "ஸ்கிரீன்ஷாட்டை இணைக்கவும்",
+    "description_hint": "இங்கே உங்கள் பிரச்சினையை விவரிக்கவும்...",
+    "recent_tickets": "சமீபத்திய ஆதரவு டிக்கெட்டுகள்",
+    "issue_type": "பிரச்சினை வகையைத் தேர்ந்தெடுக்கவும்",
+    "priority": "முன்னுரிமை",
+    "priority_low": "குறைவு",
+    "priority_medium": "நடுத்தர",
+    "priority_high": "உயர்"
   }
 }

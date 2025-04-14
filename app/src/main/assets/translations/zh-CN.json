@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "继续",
     "amount_hint": "输入金额"
+  },
+  "profile": {
+    "banner": "APOS",
+    "back_button": "返回",
+    "data_not_available": "个人资料不可用"
+  },
+  "it_support": {
+    "banner": "APOS",
+    "title": "IT支持请求",
+    "submit_button": "提交请求",
+    "attach_screenshot": "附加截图",
+    "description_hint": "在此描述您的问题...",
+    "recent_tickets": "最近的支持票",
+    "issue_type": "选择问题类型",
+    "priority": "优先级",
+    "priority_low": "低",
+    "priority_medium": "中",
+    "priority_high": "高"
   }
 }

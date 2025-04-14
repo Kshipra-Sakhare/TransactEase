@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "Teruskan",
     "amount_hint": "Masukkan jumlah"
+  },
+  "profile": {
+    "banner": "APOS",
+    "back_button": "Kembali",
+    "data_not_available": "Data profil tidak tersedia"
+  },
+  "it_support": {
+    "banner": "APOS",
+    "title": "Permintaan Sokongan IT",
+    "submit_button": "Hantar Permintaan",
+    "attach_screenshot": "Lampirkan Tangkapan Skrin",
+    "description_hint": "Terangkan isu anda di sini...",
+    "recent_tickets": "Tiket Sokongan Terkini",
+    "issue_type": "Pilih Jenis Isu",
+    "priority": "Keutamaan",
+    "priority_low": "Rendah",
+    "priority_medium": "Sederhana",
+    "priority_high": "Tinggi"
   }
 }

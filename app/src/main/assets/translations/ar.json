@@ -227,5 +227,23 @@
   "payment": {
     "proceed_button": "متابعة",
     "amount_hint": "أدخل المبلغ"
+  },
+  "profile": {
+    "banner": "أبوس",
+    "back_button": "رجوع",
+    "data_not_available": "بيانات الملف الشخصي غير متوفرة"
+  },
+  "it_support": {
+    "banner": "أبوس",
+    "title": "طلب دعم تكنولوجيا المعلومات",
+    "submit_button": "إرسال الطلب",
+    "attach_screenshot": "إرفاق لقطة شاشة",
+    "description_hint": "صف مشكلتك هنا...",
+    "recent_tickets": "تذاكر الدعم الأخيرة",
+    "issue_type": "اختر نوع المشكلة",
+    "priority": "الأولوية",
+    "priority_low": "منخفض",
+    "priority_medium": "متوسط",
+    "priority_high": "عالي"
   }
 }
