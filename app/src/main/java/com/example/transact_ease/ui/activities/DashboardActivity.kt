@@ -52,6 +52,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var totalOrdersTextView: TextView
     private lateinit var pieChartEntries: List<PieEntry>
     private lateinit var transactionAdapter: TransactionAdapter
+
     private val transactionList = mutableListOf<Transaction>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -76,6 +77,11 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             binding.drawerLayout.open()
         }
 
+        binding.viewAnalytics.setOnClickListener {
+            val isVisible = binding.analyticsInfo.visibility == View.VISIBLE
+            binding.viewAnalytics.text = "Close Analytics"
+            binding.analyticsInfo.visibility = if (isVisible) View.GONE else View.VISIBLE
+        }
         setupRecyclerView()
 
         val dateButton: Button = binding.dateButton
@@ -182,7 +188,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             transactionAdapter = transactionAdapter // Pass your adapter
         )
     }
-
 
     private fun setupSimplePieChart() {
         val simplePieChart = binding.pieChart
