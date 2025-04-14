@@ -309,7 +309,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                 override fun getFormattedValue(value: Float): String {
                     val total = pieChartEntries.sumOf { it.value.toDouble() }
                     val percentage = (value / total.toFloat()) * 100
-                    return numberFormat.format(percentage) + "%"
+                    return numberFormat.format(percentage)+"%"
                 }
             })
         }
@@ -341,8 +341,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                     if (e is PieEntry) {
                         val method = e.label
                         val amount = e.value
-                        val total = pieChartEntries.sumOf { it.value.toDouble() }
-                        val percentage = (amount / total.toFloat()) * 100
 
                         methodAmountTextView.text = "${
                             LanguageUtils.getString(
@@ -355,7 +353,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                                         this@DashboardActivity,
                                         "dashboard.amount"
                                     )
-                                }: ${numberFormat.format(amount)} (${numberFormat.format(percentage)}%)"
+                                }: ₹${numberFormat.format(amount)}"
                     }
                 }
 
