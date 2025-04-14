@@ -223,5 +223,9 @@
     "transaction_cancelled": "વ્યવહાર રદ થયો",
     "payee_name": "તમારું એપ નામ",
     "transaction_note": "સેવાઓ માટે ચૂકવણી"
+  },
+  "payment": {
+    "proceed_button": "આગળ વધો",
+    "amount_hint": "રકમ દાખલ કરો"
   }
 }

@@ -223,5 +223,9 @@
     "transaction_cancelled": "ธุรกรรมถูกยกเลิก",
     "payee_name": "ชื่อแอปของคุณ",
     "transaction_note": "การชำระเงินสำหรับบริการ"
+  },
+  "payment": {
+    "proceed_button": "ดำเนินการต่อ",
+    "amount_hint": "ป้อนจำนวนเงิน"
   }
 }

@@ -223,5 +223,9 @@
     "transaction_cancelled": "交易已取消",
     "payee_name": "您的应用名称",
     "transaction_note": "服务付款"
+  },
+  "payment": {
+    "proceed_button": "继续",
+    "amount_hint": "输入金额"
   }
 }

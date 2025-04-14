@@ -223,5 +223,9 @@
     "transaction_cancelled": "Giao dịch đã bị hủy",
     "payee_name": "Tên ứng dụng của bạn",
     "transaction_note": "Thanh toán cho dịch vụ"
+  },
+  "payment": {
+    "proceed_button": "Tiếp tục",
+    "amount_hint": "Nhập số tiền"
   }
 }

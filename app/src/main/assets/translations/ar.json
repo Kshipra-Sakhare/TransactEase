@@ -223,5 +223,9 @@
     "transaction_cancelled": "تم إلغاء المعاملة",
     "payee_name": "اسم تطبيقك",
     "transaction_note": "الدفع مقابل الخدمات"
+  },
+  "payment": {
+    "proceed_button": "متابعة",
+    "amount_hint": "أدخل المبلغ"
   }
 }

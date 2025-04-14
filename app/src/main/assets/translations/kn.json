@@ -223,5 +223,9 @@
     "transaction_cancelled": "ವಹಿವಾಟು ರದ್ದಾಗಿದೆ",
     "payee_name": "ನಿಮ್ಮ ಆಪ್ ಹೆಸರು",
     "transaction_note": "ಸೇವೆಗಳಿಗಾಗಿ ಪಾವತಿ"
+  },
+  "payment": {
+    "proceed_button": "ಮುಂದುವರಿಯಿರಿ",
+    "amount_hint": "ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ"
   }
 }

@@ -223,5 +223,9 @@
     "transaction_cancelled": "ഇടപാട് റദ്ദാക്കപ്പെട്ടു",
     "payee_name": "നിന്റെ ആപ്പിന്റെ പേര്",
     "transaction_note": "സേവനങ്ങൾക്കുള്ള പേയ്‌മെന്റ്"
+  },
+  "payment": {
+    "proceed_button": "തുടരുക",
+    "amount_hint": "തുക നൽകുക"
   }
 }

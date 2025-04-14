@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.utils.LanguageUtils
 import java.util.regex.Pattern
 
 class PaymentActivity : AppCompatActivity() {
@@ -29,7 +30,8 @@ class PaymentActivity : AppCompatActivity() {
     // Minimum transaction amount
     private val MIN_TRANSACTION_AMOUNT = 1.0
 
-    private lateinit var proceedButton:Button
+    private lateinit var proceedButton: Button
+    private lateinit var amountEditText: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,14 +43,19 @@ class PaymentActivity : AppCompatActivity() {
             insets
         }
 
-        proceedButton=findViewById(R.id.proceedButton)
-        proceedButton.isClickable=true
+        proceedButton = findViewById(R.id.proceedButton)
+        amountEditText = findViewById(R.id.amountText)
 
-        val amount = findViewById<EditText>(R.id.amountText)
-        amount.setRawInputType(Configuration.KEYBOARD_12KEY or InputType.TYPE_NUMBER_FLAG_DECIMAL)
+        // Apply translations
+        proceedButton.text = LanguageUtils.getString(this, "payment.proceed_button")
+        amountEditText.hint = LanguageUtils.getString(this, "payment.amount_hint")
+
+        proceedButton.isClickable = true
+
+        amountEditText.setRawInputType(Configuration.KEYBOARD_12KEY or InputType.TYPE_NUMBER_FLAG_DECIMAL)
 
         // Set input filter to restrict input format
-        amount.filters = arrayOf(DecimalDigitsInputFilter(MAX_WHOLE_DIGITS, MAX_DECIMAL_PLACES))
+        amountEditText.filters = arrayOf(DecimalDigitsInputFilter(MAX_WHOLE_DIGITS, MAX_DECIMAL_PLACES))
 
         val buttonIds = listOf(
             R.id.zero, R.id.one, R.id.two, R.id.three, R.id.four, R.id.five,
@@ -58,28 +65,28 @@ class PaymentActivity : AppCompatActivity() {
         for (i in buttonIds.indices) {
             val button = findViewById<Button>(buttonIds[i])
             button.setOnClickListener {
-                appendNumberIfValid(i.toString(), amount)
+                appendNumberIfValid(i.toString(), amountEditText)
             }
         }
 
         val cancel = findViewById<Button>(R.id.cancel)
         cancel.setOnClickListener {
-            val currentText = amount.text.toString()
+            val currentText = amountEditText.text.toString()
             if (currentText.isNotEmpty()) {
-                amount.setText(currentText.substring(0, currentText.length - 1))
-                amount.setSelection(amount.text.length)
+                amountEditText.setText(currentText.substring(0, currentText.length - 1))
+                amountEditText.setSelection(amountEditText.text.length)
             }
         }
 
         val point = findViewById<Button>(R.id.point)
         point.setOnClickListener {
-            val currentText = amount.text.toString()
+            val currentText = amountEditText.text.toString()
             if (!currentText.contains(".") && currentText.isNotEmpty()) {
-                amount.append(".")
-                amount.setSelection(amount.text.length)
+                amountEditText.append(".")
+                amountEditText.setSelection(amountEditText.text.length)
             } else if (currentText.isEmpty()) {
-                amount.append("0.")
-                amount.setSelection(amount.text.length)
+                amountEditText.append("0.")
+                amountEditText.setSelection(amountEditText.text.length)
             }
         }
     }
@@ -87,8 +94,10 @@ class PaymentActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         proceedButton.isClickable = true
+        // Re-apply translations in case language changed
+        proceedButton.text = LanguageUtils.getString(this, "payment.proceed_button")
+        amountEditText.hint = LanguageUtils.getString(this, "payment.amount_hint")
     }
-
 
     private fun appendNumberIfValid(number: String, amountField: EditText) {
         val currentText = amountField.text.toString()
@@ -169,9 +178,7 @@ class PaymentActivity : AppCompatActivity() {
     }
 
     fun onProceedButtonClicked(view: View) {
-
-        val amount = findViewById<EditText>(R.id.amountText)
-        val amountText = amount.text.toString().trim()
+        val amountText = amountEditText.text.toString().trim()
 
         if (amountText.isEmpty()) {
             // Show a warning message if no input is provided
@@ -194,7 +201,7 @@ class PaymentActivity : AppCompatActivity() {
                 return
             }
 
-            proceedButton.isClickable=false
+            proceedButton.isClickable = false
 
             // Format the amount to ensure it has at most 2 decimal places
             val formattedAmount = String.format("%.2f", amountValue)

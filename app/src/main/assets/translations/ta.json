@@ -223,5 +223,9 @@
     "transaction_cancelled": "பரிவர்த்தனை ரத்து செய்யப்பட்டது",
     "payee_name": "உங்கள் ஆப் பெயர்",
     "transaction_note": "சேவைகளுக்கான கட்டணம்"
+  },
+  "payment": {
+    "proceed_button": "தொடரவும்",
+    "amount_hint": "தொகையை உள்ளிடவும்"
   }
 }

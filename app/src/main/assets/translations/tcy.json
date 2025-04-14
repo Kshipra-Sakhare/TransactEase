@@ -223,5 +223,9 @@
     "transaction_cancelled": "ವ್ಯವಹಾರ ರದ್ದ್ ಆಂಡ್",
     "payee_name": "ನಿನ್ನ ಆಪ್‌ದ ಪುದರ್",
     "transaction_note": "ಸೇವೆಗ್ ಪಾವತಿ"
+  },
+  "payment": {
+    "proceed_button": "ಮುಂದುವರಿ",
+    "amount_hint": "ಮೊತ್ತ ದಾಖಲು ಮಲ್ಪು"
   }
 }

@@ -223,5 +223,9 @@
     "transaction_cancelled": "व्यवहार रद्द",
     "payee_name": "तुमचे अॅप नाव",
     "transaction_note": "सेवांसाठी पेमेंट"
+  },
+  "payment": {
+    "proceed_button": "पुढे जा",
+    "amount_hint": "रक्कम टाका"
   }
 }

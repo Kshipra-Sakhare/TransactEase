@@ -223,5 +223,9 @@
     "transaction_cancelled": "Transaksi dibatalkan",
     "payee_name": "Nama aplikasi anda",
     "transaction_note": "Pembayaran untuk perkhidmatan"
+  },
+  "payment": {
+    "proceed_button": "Teruskan",
+    "amount_hint": "Masukkan jumlah"
   }
 }
