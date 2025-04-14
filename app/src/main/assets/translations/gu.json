@@ -36,6 +36,7 @@
     "it_support": "આઇટી સપોર્ટ",
     "void_transactions": "રદ કરેલ લેનદેન",
     "faqs": "સામાન્ય પ્રશ્નો",
+    "about": "વિશે",
     "logout": "લોગઆઉટ",
     "logout_title": "લોગઆઉટ",
     "logout_message": "શું તમે લોગઆઉટ કરવા માંગો છો?",
@@ -112,5 +113,115 @@
     "login_failed": "લોગિન નિષ્ફળ થયું. કૃપા કરીને ફરીથી પ્રયાસ કરો.",
     "login_error": "લોગિન ભૂલ. કૃપા કરીને ફરીથી પ્રયાસ કરો.",
     "welcome_message": "સ્વાગત છે, %s"
+  },
+  "transaction_history": {
+    "title": "વ્યવહાર ઇતિહાસ",
+    "status_filter": "વ્યવહારની સ્થિતિ",
+    "payment_mode_filter": "વ્યવહારનો પ્રકાર",
+    "amount_filter": "રકમ",
+    "debit_credit_filter": "ડેબિટ/ક્રેડિટ",
+    "from_date": "શરૂઆતની તારીખ",
+    "to_date": "અંતિમ તારીખ",
+    "apply_filters": "ફિલ્ટર્સ લાગુ કરો",
+    "search_hint": "વ્યવહારો શોધો...",
+    "enter_transaction_id": "વ્યવહાર આઈડી દાખલ કરો",
+    "cancel": "રદ કરો",
+    "apply": "લાગુ કરો",
+    "status": {
+      "successful": "સફળ",
+      "failed": "નિષ્ફળ",
+      "cancelled": "રદ થયેલ"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "રોકડ",
+      "upi": "UPI",
+      "debit_credit_card": "ડેબિટ/ક્રેડિટ કાર્ડ"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000 થી વધુ"
+    },
+    "debit": "ડેબિટ",
+    "credit": "ક્રેડિટ"
+  },
+  "category_selection": {
+    "title": "ચુકવણી શ્રેણી પસંદ કરો",
+    "category1": "શ્રેણી 1",
+    "category2": "શ્રેણી 2",
+    "category3": "શ્રેણી 3",
+    "category4": "શ્રેણી 4",
+    "category5": "શ્રેણી 5"
+  },
+  "payment_option": {
+    "app_title": "એપીઓએસ",
+    "title": "ચુકવણી પદ્ધતિ પસંદ કરો",
+    "amount_label": "રકમ",
+    "izzy_smartcard": "ઇઝીપે સ્માર્ટકાર્ડ",
+    "izzy_qr": "ઇઝીપે ક્યૂઆર",
+    "cash": "રોકડ ચુકવણી",
+    "qr": "ક્યૂઆર ચુકવણી",
+    "card": "કાર્ડ ચુકવણી"
+  },
+  "wallet_payment": {
+    "title": "વૉલેટ પસંદ કરો",
+    "paytm": "પેટીએમ",
+    "google_pay": "ગૂગલ પે",
+    "phone_pe": "ફોનપે",
+    "pay": "ચૂકવણી કરો",
+    "paying_via": "%s મારફતે ચૂકવણી",
+    "none": "કંઈ નહીં"
+  },
+  "net_banking": {
+    "select_bank": "બેંક પસંદ કરો",
+    "proceed_to_payment": "ચુકવણી માટે આગળ વધો",
+    "redirecting_to_bank": "બેંક તરફ રીડાયરેક્ટ થઈ રહ્યું છે",
+    "select_bank_option": "બેંક પસંદ કરો"
+  },
+  "card_capture": {
+    "app_name": "એપીઓએસ",
+    "tap_instruction": "કૃપા કરીને તમારું કાર્ડ ટેપ કરો",
+    "nfc_not_available": "આ ઉપકરણ પર NFC ઉપલબ્ધ નથી",
+    "nfc_disabled": "NFC અક્ષમ છે",
+    "card_reading_failed": "કાર્ડ વાંચન નિષ્ફળ",
+    "card_detected": "કાર્ડ: %1$s\nસમાપ્તિ: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "એપીઓએસ",
+    "paying_cash": "રોકડ દ્વારા ચૂકવણી",
+    "amount_payable_label": "ચૂકવવાની રકમ:",
+    "amount_paid_label": "ગ્રાહક દ્વારા ચૂકવેલ રકમ:",
+    "enter_amount_hint": "રકમ દાખલ કરો",
+    "change_returned_label": "ગ્રાહકને પરત કરવાની રકમ:",
+    "proceed": "આગળ વધો",
+    "empty_amount": "કૃપા કરીને આગળ વધતા પહેલા રકમ દાખલ કરો",
+    "no_payable_amount": "ચૂકવવાની રકમ સેટ કરેલી નથી",
+    "invalid_amount": "અમાન્ય રકમ દાખલ કરવામાં આવી",
+    "insufficient_amount": "દાખલ કરેલી રકમ ચૂકવવાની રકમ કરતાં વધુ કે સમાન હોવી જોઈએ",
+    "error": "ભૂલ: %1$s",
+    "not_authenticated": "વપરાશકર્તા પ્રમાણિત નથી",
+    "invalid_transaction_amount": "અમાન્ય વ્યવહાર રકમ",
+    "transaction_description": "ચૂકવણી માટે વ્યવહાર",
+    "network_error": "નેટવર્ક ભૂલ: %1$s",
+    "timer_expired": "સમય પૂરો થયો"
+  },
+  "upi_payment": {
+    "app_name": "એપીઓએસ",
+    "paying_upi": "યુપીઆઈ દ્વારા ચૂકવણી",
+    "upi_id_hint": "યુપીઆઈ આઈડી દાખલ કરો",
+    "request_payment": "ચૂકવણીની વિનંતી કરો",
+    "cancel_transaction": "વ્યવહાર રદ કરો",
+    "invalid_amount": "અમાન્ય રકમ પ્રાપ્ત થઈ. કૃપા કરીને ફરીથી પ્રયાસ કરો.",
+    "invalid_upi_id": "કૃપા કરીને માન્ય યુપીઆઈ આઈડી દાખલ કરો",
+    "no_upi_app": "કોઈ યુપીઆઈ એપ મળી નથી. કૃપા કરીને આગળ વધવા માટે એક ઇન્સ્ટોલ કરો.",
+    "payment_successful": "ચૂકવણી સફળ",
+    "payment_failed": "ચૂકવણી નિષ્ફળ અથવા રદ થઈ",
+    "no_response": "યુપીઆઈ એપથી કોઈ પ્રતિસાદ નથી. ફરીથી પ્રયાસ કરો.",
+    "transaction_cancelled": "વ્યવહાર રદ થયો",
+    "payee_name": "તમારું એપ નામ",
+    "transaction_note": "સેવાઓ માટે ચૂકવણી"
   }
 }

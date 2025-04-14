@@ -63,5 +63,50 @@
     <string name="category_4">Category 4</string>
     <string name="category_5">Category 5</string>
 
+    <string name="select_bank">Select Bank</string>
+    <string name="proceed_to_payment">Proceed to Payment</string>
+    <string name="redirecting_to_bank">Redirecting to Bank</string>
+    <string name="select_bank_option">Select Bank</string>
+
+
+    <!-- Card_Capture -->
+    <string name="card_capture_tap_instruction">Please Tap Your Card</string>
+    <string name="card_capture_nfc_not_available">NFC is not available on this device</string>
+    <string name="card_capture_nfc_disabled">NFC is disabled</string>
+    <string name="card_capture_card_reading_failed">Card reading failed</string>
+    <string name="card_capture_card_detected">Card: %1$s\nExpiry: %2$s</string>
+
+    <!-- CashActivity -->
+    <string name="cash_activity_paying_cash">Paying Via Cash</string>
+    <string name="cash_activity_amount_payable_label">Payment Amount:</string>
+    <string name="cash_activity_amount_paid_label">Amount Paid by Customer:</string>
+    <string name="cash_activity_enter_amount_hint">Enter the Amount</string>
+    <string name="cash_activity_change_returned_label">Change to be Returned to Customer:</string>
+    <string name="cash_activity_proceed">Proceed</string>
+    <string name="cash_activity_empty_amount">Please enter an amount before proceeding</string>
+    <string name="cash_activity_no_payable_amount">Payable amount is not set</string>
+    <string name="cash_activity_invalid_amount">Invalid amount entered</string>
+    <string name="cash_activity_insufficient_amount">Entered amount must be greater than or equal to the payable amount</string>
+    <string name="cash_activity_error">Error: %1$s</string>
+    <string name="cash_activity_not_authenticated">User Not Authenticated</string>
+    <string name="cash_activity_invalid_transaction_amount">Invalid transaction amount</string>
+    <string name="cash_activity_transaction_description">Transaction for payment</string>
+    <string name="cash_activity_network_error">Network Error: %1$s</string>
+    <string name="cash_activity_timer_expired">Time expired</string>
+
+    <!-- UpiPayment -->
+    <string name="upi_payment_paying_upi">Paying Via UPI</string>
+    <string name="upi_payment_upi_id_hint">Enter UPI ID</string>
+    <string name="upi_payment_request_payment">Request Payment</string>
+    <string name="upi_payment_cancel_transaction">Cancel Transaction</string>
+    <string name="upi_payment_invalid_amount">Invalid amount received. Please try again.</string>
+    <string name="upi_payment_invalid_upi_id">Please enter a valid UPI ID</string>
+    <string name="upi_payment_no_upi_app">No UPI app found. Please install one to proceed.</string>
+    <string name="upi_payment_payment_successful">Payment Successful</string>
+    <string name="upi_payment_payment_failed">Payment Failed or Cancelled</string>
+    <string name="upi_payment_no_response">No response from UPI app. Try again.</string>
+    <string name="upi_payment_transaction_cancelled">Transaction Cancelled</string>
+    <string name="upi_payment_payee_name">Your App Name</string>
+    <string name="upi_payment_transaction_note">Payment for services</string>
 
 </resources>

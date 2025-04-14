@@ -36,6 +36,7 @@
     "it_support": "ഐടി സപ്പോർട്ട്",
     "void_transactions": "റദ്ദാക്കിയ ഇടപാടുകൾ",
     "faqs": "പതിവ് ചോദ്യങ്ങൾ",
+    "about": "കുറിച്ച്",
     "logout": "ലോഗൗട്ട്",
     "logout_title": "ലോഗൗട്ട്",
     "logout_message": "നിങ്ങൾക്ക് ലോഗൗട്ട് ചെയ്യണോ?",
@@ -112,5 +113,115 @@
     "login_failed": "ലോഗിൻ പരാജയപ്പെട്ടു. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
     "login_error": "ലോഗിൻ പിശക്. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
     "welcome_message": "സ്വാഗതം, %s"
+  },
+  "transaction_history": {
+    "title": "ഇടപാട് ചരിത്രം",
+    "status_filter": "ഇടപാടിന്റെ സ്ഥിതി",
+    "payment_mode_filter": "ഇടപാടിന്റെ രീതി",
+    "amount_filter": "തുക",
+    "debit_credit_filter": "ഡെബിറ്റ്/ക്രെഡിറ്റ്",
+    "from_date": "ആരംഭ തീയതി",
+    "to_date": "അവസാന തീയതി",
+    "apply_filters": "ഫിൽട്ടറുകൾ പ്രയോഗിക്കുക",
+    "search_hint": "ഇടപാടുകൾ തിരയുക...",
+    "enter_transaction_id": "ഇടപാട് ഐഡി നൽകുക",
+    "cancel": "റദ്ദാക്കുക",
+    "apply": "പ്രയോഗിക്കുക",
+    "status": {
+      "successful": "വിജയകരം",
+      "failed": "പരാജയപ്പെട്ടു",
+      "cancelled": "റദ്ദാക്കപ്പെട്ടു"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "പണം",
+      "upi": "UPI",
+      "debit_credit_card": "ഡെബിറ്റ്/ക്രെഡിറ്റ് കാർഡ്"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000-ന് മുകളിൽ"
+    },
+    "debit": "ഡെബിറ്റ്",
+    "credit": "ക്രെഡിറ്റ്"
+  },
+  "category_selection": {
+    "title": "പേയ്‌മെന്റ് വിഭാഗം തിരഞ്ഞെടുക്കുക",
+    "category1": "വിഭാഗം 1",
+    "category2": "വിഭാഗം 2",
+    "category3": "വിഭാഗം 3",
+    "category4": "വിഭਾਗം 4",
+    "category5": "വിഭാഗം 5"
+  },
+  "payment_option": {
+    "app_title": "എപിഒഎസ്",
+    "title": "പേയ്‌മെന്റ് രീതി തിരഞ്ഞെടുക്കുക",
+    "amount_label": "തുക",
+    "izzy_smartcard": "ഇസ്സിപേ സ്മാർട്ട്കാർഡ്",
+    "izzy_qr": "ഇസ്സിപേ ക്യൂആർ",
+    "cash": "പണമായുള്ള പേയ്‌മെന്റ്",
+    "qr": "ക്യൂആർ പേയ്‌മെന്റ്",
+    "card": "കാർഡ് പേയ്‌മെന്റ്"
+  },
+  "wallet_payment": {
+    "title": "വാലറ്റ് തിരഞ്ഞെടുക്കുക",
+    "paytm": "പേടിഎം",
+    "google_pay": "ഗൂഗിൾ പേ",
+    "phone_pe": "ഫോൺപേ",
+    "pay": "പണം നൽകുക",
+    "paying_via": "%s വഴി പണം നൽകുന്നു",
+    "none": "ഒന്നുമില്ല"
+  },
+  "net_banking": {
+    "select_bank": "ബാങ്ക് തിരഞ്ഞെടുക്കുക",
+    "proceed_to_payment": "പേയ്‌മെന്റിലേക്ക് മുന്നോട്ട് പോകുക",
+    "redirecting_to_bank": "ബാങ്കിലേക്ക് റീഡയറക്ട് ചെയ്യുന്നു",
+    "select_bank_option": "ബാങ്ക് തിരഞ്ഞെടുക്കുക"
+  },
+  "card_capture": {
+    "app_name": "എപിഒഎസ്",
+    "tap_instruction": "ദയവായി നിന്റെ കാർഡ് ടാപ്പ് ചെയ്യുക",
+    "nfc_not_available": "ഈ ഉപകരണത്തിൽ എൻഎഫ്സി ലഭ്യമല്ല",
+    "nfc_disabled": "എൻഎഫ്സി പ്രവർത്തനരഹിതമാണ്",
+    "card_reading_failed": "കാർഡ് വായന പരാജയപ്പെട്ടു",
+    "card_detected": "കാർഡ്: %1$s\nകാലാവധി: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "എപിഒഎസ്",
+    "paying_cash": "പണമായി അടയ്ക്കുന്നു",
+    "amount_payable_label": "അടയ്ക്കേണ്ട തുക:",
+    "amount_paid_label": "ഉപഭോക്താവ് അടച്ച തുക:",
+    "enter_amount_hint": "തുക നൽകുക",
+    "change_returned_label": "ഉപഭോക്താവിന് തിരികെ നൽകേണ്ട തുക:",
+    "proceed": "മുന്നോട്ട് പോകുക",
+    "empty_amount": "മുന്നോട്ട് പോകുന്നതിന് മുമ്പ് തുക നൽകുക",
+    "no_payable_amount": "അടയ്ക്കേണ്ട തുക സജ്ജമാക്കിയിട്ടില്ല",
+    "invalid_amount": "അസാധുവായ തുക നൽകിയിരിക്കുന്നു",
+    "insufficient_amount": "നൽകിയ തുക അടയ്ക്കേണ്ട തുകയേക്കാൾ കൂടുതലോ തുല്യമോ ആയിരിക്കണം",
+    "error": "പിശക്: %1$s",
+    "not_authenticated": "ഉപയോക്താവ് അംഗീകരിക്കപ്പെട്ടിട്ടില്ല",
+    "invalid_transaction_amount": "അസാധുവായ ഇടപാട് തുക",
+    "transaction_description": "പേയ്‌മെന്റിനുള്ള ഇടപാട്",
+    "network_error": "നെറ്റ്‌വർക്ക് പിശക്: %1$s",
+    "timer_expired": "സമയം കഴിഞ്ഞു"
+  },
+  "upi_payment": {
+    "app_name": "എപിഒഎസ്",
+    "paying_upi": "യുപിഐ വഴി അടയ്ക്കുന്നു",
+    "upi_id_hint": "യുപിഐ ഐഡി നൽകുക",
+    "request_payment": "പേയ്‌മെന്റ് അഭ്യർത്ഥിക്കുക",
+    "cancel_transaction": "ഇടപാട് റദ്ദാക്കുക",
+    "invalid_amount": "അസാധുവായ തുക ലഭിച്ചു. വീണ്ടും ശ്രമിക്കുക.",
+    "invalid_upi_id": "ദയവായി സാധുവായ യുപിഐ ഐഡി നൽകുക",
+    "no_upi_app": "യുപിഐ ആപ്പ് ഒന്നും കണ്ടെത്തിയില്ല. തുടരാൻ ഒരെണ്ണം ഇൻസ്റ്റാൾ ചെയ്യുക.",
+    "payment_successful": "പേയ്‌മെന്റ് വിജയകരമായി",
+    "payment_failed": "പേയ്‌മെന്റ് പരാജയപ്പെട്ടു അല്ലെങ്കിൽ റദ്ദാക്കപ്പെട്ടു",
+    "no_response": "യുപിഐ ആപ്പിൽ നിന്ന് പ്രതികരണമില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    "transaction_cancelled": "ഇടപാട് റദ്ദാക്കപ്പെട്ടു",
+    "payee_name": "നിന്റെ ആപ്പിന്റെ പേര്",
+    "transaction_note": "സേവനങ്ങൾക്കുള്ള പേയ്‌മെന്റ്"
   }
 }

@@ -37,6 +37,7 @@
     "it_support": "IT Support",
     "void_transactions": "Void Transactions",
     "faqs": "FAQs",
+    "about": "About",
     "logout": "Logout",
     "logout_title": "Logout",
     "logout_message": "Are you sure you want to logout?",
@@ -113,5 +114,115 @@
     "login_failed": "Login Failed. Please Try Again.",
     "login_error": "Login Error. Please Try Again.",
     "welcome_message": "Welcome, %s"
+  },
+  "transaction_history": {
+    "title": "Transaction History",
+    "status_filter": "Transaction Status",
+    "payment_mode_filter": "Transaction Mode",
+    "amount_filter": "Amount",
+    "debit_credit_filter": "Debit/Credit",
+    "from_date": "From Date",
+    "to_date": "To Date",
+    "apply_filters": "Apply Filters",
+    "search_hint": "Search transactions...",
+    "enter_transaction_id": "Enter Transaction ID",
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "status": {
+      "successful": "Successful",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "Cash",
+      "upi": "UPI",
+      "debit_credit_card": "Debit/Credit Card"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "Above 2000"
+    },
+    "debit": "Debit",
+    "credit": "Credit"
+  },
+  "category_selection": {
+    "title": "Select Payment Category",
+    "category1": "Category 1",
+    "category2": "Category 2",
+    "category3": "Category 3",
+    "category4": "Category 4",
+    "category5": "Category 5"
+  },
+  "payment_option": {
+    "app_title": "APOS",
+    "title": "Select Payment Method",
+    "amount_label": "AMOUNT",
+    "izzy_smartcard": "IzzyPay SmartCard",
+    "izzy_qr": "IzzyPay QR",
+    "cash": "Cash Payment",
+    "qr": "QR Payment",
+    "card": "Card Payment"
+  },
+  "wallet_payment": {
+    "title": "Select Wallet",
+    "paytm": "Paytm",
+    "google_pay": "Google Pay",
+    "phone_pe": "PhonePe",
+    "pay": "Pay",
+    "paying_via": "Paying via %s",
+    "none": "None"
+  },
+  "net_banking": {
+    "select_bank": "Select Bank",
+    "proceed_to_payment": "Proceed to Payment",
+    "redirecting_to_bank": "Redirecting to Bank",
+    "select_bank_option": "Select Bank"
+  },
+  "card_capture": {
+    "app_name": "APOS",
+    "tap_instruction": "Please Tap Your Card",
+    "nfc_not_available": "NFC is not available on this device",
+    "nfc_disabled": "NFC is disabled",
+    "card_reading_failed": "Card reading failed",
+    "card_detected": "Card: %1$s\nExpiry: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "APOS",
+    "paying_cash": "Paying Via Cash",
+    "amount_payable_label": "Payment Amount:",
+    "amount_paid_label": "Amount Paid by Customer:",
+    "enter_amount_hint": "Enter the Amount",
+    "change_returned_label": "Change to be Returned to Customer:",
+    "proceed": "Proceed",
+    "empty_amount": "Please enter an amount before proceeding",
+    "no_payable_amount": "Payable amount is not set",
+    "invalid_amount": "Invalid amount entered",
+    "insufficient_amount": "Entered amount must be greater than or equal to the payable amount",
+    "error": "Error: %1$s",
+    "not_authenticated": "User Not Authenticated",
+    "invalid_transaction_amount": "Invalid transaction amount",
+    "transaction_description": "Transaction for payment",
+    "network_error": "Network Error: %1$s",
+    "timer_expired": "Time expired"
+  },
+  "upi_payment": {
+    "app_name": "APOS",
+    "paying_upi": "Paying Via UPI",
+    "upi_id_hint": "Enter UPI ID",
+    "request_payment": "Request Payment",
+    "cancel_transaction": "Cancel Transaction",
+    "invalid_amount": "Invalid amount received. Please try again.",
+    "invalid_upi_id": "Please enter a valid UPI ID",
+    "no_upi_app": "No UPI app found. Please install one to proceed.",
+    "payment_successful": "Payment Successful",
+    "payment_failed": "Payment Failed or Cancelled",
+    "no_response": "No response from UPI app. Try again.",
+    "transaction_cancelled": "Transaction Cancelled",
+    "payee_name": "Your App Name",
+    "transaction_note": "Payment for services"
   }
 }

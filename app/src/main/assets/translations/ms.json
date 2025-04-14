@@ -36,6 +36,7 @@
     "it_support": "Sokongan IT",
     "void_transactions": "Transaksi Terbatal",
     "faqs": "Soalan Lazim",
+    "about": "Tentang",
     "logout": "Log Keluar",
     "logout_title": "Log Keluar",
     "logout_message": "Adakah anda ingin log keluar?",
@@ -112,5 +113,115 @@
     "login_failed": "Log Masuk Gagal. Sila Cuba Lagi.",
     "login_error": "Ralat Log Masuk. Sila Cuba Lagi.",
     "welcome_message": "Selamat Datang, %s"
+  },
+  "transaction_history": {
+    "title": "Sejarah Transaksi",
+    "status_filter": "Status Transaksi",
+    "payment_mode_filter": "Mod Transaksi",
+    "amount_filter": "Jumlah",
+    "debit_credit_filter": "Debit/Kredit",
+    "from_date": "Tarikh Mula",
+    "to_date": "Tarikh Tamat",
+    "apply_filters": "Gunakan Penapis",
+    "search_hint": "Cari transaksi...",
+    "enter_transaction_id": "Masukkan ID Transaksi",
+    "cancel": "Batal",
+    "apply": "Gunakan",
+    "status": {
+      "successful": "Berjaya",
+      "failed": "Gagal",
+      "cancelled": "Dibatalkan"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "Tunai",
+      "upi": "UPI",
+      "debit_credit_card": "Kad Debit/Kredit"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "Melebihi 2000"
+    },
+    "debit": "Debit",
+    "credit": "Kredit"
+  },
+  "category_selection": {
+    "title": "Pilih Kategori Pembayaran",
+    "category1": "Kategori 1",
+    "category2": "Kategori 2",
+    "category3": "Kategori 3",
+    "category4": "Kategori 4",
+    "category5": "Kategori 5"
+  },
+  "payment_option": {
+    "app_title": "APOS",
+    "title": "Pilih Kaedah Pembayaran",
+    "amount_label": "JUMLAH",
+    "izzy_smartcard": "Kad Pintar IzzyPay",
+    "izzy_qr": "QR IzzyPay",
+    "cash": "Bayaran Tunai",
+    "qr": "Bayaran QR",
+    "card": "Bayaran Kad"
+  },
+  "wallet_payment": {
+    "title": "Pilih Dompet",
+    "paytm": "Paytm",
+    "google_pay": "Google Pay",
+    "phone_pe": "PhonePe",
+    "pay": "Bayar",
+    "paying_via": "Membayar melalui %s",
+    "none": "Tiada"
+  },
+  "net_banking": {
+    "select_bank": "Pilih Bank",
+    "proceed_to_payment": "Teruskan ke Pembayaran",
+    "redirecting_to_bank": "Mengarahkan semula ke Bank",
+    "select_bank_option": "Pilih Bank"
+  },
+  "card_capture": {
+    "app_name": "APOS",
+    "tap_instruction": "Sila ketik kad anda",
+    "nfc_not_available": "NFC tidak tersedia pada peranti ini",
+    "nfc_disabled": "NFC dilumpuhkan",
+    "card_reading_failed": "Pembacaan kad gagal",
+    "card_detected": "Kad: %1$s\nTamat tempoh: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "APOS",
+    "paying_cash": "Membayar melalui tunai",
+    "amount_payable_label": "Jumlah yang perlu dibayar:",
+    "amount_paid_label": "Jumlah yang dibayar oleh pelanggan:",
+    "enter_amount_hint": "Masukkan jumlah",
+    "change_returned_label": "Baki untuk dipulangkan kepada pelanggan:",
+    "proceed": "Teruskan",
+    "empty_amount": "Sila masukkan jumlah sebelum meneruskan",
+    "no_payable_amount": "Jumlah yang perlu dibayar tidak ditetapkan",
+    "invalid_amount": "Jumlah yang dimasukkan tidak sah",
+    "insufficient_amount": "Jumlah yang dimasukkan mestilah lebih besar atau sama dengan jumlah yang perlu dibayar",
+    "error": "Ralat: %1$s",
+    "not_authenticated": "Pengguna tidak disahkan",
+    "invalid_transaction_amount": "Jumlah transaksi tidak sah",
+    "transaction_description": "Transaksi untuk pembayaran",
+    "network_error": "Ralat rangkaian: %1$s",
+    "timer_expired": "Masa tamat"
+  },
+  "upi_payment": {
+    "app_name": "APOS",
+    "paying_upi": "Membayar melalui UPI",
+    "upi_id_hint": "Masukkan ID UPI",
+    "request_payment": "Minta pembayaran",
+    "cancel_transaction": "Batalkan transaksi",
+    "invalid_amount": "Jumlah yang diterima tidak sah. Sila cuba lagi.",
+    "invalid_upi_id": "Sila masukkan ID UPI yang sah",
+    "no_upi_app": "Tiada aplikasi UPI ditemui. Sila pasang satu untuk meneruskan.",
+    "payment_successful": "Pembayaran berjaya",
+    "payment_failed": "Pembayaran gagal atau dibatalkan",
+    "no_response": "Tiada tindak balas dari aplikasi UPI. Cuba lagi.",
+    "transaction_cancelled": "Transaksi dibatalkan",
+    "payee_name": "Nama aplikasi anda",
+    "transaction_note": "Pembayaran untuk perkhidmatan"
   }
 }

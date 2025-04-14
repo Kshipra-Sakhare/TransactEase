@@ -36,6 +36,7 @@
     "it_support": "ஐடி ஆதரவு",
     "void_transactions": "ரத்து செய்யப்பட்ட பரிவர்த்தனைகள்",
     "faqs": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+    "about": "பற்றி",
     "logout": "வெளியேறு",
     "logout_title": "வெளியேறு",
     "logout_message": "நீங்கள் வெளியேற விரும்புகிறீர்களா?",
@@ -112,5 +113,115 @@
     "login_failed": "உள்நுழைவு தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.",
     "login_error": "உள்நுழைவு பிழை. மீண்டும் முயற்சிக்கவும்.",
     "welcome_message": "வரவேற்பு, %s"
+  },
+  "transaction_history": {
+    "title": "பரிவர்த்தனை வரலாறு",
+    "status_filter": "பரிவர்த்தனை நிலை",
+    "payment_mode_filter": "பரிவர்த்தனை முறை",
+    "amount_filter": "தொகை",
+    "debit_credit_filter": "டெபிட்/கிரெடிட்",
+    "from_date": "தொடக்க தேதி",
+    "to_date": "முடிவு தேதி",
+    "apply_filters": "வடிகட்டிகளைப் பயன்படுத்து",
+    "search_hint": "பரிவர்த்தனைகளைத் தேடு...",
+    "enter_transaction_id": "பரிவர்த்தனை ஐடி உள்ளிடவும்",
+    "cancel": "ரத்து செய்",
+    "apply": "பயன்படுத்து",
+    "status": {
+      "successful": "வெற்றிகரம்",
+      "failed": "தோல்வி",
+      "cancelled": "ரத்து செய்யப்பட்டது"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "பணம்",
+      "upi": "UPI",
+      "debit_credit_card": "டெபிட்/கிரெடிட் கார்டு"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000 க்கு மேல்"
+    },
+    "debit": "டெபிட்",
+    "credit": "கிரெடிட்"
+  },
+  "category_selection": {
+    "title": "கட்டண வகையைத் தேர்ந்தெடு",
+    "category1": "வகை 1",
+    "category2": "வகை 2",
+    "category3": "வகை 3",
+    "category4": "வகை 4",
+    "category5": "வகை 5"
+  },
+  "payment_option": {
+    "app_title": "ஏபிஓஎஸ்",
+    "title": "கட்டண முறையைத் தேர்ந்தெடு",
+    "amount_label": "தொகை",
+    "izzy_smartcard": "இஸ்ஸிபே ஸ்மார்ட்கார்டு",
+    "izzy_qr": "இஸ்ஸிபே க்யூஆர்",
+    "cash": "பணம் செலுத்துதல்",
+    "qr": "க்யூஆர் செலுத்துதல்",
+    "card": "கார்டு செலுத்துதல்"
+  },
+  "wallet_payment": {
+    "title": "வாலெட்டைத் தேர்ந்தெடு",
+    "paytm": "பேடிஎம்",
+    "google_pay": "கூகுள் பே",
+    "phone_pe": "ஃபோன் பே",
+    "pay": "செலுத்து",
+    "paying_via": "%s மூலம் செலுத்துதல்",
+    "none": "எதுவுமில்லை"
+  },
+  "net_banking": {
+    "select_bank": "வங்கியைத் தேர்ந்தெடு",
+    "proceed_to_payment": "கட்டணத்திற்கு முன்னேறு",
+    "redirecting_to_bank": "வங்கிக்கு திருப்பிவிடப்படுகிறது",
+    "select_bank_option": "வங்கியைத் தேர்ந்தெடு"
+  },
+  "card_capture": {
+    "app_name": "ஏபிஓஎஸ்",
+    "tap_instruction": "தயவு செய்து உங்கள் கார்டைத் தட்டவும்",
+    "nfc_not_available": "இந்த சாதனத்தில் NFC கிடைக்கவில்லை",
+    "nfc_disabled": "NFC முடக்கப்பட்டுள்ளது",
+    "card_reading_failed": "கார்டு படிப்பது தோல்வியடைந்தது",
+    "card_detected": "கார்டு: %1$s\nகாலாவதி: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "ஏபிஓஎஸ்",
+    "paying_cash": "பணமாக செலுத்துதல்",
+    "amount_payable_label": "செலுத்த வேண்டிய தொகை:",
+    "amount_paid_label": "வாடிக்கையாளரால் செலுத்தப்பட்ட தொகை:",
+    "enter_amount_hint": "தொகையை உள்ளிடவும்",
+    "change_returned_label": "வாடிக்கையாளருக்கு திருப்பித் தர வேண்டிய தொகை:",
+    "proceed": "தொடரவும்",
+    "empty_amount": "தொடர்வதற்கு முன் தொகையை உள்ளிடவும்",
+    "no_payable_amount": "செலுத்த வேண்டிய தொகை அமைக்கப்படவில்லை",
+    "invalid_amount": "தவறான தொகை உள்ளிடப்பட்டது",
+    "insufficient_amount": "உள்ளிடப்பட்ட தொகை செலுத்த வேண்டிய தொகையை விட அதிகமாகவோ அல்லது சமமாகவோ இருக்க வேண்டும்",
+    "error": "பிழை: %1$s",
+    "not_authenticated": "பயனர் அங்கீகரிக்கப்படவில்லை",
+    "invalid_transaction_amount": "தவறான பரிவர்த்தனை தொகை",
+    "transaction_description": "கட்டணத்திற்கான பரிவர்த்தனை",
+    "network_error": "பிணைய பிழை: %1$s",
+    "timer_expired": "நேரம் முடிந்தது"
+  },
+  "upi_payment": {
+    "app_name": "ஏபிஓஎஸ்",
+    "paying_upi": "யுபிஐ மூலம் செலுத்துதல்",
+    "upi_id_hint": "யுபிஐ ஐடியை உள்ளிடவும்",
+    "request_payment": "கட்டணத்தை கோரவும்",
+    "cancel_transaction": "பரிவர்த்தனையை ரத்து செய்யவும்",
+    "invalid_amount": "தவறான தொகை பெறப்பட்டது. மீண்டும் முயற்சிக்கவும்.",
+    "invalid_upi_id": "தயவு செய்து சரியான யுபிஐ ஐடியை உள்ளிடவும்",
+    "no_upi_app": "யுபிஐ ஆப் எதுவும் கிடைக்கவில்லை. தொடர ஒரு ஆப் நிறுவவும்.",
+    "payment_successful": "கட்டணம் வெற்றிகரமாக",
+    "payment_failed": "கட்டணம் தோல்வியடைந்தது அல்லது ரத்து செய்யப்பட்டது",
+    "no_response": "யுபிஐ ஆப்பில் இருந்து பதில் இல்லை. மீண்டும் முயற்சிக்கவும்.",
+    "transaction_cancelled": "பரிவர்த்தனை ரத்து செய்யப்பட்டது",
+    "payee_name": "உங்கள் ஆப் பெயர்",
+    "transaction_note": "சேவைகளுக்கான கட்டணம்"
   }
 }

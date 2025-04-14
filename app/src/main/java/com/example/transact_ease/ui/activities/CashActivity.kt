@@ -17,14 +17,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
-import com.example.transact_ease.data.model.Payment_Create.Headers
-import com.example.transact_ease.data.model.Payment_Create.Party
-import com.example.transact_ease.data.model.Payment_Create.PartyDetails
-import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
-import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse
-import com.example.transact_ease.data.model.Payment_Create.Transaction_Create
+import com.example.transact_ease.data.model.Payment_Create.*
 import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.utils.LanguageManager
+import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.TransactionUtils
 import retrofit2.Call
 import retrofit2.Callback
@@ -35,14 +32,21 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import kotlin.random.Random
 
-class  CashActivity : AppCompatActivity() {
+class CashActivity : AppCompatActivity() {
 
     private lateinit var proceedButton: Button
+    private lateinit var languageManager: LanguageManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_cash)
+
+        // Initialize language manager
+        languageManager = LanguageManager(this)
+
+        // Update UI with translated text
+        updateUITexts()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -50,14 +54,14 @@ class  CashActivity : AppCompatActivity() {
             insets
         }
 
-        proceedButton=findViewById(R.id.proceedButton)
-        proceedButton.isClickable=true
+        proceedButton = findViewById(R.id.proceedButton)
+        proceedButton.isClickable = true
 
         // Get references to the views
         val amountPayableTextView = findViewById<TextView>(R.id.amount_payable)
         val amountEnteredEditText = findViewById<EditText>(R.id.amount_enter_by_recipient)
         val changeToReturnTextView = findViewById<TextView>(R.id.change_returned)
-        val timerTextView = findViewById<TextView>(R.id.timer) // Timer TextView
+        val timerTextView = findViewById<TextView>(R.id.timer)
 
         // Retrieve the payable amount passed via intent
         val amountPayable = intent.getStringExtra("Amount")?.toDoubleOrNull() ?: 0.0
@@ -86,57 +90,82 @@ class  CashActivity : AppCompatActivity() {
 
             override fun onFinish() {
                 timerTextView.text = "00:00"
-
+                Toast.makeText(
+                    this@CashActivity,
+                    LanguageUtils.getString(this@CashActivity, "cash_activity.timer_expired"),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
         timer.start()
     }
 
     fun onSubmitButtonClicked(view: View) {
-
         try {
             val recipientAmountText = findViewById<EditText>(R.id.amount_enter_by_recipient)
             val payableAmountText = findViewById<TextView>(R.id.amount_payable)
 
             val recipientAmount = recipientAmountText.text.toString().trim()
-            val payableAmount = payableAmountText.text.toString().trim().replace(Regex("[₹,]"), "") // Remove ₹ and commas
+            val payableAmount = payableAmountText.text.toString().trim().replace(Regex("[₹,]"), "")
 
             if (recipientAmount.isEmpty()) {
-                Toast.makeText(this, "Please enter an amount before proceeding", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    LanguageUtils.getString(this, "cash_activity.empty_amount"),
+                    Toast.LENGTH_SHORT
+                ).show()
             } else if (payableAmount.isEmpty()) {
-                Toast.makeText(this, "Payable amount is not set", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    LanguageUtils.getString(this, "cash_activity.no_payable_amount"),
+                    Toast.LENGTH_SHORT
+                ).show()
             } else {
                 val recipientAmountValue = recipientAmount.toDoubleOrNull()
                 val payableAmountValue = payableAmount.toDoubleOrNull()
 
                 if (recipientAmountValue == null || payableAmountValue == null) {
-                    Toast.makeText(this, "Invalid amount entered", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        LanguageUtils.getString(this, "cash_activity.invalid_amount"),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 } else if (recipientAmountValue >= payableAmountValue) {
-
-                    proceedButton.isClickable=false
-
+                    proceedButton.isClickable = false
                     Log.d("PaymentActivity", "Proceed button clicked, starting PaymentProcessing: $recipientAmountValue")
-                    val transactionId = TransactionUtils.generateTransactionId() // Generate a 25-digit transaction ID
-                    val requestId = TransactionUtils.generateRequestId() // Generate a 25-digit transaction ID
+                    val transactionId = TransactionUtils.generateTransactionId()
+                    val requestId = TransactionUtils.generateRequestId()
                     val orderId = TransactionUtils.generateOrderId()
                     val invoiceId = TransactionUtils.generateInvoiceId()
-                    generateCreateRequest(transactionId,requestId,orderId,invoiceId,payableAmountValue)
+                    generateCreateRequest(transactionId, requestId, orderId, invoiceId, payableAmountValue)
                 } else {
-                    Toast.makeText(this, "Entered amount must be greater than or equal to the payable amount", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        LanguageUtils.getString(this, "cash_activity.insufficient_amount"),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         } catch (e: Exception) {
             Log.d("ERROR_PP", e.toString())
-            Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "cash_activity.error", e.message ?: "Unknown"),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
-    private fun generateCreateRequest(transactionId: String, requestId: String,orderId: String, invoiceId: String, doubleAmount: Double) {
+    private fun generateCreateRequest(transactionId: String, requestId: String, orderId: String, invoiceId: String, doubleAmount: Double) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
         if (token == null) {
             Log.e("PinInputScreen", "User not authenticated. JWT token missing.")
-            Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "cash_activity.not_authenticated"),
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -144,10 +173,13 @@ class  CashActivity : AppCompatActivity() {
         val email = userProfile?.email
         val currentDateTime = TransactionUtils.createTimestamp()
 
-        // Ensure amount is valid before proceeding
         if (doubleAmount <= 0) {
             Log.e("CashActivity", "Invalid transaction amount: $doubleAmount")
-            Toast.makeText(this, "Invalid transaction amount", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "cash_activity.invalid_transaction_amount"),
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -173,10 +205,10 @@ class  CashActivity : AppCompatActivity() {
                 transactionDate = currentDateTime.toString(),
                 transactionType = "PAYMENT",
                 transactionMode = "Cash",
-                description = "Transaction for payment",
+                description = LanguageUtils.getString(this, "cash_activity.transaction_description"),
                 instrumentNumber = "",
                 instrumentType = "",
-                instrumentPIN = "" ,
+                instrumentPIN = "",
                 debitCredit = "Debit",
                 currency = "INR",
                 transactionAmount = doubleAmount,
@@ -212,12 +244,9 @@ class  CashActivity : AppCompatActivity() {
                 override fun onResponse(call: Call<PaymentCreateResponse>, response: Response<PaymentCreateResponse>) {
                     if (response.isSuccessful) {
                         response.body()?.let {
-                            Log.d("TRANSACTEASE", " In Cash Activity API Response: $it")
+                            Log.d("TRANSACTEASE", "In Cash Activity API Response: $it")
                             if (it.responseCode == "0") {
                                 val responseToken = it.responseData.token
-                                //Toast.makeText(this@PinInputScreen, "Transaction Successful", Toast.LENGTH_SHORT).show()
-
-                                // Delay the navigation by 2 seconds
                                 val handler = Handler(mainLooper)
                                 handler.postDelayed({
                                     val intent = Intent(this@CashActivity, PaymentProcessing::class.java)
@@ -227,13 +256,12 @@ class  CashActivity : AppCompatActivity() {
                                     intent.putExtra("orderId", orderId)
                                     intent.putExtra("invoiceId", orderId)
                                     intent.putExtra("responseToken", responseToken)
-                                    intent.putExtra("PAYMENT_MODE","Cash")
+                                    intent.putExtra("PAYMENT_MODE", "Cash")
                                     startActivity(intent)
                                     finish()
-                                }, 2000) // 2000 milliseconds = 2 seconds
+                                }, 2000)
                             } else {
                                 Log.e("TRANSACTEASE", "Transaction Failed: ${it}")
-                                //Toast.makeText(this@PinInputScreen, "Transaction Failed", Toast.LENGTH_SHORT).show()
                                 val intent = Intent(this@CashActivity, PaymentFailureActivity::class.java)
                                 intent.putExtra("transactionAmount", doubleAmount.toString())
                                 intent.putExtra("transactionId", transactionId)
@@ -244,7 +272,6 @@ class  CashActivity : AppCompatActivity() {
                     } else {
                         val errorBody = response.errorBody()?.string()
                         Log.e("TRANSACTEASE", "Transaction Failed: $errorBody")
-                        //Toast.makeText(this@PinInputScreen, "Transaction Failed: $errorBody", Toast.LENGTH_SHORT).show()
                         val intent = Intent(this@CashActivity, PaymentFailureActivity::class.java)
                         intent.putExtra("transactionAmount", doubleAmount.toString())
                         intent.putExtra("transactionId", transactionId)
@@ -255,13 +282,31 @@ class  CashActivity : AppCompatActivity() {
 
                 override fun onFailure(call: Call<PaymentCreateResponse>, t: Throwable) {
                     Log.e("TRANSACTEASE", "Transaction Failed: ${t.message}", t)
-                    //Toast.makeText(this@PinInputScreen, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@CashActivity,
+                        LanguageUtils.getString(this@CashActivity, "cash_activity.network_error", t.message ?: "Unknown"),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             })
     }
 
     fun onBackButtonClicked(view: View) {
-        startActivity(Intent(this,DashboardActivity::class.java))
+        startActivity(Intent(this, DashboardActivity::class.java))
     }
 
+    private fun updateUITexts() {
+        findViewById<TextView>(R.id.paying_cash).text =
+            LanguageUtils.getString(this, "cash_activity.paying_cash")
+        findViewById<TextView>(R.id.amount_payable_by_customer).text =
+            LanguageUtils.getString(this, "cash_activity.amount_payable_label")
+        findViewById<TextView>(R.id.amount_paid_by_customer).text =
+            LanguageUtils.getString(this, "cash_activity.amount_paid_label")
+        findViewById<EditText>(R.id.amount_enter_by_recipient).hint =
+            LanguageUtils.getString(this, "cash_activity.enter_amount_hint")
+        findViewById<TextView>(R.id.change_to_be_returned).text =
+            LanguageUtils.getString(this, "cash_activity.change_returned_label")
+        findViewById<Button>(R.id.proceedButton).text =
+            LanguageUtils.getString(this, "cash_activity.proceed")
+    }
 }

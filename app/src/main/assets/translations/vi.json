@@ -36,6 +36,7 @@
     "it_support": "Hỗ trợ IT",
     "void_transactions": "Giao dịch đã hủy",
     "faqs": "Câu hỏi thường gặp",
+    "about": "Về",
     "logout": "Đăng xuất",
     "logout_title": "Đăng xuất",
     "logout_message": "Bạn có muốn đăng xuất không?",
@@ -112,5 +113,115 @@
     "login_failed": "Đăng nhập thất bại. Vui lòng thử lại.",
     "login_error": "Lỗi đăng nhập. Vui lòng thử lại.",
     "welcome_message": "Chào mừng, %s"
+  },
+  "transaction_history": {
+    "title": "Lịch sử giao dịch",
+    "status_filter": "Trạng thái giao dịch",
+    "payment_mode_filter": "Phương thức giao dịch",
+    "amount_filter": "Số tiền",
+    "debit_credit_filter": "Ghi nợ/Ghi có",
+    "from_date": "Từ ngày",
+    "to_date": "Đến ngày",
+    "apply_filters": "Áp dụng bộ lọc",
+    "search_hint": "Tìm kiếm giao dịch...",
+    "enter_transaction_id": "Nhập ID giao dịch",
+    "cancel": "Hủy",
+    "apply": "Áp dụng",
+    "status": {
+      "successful": "Thành công",
+      "failed": "Thất bại",
+      "cancelled": "Đã hủy"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "Tiền mặt",
+      "upi": "UPI",
+      "debit_credit_card": "Thẻ ghi nợ/Thẻ tín dụng"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "Trên 2000"
+    },
+    "debit": "Ghi nợ",
+    "credit": "Ghi có"
+  },
+  "category_selection": {
+    "title": "Chọn Danh mục Thanh toán",
+    "category1": "Danh mục 1",
+    "category2": "Danh mục 2",
+    "category3": "Danh mục 3",
+    "category4": "Danh mục 4",
+    "category5": "Danh mục 5"
+  },
+  "payment_option": {
+    "app_title": "APOS",
+    "title": "Chọn Phương thức Thanh toán",
+    "amount_label": "SỐ TIỀN",
+    "izzy_smartcard": "Thẻ Thông minh IzzyPay",
+    "izzy_qr": "QR IzzyPay",
+    "cash": "Thanh toán Tiền mặt",
+    "qr": "Thanh toán QR",
+    "card": "Thanh toán Thẻ"
+  },
+  "wallet_payment": {
+    "title": "Chọn Ví",
+    "paytm": "Paytm",
+    "google_pay": "Google Pay",
+    "phone_pe": "PhonePe",
+    "pay": "Thanh toán",
+    "paying_via": "Thanh toán qua %s",
+    "none": "Không có"
+  },
+  "net_banking": {
+    "select_bank": "Chọn Ngân hàng",
+    "proceed_to_payment": "Tiến hành Thanh toán",
+    "redirecting_to_bank": "Đang chuyển hướng đến Ngân hàng",
+    "select_bank_option": "Chọn Ngân hàng"
+  },
+  "card_capture": {
+    "app_name": "APOS",
+    "tap_instruction": "Vui lòng chạm thẻ của bạn",
+    "nfc_not_available": "NFC không khả dụng trên thiết bị này",
+    "nfc_disabled": "NFC đã bị tắt",
+    "card_reading_failed": "Đọc thẻ thất bại",
+    "card_detected": "Thẻ: %1$s\nHết hạn: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "APOS",
+    "paying_cash": "Thanh toán bằng tiền mặt",
+    "amount_payable_label": "Số tiền phải trả:",
+    "amount_paid_label": "Số tiền khách hàng đã trả:",
+    "enter_amount_hint": "Nhập số tiền",
+    "change_returned_label": "Số tiền cần hoàn lại cho khách hàng:",
+    "proceed": "Tiếp tục",
+    "empty_amount": "Vui lòng nhập số tiền trước khi tiếp tục",
+    "no_payable_amount": "Số tiền phải trả chưa được thiết lập",
+    "invalid_amount": "Số tiền nhập vào không hợp lệ",
+    "insufficient_amount": "Số tiền nhập vào phải lớn hơn hoặc bằng số tiền phải trả",
+    "error": "Lỗi: %1$s",
+    "not_authenticated": "Người dùng chưa được xác thực",
+    "invalid_transaction_amount": "Số tiền giao dịch không hợp lệ",
+    "transaction_description": "Giao dịch để thanh toán",
+    "network_error": "Lỗi mạng: %1$s",
+    "timer_expired": "Hết thời gian"
+  },
+  "upi_payment": {
+    "app_name": "APOS",
+    "paying_upi": "Thanh toán qua UPI",
+    "upi_id_hint": "Nhập ID UPI",
+    "request_payment": "Yêu cầu thanh toán",
+    "cancel_transaction": "Hủy giao dịch",
+    "invalid_amount": "Số tiền nhận được không hợp lệ. Vui lòng thử lại.",
+    "invalid_upi_id": "Vui lòng nhập ID UPI hợp lệ",
+    "no_upi_app": "Không tìm thấy ứng dụng UPI. Vui lòng cài đặt một ứng dụng để tiếp tục.",
+    "payment_successful": "Thanh toán thành công",
+    "payment_failed": "Thanh toán thất bại hoặc bị hủy",
+    "no_response": "Không có phản hồi từ ứng dụng UPI. Thử lại.",
+    "transaction_cancelled": "Giao dịch đã bị hủy",
+    "payee_name": "Tên ứng dụng của bạn",
+    "transaction_note": "Thanh toán cho dịch vụ"
   }
 }

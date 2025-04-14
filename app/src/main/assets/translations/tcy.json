@@ -36,6 +36,7 @@
     "it_support": "ಐಟಿ ಬೆಂಬಲ",
     "void_transactions": "ರದ್ದಾಯಿನ ವ್ಯವಹಾರಲು",
     "faqs": "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಲು",
+    "about": "ಬಗ್ಗೆ",
     "logout": "ಲಾಗ್ ಔಟ್",
     "logout_title": "ಲಾಗ್ ಔಟ್",
     "logout_message": "ನೀವು ಲಾಗ್ ಔಟ್ ಮಲ್ಪೆರೆ ಬಯಕೊಡ್ಚೆರಾ?",
@@ -112,5 +113,115 @@
     "login_failed": "ಲಾಗಿನ್ ವಿಫಲ ಆಂಡ್. ದಯವಾಯಿನಂಚ ಮತ್ತೊಂಜಿ ಪ್ರಯತ್ನ ಮಲ್ಪು.",
     "login_error": "ಲಾಗಿನ್ ತಪ್ಪು. ದಯವಾಯಿನಂಚ ಮತ್ತೊಂಜಿ ಪ್ರಯತ್ನ ಮಲ್ಪು.",
     "welcome_message": "ಸುಸ್ವಾಗತ, %s"
+  },
+  "transaction_history": {
+    "title": "ವ್ಯವಹಾರದ ಇತಿಹಾಸ",
+    "status_filter": "ವ್ಯವಹಾರದ ಸ್ಥಿತಿ",
+    "payment_mode_filter": "ವ್ಯವಹಾರದ ವಿಧಾನ",
+    "amount_filter": "ಮೊತ್ತ",
+    "debit_credit_filter": "ಡೆಬಿಟ್/ಕ್ರೆಡಿಟ್",
+    "from_date": "ಶುರುವಾಯಿನ ದಿನಾಂಕ",
+    "to_date": "ಕಡೆಯ ದಿನಾಂಕ",
+    "apply_filters": "ಫಿಲ್ಟರ್‌ಲೆನ್ ಉಪಯೋಗಿಸಾಲೆ",
+    "search_hint": "ವ್ಯವಹಾರಲೆನ್ ಶೋಧನೆ ಮಾಲ್ಪುಲೆ...",
+    "enter_transaction_id": "ವ್ಯವಹಾರದ ಐಡಿ ಹಾಕುಲೆ",
+    "cancel": "ರದ್ದ್ ಮಾಲ್ಪುಲೆ",
+    "apply": "ಉಪಯೋಗಿಸಾಲೆ",
+    "status": {
+      "successful": "ಯಶಸ್ವಿ",
+      "failed": "ವಿಫಲ",
+      "cancelled": "ರದ್ದಾತುಂಡು"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "ಕಾಸ್",
+      "upi": "UPI",
+      "debit_credit_card": "ಡೆಬಿಟ್/ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000 ತಕ ಕಿಂಚ"
+    },
+    "debit": "ಡೆಬಿಟ್",
+    "credit": "ಕ್ರೆಡಿಟ್"
+  },
+  "category_selection": {
+    "title": "ಪಾವತಿನ ವರ್ಗೊನು ಆಯ್ಕೆ ಮಲ್ಪು",
+    "category1": "ವರ್ಗ 1",
+    "category2": "ವರ್ಗ 2",
+    "category3": "ವರ್ಗ 3",
+    "category4": "ವರ್ಗ 4",
+    "category5": "ವರ್ಗ 5"
+  },
+  "payment_option": {
+    "app_title": "ಎಪಿಒಎಸ್",
+    "title": "ಪಾವತಿನ ವಿಧಾನೊನು ಆಯ್ಕೆ ಮಲ್ಪು",
+    "amount_label": "ಮೊತ್ತ",
+    "izzy_smartcard": "ಇಜ್ಜಿಪೇ ಸ್ಮಾರ್ಟ್‌ಕಾರ್ಡ್",
+    "izzy_qr": "ಇಜ್ಜಿಪೇ ಕ್ಯೂಆರ್",
+    "cash": "ಕಾಸ್‌ದ ಪಾವತಿ",
+    "qr": "ಕ್ಯೂಆರ್ ಪಾವತಿ",
+    "card": "ಕಾರ್ಡ್‌ದ ಪಾವತಿ"
+  },
+  "wallet_payment": {
+    "title": "ವಾಲೆಟ್‌ನ್ ಆಯ್ಕೆ ಮಲ್ಪು",
+    "paytm": "ಪೇಟಿಎಂ",
+    "google_pay": "ಗೂಗಲ್ ಪೇ",
+    "phone_pe": "ಫೋನ್‌ಪೇ",
+    "pay": "ಪಾವತಿ ಮಲ್ಪು",
+    "paying_via": "%s ರ ಮೂಲಕ ಪಾವತಿ ಮಲ್ಪುವೆ",
+    "none": "ಒಂಜಿ ಇಜ್ಜಿ"
+  },
+  "net_banking": {
+    "select_bank": "ಬ್ಯಾಂಕ್ ಆಯ್ಕೆ ಮಾಡ್",
+    "proceed_to_payment": "ಪಾವತಿಗ್ ಮುಂದುವರಿ",
+    "redirecting_to_bank": "ಬ್ಯಾಂಕ್‌ಗ್ ಮರುನಿರ್ದೇಶನ ಆವೊಂದುಂಡು",
+    "select_bank_option": "ಬ್ಯಾಂಕ್ ಆಯ್ಕೆ ಮಾಡ್"
+  },
+  "card_capture": {
+    "app_name": "ಎಪಿಒಎಸ್",
+    "tap_instruction": "ದಯವಿಟ್ಟು ನಿನ್ನ ಕಾರ್ಡ್ ಟ್ಯಾಪ್ ಮಾಡ್",
+    "nfc_not_available": "ಈ ಸಾಧನೊಡ್ ಎನ್‌ಎಫ್‌ಸಿ ಇಜ್ಜಿ",
+    "nfc_disabled": "ಎನ್‌ಎಫ್‌ಸಿ ಬಂದ್ ಆತ್ಂಡ್",
+    "card_reading_failed": "ಕಾರ್ಡ್ ಓದುನು ಫೇಲ್ ಆಂಡ್",
+    "card_detected": "ಕಾರ್ಡ್: %1$s\nಮುಗಿತ: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "ಎಪಿಒಎಸ್",
+    "paying_cash": "ನಗದುಡ್ ಕೊರ್ಪಿನ",
+    "amount_payable_label": "ಕೊರ್ಪಿನ ಮೊತ್ತ:",
+    "amount_paid_label": "ಗಿರಾಕಿಡ್ದ್ ಕೊರಿನ ಮೊತ್ತ:",
+    "enter_amount_hint": "ಮೊತ್ತೊನು ದಾಖಲ್ ಮಾಡ್",
+    "change_returned_label": "ಗಿರಾಕಿಗ್ ತಿರಿಗಿ ಕೊರ್ಪಿನ ಮೊತ್ತ:",
+    "proceed": "ಮುಂದುವರಿ",
+    "empty_amount": "ದಯವಿಟ್ಟು ಮುಂದುವರಿಯೆರೆ ಮೊತ್ತೊನು ದಾಖಲ್ ಮಾಡ್",
+    "no_payable_amount": "ಕೊರ್ಪಿನ ಮೊತ್ತೊನು ಸೆಟ್ ಮಾಡಾವಂದಿಜ್ಜಿ",
+    "invalid_amount": "ತಪ್ಪಾಯಿನ ಮೊತ್ತೊನು ದಾಖಲ್ ಮಾಡಾಂಡ್",
+    "insufficient_amount": "ದಾಖಲ್ ಮಾಡಿನ ಮೊತ್ತೊ ಕೊರ್ಪಿನ ಮೊತ್ತಗ್ ಸಮಾನ ಇಜ್ಜಿಂಡಲಾ ಜಾಸ್ತಿ ಇಪ್ಪೊಡು",
+    "error": "ದೋಷ: %1$s",
+    "not_authenticated": "ಬಳಕೆದಾರೆ ಪ್ರಮಾಣೀಕರಣ ಆತಿಜಿ",
+    "invalid_transaction_amount": "ತಪ್ಪಾಯಿನ ವ್ಯವಹಾರ ಮೊತ್ತ",
+    "transaction_description": "ಪಾವತಿಗ್ ವ್ಯವಹಾರ",
+    "network_error": "ನೆಟ್‌ವರ್ಕ್ ದೋಷ: %1$s",
+    "timer_expired": "ಕಾಲ ಮುಗಿತ"
+  },
+  "upi_payment": {
+    "app_name": "ಎಪಿಒಎಸ್",
+    "paying_upi": "ಯುಪಿಐಡ್ದ್ ಕೊರ್ಪಿನ",
+    "upi_id_hint": "ಯುಪಿಐ ಐಡಿ ದಾಖಲ್ ಮಾಡ್",
+    "request_payment": "ಪಾವತಿನ್ ಕೇನ್",
+    "cancel_transaction": "ವ್ಯವಹಾರನ್ ರದ್ದ್ ಮಾಡ್",
+    "invalid_amount": "ತಪ್ಪಾಯಿನ ಮೊತ್ತೊ ಸಿಕ್ಕಾಂಡ್. ದಯವಿಟ್ಟು ಬೇಗೊಂಜಿ ಪ್ರಯತ್ನ ಮಾಡ್.",
+    "invalid_upi_id": "ದಯವಿಟ್ಟು ಸರಿಯಾಯಿನ ಯುಪಿಐ ಐಡಿ ದಾಖಲ್ ಮಾಡ್",
+    "no_upi_app": "ಯುಪಿಐ ಆಪ್ ಒಂಜಿ ಇಜ್ಜಿ. ದಯವಿಟ್ಟು ಮುಂದುವರಿಯೆರೆ ಒಂಜಿ ಸ್ಥಾಪನೆ ಮಾಡ್.",
+    "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾಂಡ್",
+    "payment_failed": "ಪಾವತಿ ಫೇಲ್ ಆಂಡ್ ಇನಿಕಾಲ ರದ್ದ್ ಆಂಡ್",
+    "no_response": "ಯುಪಿಐ ಆಪ್‌ಡ್ದ್ ರೆಸ್ಪಾನ್ಸ್ ಇಜ್ಜಿ. ಬೇಗೊಂಜಿ ಪ್ರಯತ್ನ ಮಾಡ್.",
+    "transaction_cancelled": "ವ್ಯವಹಾರ ರದ್ದ್ ಆಂಡ್",
+    "payee_name": "ನಿನ್ನ ಆಪ್‌ದ ಪುದರ್",
+    "transaction_note": "ಸೇವೆಗ್ ಪಾವತಿ"
   }
 }

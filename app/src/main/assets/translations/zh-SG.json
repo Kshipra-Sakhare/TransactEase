@@ -36,6 +36,7 @@
     "it_support": "IT支持",
     "void_transactions": "已作废交易",
     "faqs": "常见问题",
+    "about": "关于",
     "logout": "登出",
     "logout_title": "登出",
     "logout_message": "您确定要登出吗?",
@@ -112,5 +113,115 @@
     "login_failed": "登录失败，请再试一次。",
     "login_error": "登录出错 lah，请再试一次。",
     "welcome_message": "欢迎, %s"
+  },
+  "transaction_history": {
+    "title": "交易记录",
+    "status_filter": "交易状态",
+    "payment_mode_filter": "交易方式",
+    "amount_filter": "金额",
+    "debit_credit_filter": "借记/贷记",
+    "from_date": "开始日期",
+    "to_date": "结束日期",
+    "apply_filters": "应用筛选",
+    "search_hint": "搜索交易...",
+    "enter_transaction_id": "输入交易ID",
+    "cancel": "取消",
+    "apply": "应用",
+    "status": {
+      "successful": "成功",
+      "failed": "失败",
+      "cancelled": "已取消"
+    },
+    "payment_mode": {
+      "izzypay_qr": "IzzyPay QR",
+      "izzypay_smartcard": "IzzyPay SmartCard",
+      "cash": "现金",
+      "upi": "UPI",
+      "debit_credit_card": "借记卡/信用卡"
+    },
+    "amount": {
+      "upto500": "0-500",
+      "upto1000": "500-1000",
+      "upto2000": "1000-2000",
+      "above2000": "2000以上"
+    },
+    "debit": "借记",
+    "credit": "贷记"
+  },
+  "category_selection": {
+    "title": "选择支付类别",
+    "category1": "类别 1",
+    "category2": "类别 2",
+    "category3": "类别 3",
+    "category4": "类别 4",
+    "category5": "类别 5"
+  },
+  "payment_option": {
+    "app_title": "APOS",
+    "title": "选择支付方式",
+    "amount_label": "金额",
+    "izzy_smartcard": "IzzyPay 智能卡",
+    "izzy_qr": "IzzyPay 二维码",
+    "cash": "现金支付",
+    "qr": "二维码支付",
+    "card": "卡支付"
+  },
+  "wallet_payment": {
+    "title": "选择钱包",
+    "paytm": "Paytm",
+    "google_pay": "Google Pay",
+    "phone_pe": "PhonePe",
+    "pay": "支付",
+    "paying_via": "通过 %s 支付",
+    "none": "无"
+  },
+  "net_banking": {
+    "select_bank": "选择银行",
+    "proceed_to_payment": "继续付款",
+    "redirecting_to_bank": "正在重定向到银行",
+    "select_bank_option": "选择银行"
+  },
+  "card_capture": {
+    "app_name": "APOS",
+    "tap_instruction": "请轻触您的卡",
+    "nfc_not_available": "此设备上无NFC功能",
+    "nfc_disabled": "NFC已被禁用",
+    "card_reading_failed": "读卡失败",
+    "card_detected": "卡号: %1$s\n到期日: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "APOS",
+    "paying_cash": "用现金支付",
+    "amount_payable_label": "应付金额：",
+    "amount_paid_label": "客户支付的金额：",
+    "enter_amount_hint": "输入金额",
+    "change_returned_label": "需退还客户的金额：",
+    "proceed": "继续",
+    "empty_amount": "请在继续前输入金额",
+    "no_payable_amount": "尚未设置应付金额",
+    "invalid_amount": "输入的金额无效",
+    "insufficient_amount": "输入的金额必须大于或等于应付金额",
+    "error": "错误：%1$s",
+    "not_authenticated": "用户未通过身份验证",
+    "invalid_transaction_amount": "交易金额无效",
+    "transaction_description": "用于支付的交易",
+    "network_error": "网络错误：%1$s",
+    "timer_expired": "时间已到"
+  },
+  "upi_payment": {
+    "app_name": "APOS",
+    "paying_upi": "通过UPI支付",
+    "upi_id_hint": "输入UPI ID",
+    "request_payment": "请求付款",
+    "cancel_transaction": "取消交易",
+    "invalid_amount": "收到的金额无效。请重试。",
+    "invalid_upi_id": "请输入有效的UPI ID",
+    "no_upi_app": "未找到UPI应用程序。请安装一个以继续。",
+    "payment_successful": "付款成功",
+    "payment_failed": "付款失败或已取消",
+    "no_response": "UPI应用程序无响应。请重试。",
+    "transaction_cancelled": "交易已取消",
+    "payee_name": "您的应用名称",
+    "transaction_note": "服务付款"
   }
 }

@@ -10,56 +10,80 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.utils.LanguageUtils
 
 class Select_Payment_Option : AppCompatActivity() {
+    private val TAG = "Select_Payment_Option"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_select_payment_option)
+
+        // Update UI with translations
+        updateUITexts()
+
+        // Set up window insets for edge-to-edge
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
+        // Set amount text
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
-
     }
+
+    private fun updateUITexts() {
+        // Update UI elements with translated text
+        findViewById<TextView>(R.id.app_title).text = LanguageUtils.getString(this, "payment_option.app_title")
+        findViewById<TextView>(R.id.amountLabel).text = LanguageUtils.getString(this, "payment_option.amount_label")
+        findViewById<TextView>(R.id.paymentMethodTitle).text = LanguageUtils.getString(this, "payment_option.title")
+        findViewById<TextView>(R.id.izzyPaySmartCardText).text = LanguageUtils.getString(this, "payment_option.izzy_smartcard")
+        findViewById<TextView>(R.id.izzyPayQRText).text = LanguageUtils.getString(this, "payment_option.izzy_qr")
+        findViewById<TextView>(R.id.cashPaymentText).text = LanguageUtils.getString(this, "payment_option.cash")
+        findViewById<TextView>(R.id.qrPaymentText).text = LanguageUtils.getString(this, "payment_option.qr")
+        findViewById<TextView>(R.id.cardPaymentText).text = LanguageUtils.getString(this, "payment_option.card")
+    }
+
     fun onCashClicked(view: View) {
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
-        val intent = Intent(this,CashActivity::class.java)
-        intent.putExtra("Amount",amount.text.toString())
+        val intent = Intent(this, CashActivity::class.java)
+        intent.putExtra("Amount", amount.text.toString())
         startActivity(intent)
     }
+
     fun onUPIClicked(view: View) {
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
-        val intent = Intent(this,UpiPayment::class.java)
-        intent.putExtra("Amount",amount.text.toString())
+        val intent = Intent(this, UpiPayment::class.java)
+        intent.putExtra("Amount", amount.text.toString())
         startActivity(intent)
     }
+
     fun onQRClicked(view: View) {
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
         val intent = Intent(this, QRPaymentActivity::class.java)
-        intent.putExtra("Amount",amount.text.toString())
+        intent.putExtra("Amount", amount.text.toString())
         startActivity(intent)
     }
+
     fun onPayment_GatewayClicked(view: View) {
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
         val intent = Intent(this, PaymentGateway::class.java)
-        intent.putExtra("Amount",amount.text.toString())
+        intent.putExtra("Amount", amount.text.toString())
         startActivity(intent)
     }
+
     fun onIzzyPaySmartCardClicked(view: View) {
-        val transactionAmount = intent.getStringExtra("Amount") ?: "N/A" // Get the amount from the received intent
+        val transactionAmount = intent.getStringExtra("Amount") ?: "N/A"
         val intent = Intent(this@Select_Payment_Option, Card_Capture::class.java)
-        Log.d("Transactease", "Transaction Amount in select payment option $transactionAmount")
-        intent.putExtra("transactionAmount", transactionAmount) // Pass the amount correctly
+        Log.d(TAG, "Transaction Amount in select payment option $transactionAmount")
+        intent.putExtra("transactionAmount", transactionAmount)
         startActivity(intent)
         finish()
     }
@@ -69,9 +93,4 @@ class Select_Payment_Option : AppCompatActivity() {
         startActivity(intent)
         finish()
     }
-
-//    fun onNFCClicked(view: View) {
-//        startActivity(Intent(this@PaymentActivity,DashboardActivity::class.java))
-//    }
-
 }
