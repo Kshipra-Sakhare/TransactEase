@@ -43,6 +43,9 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 import kotlin.system.exitProcess
+import androidx.core.view.isVisible
+import com.github.mikephil.charting.charts.PieChart
+import com.google.android.material.bottomsheet.BottomSheetDialog
 
 class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
 
@@ -52,6 +55,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var totalOrdersTextView: TextView
     private lateinit var pieChartEntries: List<PieEntry>
     private lateinit var transactionAdapter: TransactionAdapter
+    private lateinit var bottomSheetDialog: BottomSheetDialog
 
     private val transactionList = mutableListOf<Transaction>()
 
@@ -71,37 +75,17 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         setupDrawer()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         binding.navigationView.setNavigationItemSelectedListener(this)
-        setupSimplePieChart()
+        initBottomSheetDialog()
 
         binding.hamburger.setOnClickListener {
             binding.drawerLayout.open()
         }
 
         binding.viewAnalytics.setOnClickListener {
-            val isVisible = binding.analyticsInfo.visibility == View.VISIBLE
-            binding.viewAnalytics.text = "Close Analytics"
-            binding.analyticsInfo.visibility = if (isVisible) View.GONE else View.VISIBLE
+            bottomSheetDialog.show()
         }
+
         setupRecyclerView()
-
-        val dateButton: Button = binding.dateButton
-        val currentDate = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
-        dateButton.text = LanguageUtils.getString(this, "dashboard.today")
-
-        dateButton.setOnClickListener {
-            val calendar = Calendar.getInstance()
-            val datePickerDialog = DatePickerDialog(
-                this,
-                { _, year, month, day ->
-                    dateButton.text = "${day}/${month + 1}/$year"
-                },
-                calendar.get(Calendar.YEAR),
-                calendar.get(Calendar.MONTH),
-                calendar.get(Calendar.DAY_OF_MONTH)
-            )
-            datePickerDialog.datePicker.maxDate = calendar.timeInMillis
-            datePickerDialog.show()
-        }
 
         salesAmountTextView = binding.salesAmount
         totalOrdersTextView = binding.totalOrdersCount
@@ -151,6 +135,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
 
     private fun setupRecyclerView() {
         val recyclerView = binding.recyclerView
+
         recyclerView.layoutManager = LinearLayoutManager(this)
         transactionAdapter = TransactionAdapter(transactionList) { transactionId ->
             val intent = Intent(this, viewReceipt::class.java)
@@ -161,6 +146,9 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
 
         // Load all transactions by default
         loadDefaultTransactions()
+        if(transactionList.isEmpty()){
+            binding.recentTransactionsTitle.text ="Recent Transactions \n\n No Recent Transactions....."
+        }
     }
 
     private fun loadDefaultTransactions() {
@@ -187,100 +175,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             transactionList = transactionList,  // Pass your list
             transactionAdapter = transactionAdapter // Pass your adapter
         )
-    }
-
-    private fun setupSimplePieChart() {
-        val simplePieChart = binding.pieChart
-
-        // Create a map of payment method keys to their localized names
-        val paymentMethodNames = mapOf(
-            "payment_method.izzy_smartcard" to "IzzyPay Smartcard",
-            "payment_method.izzy_qr" to "IzzyPay QR",
-            "payment_method.cash" to "Cash",
-            "payment_method.upi" to "UPI",
-            "payment_method.payment_gateway" to "Payment Gateway"
-        )
-
-        // Define and store entries with localized names
-        pieChartEntries = listOf(
-            PieEntry(10f, LanguageUtils.getString(this, "payment_method.izzy_smartcard")),
-            PieEntry(20f, LanguageUtils.getString(this, "payment_method.izzy_qr")),
-            PieEntry(30f, LanguageUtils.getString(this, "payment_method.cash")),
-            PieEntry(13f, LanguageUtils.getString(this, "payment_method.upi")),
-            PieEntry(10f, LanguageUtils.getString(this, "payment_method.payment_gateway"))
-        ).sortedByDescending { it.value }
-
-        val colorPalette = listOf(
-            Color.parseColor("#4d5b84"),
-            Color.parseColor("#677aa6"),
-            Color.parseColor("#8a9ac1"),
-            Color.parseColor("#acb8d5"),
-            Color.parseColor("#cfd6e8")
-        )
-
-        val dataSet = PieDataSet(pieChartEntries, "").apply {
-            colors = colorPalette.take(pieChartEntries.size)
-            setDrawValues(true)
-            valueTextSize = 12f
-            valueTextColor = Color.WHITE
-        }
-
-        // Get current locale for number formatting
-        val currentLocale = Locale(LanguageUtils.getCurrentLanguage())
-        val numberFormat = NumberFormat.getNumberInstance(currentLocale)
-
-        val data = PieData(dataSet).apply {
-            setValueTextSize(12f)
-            // Format values as percentages with locale-specific formatting
-            setValueFormatter(object : ValueFormatter() {
-                override fun getFormattedValue(value: Float): String {
-                    val total = pieChartEntries.sumOf { it.value.toDouble() }
-                    val percentage = (value / total.toFloat()) * 100
-                    return numberFormat.format(percentage) + "%"
-                }
-            })
-        }
-
-        with(simplePieChart) {
-            this.data = data
-            description.isEnabled = false
-            isRotationEnabled = false
-            isDrawHoleEnabled = false
-            setDrawEntryLabels(false)
-
-            legend.apply {
-                isEnabled = true
-                textSize = 12f
-                orientation = Legend.LegendOrientation.VERTICAL
-                verticalAlignment = Legend.LegendVerticalAlignment.CENTER
-                horizontalAlignment = Legend.LegendHorizontalAlignment.RIGHT
-                setDrawInside(false)
-                xOffset = 10f
-                yOffset = 0f
-                form = Legend.LegendForm.CIRCLE
-            }
-
-            animateXY(1500, 1500)
-
-            // Update the onValueSelected listener to use localized text
-            setOnChartValueSelectedListener(object : OnChartValueSelectedListener {
-                override fun onValueSelected(e: Entry?, h: Highlight?) {
-                    if (e is PieEntry) {
-                        val method = e.label
-                        val amount = e.value
-                        val total = pieChartEntries.sumOf { it.value.toDouble() }
-                        val percentage = (amount / total.toFloat()) * 100
-
-                        binding.methodAmountTextView.text = "${LanguageUtils.getString(this@DashboardActivity, "dashboard.method")}: $method\n" +
-                                "${LanguageUtils.getString(this@DashboardActivity, "dashboard.amount")}: ${numberFormat.format(amount)} (${numberFormat.format(percentage)}%)"
-                    }
-                }
-
-                override fun onNothingSelected() {
-                    binding.methodAmountTextView.text = ""
-                }
-            })
-        }
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -337,6 +231,141 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             .show()
     }
 
+    private fun initBottomSheetDialog() {
+        bottomSheetDialog = BottomSheetDialog(this)
+        val view = layoutInflater.inflate(R.layout.analytics_bottom_sheet, null)
+        bottomSheetDialog.setContentView(view)
+
+        // Set up the pie chart in the bottom sheet
+        val pieChart = view.findViewById<PieChart>(R.id.bottomSheetPieChart)
+        val methodAmountTextView = view.findViewById<TextView>(R.id.bottomSheetMethodAmountTextView)
+
+        val dateButton = view.findViewById<Button>(R.id.analyticsDateButton)
+        dateButton.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            val datePickerDialog = DatePickerDialog(
+                this,
+                { _, year, month, day ->
+                    // Update button text with selected date
+                    dateButton.text = "${day}/${month + 1}/$year"
+
+                    // Here you would update the pie chart data based on the selected date
+                    // This is where you'd add your logic to load data for the specific date
+                },
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+            )
+            datePickerDialog.datePicker.maxDate = calendar.timeInMillis
+            datePickerDialog.show()
+        }
+
+        setupPieChartInBottomSheet(pieChart, methodAmountTextView)
+    }
+
+    // Modified pie chart setup method for the bottom sheet
+    private fun setupPieChartInBottomSheet(pieChart: PieChart, methodAmountTextView: TextView) {
+        // Create a map of payment method keys to their localized names
+        val paymentMethodNames = mapOf(
+            "payment_method.izzy_smartcard" to "IzzyPay Smartcard",
+            "payment_method.izzy_qr" to "IzzyPay QR",
+            "payment_method.cash" to "Cash",
+            "payment_method.upi" to "UPI",
+            "payment_method.payment_gateway" to "Payment Gateway"
+        )
+
+        // Define and store entries with localized names
+        pieChartEntries = listOf(
+            PieEntry(10f, LanguageUtils.getString(this, "payment_method.izzy_smartcard")),
+            PieEntry(20f, LanguageUtils.getString(this, "payment_method.izzy_qr")),
+            PieEntry(30f, LanguageUtils.getString(this, "payment_method.cash")),
+            PieEntry(13f, LanguageUtils.getString(this, "payment_method.upi")),
+            PieEntry(10f, LanguageUtils.getString(this, "payment_method.payment_gateway"))
+        ).sortedByDescending { it.value }
+
+        val colorPalette = listOf(
+            Color.parseColor("#4d5b84"),
+            Color.parseColor("#677aa6"),
+            Color.parseColor("#8a9ac1"),
+            Color.parseColor("#acb8d5"),
+            Color.parseColor("#cfd6e8")
+        )
+
+        val dataSet = PieDataSet(pieChartEntries, "").apply {
+            colors = colorPalette.take(pieChartEntries.size)
+            setDrawValues(true)
+            valueTextSize = 12f
+            valueTextColor = Color.WHITE
+        }
+
+        // Get current locale for number formatting
+        val currentLocale = Locale(LanguageUtils.getCurrentLanguage())
+        val numberFormat = NumberFormat.getNumberInstance(currentLocale)
+
+        val data = PieData(dataSet).apply {
+            setValueTextSize(12f)
+            // Format values as percentages with locale-specific formatting
+            setValueFormatter(object : ValueFormatter() {
+                override fun getFormattedValue(value: Float): String {
+                    val total = pieChartEntries.sumOf { it.value.toDouble() }
+                    val percentage = (value / total.toFloat()) * 100
+                    return numberFormat.format(percentage) + "%"
+                }
+            })
+        }
+
+        with(pieChart) {
+            this.data = data
+            description.isEnabled = false
+            isRotationEnabled = false
+            isDrawHoleEnabled = false
+            setDrawEntryLabels(false)
+
+            legend.apply {
+                isEnabled = true
+                textSize = 12f
+                orientation = Legend.LegendOrientation.VERTICAL
+                verticalAlignment = Legend.LegendVerticalAlignment.CENTER
+                horizontalAlignment = Legend.LegendHorizontalAlignment.RIGHT
+                setDrawInside(false)
+                xOffset = 10f
+                yOffset = 0f
+                form = Legend.LegendForm.CIRCLE
+            }
+
+            animateXY(1500, 1500)
+
+            // Update the onValueSelected listener to use localized text
+            setOnChartValueSelectedListener(object : OnChartValueSelectedListener {
+                override fun onValueSelected(e: Entry?, h: Highlight?) {
+                    if (e is PieEntry) {
+                        val method = e.label
+                        val amount = e.value
+                        val total = pieChartEntries.sumOf { it.value.toDouble() }
+                        val percentage = (amount / total.toFloat()) * 100
+
+                        methodAmountTextView.text = "${
+                            LanguageUtils.getString(
+                                this@DashboardActivity,
+                                "dashboard.method"
+                            )
+                        }: $method\n" +
+                                "${
+                                    LanguageUtils.getString(
+                                        this@DashboardActivity,
+                                        "dashboard.amount"
+                                    )
+                                }: ${numberFormat.format(amount)} (${numberFormat.format(percentage)}%)"
+                    }
+                }
+
+                override fun onNothingSelected() {
+                    methodAmountTextView.text = ""
+                }
+            })
+        }
+    }
+
     private fun updateUITexts() {
         // Update top bar
         binding.appTitle.text = LanguageUtils.getString(this, "dashboard.app_title")
@@ -358,14 +387,8 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         binding.salesAmount.text = "${numberFormat.format(salesAmountValue)}"
         binding.totalOrdersCount.text = numberFormat.format(totalOrdersValue)
 
-        // Update date button
-        binding.dateButton.text = LanguageUtils.getString(this, "dashboard.today")
-
         // Update recent transactions title
         binding.recentTransactionsTitle.text = LanguageUtils.getString(this, "dashboard.recent_transactions")
-
-        // Update method amount text view (reset if needed)
-        binding.methodAmountTextView.text = ""
 
         // Update navigation drawer menu items
         binding.navigationView.menu.findItem(R.id.nav_profile)?.title = LanguageUtils.getString(this, "dashboard.profile")
@@ -384,6 +407,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         binding.bottomNavigation.menu.findItem(R.id.settings)?.title = LanguageUtils.getString(this, "dashboard.settings")
 
         // Re-setup the pie chart with the new language
-        setupSimplePieChart()
+        //setupPieChartInBottomSheet()
     }
 }
