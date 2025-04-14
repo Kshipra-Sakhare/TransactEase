@@ -288,12 +288,6 @@
                         android:textColor="#0c1743"
                         android:layout_marginBottom="8dp" />
 
-                    <Spinner
-                        android:id="@+id/spinnerSecurityLevel"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="8dp" />
-
                     <Switch
                         android:id="@+id/switchTwoFactor"
                         android:layout_width="match_parent"

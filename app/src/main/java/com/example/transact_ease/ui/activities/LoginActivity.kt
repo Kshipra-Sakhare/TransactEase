@@ -2,15 +2,20 @@ package com.example.transact_ease.ui.activities
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.RenderEffect
+import android.graphics.Shader
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
+import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
@@ -26,10 +31,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 import androidx.core.content.edit
+import kotlinx.coroutines.delay
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var loginButton: Button
+    private lateinit var loadingLayout: FrameLayout
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +53,8 @@ class LoginActivity : AppCompatActivity() {
 
         loginButton=findViewById(R.id.btnLogin)
         loginButton.isClickable=true
+        loadingLayout = findViewById<FrameLayout>(R.id.loadingOverlay)
+
         // Update UI texts with translations
         updateUITexts()
     }
@@ -122,6 +132,9 @@ class LoginActivity : AppCompatActivity() {
 
                     val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
                     sharedPref.edit() { putString("user_email", response.email) }
+                    val bgImage = findViewById<CardView>(R.id.ivLogo)
+                    loadingLayout.visibility = View.GONE
+                    bgImage.alpha = 0.1f
                     Toast.makeText(
                         this@LoginActivity,
                         LanguageUtils.getString(this@LoginActivity, "login.welcome_message", response.fullname),
@@ -129,13 +142,15 @@ class LoginActivity : AppCompatActivity() {
                     ).show()
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
                 } else {
-                    loginButton.isClickable=true
+
                     Toast.makeText(
                         this@LoginActivity,
                         LanguageUtils.getString(this@LoginActivity, "login.invalid_credentials"),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
+                loginButton.isClickable=true
+                loadingLayout.visibility = View.GONE
             }
         } catch (e: HttpException) {
             withContext(Dispatchers.Main) {
@@ -160,16 +175,6 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun saveToken(token: String) {
-        val sharedPref = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
-        sharedPref.edit().putString("JWT_TOKEN", token).apply()
-    }
-
-    private fun getToken(): String? {
-        val sharedPref = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
-        return sharedPref.getString("JWT_TOKEN", null)
-    }
-
     fun loginButtonClicked(view: View) {
         val emailInput = findViewById<TextInputEditText>(R.id.etEmail)
         val passwordInput = findViewById<TextInputEditText>(R.id.etPassword)
@@ -186,22 +191,31 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        loginButton.isClickable=false
+        loginButton.isClickable = false
+        loadingLayout.visibility = View.VISIBLE
+
         CoroutineScope(Dispatchers.IO).launch {
+            delay(3000) // wait 3 seconds
             val token = authenticateJwt()
             if (token != null) {
                 loginUser(userid, password, token)
             } else {
                 withContext(Dispatchers.Main) {
+                    loadingLayout.visibility = View.GONE
                     Toast.makeText(
                         this@LoginActivity,
                         LanguageUtils.getString(this@LoginActivity, "login.jwt_failed"),
                         Toast.LENGTH_SHORT
                     ).show()
-
-                    loginButton.isClickable=true
+                    loginButton.isClickable = true
                 }
             }
         }
+    }
+
+
+    private fun saveToken(token: String) {
+        val sharedPref = getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
+        sharedPref.edit().putString("JWT_TOKEN", token).apply()
     }
 }
