@@ -180,5 +180,48 @@
     "proceed_to_payment": "पेमेंटसाठी पुढे जा",
     "redirecting_to_bank": "बँकेकडे रीडायरेक्ट होत आहे",
     "select_bank_option": "बँक निवडा"
+  },
+  "card_capture": {
+    "app_name": "एपीओएस",
+    "tap_instruction": "कृपया तुमचे कार्ड टॅप करा",
+    "nfc_not_available": "या डिव्हाइसवर एनएफसी उपलब्ध नाही",
+    "nfc_disabled": "एनएफसी अक्षम आहे",
+    "card_reading_failed": "कार्ड वाचन अयशस्वी",
+    "card_detected": "कार्ड: %1$s\nकालबाह्यता: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "एपीओएस",
+    "paying_cash": "रोखीने पैसे देणे",
+    "amount_payable_label": "देय रक्कम:",
+    "amount_paid_label": "ग्राहकाने दिलेली रक्कम:",
+    "enter_amount_hint": "रक्कम प्रविष्ट करा",
+    "change_returned_label": "ग्राहकाला परत करायची रक्कम:",
+    "proceed": "पुढे जा",
+    "empty_amount": "कृपया पुढे जाण्यापूर्वी रक्कम प्रविष्ट करा",
+    "no_payable_amount": "देय रक्कम सेट केलेली नाही",
+    "invalid_amount": "अवैध रक्कम प्रविष्ट केली",
+    "insufficient_amount": "प्रविष्ट केलेली रक्कम देय रकमेपेक्षा जास्त किंवा समान असावी",
+    "error": "त्रुटी: %1$s",
+    "not_authenticated": "वापरकर्ता प्रमाणित नाही",
+    "invalid_transaction_amount": "अवैध व्यवहार रक्कम",
+    "transaction_description": "पेमेंटसाठी व्यवहार",
+    "network_error": "नेटवर्क त्रुटी: %1$s",
+    "timer_expired": "वेळ संपली"
+  },
+  "upi_payment": {
+    "app_name": "एपीओएस",
+    "paying_upi": "यूपीआयद्वारे पैसे देणे",
+    "upi_id_hint": "यूपीआय आयडी प्रविष्ट करा",
+    "request_payment": "पेमेंट विनंती करा",
+    "cancel_transaction": "व्यवहार रद्द करा",
+    "invalid_amount": "अवैध रक्कम प्राप्त झाली. कृपया पुन्हा प्रयत्न करा.",
+    "invalid_upi_id": "कृपया वैध यूपीआय आयडी प्रविष्ट करा",
+    "no_upi_app": "कोणतेही यूपीआय अॅप सापडले नाही. कृपया पुढे जाण्यासाठी एक स्थापित करा.",
+    "payment_successful": "पेमेंट यशस्वी",
+    "payment_failed": "पेमेंट अयशस्वी किंवा रद्द",
+    "no_response": "यूपीआय अॅपकडून कोणताही प्रतिसाद नाही. पुन्हा प्रयत्न करा.",
+    "transaction_cancelled": "व्यवहार रद्द",
+    "payee_name": "तुमचे अॅप नाव",
+    "transaction_note": "सेवांसाठी पेमेंट"
   }
 }

@@ -6,10 +6,13 @@ import android.nfc.Tag
 import android.nfc.tech.IsoDep
 import android.os.Bundle
 import android.util.Log
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.airbnb.lottie.LottieAnimationView
 import com.example.transact_ease.R
+import com.example.transact_ease.utils.LanguageManager
+import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.PcscProvider
 import com.github.devnied.emvnfccard.parser.EmvTemplate
 
@@ -17,38 +20,44 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
 
     private var mNfcAdapter: NfcAdapter? = null
     private val TAG = "NFC_APP"
-
     private lateinit var tapAnimation: LottieAnimationView
+    private lateinit var languageManager: LanguageManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_card_capture)
 
+        // Initialize language manager
+        languageManager = LanguageManager(this)
+
+        // Update UI with translated text
+        updateUITexts()
+
         // Find the Lottie animation view
         tapAnimation = findViewById(R.id.tapAnimation)
 
         // Play animation when the app starts
-        tapAnimation.playAnimation()
-
-        // added part
-
-//        Handler(Looper.getMainLooper()).postDelayed({
-//            val transactionId = intent.getStringExtra("transactionId")?:"N/A"
-//            val intent = Intent(this, PinInputScreen::class.java)
-//            Log.d("TRANSACTEASE", "received TID"+transactionId)
-//            intent.putExtra("transactionId", transactionId)
-//            startActivity(intent)
-//            finish() // Close the current activity
-//        }, 3000)
-
-        // till this
+        try {
+            tapAnimation.playAnimation()
+        } catch (e: Exception) {
+            Log.e(TAG, "Error playing Lottie animation", e)
+            Toast.makeText(this, "Animation failed to load", Toast.LENGTH_SHORT).show()
+        }
 
         // Initialize NFC adapter
         mNfcAdapter = NfcAdapter.getDefaultAdapter(this)
         if (mNfcAdapter == null) {
-            Toast.makeText(this, "NFC is not available on this device", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "card_capture.nfc_not_available"),
+                Toast.LENGTH_SHORT
+            ).show()
         } else if (!mNfcAdapter!!.isEnabled) {
-            Toast.makeText(this, "NFC is disabled", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "card_capture.nfc_disabled"),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
@@ -56,8 +65,12 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
         super.onResume()
 
         // Ensure the animation plays if it's not already playing
-        if (!tapAnimation.isAnimating) {
-            tapAnimation.playAnimation()
+        try {
+            if (!tapAnimation.isAnimating) {
+                tapAnimation.playAnimation()
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error resuming Lottie animation", e)
         }
 
         // Start NFC reader mode
@@ -79,7 +92,11 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
     override fun onPause() {
         super.onPause()
         // Pause the animation when the activity is paused
-        tapAnimation.pauseAnimation()
+        try {
+            tapAnimation.pauseAnimation()
+        } catch (e: Exception) {
+            Log.e(TAG, "Error pausing Lottie animation", e)
+        }
         mNfcAdapter?.disableReaderMode(this)
     }
 
@@ -108,7 +125,11 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
                     val card = emvTemplate.readEmvCard()
                     runOnUiThread {
                         // Stop the animation once card is detected
-                        tapAnimation.pauseAnimation()
+                        try {
+                            tapAnimation.pauseAnimation()
+                        } catch (e: Exception) {
+                            Log.e(TAG, "Error pausing Lottie animation on card detection", e)
+                        }
 
                         if (card != null) {
                             val cardNumber = card.cardNumber ?: "Unknown"
@@ -116,25 +137,33 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
 
                             Toast.makeText(
                                 this,
-                                "Card: $cardNumber\nExpiry: $expiryDate",
+                                LanguageUtils.getString(
+                                    this,
+                                    "card_capture.card_detected",
+                                    cardNumber,
+                                    expiryDate
+                                ),
                                 Toast.LENGTH_LONG
                             ).show()
 
                             Log.d(TAG, "Card Number: $cardNumber")
                             Log.d(TAG, "Expiry Date: $expiryDate")
 
-                            val transactionAmount = intent.getStringExtra("transactionAmount") ?: "N/A" // Get the amount from the received intent
+                            val transactionAmount = intent.getStringExtra("transactionAmount") ?: "N/A"
                             val intent = Intent(this@Card_Capture, PinInputScreen::class.java)
                             Log.d("Transactease", "Transaction Amount in card capture $transactionAmount")
-                            intent.putExtra("transactionAmount", transactionAmount) // Pass the amount correctly
-                            intent.putExtra("instrumentNumber",cardNumber)
+                            intent.putExtra("transactionAmount", transactionAmount)
+                            intent.putExtra("instrumentNumber", cardNumber)
                             startActivity(intent)
                         } else {
-                            Toast.makeText(this, "Card reading failed", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(
+                                this,
+                                LanguageUtils.getString(this, "card_capture.card_reading_failed"),
+                                Toast.LENGTH_SHORT
+                            ).show()
                             Log.d(TAG, "Card reading returned null")
                         }
                     }
-
                 } catch (e: Exception) {
                     e.printStackTrace()
                     Log.e(TAG, "Exception while reading card", e)
@@ -149,5 +178,10 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
                 }
             }
         }
+    }
+
+    private fun updateUITexts() {
+        findViewById<TextView>(R.id.tapInstruction).text =
+            LanguageUtils.getString(this, "card_capture.tap_instruction")
     }
 }

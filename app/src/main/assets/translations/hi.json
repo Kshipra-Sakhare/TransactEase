@@ -181,5 +181,48 @@
     "proceed_to_payment": "भुगतान के लिए आगे बढ़ें",
     "redirecting_to_bank": "बैंक की ओर रीडायरेक्ट हो रहा है",
     "select_bank_option": "बैंक चुनें"
+  },
+  "card_capture": {
+    "app_name": "एपीओएस",
+    "tap_instruction": "कृपया अपना कार्ड टैप करें",
+    "nfc_not_available": "इस डिवाइस पर एनएफसी उपलब्ध नहीं है",
+    "nfc_disabled": "एनएफसी अक्षम है",
+    "card_reading_failed": "कार्ड पढ़ने में विफल",
+    "card_detected": "कार्ड: %1$s\nसमाप्ति: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "एपीओएस",
+    "paying_cash": "नकद के माध्यम से भुगतान",
+    "amount_payable_label": "भुगतान राशि:",
+    "amount_paid_label": "ग्राहक द्वारा भुगतान की गई राशि:",
+    "enter_amount_hint": "राशि दर्ज करें",
+    "change_returned_label": "ग्राहक को वापस की जाने वाली राशि:",
+    "proceed": "आगे बढ़ें",
+    "empty_amount": "कृपया आगे बढ़ने से पहले राशि दर्ज करें",
+    "no_payable_amount": "भुगतान योग्य राशि सेट नहीं है",
+    "invalid_amount": "अमान्य राशि दर्ज की गई",
+    "insufficient_amount": "दर्ज की गई राशि भुगतान योग्य राशि से अधिक या बराबर होनी चाहिए",
+    "error": "त्रुटि: %1$s",
+    "not_authenticated": "उपयोगकर्ता प्रमाणित नहीं है",
+    "invalid_transaction_amount": "अमान्य लेनदेन राशि",
+    "transaction_description": "भुगतान के लिए लेनदेन",
+    "network_error": "नेटवर्क त्रुटि: %1$s",
+    "timer_expired": "समय समाप्त"
+  },
+  "upi_payment": {
+    "app_name": "एपीओएस",
+    "paying_upi": "यूपीआई के माध्यम से भुगतान",
+    "upi_id_hint": "यूपीआई आईडी दर्ज करें",
+    "request_payment": "भुगतान का अनुरोध करें",
+    "cancel_transaction": "लेनदेन रद्द करें",
+    "invalid_amount": "अमान्य राशि प्राप्त हुई। कृपया फिर से प्रयास करें।",
+    "invalid_upi_id": "कृपया एक वैध यूपीआई आईडी दर्ज करें",
+    "no_upi_app": "कोई यूपीआई ऐप नहीं मिला। कृपया आगे बढ़ने के लिए एक इंस्टॉल करें।",
+    "payment_successful": "भुगतान सफल",
+    "payment_failed": "भुगतान विफल या रद्द",
+    "no_response": "यूपीआई ऐप से कोई प्रतिक्रिया नहीं। फिर से प्रयास करें।",
+    "transaction_cancelled": "लेनदेन रद्द",
+    "payee_name": "आपका ऐप नाम",
+    "transaction_note": "सेवाओं के लिए भुगतान"
   }
 }

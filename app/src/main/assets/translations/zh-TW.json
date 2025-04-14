@@ -180,5 +180,48 @@
     "proceed_to_payment": "繼續付款",
     "redirecting_to_bank": "正在重新導向至銀行",
     "select_bank_option": "選擇銀行"
+  },
+  "card_capture": {
+    "app_name": "APOS",
+    "tap_instruction": "請輕觸您的卡",
+    "nfc_not_available": "此設備上無NFC功能",
+    "nfc_disabled": "NFC已被禁用",
+    "card_reading_failed": "讀卡失敗",
+    "card_detected": "卡號: %1$s\n到期日: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "APOS",
+    "paying_cash": "以現金支付",
+    "amount_payable_label": "應付金額：",
+    "amount_paid_label": "客戶支付的金額：",
+    "enter_amount_hint": "輸入金額",
+    "change_returned_label": "需退還客戶的金額：",
+    "proceed": "繼續",
+    "empty_amount": "請在繼續前輸入金額",
+    "no_payable_amount": "尚未設定應付金額",
+    "invalid_amount": "輸入的金額無效",
+    "insufficient_amount": "輸入的金額必須大於或等於應付金額",
+    "error": "錯誤：%1$s",
+    "not_authenticated": "用戶未經認證",
+    "invalid_transaction_amount": "交易金額無效",
+    "transaction_description": "用於支付的交易",
+    "network_error": "網絡錯誤：%1$s",
+    "timer_expired": "時間已到"
+  },
+  "upi_payment": {
+    "app_name": "APOS",
+    "paying_upi": "通過UPI支付",
+    "upi_id_hint": "輸入UPI ID",
+    "request_payment": "請求付款",
+    "cancel_transaction": "取消交易",
+    "invalid_amount": "收到的金額無效。請重試。",
+    "invalid_upi_id": "請輸入有效的UPI ID",
+    "no_upi_app": "未找到UPI應用程式。請安裝一個以繼續。",
+    "payment_successful": "付款成功",
+    "payment_failed": "付款失敗或已取消",
+    "no_response": "UPI應用程式無回應。請重試。",
+    "transaction_cancelled": "交易已取消",
+    "payee_name": "您的應用名稱",
+    "transaction_note": "服務付款"
   }
 }

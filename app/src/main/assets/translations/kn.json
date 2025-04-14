@@ -180,5 +180,48 @@
     "proceed_to_payment": "ಪಾವತಿಗೆ ಮುಂದುವರಿಯಿರಿ",
     "redirecting_to_bank": "ಬ್ಯಾಂಕ್‌ಗೆ ಮರುನಿರ್ದೇಶನಗೊಳ್ಳುತ್ತಿದೆ",
     "select_bank_option": "ಬ್ಯಾಂಕ್ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "card_capture": {
+    "app_name": "ಎಪಿಒಎಸ್",
+    "tap_instruction": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಕಾರ್ಡ್ ಟ್ಯಾಪ್ ಮಾಡಿ",
+    "nfc_not_available": "ಈ ಸಾಧನದಲ್ಲಿ ಎನ್‌ಎಫ್‌ಸಿ ಲಭ್ಯವಿಲ್ಲ",
+    "nfc_disabled": "ಎನ್‌ಎಫ್‌ಸಿ ನಿಷ್ಕ್ರಿಯಗೊಂಡಿದೆ",
+    "card_reading_failed": "ಕಾರ್ಡ್ ಓದುವಿಕೆ ವಿಫಲವಾಗಿದೆ",
+    "card_detected": "ಕಾರ್ಡ್: %1$s\nಮುಕ್ತಾಯ: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "ಎಪಿಒಎಸ್",
+    "paying_cash": "ನಗದು ಮೂಲಕ ಪಾವತಿಸುವುದು",
+    "amount_payable_label": "ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ:",
+    "amount_paid_label": "ಗ್ರಾಹಕರಿಂದ ಪಾವತಿಸಲಾದ ಮೊತ್ತ:",
+    "enter_amount_hint": "ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ",
+    "change_returned_label": "ಗ್ರಾಹಕರಿಗೆ ಹಿಂತಿರುಗಿಸಬೇಕಾದ ಮೊತ್ತ:",
+    "proceed": "ಮುಂದುವರಿಯಿರಿ",
+    "empty_amount": "ದಯವಿಟ್ಟು ಮುಂದುವರಿಯುವ ಮೊದಲು ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ",
+    "no_payable_amount": "ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತವನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ",
+    "invalid_amount": "ಅಮಾನ್ಯ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಲಾಗಿದೆ",
+    "insufficient_amount": "ನಮೂದಿಸಿದ ಮೊತ್ತವು ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತಕ್ಕಿಂತ ಹೆಚ್ಚಿರಬೇಕು ಅಥವಾ ಸಮನಾಗಿರಬೇಕು",
+    "error": "ದೋಷ: %1$s",
+    "not_authenticated": "ಬಳಕೆದಾರರು ದೃಢೀಕರಿಸಲ್ಪಟ್ಟಿಲ್ಲ",
+    "invalid_transaction_amount": "ಅಮಾನ್ಯ ವಹಿವಾಟು ಮೊತ್ತ",
+    "transaction_description": "ಪಾವತಿಗಾಗಿ ವಹಿವಾಟು",
+    "network_error": "ನೆಟ್‌ವರ್ಕ್ ದೋಷ: %1$s",
+    "timer_expired": "ಸಮಯ ಮುಗಿದಿದೆ"
+  },
+  "upi_payment": {
+    "app_name": "ಎಪಿಒಎಸ್",
+    "paying_upi": "ಯುಪಿಐ ಮೂಲಕ ಪಾವತಿಸುವುದು",
+    "upi_id_hint": "ಯುಪಿಐ ಐಡಿ ನಮೂದಿಸಿ",
+    "request_payment": "ಪಾವತಿಯನ್ನು ವಿನಂತಿಸಿ",
+    "cancel_transaction": "ವಹಿವಾಟನ್ನು ರದ್ದುಗೊಳಿಸಿ",
+    "invalid_amount": "ಅಮಾನ್ಯ ಮೊತ್ತವನ್ನು ಸ್ವೀಕರಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "invalid_upi_id": "ದಯವಿಟ್ಟು ಮಾನ್ಯ ಯುಪಿಐ ಐಡಿಯನ್ನು ನಮೂದಿಸಿ",
+    "no_upi_app": "ಯಾವುದೇ ಯುಪಿಐ ಆಪ್ ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಮುಂದುವರಿಯಲು ಒಂದನ್ನು ಸ್ಥಾಪಿಸಿ.",
+    "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ",
+    "payment_failed": "ಪಾವತಿ ವಿಫಲವಾಗಿದೆ ಅಥವಾ ರದ್ದಾಗಿದೆ",
+    "no_response": "ಯುಪಿಐ ಆಪ್‌ನಿಂದ ಯಾವುದೇ ಪ್ರತಿಕ್ರಿಯೆ ಇಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "transaction_cancelled": "ವಹಿವಾಟು ರದ್ದಾಗಿದೆ",
+    "payee_name": "ನಿಮ್ಮ ಆಪ್ ಹೆಸರು",
+    "transaction_note": "ಸೇವೆಗಳಿಗಾಗಿ ಪಾವತಿ"
   }
 }

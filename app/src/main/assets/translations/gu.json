@@ -180,5 +180,48 @@
     "proceed_to_payment": "ચુકવણી માટે આગળ વધો",
     "redirecting_to_bank": "બેંક તરફ રીડાયરેક્ટ થઈ રહ્યું છે",
     "select_bank_option": "બેંક પસંદ કરો"
+  },
+  "card_capture": {
+    "app_name": "એપીઓએસ",
+    "tap_instruction": "કૃપા કરીને તમારું કાર્ડ ટેપ કરો",
+    "nfc_not_available": "આ ઉપકરણ પર NFC ઉપલબ્ધ નથી",
+    "nfc_disabled": "NFC અક્ષમ છે",
+    "card_reading_failed": "કાર્ડ વાંચન નિષ્ફળ",
+    "card_detected": "કાર્ડ: %1$s\nસમાપ્તિ: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "એપીઓએસ",
+    "paying_cash": "રોકડ દ્વારા ચૂકવણી",
+    "amount_payable_label": "ચૂકવવાની રકમ:",
+    "amount_paid_label": "ગ્રાહક દ્વારા ચૂકવેલ રકમ:",
+    "enter_amount_hint": "રકમ દાખલ કરો",
+    "change_returned_label": "ગ્રાહકને પરત કરવાની રકમ:",
+    "proceed": "આગળ વધો",
+    "empty_amount": "કૃપા કરીને આગળ વધતા પહેલા રકમ દાખલ કરો",
+    "no_payable_amount": "ચૂકવવાની રકમ સેટ કરેલી નથી",
+    "invalid_amount": "અમાન્ય રકમ દાખલ કરવામાં આવી",
+    "insufficient_amount": "દાખલ કરેલી રકમ ચૂકવવાની રકમ કરતાં વધુ કે સમાન હોવી જોઈએ",
+    "error": "ભૂલ: %1$s",
+    "not_authenticated": "વપરાશકર્તા પ્રમાણિત નથી",
+    "invalid_transaction_amount": "અમાન્ય વ્યવહાર રકમ",
+    "transaction_description": "ચૂકવણી માટે વ્યવહાર",
+    "network_error": "નેટવર્ક ભૂલ: %1$s",
+    "timer_expired": "સમય પૂરો થયો"
+  },
+  "upi_payment": {
+    "app_name": "એપીઓએસ",
+    "paying_upi": "યુપીઆઈ દ્વારા ચૂકવણી",
+    "upi_id_hint": "યુપીઆઈ આઈડી દાખલ કરો",
+    "request_payment": "ચૂકવણીની વિનંતી કરો",
+    "cancel_transaction": "વ્યવહાર રદ કરો",
+    "invalid_amount": "અમાન્ય રકમ પ્રાપ્ત થઈ. કૃપા કરીને ફરીથી પ્રયાસ કરો.",
+    "invalid_upi_id": "કૃપા કરીને માન્ય યુપીઆઈ આઈડી દાખલ કરો",
+    "no_upi_app": "કોઈ યુપીઆઈ એપ મળી નથી. કૃપા કરીને આગળ વધવા માટે એક ઇન્સ્ટોલ કરો.",
+    "payment_successful": "ચૂકવણી સફળ",
+    "payment_failed": "ચૂકવણી નિષ્ફળ અથવા રદ થઈ",
+    "no_response": "યુપીઆઈ એપથી કોઈ પ્રતિસાદ નથી. ફરીથી પ્રયાસ કરો.",
+    "transaction_cancelled": "વ્યવહાર રદ થયો",
+    "payee_name": "તમારું એપ નામ",
+    "transaction_note": "સેવાઓ માટે ચૂકવણી"
   }
 }

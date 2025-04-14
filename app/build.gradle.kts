@@ -111,6 +111,7 @@ dependencies {
     implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.6.1")
 
     implementation ("com.github.devnied.emvnfccard:library:3.0.1")
-    implementation ("com.airbnb.android:lottie:6.1.0")
+
+    implementation ("com.airbnb.android:lottie:6.5.2")
 
 }

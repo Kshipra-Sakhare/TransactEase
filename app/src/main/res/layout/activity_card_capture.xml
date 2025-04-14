@@ -4,40 +4,38 @@
     android:id="@+id/mainLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
-    >
+    android:background="#FFFFFF">
 
     <androidx.cardview.widget.CardView
         android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="56dp"
+        android:layout_alignParentTop="true"
         android:backgroundTint="#0C1743"
-        android:elevation="4dp"
-        android:layout_alignParentTop="true">
+        android:elevation="4dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="16dp"
-            android:text="APOS"
+            android:text="@string/app_name"
             android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
     </androidx.cardview.widget.CardView>
 
-
     <TextView
-        android:layout_below="@id/topBar"
         android:id="@+id/tapInstruction"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Please Tap Your Card"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#333333"
+        android:layout_below="@id/topBar"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="30dp" />
+        android:layout_marginTop="30dp"
+        android:text="@string/card_capture_tap_instruction"
+        android:textColor="#333333"
+        android:textSize="22sp"
+        android:textStyle="bold" />
 
     <com.airbnb.lottie.LottieAnimationView
         android:background="#0c1743"

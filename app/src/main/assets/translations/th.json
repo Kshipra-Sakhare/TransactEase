@@ -180,5 +180,48 @@
     "proceed_to_payment": "ดำเนินการชำระเงิน",
     "redirecting_to_bank": "กำลังเปลี่ยนเส้นทางไปยังธนาคาร",
     "select_bank_option": "เลือกธนาคาร"
+  },
+  "card_capture": {
+    "app_name": "เอพีโอเอส",
+    "tap_instruction": "กรุณาแตะบัตรของคุณ",
+    "nfc_not_available": "NFC ไม่มีในอุปกรณ์นี้",
+    "nfc_disabled": "NFC ถูกปิดใช้งาน",
+    "card_reading_failed": "การอ่านบัตรล้มเหลว",
+    "card_detected": "บัตร: %1$s\nวันหมดอายุ: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "เอพีโอเอส",
+    "paying_cash": "ชำระเงินด้วยเงินสด",
+    "amount_payable_label": "จำนวนเงินที่ต้องชำระ:",
+    "amount_paid_label": "จำนวนเงินที่ลูกค้าชำระ:",
+    "enter_amount_hint": "ป้อนจำนวนเงิน",
+    "change_returned_label": "เงินทอนที่ต้องคืนให้ลูกค้า:",
+    "proceed": "ดำเนินการต่อ",
+    "empty_amount": "กรุณาป้อนจำนวนเงินก่อนดำเนินการต่อ",
+    "no_payable_amount": "จำนวนเงินที่ต้องชำระยังไม่ได้ตั้งค่า",
+    "invalid_amount": "จำนวนเงินที่ป้อนไม่ถูกต้อง",
+    "insufficient_amount": "จำนวนเงินที่ป้อนต้องมากกว่าหรือเท่ากับจำนวนเงินที่ต้องชำระ",
+    "error": "ข้อผิดพลาด: %1$s",
+    "not_authenticated": "ผู้ใช้ไม่ได้รับการยืนยันตัวตน",
+    "invalid_transaction_amount": "จำนวนเงินธุรกรรมไม่ถูกต้อง",
+    "transaction_description": "ธุรกรรมสำหรับการชำระเงิน",
+    "network_error": "ข้อผิดพลาดเครือข่าย: %1$s",
+    "timer_expired": "หมดเวลา"
+  },
+  "upi_payment": {
+    "app_name": "เอพีโอเอส",
+    "paying_upi": "ชำระเงินผ่าน UPI",
+    "upi_id_hint": "ป้อนรหัส UPI",
+    "request_payment": "ขอชำระเงิน",
+    "cancel_transaction": "ยกเลิกธุรกรรม",
+    "invalid_amount": "จำนวนเงินที่ได้รับไม่ถูกต้อง กรุณาลองอีกครั้ง",
+    "invalid_upi_id": "กรุณาป้อนรหัส UPI ที่ถูกต้อง",
+    "no_upi_app": "ไม่พบแอป UPI กรุณาติดตั้งแอปเพื่อดำเนินการต่อ",
+    "payment_successful": "ชำระเงินสำเร็จ",
+    "payment_failed": "การชำระเงินล้มเหลวหรือถูกยกเลิก",
+    "no_response": "ไม่มีการตอบกลับจากแอป UPI ลองอีกครั้ง",
+    "transaction_cancelled": "ธุรกรรมถูกยกเลิก",
+    "payee_name": "ชื่อแอปของคุณ",
+    "transaction_note": "การชำระเงินสำหรับบริการ"
   }
 }

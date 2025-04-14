@@ -181,5 +181,48 @@
     "proceed_to_payment": "Proceed to Payment",
     "redirecting_to_bank": "Redirecting to Bank",
     "select_bank_option": "Select Bank"
+  },
+  "card_capture": {
+    "app_name": "APOS",
+    "tap_instruction": "Please Tap Your Card",
+    "nfc_not_available": "NFC is not available on this device",
+    "nfc_disabled": "NFC is disabled",
+    "card_reading_failed": "Card reading failed",
+    "card_detected": "Card: %1$s\nExpiry: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "APOS",
+    "paying_cash": "Paying Via Cash",
+    "amount_payable_label": "Payment Amount:",
+    "amount_paid_label": "Amount Paid by Customer:",
+    "enter_amount_hint": "Enter the Amount",
+    "change_returned_label": "Change to be Returned to Customer:",
+    "proceed": "Proceed",
+    "empty_amount": "Please enter an amount before proceeding",
+    "no_payable_amount": "Payable amount is not set",
+    "invalid_amount": "Invalid amount entered",
+    "insufficient_amount": "Entered amount must be greater than or equal to the payable amount",
+    "error": "Error: %1$s",
+    "not_authenticated": "User Not Authenticated",
+    "invalid_transaction_amount": "Invalid transaction amount",
+    "transaction_description": "Transaction for payment",
+    "network_error": "Network Error: %1$s",
+    "timer_expired": "Time expired"
+  },
+  "upi_payment": {
+    "app_name": "APOS",
+    "paying_upi": "Paying Via UPI",
+    "upi_id_hint": "Enter UPI ID",
+    "request_payment": "Request Payment",
+    "cancel_transaction": "Cancel Transaction",
+    "invalid_amount": "Invalid amount received. Please try again.",
+    "invalid_upi_id": "Please enter a valid UPI ID",
+    "no_upi_app": "No UPI app found. Please install one to proceed.",
+    "payment_successful": "Payment Successful",
+    "payment_failed": "Payment Failed or Cancelled",
+    "no_response": "No response from UPI app. Try again.",
+    "transaction_cancelled": "Transaction Cancelled",
+    "payee_name": "Your App Name",
+    "transaction_note": "Payment for services"
   }
 }

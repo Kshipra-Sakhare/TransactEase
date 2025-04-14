@@ -180,5 +180,48 @@
     "proceed_to_payment": "المتابعة للدفع",
     "redirecting_to_bank": "جارٍ إعادة التوجيه إلى البنك",
     "select_bank_option": "اختر البنك"
+  },
+  "card_capture": {
+    "app_name": "أبوس",
+    "tap_instruction": "يرجى النقر على بطاقتك",
+    "nfc_not_available": "تقنية NFC غير متوفرة على هذا الجهاز",
+    "nfc_disabled": "تم تعطيل NFC",
+    "card_reading_failed": "فشل قراءة البطاقة",
+    "card_detected": "البطاقة: %1$s\nتاريخ الانتهاء: %2$s"
+  },
+  "cash_activity": {
+    "app_name": "أبوس",
+    "paying_cash": "الدفع نقدًا",
+    "amount_payable_label": "المبلغ المستحق:",
+    "amount_paid_label": "المبلغ المدفوع من العميل:",
+    "enter_amount_hint": "أدخل المبلغ",
+    "change_returned_label": "المبلغ المطلوب إعادته للعميل:",
+    "proceed": "متابعة",
+    "empty_amount": "يرجى إدخال المبلغ قبل المتابعة",
+    "no_payable_amount": "لم يتم تحديد المبلغ المستحق",
+    "invalid_amount": "المبلغ المدخل غير صالح",
+    "insufficient_amount": "يجب أن يكون المبلغ المدخل أكبر من أو يساوي المبلغ المستحق",
+    "error": "خطأ: %1$s",
+    "not_authenticated": "المستخدم غير مصادق عليه",
+    "invalid_transaction_amount": "مبلغ المعاملة غير صالح",
+    "transaction_description": "معاملة للدفع",
+    "network_error": "خطأ في الشبكة: %1$s",
+    "timer_expired": "انتهى الوقت"
+  },
+  "upi_payment": {
+    "app_name": "أبوس",
+    "paying_upi": "الدفع عبر UPI",
+    "upi_id_hint": "أدخل معرف UPI",
+    "request_payment": "طلب الدفع",
+    "cancel_transaction": "إلغاء المعاملة",
+    "invalid_amount": "المبلغ المستلم غير صالح. يرجى المحاولة مرة أخرى.",
+    "invalid_upi_id": "يرجى إدخال معرف UPI صالح",
+    "no_upi_app": "لم يتم العثور على تطبيق UPI. يرجى تثبيت واحد للمتابعة.",
+    "payment_successful": "الدفع ناجح",
+    "payment_failed": "فشل الدفع أو تم إلغاؤه",
+    "no_response": "لا توجد استجابة من تطبيق UPI. حاول مرة أخرى.",
+    "transaction_cancelled": "تم إلغاء المعاملة",
+    "payee_name": "اسم تطبيقك",
+    "transaction_note": "الدفع مقابل الخدمات"
   }
 }
