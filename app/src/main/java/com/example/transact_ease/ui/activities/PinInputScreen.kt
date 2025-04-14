@@ -140,7 +140,7 @@ class PinInputScreen : AppCompatActivity() {
                 transactionMode = "IzzyPaySmartCard",
                 description = "Transaction for payment",
                 instrumentNumber = instrument_number,
-                instrumentType = "SmartCard",
+                instrumentType = "IzzyPay SmartCard",
                 instrumentPIN = PIN ,
                 debitCredit = "Debit",
                 currency = "INR",

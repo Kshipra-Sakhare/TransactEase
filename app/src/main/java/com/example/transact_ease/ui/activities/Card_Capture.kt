@@ -30,19 +30,6 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
         // Play animation when the app starts
         tapAnimation.playAnimation()
 
-        // added part
-
-//        Handler(Looper.getMainLooper()).postDelayed({
-//            val transactionId = intent.getStringExtra("transactionId")?:"N/A"
-//            val intent = Intent(this, PinInputScreen::class.java)
-//            Log.d("TRANSACTEASE", "received TID"+transactionId)
-//            intent.putExtra("transactionId", transactionId)
-//            startActivity(intent)
-//            finish() // Close the current activity
-//        }, 3000)
-
-        // till this
-
         // Initialize NFC adapter
         mNfcAdapter = NfcAdapter.getDefaultAdapter(this)
         if (mNfcAdapter == null) {
@@ -129,6 +116,7 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
                             intent.putExtra("transactionAmount", transactionAmount) // Pass the amount correctly
                             intent.putExtra("instrumentNumber",cardNumber)
                             startActivity(intent)
+                            finish()
                         } else {
                             Toast.makeText(this, "Card reading failed", Toast.LENGTH_SHORT).show()
                             Log.d(TAG, "Card reading returned null")

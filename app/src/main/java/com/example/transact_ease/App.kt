@@ -14,8 +14,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         // Set theme from preferences
-        val currentTheme = ThemePreferences.getThemeMode(this)
-        AppCompatDelegate.setDefaultNightMode(currentTheme)
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
 
         // Initialize with saved language
         val languageCode = getLanguage(this)
