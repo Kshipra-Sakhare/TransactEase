@@ -245,5 +245,17 @@
     "priority_low": "નીચું",
     "priority_medium": "મધ્યમ",
     "priority_high": "ઉચ્ચ"
+  },
+  "payment_failure": {
+    "banner": "એપીઓએસ",
+    "payment_failed": "ચુકવણી નિષ્ફળ",
+    "transaction_id_label": "ટ્રાન્ઝેક્શન આઈડી : ",
+    "print_receipt": "રસીદ\nછાપો",
+    "back_to_dashboard": "\nહોમ"
+  },
+  "payment_success": {
+    "banner": "એપીઓએસ",
+    "payment_successful": "ચુકવણી સફળ",
+    "transaction_id_label": "ટ્રાન્ઝેક્શન આઈડી : "
   }
 }

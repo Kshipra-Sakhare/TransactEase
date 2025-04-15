@@ -245,5 +245,17 @@
     "priority_low": "Rendah",
     "priority_medium": "Sederhana",
     "priority_high": "Tinggi"
+  },
+  "payment_failure": {
+    "banner": "APOS",
+    "payment_failed": "Pembayaran Gagal",
+    "transaction_id_label": "ID Transaksi : ",
+    "print_receipt": "Cetak\nResit",
+    "back_to_dashboard": "\nLaman Utama"
+  },
+  "payment_success": {
+    "banner": "APOS",
+    "payment_successful": "Pembayaran Berjaya",
+    "transaction_id_label": "ID Transaksi : "
   }
 }

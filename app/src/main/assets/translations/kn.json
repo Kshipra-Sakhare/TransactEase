@@ -245,5 +245,17 @@
     "priority_low": "ಕಡಿಮೆ",
     "priority_medium": "ಮಧ್ಯಮ",
     "priority_high": "ಹೆಚ್ಚು"
+  },
+  "payment_failure": {
+    "banner": "ಎಪಿಒಎಸ್",
+    "payment_failed": "ಪಾವತಿ ವಿಫಲವಾಗಿದೆ",
+    "transaction_id_label": "ವಹಿವಾಟು ಐಡಿ : ",
+    "print_receipt": "ರಸೀದಿ\nಮುದ್ರಿಸಿ",
+    "back_to_dashboard": "\nಮನೆ"
+  },
+  "payment_success": {
+    "banner": "ಎಪಿಒಎಸ್",
+    "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ",
+    "transaction_id_label": "ವಹಿವಾಟು ಐಡಿ : "
   }
 }

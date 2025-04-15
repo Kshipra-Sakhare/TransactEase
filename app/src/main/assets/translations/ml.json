@@ -245,5 +245,17 @@
     "priority_low": "കുറവ്",
     "priority_medium": "ഇടത്തരം",
     "priority_high": "ഉയർന്ന"
+  },
+  "payment_failure": {
+    "banner": "എപിഒഎസ്",
+    "payment_failed": "പേയ്‌മെന്റ് പരാജയപ്പെട്ടു",
+    "transaction_id_label": "ഇടപാട് ഐഡി : ",
+    "print_receipt": "രസീദ്\nപ്രിന്റ് ചെയ്യുക",
+    "back_to_dashboard": "\nഹോം"
+  },
+  "payment_success": {
+    "banner": "എപിഒഎസ്",
+    "payment_successful": "പേയ്‌മെന്റ് വിജയകരമായി",
+    "transaction_id_label": "ഇടപാട് ഐഡി : "
   }
 }

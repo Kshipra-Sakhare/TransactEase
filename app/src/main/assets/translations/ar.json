@@ -245,5 +245,17 @@
     "priority_low": "منخفض",
     "priority_medium": "متوسط",
     "priority_high": "عالي"
+  },
+  "payment_failure": {
+    "banner": "أبوس",
+    "payment_failed": "فشل الدفع",
+    "transaction_id_label": "معرف المعاملة: ",
+    "print_receipt": "طباعة\nالإيصال",
+    "back_to_dashboard": "\nالرئيسية"
+  },
+  "payment_success": {
+    "banner": "أبوس",
+    "payment_successful": "الدفع ناجح",
+    "transaction_id_label": "معرف المعاملة: "
   }
 }

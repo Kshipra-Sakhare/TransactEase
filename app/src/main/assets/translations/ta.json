@@ -245,5 +245,17 @@
     "priority_low": "குறைவு",
     "priority_medium": "நடுத்தர",
     "priority_high": "உயர்"
+  },
+  "payment_failure": {
+    "banner": "ஏபிஓஎஸ்",
+    "payment_failed": "பணம் செலுத்துதல் தோல்வியடைந்தது",
+    "transaction_id_label": "பரிவர்த்தனை ஐடி : ",
+    "print_receipt": "ரசீது\nஅச்சிடு",
+    "back_to_dashboard": "\nமுகப்பு"
+  },
+  "payment_success": {
+    "banner": "ஏபிஓஎஸ்",
+    "payment_successful": "பணம் செலுத்துதல் வெற்றிகரமாக முடிந்தது",
+    "transaction_id_label": "பரிவர்த்தனை ஐடி : "
   }
 }

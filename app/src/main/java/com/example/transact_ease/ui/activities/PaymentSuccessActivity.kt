@@ -16,10 +16,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.utils.LanguageUtils
 import java.util.Locale
 
-class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
+class PaymentSuccessActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private lateinit var tts: TextToSpeech
+    private lateinit var messageToSpeak: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,12 +32,15 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        applyTranslations()
+
         val checkIcon = findViewById<ImageView>(R.id.check_icon)
         val successText = findViewById<TextView>(R.id.successful)
         val amount = findViewById<TextView>(R.id.amount)
-        amount.text = intent.getStringExtra("transactionAmount")?:"N/A"
-        val transactionId=findViewById<TextView>(R.id.tvTransactionId)
-        transactionId.text=intent.getStringExtra("transactionId")
+        amount.text = intent.getStringExtra("transactionAmount") ?: "N/A"
+        val transactionId = findViewById<TextView>(R.id.tvTransactionId)
+        transactionId.text = intent.getStringExtra("transactionId")
 
         val scaleAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 1000 // 1 second
@@ -50,10 +55,9 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
                 }
 
                 override fun onAnimationEnd(animation: Animator) {
-                    // Show the text after animation
                     successText.animate()
                         .alpha(1f)
-                        .setDuration(500) // 0.5 seconds fade-in
+                        .setDuration(500)
                         .start()
                 }
 
@@ -64,31 +68,34 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         scaleAnimator.start()
 
         tts = TextToSpeech(this, this)
-        speak("Payment Successful")
 
         Handler(Looper.getMainLooper()).postDelayed({
-            val transactionId = intent.getStringExtra("transactionId")?:"N/A"
+            val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
             val intent = Intent(this, viewReceipt::class.java)
-            Log.d("TRANSACTEASE", "received TID"+transactionId)
+            Log.d("TRANSACTEASE", "received TID $transactionId")
             intent.putExtra("transactionId", transactionId)
             startActivity(intent)
-            finish() // Close the current activity
+            finish()
         }, 3000)
-
     }
+
+    private fun applyTranslations() {
+        messageToSpeak = LanguageUtils.getString(this, "payment_success.payment_successful")
+        findViewById<TextView>(R.id.appTitle).text = LanguageUtils.getString(this, "payment_success.banner")
+        findViewById<TextView>(R.id.successful).text = messageToSpeak
+        findViewById<TextView>(R.id.tvTransactionIdLabel).text = LanguageUtils.getString(this, "payment_success.transaction_id_label")
+    }
+
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            // Set language to US English
-            val result = tts.setLanguage(Locale.US)
-
+            val result = tts.setLanguage(Locale.getDefault())
             if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                println("TTS: Language not supported")
+                Log.e("TTS", "Language not supported")
             } else {
-                // Speak only after TTS is initialized
-                speak("Payment Successful")
+                speak(messageToSpeak)
             }
         } else {
-            println("TTS: Initialization failed")
+            Log.e("TTS", "Initialization failed")
         }
     }
 
@@ -96,8 +103,12 @@ class PaymentSuccessActivity : AppCompatActivity(),TextToSpeech.OnInitListener {
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, null)
     }
 
+    override fun onResume() {
+        super.onResume()
+        applyTranslations()
+    }
+
     override fun onDestroy() {
-        // Release TTS resources
         if (::tts.isInitialized) {
             tts.stop()
             tts.shutdown()

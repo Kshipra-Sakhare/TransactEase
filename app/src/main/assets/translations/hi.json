@@ -246,5 +246,17 @@
     "priority_low": "निम्न",
     "priority_medium": "मध्यम",
     "priority_high": "उच्च"
+  },
+  "payment_failure": {
+  "banner": "एपीओएस",
+  "payment_failed": "भुगतान विफल",
+  "transaction_id_label": "लेनदेन आईडी : ",
+  "print_receipt": "रसीद\nप्रिंट करें",
+  "back_to_dashboard": "\nहोम"
+},
+  "payment_success": {
+    "banner": "एपीओएस",
+    "payment_successful": "भुगतान सफल",
+    "transaction_id_label": "लेनदेन आईडी : "
   }
 }

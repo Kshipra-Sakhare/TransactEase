@@ -246,5 +246,17 @@
     "priority_low": "Low",
     "priority_medium": "Medium",
     "priority_high": "High"
+  },
+  "payment_failure": {
+    "banner": "APOS",
+    "payment_failed": "Payment Failed",
+    "transaction_id_label": "Transaction ID : ",
+    "print_receipt": "Print\nReceipt",
+    "back_to_dashboard": "\nHome"
+  },
+  "payment_success": {
+    "banner": "APOS",
+    "payment_successful": "Payment Successful",
+    "transaction_id_label": "Transaction Id : "
   }
 }

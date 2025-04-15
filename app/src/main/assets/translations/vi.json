@@ -245,5 +245,17 @@
     "priority_low": "Thấp",
     "priority_medium": "Trung bình",
     "priority_high": "Cao"
+  },
+  "payment_failure": {
+    "banner": "APOS",
+    "payment_failed": "Thanh toán thất bại",
+    "transaction_id_label": "Mã giao dịch : ",
+    "print_receipt": "In\nBiên lai",
+    "back_to_dashboard": "\nTrang chủ"
+  },
+  "payment_success": {
+    "banner": "APOS",
+    "payment_successful": "Thanh toán thành công",
+    "transaction_id_label": "Mã giao dịch : "
   }
 }

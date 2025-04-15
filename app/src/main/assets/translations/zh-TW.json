@@ -245,5 +245,17 @@
     "priority_low": "低",
     "priority_medium": "中",
     "priority_high": "高"
+  },
+  "payment_failure": {
+    "banner": "APOS",
+    "payment_failed": "付款失敗",
+    "transaction_id_label": "交易編號：",
+    "print_receipt": "列印\n收據",
+    "back_to_dashboard": "\n首頁"
+  },
+  "payment_success": {
+    "banner": "APOS",
+    "payment_successful": "付款成功",
+    "transaction_id_label": "交易編號："
   }
 }

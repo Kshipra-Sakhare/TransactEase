@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="ui.activities.PaymentFailureActivity"
+    tools:context=".ui.activities.PaymentFailureActivity"
     android:background="#EDF2F7">
 
     <!-- Top Bar -->
@@ -20,6 +20,7 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
+            android:id="@+id/appTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
@@ -175,6 +176,7 @@
                     android:contentDescription="Retry icon"/>
 
                 <TextView
+                    android:id="@+id/tvPrintReceipt"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -218,6 +220,7 @@
                     android:contentDescription="Back to Dashboard icon"/>
 
                 <TextView
+                    android:id="@+id/tvBackToDashboard"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"

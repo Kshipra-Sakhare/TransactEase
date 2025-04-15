@@ -245,5 +245,17 @@
     "priority_low": "कमी",
     "priority_medium": "मध्यम",
     "priority_high": "उच्च"
+  },
+  "payment_failure": {
+    "banner": "एपीओएस",
+    "payment_failed": "पेमेंट अयशस्वी",
+    "transaction_id_label": "व्यवहार आयडी : ",
+    "print_receipt": "पावती\nप्रिंट करा",
+    "back_to_dashboard": "\nहोम"
+  },
+  "payment_success": {
+    "banner": "एपीओएस",
+    "payment_successful": "पेमेंट यशस्वी",
+    "transaction_id_label": "व्यवहार आयडी : "
   }
 }

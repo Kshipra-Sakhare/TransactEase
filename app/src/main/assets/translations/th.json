@@ -245,5 +245,17 @@
     "priority_low": "ต่ำ",
     "priority_medium": "ปานกลาง",
     "priority_high": "สูง"
+  },
+  "payment_failure": {
+    "banner": "เอพีโอเอส",
+    "payment_failed": "การชำระเงินล้มเหลว",
+    "transaction_id_label": "รหัสธุรกรรม : ",
+    "print_receipt": "พิมพ์\nใบเสร็จ",
+    "back_to_dashboard": "\nหน้าแรก"
+  },
+  "payment_success": {
+    "banner": "เอพีโอเอส",
+    "payment_successful": "การชำระเงินสำเร็จ",
+    "transaction_id_label": "รหัสธุรกรรม : "
   }
 }
