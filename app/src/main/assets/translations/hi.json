@@ -29,7 +29,8 @@
     "total_orders": "कुल ऑर्डर",
     "sales_amount_label": "आज की बिक्री",
     "total_orders_label": "कुल ऑर्डर",
-    "app_title": "एपीओएस",
+    "app_title": "APOS",
+    "view_analytics": "विश्लेषण देखें",
     "recent_transactions": "हाल के लेनदेन",
     "profile": "प्रोफाइल",
     "reset_password": "पासवर्ड रीसेट करें",
@@ -258,5 +259,13 @@
     "banner": "एपीओएस",
     "payment_successful": "भुगतान सफल",
     "transaction_id_label": "लेनदेन आईडी : "
+  },
+  "payment_processing": {
+    "banner": "एपीओएस",
+    "total_amount": "कुल राशि",
+    "user_not_authenticated": "उपयोगकर्ता प्रमाणित नहीं है",
+    "payment_successful": "भुगतान सफल",
+    "payment_confirmed": "भुगतान की पुष्टि हुई!",
+    "payment_failed": "विफल"
   }
 }

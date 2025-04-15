@@ -30,6 +30,7 @@
     "sales_amount_label": "Today's Sales",
     "total_orders_label": "Total Orders",
     "app_title": "APOS",
+    "view_analytics": "View Analytics",
     "recent_transactions": "Recent Transactions",
     "profile": "Profile",
     "reset_password": "Reset Password",
@@ -258,5 +259,13 @@
     "banner": "APOS",
     "payment_successful": "Payment Successful",
     "transaction_id_label": "Transaction Id : "
+  },
+  "payment_processing": {
+    "banner": "APOS",
+    "total_amount": "Total Amount",
+    "user_not_authenticated": "User Not Authenticated",
+    "payment_successful": "Payment Successful",
+    "payment_confirmed": "Payment Confirmed!",
+    "payment_failed": "Failed"
   }
 }

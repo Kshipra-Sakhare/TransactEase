@@ -29,6 +29,7 @@
     "sales_amount_label": "ഇന്നത്തെ വിൽപ്പന",
     "total_orders_label": "മൊത്തം ഓർഡറുകൾ",
     "app_title": "APOS",
+    "view_analytics": "വിശകലനം കാണുക",
     "recent_transactions": "സമീപകാല ഇടപാടുകൾ",
     "profile": "പ്രൊഫൈൽ",
     "reset_password": "പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുക",
@@ -257,5 +258,13 @@
     "banner": "എപിഒഎസ്",
     "payment_successful": "പേയ്‌മെന്റ് വിജയകരമായി",
     "transaction_id_label": "ഇടപാട് ഐഡി : "
+  },
+  "payment_processing": {
+    "banner": "എപിഒഎസ്",
+    "total_amount": "ആകെ തുക",
+    "user_not_authenticated": "ഉപയോക്താവ് സാക്ഷ്യപ്പെടുത്തിയിട്ടില്ല",
+    "payment_successful": "പേയ്‌മെന്റ് വിജയകരമായി",
+    "payment_confirmed": "പേയ്‌മെന്റ് സ്ഥിരീകരിച്ചു!",
+    "payment_failed": "പരാജയപ്പെട്ടു"
   }
 }

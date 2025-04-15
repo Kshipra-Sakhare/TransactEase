@@ -29,6 +29,7 @@
     "sales_amount_label": "ಇನಿನ ಮಾರಾಟ",
     "total_orders_label": "ಒಟ್ಟು ಆರ್ಡರ್ಲು",
     "app_title": "APOS",
+    "view_analytics": "ವಿಶ್ಲೇಷಣೆ ವೀಕ್ಷಿಸಿ",
     "recent_transactions": "ಇಂಚಿತ್ತಿನ ವಹಿವಾಟುಲು",
     "profile": "ಪ್ರೊಫೈಲ್",
     "reset_password": "ಪಾಸ್ವರ್ಡ್ ಮಾಸಪಾಡು",
@@ -257,5 +258,13 @@
     "banner": "ಎಪಿಒಎಸ್",
     "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ",
     "transaction_id_label": "ವಹಿವಾಟು ಐಡಿ : "
+  },
+  "payment_processing": {
+    "banner": "ಎಪಿಒಎಸ್",
+    "total_amount": "ಒಟ್ಟು ಮೊತ್ತ",
+    "user_not_authenticated": "ಬಳಕೆದಾರರು ದೃಢೀಕರಣಗೊಂಡಿಲ್ಲ",
+    "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ",
+    "payment_confirmed": "ಪಾವತಿ ದೃಢೀಕರಿಸಲಾಗಿದೆ!",
+    "payment_failed": "ವಿಫಲವಾಗಿದೆ"
   }
 }

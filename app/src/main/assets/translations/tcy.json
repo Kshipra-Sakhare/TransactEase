@@ -29,6 +29,7 @@
     "sales_amount_label": "ಇನಿನ ಮಾರಾಟ",
     "total_orders_label": "ಒಟ್ಟು ಆರ್ಡರ್‌ಲು",
     "app_title": "APOS",
+    "view_analytics": "ವಿಶ್ಲೇಷಣೆ ತೊಕ್ಕು",
     "recent_transactions": "ಕಡೆತ್ತ ವ್ಯವಹಾರಲು",
     "profile": "ಪ್ರೊಫೈಲ್",
     "reset_password": "ಪಾಸ್‌ವರ್ಡ್ ಮಾರ್ಪಾಡು",
@@ -257,5 +258,13 @@
     "banner": "ஏபிஓஎஸ்",
     "payment_successful": "பணம் செலுத்துதல் வெற்றிகரமாக முடிந்தது",
     "transaction_id_label": "பரிவர்த்தனை ஐடி : "
+  },
+  "payment_processing": {
+    "banner": "ಎಪಿಒಎಸ್",
+    "total_amount": "ಒಟ್ಟು ಸೊತ್ತು",
+    "user_not_authenticated": "ಬಳಕೆದಾರೆ ಸತ್ಯಾಪನ ಆಯಿಜಿ",
+    "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾತ್ಂಡ್",
+    "payment_confirmed": "ಪಾವತಿ ಸತ್ಯಾಪನ ಆತ್ಂಡ್!",
+    "payment_failed": "ಫೇಲ್ ಆತ್ಂಡ್"
   }
 }

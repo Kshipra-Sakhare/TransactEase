@@ -29,6 +29,7 @@
     "sales_amount_label": "இன்றைய விற்பனை",
     "total_orders_label": "மொத்த ஆர்டர்கள்",
     "app_title": "APOS",
+    "view_analytics": "பகுப்பாய்வு காண்க",
     "recent_transactions": "சமீபத்திய பரிவர்த்தனைகள்",
     "profile": "சுயவிவரம்",
     "reset_password": "கடவுச்சொல்லை மீட்டமைக்கவும்",
@@ -257,5 +258,13 @@
     "banner": "ஏபிஓஎஸ்",
     "payment_successful": "பணம் செலுத்துதல் வெற்றிகரமாக முடிந்தது",
     "transaction_id_label": "பரிவர்த்தனை ஐடி : "
+  },
+  "payment_processing": {
+    "banner": "ஏபிஓஎஸ்",
+    "total_amount": "மொத்த தொகை",
+    "user_not_authenticated": "பயனர் அங்கீகரிக்கப்படவில்லை",
+    "payment_successful": "பணம் செலுத்துதல் வெற்றிகரமாக முடிந்தது",
+    "payment_confirmed": "பணம் செலுத்துதல் உறுதிப்படுத்தப்பட்டது!",
+    "payment_failed": "தோல்வியடைந்தது"
   }
 }

@@ -29,6 +29,7 @@
     "sales_amount_label": "ยอดขายวันนี้",
     "total_orders_label": "คำสั่งซื้อทั้งหมด",
     "app_title": "APOS",
+    "view_analytics": "ดูการวิเคราะห์",
     "recent_transactions": "ธุรกรรมล่าสุด",
     "profile": "โปรไฟล์",
     "reset_password": "รีเซ็ตรหัสผ่าน",
@@ -257,5 +258,13 @@
     "banner": "เอพีโอเอส",
     "payment_successful": "การชำระเงินสำเร็จ",
     "transaction_id_label": "รหัสธุรกรรม : "
+  },
+  "payment_processing": {
+    "banner": "เอพีโอเอส",
+    "total_amount": "ยอดรวม",
+    "user_not_authenticated": "ผู้ใช้ไม่ได้รับการยืนยันตัวตน",
+    "payment_successful": "การชำระเงินสำเร็จ",
+    "payment_confirmed": "ยืนยันการชำระเงินแล้ว!",
+    "payment_failed": "ล้มเหลว"
   }
 }

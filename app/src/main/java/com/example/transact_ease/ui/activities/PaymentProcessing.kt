@@ -20,6 +20,7 @@ import com.example.transact_ease.data.model.Payment_Confirm.TransactionConfirm
 import com.example.transact_ease.data.model.Payment_Confirm.Headers
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.utils.TransactionUtils
+import com.example.transact_ease.utils.LanguageUtils
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -41,6 +42,8 @@ class PaymentProcessing : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        applyTranslations()
 
         val progressBar = findViewById<ProgressBar>(R.id.progressBar)
         val amountText = findViewById<TextView>(R.id.amountText)
@@ -81,13 +84,18 @@ class PaymentProcessing : AppCompatActivity() {
         }
     }
 
+    private fun applyTranslations() {
+        findViewById<TextView>(R.id.appTitle).text = LanguageUtils.getString(this, "payment_processing.banner")
+        findViewById<TextView>(R.id.tvTotalAmount).text = LanguageUtils.getString(this, "payment_processing.total_amount")
+    }
+
     private fun generateConfirmRequest(transactionId: String, amountPayable:Double, requestId:String, orderId: String, invoiceId: String, instrumentNumber:String?, instrumentType:String?) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
 
         if (token == null) {
             Log.e("TRANSACTEASE", "JWT Token not found in SharedPreferences")
-            Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, LanguageUtils.getString(this, "payment_processing.user_not_authenticated"), Toast.LENGTH_SHORT).show()
             return
         } else {
             Log.d("TRANSACTEASE", "JWT Token: $token")
@@ -119,7 +127,7 @@ class PaymentProcessing : AppCompatActivity() {
                 paymentDate = currentDateTime.toString(),
                 paymentAddInfo = "payment details",
                 responseCode = "0",
-                responseMessage = "Payment Successful"
+                responseMessage = LanguageUtils.getString(this, "payment_processing.payment_successful")
             )
         )
 
@@ -128,12 +136,11 @@ class PaymentProcessing : AppCompatActivity() {
         RetrofitClient.instance.generatePaymentConfirmRequest("Bearer $token", request)
             .enqueue(object : Callback<PaymentConfirmResponse> {
                 override fun onResponse(call: Call<PaymentConfirmResponse>, response: Response<PaymentConfirmResponse>) {
-
                     if (response.isSuccessful) {
                         Log.d("TRANSACTEASE",response.toString())
                         response.body()?.let {
                             if (it.responseCode == "0") {
-                                //Toast.makeText(this@PaymentProcessing, "Payment Confirmed!", Toast.LENGTH_SHORT).show()
+                                //Toast.makeText(this@PaymentProcessing, LanguageUtils.getString(this@PaymentProcessing, "payment_processing.payment_confirmed"), Toast.LENGTH_SHORT).show()
                                 Log.d("TRANSACTEASE","Payment Confirm Response: $response")
                                 Log.d("Payment Confirm", "Payment is confirmed.")
 
@@ -142,11 +149,11 @@ class PaymentProcessing : AppCompatActivity() {
                                 intent.putExtra("transactionId", transactionId)
                                 startActivity(intent)
                                 finish()
-                            }
-                            else{
+                            } else {
                                 val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
                                 intent.putExtra("transactionAmount", amountPayable.toString())
                                 intent.putExtra("transactionId", transactionId)
+                                intent.putExtra("instrumentNumber", instrumentNumber)
                                 startActivity(intent)
                                 finish()
                             }
@@ -157,20 +164,27 @@ class PaymentProcessing : AppCompatActivity() {
                         val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
                         intent.putExtra("transactionAmount", amountPayable.toString())
                         intent.putExtra("transactionId", transactionId)
+                        intent.putExtra("instrumentNumber", instrumentNumber)
                         startActivity(intent)
                         finish()
                     }
                 }
 
                 override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
-                    Toast.makeText(this@PaymentProcessing, "Failed", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@PaymentProcessing, LanguageUtils.getString(this@PaymentProcessing, "payment_processing.payment_failed"), Toast.LENGTH_SHORT).show()
                     Log.d("TRANSACTEASE", "In Payment Processing "+t.message)
                     val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
                     intent.putExtra("transactionAmount", amountPayable.toString())
                     intent.putExtra("transactionId", transactionId)
+                    intent.putExtra("instrumentNumber", instrumentNumber)
                     startActivity(intent)
                     finish()
                 }
             })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyTranslations()
     }
 }

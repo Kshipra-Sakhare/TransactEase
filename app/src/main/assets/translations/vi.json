@@ -29,6 +29,7 @@
     "sales_amount_label": "Doanh số hôm nay",
     "total_orders_label": "Tổng số đơn hàng",
     "app_title": "APOS",
+    "view_analytics": "Xem phân tích",
     "recent_transactions": "Giao dịch gần đây",
     "profile": "Hồ sơ",
     "reset_password": "Đặt lại mật khẩu",
@@ -257,5 +258,13 @@
     "banner": "APOS",
     "payment_successful": "Thanh toán thành công",
     "transaction_id_label": "Mã giao dịch : "
+  },
+  "payment_processing": {
+    "banner": "APOS",
+    "total_amount": "Tổng số tiền",
+    "user_not_authenticated": "Người dùng chưa được xác thực",
+    "payment_successful": "Thanh toán thành công",
+    "payment_confirmed": "Thanh toán đã được xác nhận!",
+    "payment_failed": "Thất bại"
   }
 }
