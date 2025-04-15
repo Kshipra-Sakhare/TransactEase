@@ -255,12 +255,15 @@
     "back_to_dashboard": "\nહોમ"
   },
   "payment_success": {
-    "banner": "એપીઓએસ",
+    "banner": "APOS",
     "payment_successful": "ચુકવણી સફળ",
-    "transaction_id_label": "ટ્રાન્ઝેક્શન આઈડી : "
+    "transaction_id_label": "ટ્રાન્ઝેક્શન આઈડી : ",
+    "back_to_dashboard": "હોમ",
+    "print_receipt": "રસીદ છાપો",
+    "user_not_authenticated": "વપરાશકર્તા પ્રમાણિત નથી"
   },
   "payment_processing": {
-    "banner": "એપીઓએસ",
+    "banner": "APOS",
     "total_amount": "કુલ રકમ",
     "user_not_authenticated": "વપરાશકર્તા પ્રમાણિત નથી",
     "payment_successful": "ચુકવણી સફળ",

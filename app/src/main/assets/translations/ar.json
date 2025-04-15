@@ -255,12 +255,15 @@
     "back_to_dashboard": "\nالرئيسية"
   },
   "payment_success": {
-    "banner": "أبوس",
+    "banner": "APOS",
     "payment_successful": "الدفع ناجح",
-    "transaction_id_label": "معرف المعاملة: "
+    "transaction_id_label": "معرف المعاملة: ",
+    "back_to_dashboard": "الرئيسية",
+    "print_receipt": "طباعة الإيصال",
+    "user_not_authenticated": "المستخدم غير مصادق عليه"
   },
   "payment_processing": {
-    "banner": "أبوس",
+    "banner": "APOS",
     "total_amount": "المبلغ الإجمالي",
     "user_not_authenticated": "المستخدم غير مصادق عليه",
     "payment_successful": "الدفع ناجح",

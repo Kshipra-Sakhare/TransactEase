@@ -255,12 +255,15 @@
     "back_to_dashboard": "\nहोम"
   },
   "payment_success": {
-    "banner": "एपीओएस",
+    "banner": "APOS",
     "payment_successful": "पेमेंट यशस्वी",
-    "transaction_id_label": "व्यवहार आयडी : "
+    "transaction_id_label": "व्यवहार आयडी : ",
+    "back_to_dashboard": "होम",
+    "print_receipt": "पावती प्रिंट करा",
+    "user_not_authenticated": "वापरकर्ता प्रमाणित नाही"
   },
   "payment_processing": {
-    "banner": "एपीओएस",
+    "banner": "APOS",
     "total_amount": "एकूण रक्कम",
     "user_not_authenticated": "वापरकर्ता प्रमाणित नाही",
     "payment_successful": "पेमेंट यशस्वी",

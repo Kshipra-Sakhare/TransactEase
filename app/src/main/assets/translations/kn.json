@@ -255,12 +255,15 @@
     "back_to_dashboard": "\nಮನೆ"
   },
   "payment_success": {
-    "banner": "ಎಪಿಒಎಸ್",
+    "banner": "APOS",
     "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ",
-    "transaction_id_label": "ವಹಿವಾಟು ಐಡಿ : "
+    "transaction_id_label": "ವಹಿವಾಟು ಐಡಿ : ",
+    "back_to_dashboard": "ಮನೆ",
+    "print_receipt": "ರಸೀದಿ ಮುದ್ರಿಸಿ",
+    "user_not_authenticated": "ಬಳಕೆದಾರರು ದೃಢೀಕರಣಗೊಂಡಿಲ್ಲ"
   },
   "payment_processing": {
-    "banner": "ಎಪಿಒಎಸ್",
+    "banner": "APOS",
     "total_amount": "ಒಟ್ಟು ಮೊತ್ತ",
     "user_not_authenticated": "ಬಳಕೆದಾರರು ದೃಢೀಕರಣಗೊಂಡಿಲ್ಲ",
     "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ",

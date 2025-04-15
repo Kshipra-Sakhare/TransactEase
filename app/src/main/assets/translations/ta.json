@@ -255,12 +255,15 @@
     "back_to_dashboard": "\nமுகப்பு"
   },
   "payment_success": {
-    "banner": "ஏபிஓஎஸ்",
+    "banner": "APOS",
     "payment_successful": "பணம் செலுத்துதல் வெற்றிகரமாக முடிந்தது",
-    "transaction_id_label": "பரிவர்த்தனை ஐடி : "
+    "transaction_id_label": "பரிவர்த்தனை ஐடி : ",
+    "back_to_dashboard": "முகப்பு",
+    "print_receipt": "ரசீது அச்சிடு",
+    "user_not_authenticated": "பயனர் அங்கீகரிக்கப்படவில்லை"
   },
   "payment_processing": {
-    "banner": "ஏபிஓஎஸ்",
+    "banner": "APOS",
     "total_amount": "மொத்த தொகை",
     "user_not_authenticated": "பயனர் அங்கீகரிக்கப்படவில்லை",
     "payment_successful": "பணம் செலுத்துதல் வெற்றிகரமாக முடிந்தது",

@@ -255,12 +255,15 @@
     "back_to_dashboard": "\nഹോം"
   },
   "payment_success": {
-    "banner": "എപിഒഎസ്",
+    "banner": "APOS",
     "payment_successful": "പേയ്‌മെന്റ് വിജയകരമായി",
-    "transaction_id_label": "ഇടപാട് ഐഡി : "
+    "transaction_id_label": "ഇടപാട് ഐഡി : ",
+    "back_to_dashboard": "ഹോം",
+    "print_receipt": "രസീദ് പ്രിന്റ് ചെയ്യുക",
+    "user_not_authenticated": "ഉപയോക്താവ് സാക്ഷ്യപ്പെടുത്തിയിട്ടില്ല"
   },
   "payment_processing": {
-    "banner": "എപിഒഎസ്",
+    "banner": "APOS",
     "total_amount": "ആകെ തുക",
     "user_not_authenticated": "ഉപയോക്താവ് സാക്ഷ്യപ്പെടുത്തിയിട്ടില്ല",
     "payment_successful": "പേയ്‌മെന്റ് വിജയകരമായി",

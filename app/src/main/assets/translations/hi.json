@@ -256,12 +256,15 @@
   "back_to_dashboard": "\nहोम"
 },
   "payment_success": {
-    "banner": "एपीओएस",
+    "banner": "APOS",
     "payment_successful": "भुगतान सफल",
-    "transaction_id_label": "लेनदेन आईडी : "
+    "transaction_id_label": "लेनदेन आईडी : ",
+    "back_to_dashboard": "होम",
+    "print_receipt": "रसीद प्रिंट करें",
+    "user_not_authenticated": "उपयोगकर्ता प्रमाणित नहीं है"
   },
   "payment_processing": {
-    "banner": "एपीओएस",
+    "banner": "APOS",
     "total_amount": "कुल राशि",
     "user_not_authenticated": "उपयोगकर्ता प्रमाणित नहीं है",
     "payment_successful": "भुगतान सफल",

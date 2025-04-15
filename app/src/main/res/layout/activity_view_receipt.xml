@@ -17,6 +17,7 @@
         android:layout_alignParentTop="true">
 
         <TextView
+            android:id="@+id/appTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
@@ -51,6 +52,7 @@
                 android:layout_marginBottom="8dp"/>
 
             <TextView
+                android:id="@+id/tvPaymentSuccessful"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Payment Successful"
@@ -275,7 +277,7 @@
 
         </LinearLayout>
 
-        </ScrollView>
+    </ScrollView>
     <LinearLayout
         android:id="@+id/bottom_layout"
         android:layout_width="match_parent"

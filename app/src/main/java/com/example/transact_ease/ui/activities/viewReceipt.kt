@@ -14,6 +14,7 @@ import com.example.transact_ease.data.model.viewReceipt.requestDetails
 import com.example.transact_ease.data.model.viewReceipt.viewReceiptRequest
 import com.example.transact_ease.data.model.viewReceipt.viewReceiptResponse
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.utils.LanguageUtils
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -27,6 +28,8 @@ class viewReceipt : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_view_receipt)
 
+        applyTranslations()
+
         val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
         Log.e(TAG, "Viewing Receipt for TID: $transactionId")
 
@@ -35,6 +38,13 @@ class viewReceipt : AppCompatActivity() {
         findViewById<Button>(R.id.printreceipt).setOnClickListener {
             printReceipt()
         }
+    }
+
+    private fun applyTranslations() {
+        findViewById<TextView>(R.id.appTitle).text = LanguageUtils.getString(this, "payment_success.banner")
+        findViewById<TextView>(R.id.tvPaymentSuccessful).text = LanguageUtils.getString(this, "payment_success.payment_successful")
+        findViewById<Button>(R.id.home_vs).text = LanguageUtils.getString(this, "payment_success.back_to_dashboard")
+        findViewById<Button>(R.id.printreceipt).text = LanguageUtils.getString(this, "payment_success.print_receipt")
     }
 
     fun onHomeButtonClicked(view: View) {
@@ -47,7 +57,7 @@ class viewReceipt : AppCompatActivity() {
         val token = sharedPref.getString("JWT_TOKEN", null)
 
         if (token.isNullOrEmpty()) {
-            Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, LanguageUtils.getString(this, "payment_success.user_not_authenticated"), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -145,5 +155,10 @@ class viewReceipt : AppCompatActivity() {
             mid = findViewById<TextView>(R.id.MidText).text.toString(),
             tid = findViewById<TextView>(R.id.TidText).text.toString()
         )
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyTranslations()
     }
 }

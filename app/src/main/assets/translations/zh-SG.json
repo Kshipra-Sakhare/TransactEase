@@ -257,7 +257,10 @@
   "payment_success": {
     "banner": "APOS",
     "payment_successful": "支付成功",
-    "transaction_id_label": "交易编号："
+    "transaction_id_label": "交易编号：",
+    "back_to_dashboard": "首页",
+    "print_receipt": "打印收据",
+    "user_not_authenticated": "用户未认证"
   },
   "payment_processing": {
     "banner": "APOS",

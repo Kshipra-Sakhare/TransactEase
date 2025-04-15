@@ -257,7 +257,10 @@
   "payment_success": {
     "banner": "APOS",
     "payment_successful": "Pembayaran Berjaya",
-    "transaction_id_label": "ID Transaksi : "
+    "transaction_id_label": "ID Transaksi : ",
+    "back_to_dashboard": "Laman Utama",
+    "print_receipt": "Cetak Resit",
+    "user_not_authenticated": "Pengguna Tidak Disahkan"
   },
   "payment_processing": {
     "banner": "APOS",

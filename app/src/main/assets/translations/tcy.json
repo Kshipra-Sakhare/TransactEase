@@ -255,12 +255,15 @@
     "back_to_dashboard": "\nமுகப்பு"
   },
   "payment_success": {
-    "banner": "ஏபிஓஎஸ்",
+    "banner": "APOS",
     "payment_successful": "பணம் செலுத்துதல் வெற்றிகரமாக முடிந்தது",
-    "transaction_id_label": "பரிவர்த்தனை ஐடி : "
+    "transaction_id_label": "பரிவர்த்தனை ஐடி : ",
+    "back_to_dashboard": "ಮಾನೆ",
+    "print_receipt": "ರಸೀದಿ ಪ್ರಿಂಟ್ ಮಾಲ್ಪು",
+    "user_not_authenticated": "ಬಳಕೆದಾರೆ ಸತ್ಯಾಪನ ಆಯಿಜಿ"
   },
   "payment_processing": {
-    "banner": "ಎಪಿಒಎಸ್",
+    "banner": "APOS",
     "total_amount": "ಒಟ್ಟು ಸೊತ್ತು",
     "user_not_authenticated": "ಬಳಕೆದಾರೆ ಸತ್ಯಾಪನ ಆಯಿಜಿ",
     "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾತ್ಂಡ್",

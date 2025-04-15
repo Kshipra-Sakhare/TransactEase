@@ -255,12 +255,15 @@
     "back_to_dashboard": "\nหน้าแรก"
   },
   "payment_success": {
-    "banner": "เอพีโอเอส",
+    "banner": "APOS",
     "payment_successful": "การชำระเงินสำเร็จ",
-    "transaction_id_label": "รหัสธุรกรรม : "
+    "transaction_id_label": "รหัสธุรกรรม : ",
+    "back_to_dashboard": "หน้าแรก",
+    "print_receipt": "พิมพ์ใบเสร็จ",
+    "user_not_authenticated": "ผู้ใช้ไม่ได้รับการยืนยันตัวตน"
   },
   "payment_processing": {
-    "banner": "เอพีโอเอส",
+    "banner": "APOS",
     "total_amount": "ยอดรวม",
     "user_not_authenticated": "ผู้ใช้ไม่ได้รับการยืนยันตัวตน",
     "payment_successful": "การชำระเงินสำเร็จ",

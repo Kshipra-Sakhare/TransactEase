@@ -257,7 +257,10 @@
   "payment_success": {
     "banner": "APOS",
     "payment_successful": "Thanh toán thành công",
-    "transaction_id_label": "Mã giao dịch : "
+    "transaction_id_label": "Mã giao dịch : ",
+    "back_to_dashboard": "Trang chủ",
+    "print_receipt": "In biên lai",
+    "user_not_authenticated": "Người dùng chưa được xác thực"
   },
   "payment_processing": {
     "banner": "APOS",
