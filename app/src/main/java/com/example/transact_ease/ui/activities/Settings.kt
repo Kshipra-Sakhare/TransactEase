@@ -17,10 +17,11 @@ import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.ThemePreferences
 
 class Settings : AppCompatActivity() {
-    private lateinit var radioGroupTheme: RadioGroup
-    private lateinit var radioLightTheme: RadioButton
-    private lateinit var radioDarkTheme: RadioButton
-    private lateinit var radioSystemTheme: RadioButton
+//    private lateinit var radioGroupTheme: RadioGroup
+//    private lateinit var radioLightTheme: RadioButton
+//    private lateinit var radioDarkTheme: RadioButton
+//    private lateinit var radioSystemTheme: RadioButton
+
     private lateinit var radioGroupLanguageCategory: RadioGroup
     private lateinit var radioInternationalLanguages: RadioButton
     private lateinit var radioDomesticLanguages: RadioButton
@@ -53,7 +54,7 @@ class Settings : AppCompatActivity() {
         updateUITexts()
 
         // Initialize UI components
-        initializeThemeControls()
+        //initializeThemeControls()
         initializeLanguageControls()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -71,7 +72,7 @@ class Settings : AppCompatActivity() {
         // Update all UI elements with translated text
         findViewById<TextView>(R.id.textViewSettings).text = LanguageUtils.getString(this, "settings.title")
         findViewById<TextView>(R.id.textViewLanguageSettings).text = LanguageUtils.getString(this, "settings.language_settings")
-        findViewById<TextView>(R.id.textViewThemeSettings).text = LanguageUtils.getString(this, "settings.theme_settings")
+        //findViewById<TextView>(R.id.textViewThemeSettings).text = LanguageUtils.getString(this, "settings.theme_settings")
         findViewById<TextView>(R.id.textViewHardwareSettings).text = LanguageUtils.getString(this, "settings.hardware_settings")
         findViewById<TextView>(R.id.textViewSecuritySettings).text = LanguageUtils.getString(this, "settings.security_settings")
         findViewById<TextView>(R.id.textViewNfcLimit).text = LanguageUtils.getString(this, "settings.nfc_payment_limit")
@@ -79,9 +80,9 @@ class Settings : AppCompatActivity() {
         findViewById<Switch>(R.id.switchTwoFactor).text = LanguageUtils.getString(this, "settings.two_factor_authentication")
         findViewById<Switch>(R.id.switchBiometricLogin).text = LanguageUtils.getString(this, "settings.biometric_login")
         findViewById<Button>(R.id.btnSaveSettings).text = LanguageUtils.getString(this, "settings.save_settings")
-        findViewById<RadioButton>(R.id.radioLightTheme).text = LanguageUtils.getString(this, "settings.light_mode")
-        findViewById<RadioButton>(R.id.radioDarkTheme).text = LanguageUtils.getString(this, "settings.dark_mode")
-        findViewById<RadioButton>(R.id.radioSystemTheme).text = LanguageUtils.getString(this, "settings.system_mode")
+        //findViewById<RadioButton>(R.id.radioLightTheme).text = LanguageUtils.getString(this, "settings.light_mode")
+        //findViewById<RadioButton>(R.id.radioDarkTheme).text = LanguageUtils.getString(this, "settings.dark_mode")
+        //findViewById<RadioButton>(R.id.radioSystemTheme).text = LanguageUtils.getString(this, "settings.system_mode")
 
         // If we have category radio buttons initialized, update them too
         if (::radioDomesticLanguages.isInitialized) {
@@ -161,30 +162,30 @@ class Settings : AppCompatActivity() {
         }
     }
 
-    private fun initializeThemeControls() {
-        radioGroupTheme = findViewById(R.id.radioGroupTheme)
-        radioLightTheme = findViewById(R.id.radioLightTheme)
-        radioDarkTheme = findViewById(R.id.radioDarkTheme)
-        radioSystemTheme = findViewById(R.id.radioSystemTheme)
-
-        // Set the initial check based on saved theme without triggering listener
-        when (ThemePreferences.getThemeMode(this)) {
-            AppCompatDelegate.MODE_NIGHT_NO -> radioLightTheme.isChecked = true
-            AppCompatDelegate.MODE_NIGHT_YES -> radioDarkTheme.isChecked = true
-            AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM -> radioSystemTheme.isChecked = true
-        }
-
-        radioGroupTheme.setOnCheckedChangeListener { _, checkedId ->
-            val themeMode = when (checkedId) {
-                R.id.radioLightTheme -> AppCompatDelegate.MODE_NIGHT_NO
-                R.id.radioDarkTheme -> AppCompatDelegate.MODE_NIGHT_YES
-                R.id.radioSystemTheme -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-                else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-            }
-
-            ThemePreferences.saveThemeMode(this, themeMode)
-        }
-    }
+//    private fun initializeThemeControls() {
+//        radioGroupTheme = findViewById(R.id.radioGroupTheme)
+//        radioLightTheme = findViewById(R.id.radioLightTheme)
+//        radioDarkTheme = findViewById(R.id.radioDarkTheme)
+//        radioSystemTheme = findViewById(R.id.radioSystemTheme)
+//
+//        // Set the initial check based on saved theme without triggering listener
+//        when (ThemePreferences.getThemeMode(this)) {
+//            AppCompatDelegate.MODE_NIGHT_NO -> radioLightTheme.isChecked = true
+//            AppCompatDelegate.MODE_NIGHT_YES -> radioDarkTheme.isChecked = true
+//            AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM -> radioSystemTheme.isChecked = true
+//        }
+//
+//        radioGroupTheme.setOnCheckedChangeListener { _, checkedId ->
+//            val themeMode = when (checkedId) {
+//                R.id.radioLightTheme -> AppCompatDelegate.MODE_NIGHT_NO
+//                R.id.radioDarkTheme -> AppCompatDelegate.MODE_NIGHT_YES
+//                R.id.radioSystemTheme -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+//                else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+//            }
+//
+//            ThemePreferences.saveThemeMode(this, themeMode)
+//        }
+//    }
 
     private fun debugAssetFiles() {
         try {
@@ -214,15 +215,15 @@ class Settings : AppCompatActivity() {
     }
 
     private fun saveSettings() {
-        // Save theme changes
-        val themeMode = when (radioGroupTheme.checkedRadioButtonId) {
-            R.id.radioLightTheme -> AppCompatDelegate.MODE_NIGHT_NO
-            R.id.radioDarkTheme -> AppCompatDelegate.MODE_NIGHT_YES
-            R.id.radioSystemTheme -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-        }
-        ThemePreferences.saveThemeMode(this, themeMode)
-        AppCompatDelegate.setDefaultNightMode(themeMode)
+//        // Save theme changes
+//        val themeMode = when (radioGroupTheme.checkedRadioButtonId) {
+//            R.id.radioLightTheme -> AppCompatDelegate.MODE_NIGHT_NO
+//            R.id.radioDarkTheme -> AppCompatDelegate.MODE_NIGHT_YES
+//            R.id.radioSystemTheme -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+//            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+//        }
+//        ThemePreferences.saveThemeMode(this, themeMode)
+//        AppCompatDelegate.setDefaultNightMode(themeMode)
 
         // Find language name for selected code
         val languageMap = languageManager.getLanguagesByCategory(currentCategory)

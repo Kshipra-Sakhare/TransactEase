@@ -143,8 +143,8 @@ class LoginActivity : AppCompatActivity() {
                         Toast.LENGTH_LONG
                     ).show()
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
-                } else {
-
+                }
+                else {
                     Toast.makeText(
                         this@LoginActivity,
                         LanguageUtils.getString(this@LoginActivity, "login.invalid_credentials"),
@@ -163,6 +163,7 @@ class LoginActivity : AppCompatActivity() {
                     LanguageUtils.getString(this@LoginActivity, "login.login_failed"),
                     Toast.LENGTH_LONG
                 ).show()
+                loadingLayout.visibility = View.GONE
             }
         } catch (e: Exception) {
             loginButton.isClickable=true
@@ -173,6 +174,7 @@ class LoginActivity : AppCompatActivity() {
                     LanguageUtils.getString(this@LoginActivity, "login.login_error"),
                     Toast.LENGTH_LONG
                 ).show()
+                loadingLayout.visibility = View.GONE
             }
         }
     }

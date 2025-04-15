@@ -3,15 +3,27 @@ package com.example.transact_ease.ui.activities
 
 import android.app.Dialog
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.graphics.pdf.PdfDocument
 import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.ParcelFileDescriptor
+import android.print.PageRange
+import android.print.PrintAttributes
+import android.print.PrintDocumentAdapter
+import android.print.PrintDocumentInfo
 import android.print.PrintManager
+import android.util.DisplayMetrics
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -19,18 +31,17 @@ import com.example.transact_ease.R
 import com.example.transact_ease.data.model.viewReceipt.FontAlignment.alignCenterSize1
 import com.example.transact_ease.data.model.viewReceipt.FontAlignment.alignCenterSize2
 import com.example.transact_ease.data.model.viewReceipt.FontAlignment.leftRightAlignment
-import com.example.transact_ease.data.model.viewReceipt.ReceiptPrintDocumentAdapter
 import com.example.transact_ease.data.model.viewReceipt.TransactionDetails
 import com.pos.device.printer.PrintCanvas
 import com.pos.device.printer.PrintTask
 import com.pos.device.printer.Printer
+import java.io.FileOutputStream
 import java.util.concurrent.CountDownLatch
 
 class PrinterActivity : AppCompatActivity() {
     private var printer: Printer? = null
     private var printTask: PrintTask? = null
     private var transactionDetails: TransactionDetails? = null
-    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,37 +72,9 @@ class PrinterActivity : AppCompatActivity() {
             }
         } catch (e: Exception) {
             // If any exception occurs during printer initialization, fallback to PDF
-            Log.e(TAG, "Error initializing printer: ${e.message}")
+            Log.e("PrinterActivity", "Error initializing printer: ${e.message}")
             Toast.makeText(this, "Cannot access printer. Opening PDF view.", Toast.LENGTH_SHORT).show()
             openPdfView()
-        }
-    }
-
-    private fun openPdfView() {
-        try {
-            // Check if transaction details exist
-            if (transactionDetails == null) {
-                // Finish this activity and go back to viewReceipt
-                Toast.makeText(this, "No transaction details available", Toast.LENGTH_SHORT).show()
-                finish()
-                return
-            }
-
-            // Create a print manager instance
-            val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
-
-            // Set job name, which will be displayed in the print queue
-            val jobName = "TransactEase_Receipt_${transactionDetails!!.transactionId}"
-
-            // Start a print job
-            printManager.print(jobName, ReceiptPrintDocumentAdapter(this, transactionDetails!!), null)
-
-            // Show toast to indicate PDF creation
-            Toast.makeText(this, "Creating PDF...", Toast.LENGTH_SHORT).show()
-        } catch (e: Exception) {
-            Log.e(TAG, "Error creating PDF: ${e.message}")
-            Toast.makeText(this, "Failed to generate PDF: ${e.message}", Toast.LENGTH_LONG).show()
-            finish()
         }
     }
 
@@ -194,7 +177,7 @@ class PrinterActivity : AppCompatActivity() {
 
             printTask!!.setPrintBuffer(result)
             printer!!.startPrint(printTask) { i, printTask ->
-                Log.v(TAG, "onResult 3 : $i")
+                Log.v("ResultControl", "onResult 3 : $i")
                 if (i == Printer.PRINTER_OK) {
                     Toast.makeText(applicationContext, "Printed successfully", Toast.LENGTH_LONG)
                         .show()
@@ -296,5 +279,164 @@ class PrinterActivity : AppCompatActivity() {
             }
             return data
         }
+    }
+
+    private fun openPdfView() {
+        try {
+            transactionDetails = intent.getSerializableExtra("TRANSACTION_DETAILS") as TransactionDetails?
+            // If details are missing, just return to previous activity
+            if (transactionDetails == null) {
+                Toast.makeText(this, "No transaction details available", Toast.LENGTH_SHORT).show()
+                finish()
+                return
+            }
+
+            // Create a view from the receipt layout
+            val inflater = LayoutInflater.from(this)
+            val fullView = inflater.inflate(R.layout.activity_view_receipt, null)
+            val view = fullView.findViewById<LinearLayout>(R.id.receiptLayout)
+
+            // Populate the view with transaction details
+            populateReceiptView(view)
+
+            // Layout the view
+            val displayMetrics = DisplayMetrics()
+            windowManager.defaultDisplay.getMetrics(displayMetrics)
+            val width = displayMetrics.widthPixels
+
+            view.measure(
+                View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+            )
+            view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+
+            // Create bitmap and draw view to it
+            val bitmap = getBitmapFromView(view)
+
+            // Create print job
+            createPdfFromBitmap(bitmap)
+
+        } catch (e: Exception) {
+            Log.e("PrinterActivity", "Error creating PDF: ${e.message}")
+            Toast.makeText(this, "Failed to generate PDF: ${e.message}", Toast.LENGTH_LONG).show()
+            finish()
+        }
+    }
+
+    private fun populateReceiptView(view: View) {
+        // Hide buttons at the bottom
+        view.findViewById<LinearLayout>(R.id.bottom_layout)?.visibility = View.GONE
+
+        // Populate all fields with transaction details
+        view.findViewById<TextView>(R.id.amount).text = transactionDetails!!.amount
+        view.findViewById<TextView>(R.id.merchantName).text = transactionDetails!!.merchantName
+        view.findViewById<TextView>(R.id.address).text = transactionDetails!!.address
+        view.findViewById<TextView>(R.id.bankName).text = transactionDetails!!.bankName
+        view.findViewById<TextView>(R.id.paymentMode).text = transactionDetails!!.paymentMode
+        view.findViewById<TextView>(R.id.authCode).text = transactionDetails!!.authCode
+        view.findViewById<TextView>(R.id.dateTime).text = transactionDetails!!.dateTime
+        view.findViewById<TextView>(R.id.rrn).text = transactionDetails!!.rrn
+        view.findViewById<TextView>(R.id.trxnIdText).text = transactionDetails!!.transactionId
+        view.findViewById<TextView>(R.id.orderIdText).text = transactionDetails!!.orderId
+        view.findViewById<TextView>(R.id.cardNumber).text = transactionDetails!!.cardNumber
+        view.findViewById<TextView>(R.id.AID).text = transactionDetails!!.aid
+        view.findViewById<TextView>(R.id.apprCode).text = transactionDetails!!.apprCode
+        view.findViewById<TextView>(R.id.acquiringBank).text = transactionDetails!!.acquiringBank
+        view.findViewById<TextView>(R.id.cardType).text = transactionDetails!!.cardType
+        view.findViewById<TextView>(R.id.appLabel).text = transactionDetails!!.appLabel
+        view.findViewById<TextView>(R.id.transactionType).text = transactionDetails!!.transactionType
+        view.findViewById<TextView>(R.id.serialNumber).text = transactionDetails!!.serialNumber
+        view.findViewById<TextView>(R.id.MidText).text = transactionDetails!!.mid
+        view.findViewById<TextView>(R.id.TidText).text = transactionDetails!!.tid
+    }
+
+    private fun getBitmapFromView(view: View): Bitmap {
+        return Bitmap.createBitmap(view.measuredWidth, view.measuredHeight, Bitmap.Config.ARGB_8888).apply {
+            val canvas = Canvas(this)
+            view.draw(canvas)
+        }
+    }
+
+    private fun createPdfFromBitmap(bitmap: Bitmap) {
+        val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
+        val jobName = "TransactEase_Receipt_${transactionDetails!!.transactionId}"
+
+        val printAdapter = object : PrintDocumentAdapter() {
+            override fun onLayout(
+                oldAttributes: PrintAttributes?,
+                newAttributes: PrintAttributes,
+                cancellationSignal: CancellationSignal?,
+                callback: LayoutResultCallback,
+                extras: Bundle?
+            ) {
+                if (cancellationSignal?.isCanceled == true) {
+                    callback.onLayoutCancelled()
+                    return
+                }
+
+                val pdi = PrintDocumentInfo.Builder("CustomerReceipt.pdf")
+                    .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
+                    .setPageCount(1)
+                    .build()
+
+                callback.onLayoutFinished(pdi, true)
+            }
+
+            override fun onWrite(
+                pages: Array<out PageRange>,
+                destination: ParcelFileDescriptor,
+                cancellationSignal: CancellationSignal?,
+                callback: WriteResultCallback
+            ) {
+                try {
+                    val pdfDocument = PdfDocument()
+
+                    // Create page info - standard A4 size works well
+                    val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+                    val page = pdfDocument.startPage(pageInfo)
+
+                    // Draw bitmap to canvas with proper scaling
+                    val canvas = page.canvas
+                    val scaleFactor = minOf(
+                        pageInfo.pageWidth.toFloat() / bitmap.width,
+                        pageInfo.pageHeight.toFloat() / bitmap.height
+                    )
+
+                    val scaledWidth = (bitmap.width * scaleFactor).toInt()
+                    val scaledHeight = (bitmap.height * scaleFactor).toInt()
+
+                    // Center on page
+                    val left = (pageInfo.pageWidth - scaledWidth) / 2f
+                    val top = (pageInfo.pageHeight - scaledHeight) / 2f
+
+                    val scaledBitmap = Bitmap.createScaledBitmap(
+                        bitmap,
+                        scaledWidth,
+                        scaledHeight,
+                        true
+                    )
+
+                    canvas.drawBitmap(scaledBitmap, left, top, null)
+
+                    // Finish page and write to PDF
+                    pdfDocument.finishPage(page)
+                    pdfDocument.writeTo(FileOutputStream(destination.fileDescriptor))
+                    pdfDocument.close()
+
+                    callback.onWriteFinished(arrayOf(PageRange.ALL_PAGES))
+
+                    // Cleanup the bitmaps to free memory
+                    scaledBitmap.recycle()
+                    bitmap.recycle()
+
+                } catch (e: Exception) {
+                    Log.e("PrinterActivity", "PDF creation error: ${e.message}")
+                    callback.onWriteFailed(e.message)
+                }
+            }
+        }
+
+        printManager.print(jobName, printAdapter, PrintAttributes.Builder().build())
+        Toast.makeText(this, "Creating receipt PDF...", Toast.LENGTH_SHORT).show()
     }
 }

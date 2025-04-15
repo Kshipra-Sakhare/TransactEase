@@ -149,59 +149,59 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Theme Settings Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardElevation="4dp"
-                app:cardCornerRadius="8dp"
-                android:backgroundTint="#EDF2F7">
+<!--            &lt;!&ndash; Theme Settings Card &ndash;&gt;-->
+<!--            <com.google.android.material.card.MaterialCardView-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginBottom="12dp"-->
+<!--                app:cardElevation="4dp"-->
+<!--                app:cardCornerRadius="8dp"-->
+<!--                android:backgroundTint="#EDF2F7">-->
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+<!--                <LinearLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:orientation="vertical"-->
+<!--                    android:padding="16dp">-->
 
-                    <TextView
-                        android:id="@+id/textViewThemeSettings"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Theme Settings"
-                        android:textSize="18sp"
-                        android:textColor="#0c1743"
-                        android:layout_marginBottom="8dp" />
+<!--                    <TextView-->
+<!--                        android:id="@+id/textViewThemeSettings"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:text="Theme Settings"-->
+<!--                        android:textSize="18sp"-->
+<!--                        android:textColor="#0c1743"-->
+<!--                        android:layout_marginBottom="8dp" />-->
 
-                    <RadioGroup
-                        android:id="@+id/radioGroupTheme"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+<!--                    <RadioGroup-->
+<!--                        android:id="@+id/radioGroupTheme"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:orientation="horizontal">-->
 
-                        <RadioButton
-                            android:id="@+id/radioLightTheme"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Light Mode" />
+<!--                        <RadioButton-->
+<!--                            android:id="@+id/radioLightTheme"-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:text="Light Mode" />-->
 
-                        <RadioButton
-                            android:id="@+id/radioDarkTheme"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Dark Mode" />
+<!--                        <RadioButton-->
+<!--                            android:id="@+id/radioDarkTheme"-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:text="Dark Mode" />-->
 
-                        <RadioButton
-                            android:id="@+id/radioSystemTheme"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="System" />
-                    </RadioGroup>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+<!--                        <RadioButton-->
+<!--                            android:id="@+id/radioSystemTheme"-->
+<!--                            android:layout_width="0dp"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:text="System" />-->
+<!--                    </RadioGroup>-->
+<!--                </LinearLayout>-->
+<!--            </com.google.android.material.card.MaterialCardView>-->
 
             <!-- Hardware Settings Card -->
             <com.google.android.material.card.MaterialCardView
