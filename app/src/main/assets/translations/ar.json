@@ -29,6 +29,7 @@
     "sales_amount_label": "مبيعات اليوم",
     "total_orders_label": "إجمالي الطلبات",
     "app_title": "APOS",
+    "view_analytics": "عرض التحليلات",
     "recent_transactions": "المعاملات الأخيرة",
     "profile": "الملف الشخصي",
     "reset_password": "إعادة تعيين كلمة المرور",
@@ -257,5 +258,13 @@
     "banner": "أبوس",
     "payment_successful": "الدفع ناجح",
     "transaction_id_label": "معرف المعاملة: "
+  },
+  "payment_processing": {
+    "banner": "أبوس",
+    "total_amount": "المبلغ الإجمالي",
+    "user_not_authenticated": "المستخدم غير مصادق عليه",
+    "payment_successful": "الدفع ناجح",
+    "payment_confirmed": "تم تأكيد الدفع!",
+    "payment_failed": "فشل"
   }
 }

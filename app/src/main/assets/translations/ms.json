@@ -29,6 +29,7 @@
     "sales_amount_label": "Jualan Hari Ini",
     "total_orders_label": "Jumlah Pesanan",
     "app_title": "APOS",
+    "view_analytics": "Lihat Analitik",
     "recent_transactions": "Transaksi Terkini",
     "profile": "Profil",
     "reset_password": "Tetapkan Semula Kata Laluan",
@@ -257,5 +258,13 @@
     "banner": "APOS",
     "payment_successful": "Pembayaran Berjaya",
     "transaction_id_label": "ID Transaksi : "
+  },
+  "payment_processing": {
+    "banner": "APOS",
+    "total_amount": "Jumlah Keseluruhan",
+    "user_not_authenticated": "Pengguna Tidak Disahkan",
+    "payment_successful": "Pembayaran Berjaya",
+    "payment_confirmed": "Pembayaran Disahkan!",
+    "payment_failed": "Gagal"
   }
 }

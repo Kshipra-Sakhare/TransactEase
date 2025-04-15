@@ -147,7 +147,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         // Load all transactions by default
         loadDefaultTransactions()
         if(transactionList.isEmpty()){
-            binding.recentTransactionsTitle.text ="Recent Transactions \n\n No Recent Transactions....."
+            binding.recentTransactionsTitle.text = "${LanguageUtils.getString(this, "dashboard.recent_transactions")} \n\n ${LanguageUtils.getString(this, "dashboard.no_transactions")}"
         }
     }
 
@@ -368,6 +368,9 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         // Update top bar
         binding.appTitle.text = LanguageUtils.getString(this, "dashboard.app_title")
 
+        // Update view analytics button
+        binding.viewAnalytics.text = LanguageUtils.getString(this, "dashboard.view_analytics")
+
         // Update horizontal bar
         binding.salesAmountLabel.text = LanguageUtils.getString(this, "dashboard.sales_amount_label")
         binding.totalOrdersLabel.text = LanguageUtils.getString(this, "dashboard.total_orders_label")
@@ -403,8 +406,5 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         binding.bottomNavigation.menu.findItem(R.id.history)?.title = LanguageUtils.getString(this, "dashboard.history")
         binding.bottomNavigation.menu.findItem(R.id.printReceipt)?.title = LanguageUtils.getString(this, "dashboard.print_receipt")
         binding.bottomNavigation.menu.findItem(R.id.settings)?.title = LanguageUtils.getString(this, "dashboard.settings")
-
-        // Re-setup the pie chart with the new language
-        //setupPieChartInBottomSheet()
     }
 }

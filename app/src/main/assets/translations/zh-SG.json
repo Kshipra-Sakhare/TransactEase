@@ -29,6 +29,7 @@
     "sales_amount_label": "今日销售额",
     "total_orders_label": "总订单数",
     "app_title": "APOS",
+    "view_analytics": "查看分析",
     "recent_transactions": "最近交易",
     "profile": "个人资料",
     "reset_password": "重置密码",
@@ -257,5 +258,13 @@
     "banner": "APOS",
     "payment_successful": "支付成功",
     "transaction_id_label": "交易编号："
+  },
+  "payment_processing": {
+    "banner": "APOS",
+    "total_amount": "总金额",
+    "user_not_authenticated": "用户未认证",
+    "payment_successful": "支付成功",
+    "payment_confirmed": "支付已确认！",
+    "payment_failed": "失败"
   }
 }

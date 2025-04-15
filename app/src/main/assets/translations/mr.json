@@ -28,7 +28,8 @@
     "total_orders": "एकूण ऑर्डर",
     "sales_amount_label": "आजची विक्री",
     "total_orders_label": "एकूण ऑर्डर",
-    "app_title": "एपीओएस",
+    "app_title": "APOS",
+    "view_analytics": "विश्लेषण पहा",
     "recent_transactions": "अलीकडील व्यवहार",
     "profile": "प्रोफाइल",
     "reset_password": "पासवर्ड रीसेट करा",
@@ -257,5 +258,13 @@
     "banner": "एपीओएस",
     "payment_successful": "पेमेंट यशस्वी",
     "transaction_id_label": "व्यवहार आयडी : "
+  },
+  "payment_processing": {
+    "banner": "एपीओएस",
+    "total_amount": "एकूण रक्कम",
+    "user_not_authenticated": "वापरकर्ता प्रमाणित नाही",
+    "payment_successful": "पेमेंट यशस्वी",
+    "payment_confirmed": "पेमेंटची पुष्टी झाली!",
+    "payment_failed": "अयशस्वी"
   }
 }
