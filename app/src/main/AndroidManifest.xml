@@ -99,6 +99,9 @@
             android:name=".ui.activities.PaymentGateway"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.PrinterActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.UpiPayment"
             android:exported="false" />
         <activity
