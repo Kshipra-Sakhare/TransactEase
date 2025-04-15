@@ -65,132 +65,127 @@
         </com.google.android.material.card.MaterialCardView>
     </RelativeLayout>
 
-    <!-- 2x2 Grid for Filters -->
-    <GridLayout
-        android:id="@+id/filterGridLayout"
+    <!-- Horizontal Scrollable Filter Bar -->
+    <HorizontalScrollView
+        android:id="@+id/filterScrollView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:columnCount="2"
-        android:layout_margin="4dp"
-        android:alignmentMode="alignMargins"
         android:layout_below="@+id/searchRow"
-        android:layout_gravity="center">
+        android:layout_marginTop="4dp"
+        android:scrollbars="horizontal"
+        android:scrollbarSize="4dp"
+        android:fadeScrollbars="false"
+        android:scrollbarStyle="outsideOverlay"
+        android:scrollbarThumbHorizontal="@color/default_chip_bg">
 
-        <!-- Status Filter Chip -->
-        <com.google.android.material.chip.Chip
-            android:id="@+id/statusFilterChip"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:checkable="false"
-            android:clickable="true"
-            android:layout_margin="4dp"
-            android:layout_columnWeight="1"
-            android:layout_row="0"
-            android:layout_column="0"
-            android:text="Status"
-            style="@style/Widget.MaterialComponents.Chip.Filter"
-            app:chipIcon="@drawable/ic_arrow_drop_down"
-            app:chipIconVisible="true"
-            app:chipIconSize="24dp"/>
+        <LinearLayout
+            android:id="@+id/filterContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingBottom="6dp">
 
-        <!-- Payment Mode Filter Chip -->
-        <com.google.android.material.chip.Chip
-            android:id="@+id/paymentModeFilterChip"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_margin="4dp"
-            android:layout_columnWeight="1"
-            android:layout_row="0"
-            android:layout_column="1"
-            android:text="Transaction Mode"
-            style="@style/Widget.MaterialComponents.Chip.Filter"
-            app:chipIcon="@drawable/ic_arrow_drop_down"
-            app:chipIconVisible="true"
-            app:chipIconSize="24dp"
-            android:checkable="false"
-            android:clickable="true"
-            app:closeIconEnabled="false"/>
+            <!-- From Date Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/fromDateButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_margin="4dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="From Date"
+                android:textAllCaps="false"
+                android:textColor="@color/black"
+                app:icon="@drawable/baseline_edit_calendar_24"
+                app:iconGravity="textStart" />
 
-        <!-- From Date Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/fromDateButton"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_margin="4dp"
-            android:layout_columnWeight="1"
-            android:layout_row="1"
-            android:layout_column="0"
-            android:text="From Date"
-            android:textColor="@color/black"
-            android:textAllCaps="false"
-            app:icon="@drawable/baseline_edit_calendar_24"
-            app:iconGravity="textStart"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"/>
+            <!-- To Date Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/toDateButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_margin="4dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="To Date"
+                android:textAllCaps="false"
+                android:textColor="@color/black"
+                app:icon="@drawable/baseline_edit_calendar_24"
+                app:iconGravity="textStart" />
 
-        <!-- To Date Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/toDateButton"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_margin="4dp"
-            android:layout_columnWeight="1"
-            android:layout_row="1"
-            android:layout_column="1"
-            android:text="To Date"
-            android:textColor="@color/black"
-            android:textAllCaps="false"
-            app:icon="@drawable/baseline_edit_calendar_24"
-            app:iconGravity="textStart"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"/>
+            <!-- Status Filter Chip -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/statusFilterChip"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_margin="4dp"
+                android:checkable="false"
+                android:clickable="true"
+                android:text="Status"
+                app:chipIcon="@drawable/ic_arrow_drop_down"
+                app:chipIconSize="24dp"
+                app:chipIconVisible="true" />
 
-        <!-- Amount Filter Chip -->
-        <com.google.android.material.chip.Chip
-            android:id="@+id/amountFilterChip"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_margin="4dp"
-            android:layout_columnWeight="1"
-            android:layout_row="2"
-            android:layout_column="0"
-            android:text="Amount"
-            style="@style/Widget.MaterialComponents.Chip.Filter"
-            app:chipIcon="@drawable/ic_arrow_drop_down"
-            app:chipIconVisible="true"
-            android:checkable="false"
-            android:clickable="true"
-            app:chipIconSize="24dp"
-            app:closeIconEnabled="false"/>
+            <!-- Payment Mode Filter Chip -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/paymentModeFilterChip"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_margin="4dp"
+                android:checkable="false"
+                android:clickable="true"
+                android:text="Transaction Mode"
+                app:chipIcon="@drawable/ic_arrow_drop_down"
+                app:chipIconSize="24dp"
+                app:chipIconVisible="true"
+                app:closeIconEnabled="false" />
 
-        <!-- Amount Filter Chip -->
-        <com.google.android.material.chip.Chip
-            android:id="@+id/debit_creditChip"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_margin="4dp"
-            android:layout_columnWeight="1"
-            android:layout_row="2"
-            android:layout_column="1"
-            android:text="Debit/Credit"
-            style="@style/Widget.MaterialComponents.Chip.Filter"
-            app:chipIcon="@drawable/ic_arrow_drop_down"
-            app:chipIconVisible="true"
-            android:checkable="false"
-            android:clickable="true"
-            app:chipIconSize="24dp"
-            app:closeIconEnabled="false"/>
-    </GridLayout>
+            <!-- Amount Filter Chip -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/amountFilterChip"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_margin="4dp"
+                android:checkable="false"
+                android:clickable="true"
+                android:text="Amount"
+                app:chipIcon="@drawable/ic_arrow_drop_down"
+                app:chipIconSize="24dp"
+                app:chipIconVisible="true"
+                app:closeIconEnabled="false" />
+
+            <!-- Debit/Credit Filter Chip -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/debit_creditChip"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_margin="4dp"
+                android:checkable="false"
+                android:clickable="true"
+                android:text="Debit/Credit"
+                app:chipIcon="@drawable/ic_arrow_drop_down"
+                app:chipIconSize="24dp"
+                app:chipIconVisible="true"
+                app:closeIconEnabled="false" />
+        </LinearLayout>
+    </HorizontalScrollView>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/applyFiltersButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/filterGridLayout"
+        android:layout_below="@+id/filterScrollView"
         android:layout_marginLeft="15dp"
         android:layout_marginRight="15dp"
+        android:layout_marginTop="5dp"
         android:text="Apply Filters" />
 
     <androidx.recyclerview.widget.RecyclerView

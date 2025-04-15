@@ -1,12 +1,7 @@
 package com.example.transact_ease.ui.activities
 
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.pdf.PdfDocument
 import android.os.Bundle
-import android.os.CancellationSignal
-import android.os.ParcelFileDescriptor
 import android.print.*
 import android.util.Log
 import android.view.View
@@ -14,6 +9,7 @@ import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.viewReceipt.Headers
+import com.example.transact_ease.data.model.viewReceipt.TransactionDetails
 import com.example.transact_ease.data.model.viewReceipt.requestDetails
 import com.example.transact_ease.data.model.viewReceipt.viewReceiptRequest
 import com.example.transact_ease.data.model.viewReceipt.viewReceiptResponse
@@ -36,7 +32,7 @@ class viewReceipt : AppCompatActivity() {
         getTransactionDetails(transactionId)
 
         findViewById<Button>(R.id.printreceipt).setOnClickListener {
-            printReceipt(findViewById(R.id.receiptLayout))
+            printReceipt()
         }
     }
 
@@ -115,68 +111,42 @@ class viewReceipt : AppCompatActivity() {
         }
     }
 
-    private fun printReceipt(view: View) {
-        val bitmap = getBitmapFromView(view) ?: return
-        val printManager = getSystemService(PRINT_SERVICE) as PrintManager
+    private fun printReceipt() {
+        // Get all the text views with their values
+        val transactionDetails = collectTransactionDetails()
 
-        val printAdapter = object : PrintDocumentAdapter() {
-            override fun onLayout(
-                oldAttributes: PrintAttributes?,
-                newAttributes: PrintAttributes?,
-                cancellationSignal: CancellationSignal?,
-                callback: LayoutResultCallback?,
-                p4: Bundle?
-            ) {
-                callback?.onLayoutFinished(
-                    PrintDocumentInfo.Builder("CustomerReceipt.pdf")
-                        .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
-                        .build(), true
-                )
-            }
+        Log.d("Passing Transaction Details to Printer Activity", transactionDetails.toString())
 
-            override fun onWrite(
-                pages: Array<PageRange>?,
-                destination: ParcelFileDescriptor?,
-                cancellationSignal: CancellationSignal?,
-                callback: WriteResultCallback?
-            ) {
-                try {
-                    val pdfDocument = PdfDocument()
-                    val pageInfo = PdfDocument.PageInfo.Builder(600, 800, 1).create()
-                    val page = pdfDocument.startPage(pageInfo)
-                    val canvas = page.canvas
-
-                    val scaleFactor = minOf(
-                        pageInfo.pageWidth.toFloat() / bitmap.width,
-                        pageInfo.pageHeight.toFloat() / bitmap.height
-                    )
-
-                    val scaledWidth = (bitmap.width * scaleFactor).toInt()
-                    val scaledHeight = (bitmap.height * scaleFactor).toInt()
-
-                    val left = (pageInfo.pageWidth - scaledWidth) / 2f
-                    val top = (pageInfo.pageHeight - scaledHeight) / 2f
-
-                    val scaledBitmap = Bitmap.createScaledBitmap(bitmap, scaledWidth, scaledHeight, true)
-                    canvas.drawBitmap(scaledBitmap, left, top, null)
-
-                    pdfDocument.finishPage(page)
-                    destination?.let { pdfDocument.writeTo(ParcelFileDescriptor.AutoCloseOutputStream(it)) }
-                    pdfDocument.close()
-                    callback?.onWriteFinished(arrayOf(PageRange.ALL_PAGES))
-                } catch (e: Exception) {
-                    Log.e("TRANSACTEASE", "Print Error: ${e.message}")
-                    Toast.makeText(this@viewReceipt, "Error printing receipt", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-        printManager.print("Customer Receipt", printAdapter, null)
+        // Start PrinterActivity with the transaction details
+        val intent = Intent(this, PrinterActivity::class.java)
+        intent.putExtra("TRANSACTION_DETAILS", transactionDetails)
+        startActivity(intent)
     }
 
-    private fun getBitmapFromView(view: View): Bitmap? {
-        return Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).apply {
-            val canvas = Canvas(this)
-            view.draw(canvas)
-        }
+    private fun collectTransactionDetails(): TransactionDetails {
+        return TransactionDetails(
+            amount = findViewById<TextView>(R.id.amount).text.toString(),
+            merchantName = findViewById<TextView>(R.id.merchantName).text.toString(),
+            address = findViewById<TextView>(R.id.address).text.toString(),
+            bankName = findViewById<TextView>(R.id.bankName).text.toString(),
+            paymentMode = findViewById<TextView>(R.id.paymentMode).text.toString(),
+            authCode = findViewById<TextView>(R.id.authCode).text.toString(),
+            dateTime = findViewById<TextView>(R.id.dateTime).text.toString(),
+            rrn = findViewById<TextView>(R.id.rrn).text.toString(),
+            transactionId = findViewById<TextView>(R.id.trxnIdText).text.toString(),
+            orderId = findViewById<TextView>(R.id.orderIdText).text.toString(),
+            cardNumber = findViewById<TextView>(R.id.cardNumber).text.toString(),
+            bankMID = findViewById<TextView>(R.id.bankMID).text.toString(),
+            bankTID = findViewById<TextView>(R.id.bankTID).text.toString(),
+            aid = findViewById<TextView>(R.id.AID).text.toString(),
+            apprCode = findViewById<TextView>(R.id.apprCode).text.toString(),
+            acquiringBank = findViewById<TextView>(R.id.acquiringBank).text.toString(),
+            cardType = findViewById<TextView>(R.id.cardType).text.toString(),
+            appLabel = findViewById<TextView>(R.id.appLabel).text.toString(),
+            transactionType = findViewById<TextView>(R.id.transactionType).text.toString(),
+            serialNumber = findViewById<TextView>(R.id.serialNumber).text.toString(),
+            mid = findViewById<TextView>(R.id.MidText).text.toString(),
+            tid = findViewById<TextView>(R.id.TidText).text.toString()
+        )
     }
 }
