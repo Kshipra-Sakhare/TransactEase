@@ -22,6 +22,7 @@ import java.util.Locale
 class PaymentSuccessActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private lateinit var tts: TextToSpeech
     private lateinit var messageToSpeak: String
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,7 +73,7 @@ class PaymentSuccessActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
         Handler(Looper.getMainLooper()).postDelayed({
             val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
             val intent = Intent(this, viewReceipt::class.java)
-            Log.d("TRANSACTEASE", "received TID $transactionId")
+            Log.d(TAG, "received TID $transactionId")
             intent.putExtra("transactionId", transactionId)
             startActivity(intent)
             finish()

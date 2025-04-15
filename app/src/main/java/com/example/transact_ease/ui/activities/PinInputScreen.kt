@@ -9,6 +9,7 @@ import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -34,6 +35,7 @@ import java.time.format.DateTimeFormatter
 import kotlin.random.Random
 
 class PinInputScreen : AppCompatActivity() {
+    val TAG = "TransactEase"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -75,6 +77,10 @@ class PinInputScreen : AppCompatActivity() {
             }
         }
 
+        val pis = findViewById<TextView>(R.id.amount_pis)
+        val amount = intent.getStringExtra("transactionAmount") ?:"N/A"
+        pis.text = amount
+
 
     }
 
@@ -95,7 +101,7 @@ class PinInputScreen : AppCompatActivity() {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
         if (token == null) {
-            Log.e("PinInputScreen", "User not authenticated. JWT token missing.")
+            Log.e(TAG, "User not authenticated. JWT token missing.")
             Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
             return
         }
@@ -110,12 +116,12 @@ class PinInputScreen : AppCompatActivity() {
 
         // Ensure amount is valid before proceeding
         if (doubleAmount <= 0) {
-            Log.e("PinInputScreen", "Invalid transaction amount: $doubleAmount")
+            Log.e(TAG, "Invalid transaction amount: $doubleAmount")
             Toast.makeText(this, "Invalid transaction amount", Toast.LENGTH_SHORT).show()
             return
         }
 
-        Log.d("TransactEase", "Received Amount: $amount, Converted Amount: $doubleAmount")
+        Log.d(TAG, "Received Amount: $amount, Converted Amount: $doubleAmount")
         val PIN = findViewById<EditText>(R.id.PIN).text.toString()
         val instrument_number = intent.getStringExtra("instrumentNumber") ?: "N/A" // Get the amount from the received intent
 
@@ -171,14 +177,14 @@ class PinInputScreen : AppCompatActivity() {
             )
         )
 
-        Log.d("TRANSACTEASE", "In PinInputScreen Sending Payment Create Request: $request")
+        Log.d(TAG, "In PinInputScreen Sending Payment Create Request: $request")
 
         RetrofitClient.instance.generatePaymentCreateRequest("Bearer $token", request)
             .enqueue(object : Callback<PaymentCreateResponse> {
                 override fun onResponse(call: Call<PaymentCreateResponse>, response: Response<PaymentCreateResponse>) {
                     if (response.isSuccessful) {
                         response.body()?.let {
-                            Log.d("TRANSACTEASE", " in pininputscreen API Response: $it")
+                            Log.d(TAG, " in pininputscreen API Response: $it")
                             if (it.responseCode == "0") {
                                 val responseToken = it.responseData.token
                                 //Toast.makeText(this@PinInputScreen, "Transaction Successful", Toast.LENGTH_SHORT).show()
@@ -200,7 +206,7 @@ class PinInputScreen : AppCompatActivity() {
 
                                 }, 2000) // 2000 milliseconds = 2 seconds
                             } else {
-                                Log.e("TRANSACTEASE", "Transaction Failed in pininputscreen: ${it}")
+                                Log.e(TAG, "Transaction Failed in pininputscreen: ${it}")
                                 //Toast.makeText(this@PinInputScreen, "Transaction Failed", Toast.LENGTH_SHORT).show()
                                 val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
                                 intent.putExtra("instrumentNumber",instrument_number)
@@ -212,8 +218,8 @@ class PinInputScreen : AppCompatActivity() {
                         }
                     } else {
                         val errorBody = response.errorBody()?.string()
-                        Log.e("TRANSACTEASE", "Transaction Failed: $errorBody")
-                        Log.d("TRANSACTEASE", "Instrument Number in PinInput: ${instrument_number}")
+                        Log.e(TAG, "Transaction Failed: $errorBody")
+                        Log.d(TAG, "Instrument Number in PinInput: ${instrument_number}")
 
                         //Toast.makeText(this@PinInputScreen, "Transaction Failed: $errorBody", Toast.LENGTH_SHORT).show()
                         val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
@@ -227,7 +233,7 @@ class PinInputScreen : AppCompatActivity() {
                 }
 
                 override fun onFailure(call: Call<PaymentCreateResponse>, t: Throwable) {
-                    Log.e("TRANSACTEASE", "Transaction Failed due to network failure: ${t.message}", t)
+                    Log.e(TAG, "Transaction Failed due to network failure: ${t.message}", t)
                     val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
                     intent.putExtra("transactionAmount", doubleAmount.toString())
                     intent.putExtra("transactionId", transactionId)

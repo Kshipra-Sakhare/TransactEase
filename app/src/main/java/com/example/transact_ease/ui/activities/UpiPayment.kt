@@ -22,7 +22,7 @@ class UpiPayment : AppCompatActivity() {
     private lateinit var cancelButton: Button
     private lateinit var paymentAmount: TextView
     private lateinit var languageManager: LanguageManager
-
+    val TAG = "TransactEase"
     private val UPI_PAYMENT_REQUEST_CODE = 100
 
     override fun onCreate(savedInstanceState: Bundle?) {

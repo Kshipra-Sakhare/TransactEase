@@ -26,7 +26,8 @@ class Settings : AppCompatActivity() {
     private lateinit var radioDomesticLanguages: RadioButton
     private lateinit var spinnerLanguage: Spinner
 
-    private val TAG = "Settings"
+
+    val TAG = "TransactEase"
     private lateinit var languageManager: LanguageManager
     private lateinit var currentLanguage: String
     private lateinit var currentCategory: String

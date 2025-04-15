@@ -21,13 +21,14 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 class viewReceipt : AppCompatActivity() {
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_view_receipt)
 
         val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
-        Log.e("TRANSACTEASE", "Viewing Receipt for TID: $transactionId")
+        Log.e(TAG, "Viewing Receipt for TID: $transactionId")
 
         getTransactionDetails(transactionId)
 
@@ -65,12 +66,12 @@ class viewReceipt : AppCompatActivity() {
                             }
                         }
                     } else {
-                        Log.e("TRANSACTEASE", "Response Failed: ${response.errorBody()?.string()}")
+                        Log.e(TAG, "Response Failed: ${response.errorBody()?.string()}")
                     }
                 }
 
                 override fun onFailure(call: Call<viewReceiptResponse>, t: Throwable) {
-                    Log.e("TRANSACTEASE", "Request Failed: ${t.message}")
+                    Log.e(TAG, "Request Failed: ${t.message}")
                 }
             })
     }
@@ -78,7 +79,7 @@ class viewReceipt : AppCompatActivity() {
     private fun populateReceipt(receipt: viewReceiptResponse) {
         val txn = receipt.responseData.firstOrNull { it.debitCredit == "Credit" } ?: return
 
-        Log.d("TRANSACTEASE", txn.toString())
+        Log.d(TAG, txn.toString())
 
         // Parse the original date string
         val originalFormat = DateTimeFormatter.ISO_DATE_TIME
@@ -113,7 +114,7 @@ class viewReceipt : AppCompatActivity() {
         // Get all the text views with their values
         val transactionDetails = collectTransactionDetails()
 
-        Log.d("Passing Transaction Details to Printer Activity", transactionDetails.toString())
+        Log.d(TAG, transactionDetails.toString())
 
         // Start PrinterActivity with the transaction details
         val intent = Intent(this, PrinterActivity::class.java)

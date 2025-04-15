@@ -57,7 +57,7 @@ class Transaction_History : AppCompatActivity() {
     private lateinit var languageManager: LanguageManager
     private lateinit var currentLanguage: String
 
-    private val TAG = "Transaction_History"
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

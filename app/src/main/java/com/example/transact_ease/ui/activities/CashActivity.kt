@@ -37,6 +37,7 @@ class CashActivity : AppCompatActivity() {
 
     private lateinit var proceedButton: Button
     private lateinit var languageManager: LanguageManager
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -133,7 +134,7 @@ class CashActivity : AppCompatActivity() {
                     ).show()
                 } else if (recipientAmountValue >= payableAmountValue) {
                     proceedButton.isClickable = false
-                    Log.d("PaymentActivity", "Proceed button clicked, starting PaymentProcessing: $recipientAmountValue")
+                    Log.d(TAG, "Proceed button clicked, starting PaymentProcessing: $recipientAmountValue")
                     val transactionId = TransactionUtils.generateTransactionId()
                     val requestId = TransactionUtils.generateRequestId()
                     val orderId = TransactionUtils.generateOrderId()
@@ -148,7 +149,7 @@ class CashActivity : AppCompatActivity() {
                 }
             }
         } catch (e: Exception) {
-            Log.d("ERROR_PP", e.toString())
+            Log.d(TAG, e.toString())
             Toast.makeText(
                 this,
                 LanguageUtils.getString(this, "cash_activity.error", e.message ?: "Unknown"),
@@ -184,7 +185,7 @@ class CashActivity : AppCompatActivity() {
             return
         }
 
-        Log.d("DEBUG", "Amount: ${doubleAmount}")
+        Log.d(TAG, "Amount: ${doubleAmount}")
 
         val request = PaymentCreateRequest(
             header = Headers(
@@ -238,14 +239,14 @@ class CashActivity : AppCompatActivity() {
             )
         )
 
-        Log.d("TRANSACTEASE", "In Cash Activity Sending Payment Create Request: $request")
+        Log.d(TAG, "In Cash Activity Sending Payment Create Request: $request")
 
         RetrofitClient.instance.generatePaymentCreateRequest("Bearer $token", request)
             .enqueue(object : Callback<PaymentCreateResponse> {
                 override fun onResponse(call: Call<PaymentCreateResponse>, response: Response<PaymentCreateResponse>) {
                     if (response.isSuccessful) {
                         response.body()?.let {
-                            Log.d("TRANSACTEASE", "In Cash Activity API Response: $it")
+                            Log.d(TAG, "In Cash Activity API Response: $it")
                             if (it.responseCode == "0") {
                                 val responseToken = it.responseData.token
                                 val handler = Handler(mainLooper)

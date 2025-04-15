@@ -18,6 +18,7 @@ class PaymentFailureActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
     private lateinit var tts: TextToSpeech
     private lateinit var messageToSpeak: String
     private lateinit var transactionID: String
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,7 +45,7 @@ class PaymentFailureActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
         transactionID = transactionId.toString()
 
         val instrumentNumber = intent.getStringExtra("instrumentNumber") ?: "N/A"
-        Log.d("TRANSACTEASE", "In payment failure activity instrument number : $instrumentNumber")
+        Log.d(TAG, "In payment failure activity instrument number : $instrumentNumber")
     }
 
     private fun applyTranslations() {

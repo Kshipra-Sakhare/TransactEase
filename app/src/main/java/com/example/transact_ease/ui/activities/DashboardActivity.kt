@@ -56,6 +56,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var pieChartEntries: List<PieEntry>
     private lateinit var transactionAdapter: TransactionAdapter
     private lateinit var bottomSheetDialog: BottomSheetDialog
+    val TAG = "TransactEase"
 
     private val transactionList = mutableListOf<Transaction>()
 
@@ -160,7 +161,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         // To: Current time
         val toDateTime = LocalDateTime.now().format(formatter)
 
-        Log.d("DATETIME", "From Date time : $fromDateTime \n To Date time: $toDateTime")
+        Log.d(TAG, "From Date time : $fromDateTime \n To Date time: $toDateTime")
 
         // Load all transactions by default
         searchTransaction(

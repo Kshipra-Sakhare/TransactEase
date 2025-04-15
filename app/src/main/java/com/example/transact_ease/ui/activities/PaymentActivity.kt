@@ -29,6 +29,7 @@ class PaymentActivity : AppCompatActivity() {
     private val MAX_TRANSACTION_AMOUNT = 500000.0
     // Minimum transaction amount
     private val MIN_TRANSACTION_AMOUNT = 1.0
+    val TAG = "TransactEase"
 
     private lateinit var proceedButton: Button
     private lateinit var amountEditText: EditText
@@ -205,7 +206,7 @@ class PaymentActivity : AppCompatActivity() {
 
             // Format the amount to ensure it has at most 2 decimal places
             val formattedAmount = String.format("%.2f", amountValue)
-            Log.d("PaymentActivity", "Proceed button clicked, starting Payment Option: $formattedAmount")
+            Log.d(TAG, "Proceed button clicked, starting Payment Option: $formattedAmount")
             val intent = Intent(this@PaymentActivity, Select_Payment_Option::class.java)
             intent.putExtra("Amount", formattedAmount)
             startActivity(intent)

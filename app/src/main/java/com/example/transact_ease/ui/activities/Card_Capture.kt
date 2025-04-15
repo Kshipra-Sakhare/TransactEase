@@ -16,7 +16,7 @@ import com.github.devnied.emvnfccard.parser.EmvTemplate
 class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
 
     private var mNfcAdapter: NfcAdapter? = null
-    private val TAG = "NFC_APP"
+    private val TAG = "TransactEase"
 
     private lateinit var tapAnimation: LottieAnimationView
 
@@ -112,7 +112,7 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
 
                             val transactionAmount = intent.getStringExtra("transactionAmount") ?: "N/A" // Get the amount from the received intent
                             val intent = Intent(this@Card_Capture, PinInputScreen::class.java)
-                            Log.d("Transactease", "Transaction Amount in card capture $transactionAmount")
+                            Log.d(TAG, "Transaction Amount in card capture $transactionAmount")
                             intent.putExtra("transactionAmount", transactionAmount) // Pass the amount correctly
                             intent.putExtra("instrumentNumber",cardNumber)
                             startActivity(intent)

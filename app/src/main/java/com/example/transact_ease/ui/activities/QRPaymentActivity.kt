@@ -47,6 +47,7 @@ class QRPaymentActivity : AppCompatActivity() {
     private lateinit var invoiceId: String
     private lateinit var transactionID: String
     private lateinit var transactionToken: String
+    val TAG = "TransactEase"
 
     // Define ActionID values as constants
     private object ActionID {
@@ -64,8 +65,8 @@ class QRPaymentActivity : AppCompatActivity() {
                             val respData = data.getStringExtra("resp_data") ?: ""
                             val message = data.getStringExtra("message") ?: ""
 
-                            Log.d("Response", respData)
-                            Log.d("Response", message)
+                            Log.d(TAG, "Response:$respData")
+                            Log.d(TAG,"Response$ message")
                             Toast.makeText(
                                 applicationContext,
                                 "Result: $respData",
@@ -85,12 +86,12 @@ class QRPaymentActivity : AppCompatActivity() {
                         }
                     }
                     0 -> { // RESULT_CANCELED
-                        Log.d("TRANSACTEASE", "Payment was canceled")
+                        Log.d(TAG, "Payment was canceled")
                         Toast.makeText(applicationContext, "Payment canceled", Toast.LENGTH_LONG).show()
                         navigateToFailure(transactionID, amount)
                     }
                     else -> {
-                        Log.d("TRANSACTEASE", "Unknown payment result code: ${result.resultCode}")
+                        Log.d(TAG, "Unknown payment result code: ${result.resultCode}")
                         Toast.makeText(
                             applicationContext,
                             "Contact WLPAY APPLICATION",
@@ -159,7 +160,7 @@ class QRPaymentActivity : AppCompatActivity() {
 
             paymentResultLauncher.launch(intent)
         } catch (e: Exception) {
-            Log.e("PaymentDebug", "UPI Payment Error: ${e.message}")
+            Log.e(TAG, "UPI Payment Error: ${e.message}")
             Toast.makeText(this, "Error launching payment: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
@@ -176,7 +177,7 @@ class QRPaymentActivity : AppCompatActivity() {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
         if (token == null) {
-            Log.e("QRPaymentActivity", "User not authenticated. JWT token missing.")
+            Log.e(TAG, "User not authenticated. JWT token missing.")
             Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
             return
         }
@@ -187,7 +188,7 @@ class QRPaymentActivity : AppCompatActivity() {
 
         // Ensure amount is valid before proceeding
         if (amount <= 0) {
-            Log.e("QRPaymentActivity", "Invalid transaction amount: $amount")
+            Log.e(TAG, "Invalid transaction amount: $amount")
             Toast.makeText(this, "Invalid transaction amount", Toast.LENGTH_SHORT).show()
             return
         }
@@ -244,29 +245,29 @@ class QRPaymentActivity : AppCompatActivity() {
             )
         )
 
-        Log.d("TRANSACTEASE", "In QRPayment Sending Payment Create Request: $request")
+        Log.d(TAG, "In QRPayment Sending Payment Create Request: $request")
 
         RetrofitClient.instance.generatePaymentCreateRequest("Bearer $token", request)
             .enqueue(object : Callback<PaymentCreateResponse> {
                 override fun onResponse(call: Call<PaymentCreateResponse>, response: Response<PaymentCreateResponse>) {
                     if (response.isSuccessful) {
                         response.body()?.let {
-                            Log.d("TRANSACTEASE", "In QRPayment Activity API Response: $it")
+                            Log.d(TAG, "In QRPayment Activity API Response: $it")
                             if (it.responseCode == "0") {
                                 transactionToken = it.responseData.token
-                                Log.e("TRANSACTEASE", "Transaction Successful: ${it}")
+                                Log.e(TAG, "Transaction Successful: ${it}")
                             } else {
-                                Log.e("TRANSACTEASE", "Transaction Failed: ${it}")
+                                Log.e(TAG, "Transaction Failed: ${it}")
                             }
                         }
                     } else {
                         val errorBody = response.errorBody()?.string()
-                        Log.e("TRANSACTEASE", "Transaction Failed: $errorBody")
+                        Log.e(TAG, "Transaction Failed: $errorBody")
                     }
                 }
 
                 override fun onFailure(call: Call<PaymentCreateResponse>, t: Throwable) {
-                    Log.e("TRANSACTEASE", "Transaction Failed: ${t.message}", t)
+                    Log.e(TAG, "Transaction Failed: ${t.message}", t)
                 }
             })
     }
@@ -276,7 +277,7 @@ class QRPaymentActivity : AppCompatActivity() {
         val token = sharedPref.getString("JWT_TOKEN", null)
 
         if (token == null) {
-            Log.e("TRANSACTEASE", "JWT Token not found in SharedPreferences")
+            Log.e(TAG, "JWT Token not found in SharedPreferences")
             Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
             return
         }
@@ -308,7 +309,7 @@ class QRPaymentActivity : AppCompatActivity() {
             )
         )
 
-        Log.d("TRANSACTEASE", "UPI Payment Confirm Request: $request")
+        Log.d(TAG, "UPI Payment Confirm Request: $request")
 
         RetrofitClient.instance.generatePaymentConfirmRequest("Bearer $token", request)
             .enqueue(object : Callback<PaymentConfirmResponse> {
@@ -316,8 +317,8 @@ class QRPaymentActivity : AppCompatActivity() {
                     if (response.isSuccessful) {
                         response.body()?.let {
                             if (it.responseCode == "0") {
-                                Log.d("TRANSACTEASE", "UPI Payment Confirm Response: $response")
-                                Log.d("Payment Confirm", "UPI Payment is confirmed.")
+                                Log.d(TAG, "UPI Payment Confirm Response: $response")
+                                Log.d(TAG, "UPI Payment is confirmed.")
 
                                 val intent = Intent(this@QRPaymentActivity, PaymentSuccessActivity::class.java)
                                 intent.putExtra("transactionAmount", amountPayable.toString())
@@ -334,7 +335,7 @@ class QRPaymentActivity : AppCompatActivity() {
                         }
                     } else {
                         val errorBody = response.errorBody()?.string() ?: "Unknown error"
-                        Log.d("TRANSACTEASE", "UPI Payment Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
+                        Log.d(TAG, "UPI Payment Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
                         val intent = Intent(this@QRPaymentActivity, PaymentFailureActivity::class.java)
                         intent.putExtra("transactionAmount", amountPayable.toString())
                         intent.putExtra("transactionId", transactionId)
@@ -345,7 +346,7 @@ class QRPaymentActivity : AppCompatActivity() {
 
                 override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
                     Toast.makeText(this@QRPaymentActivity, "Failed", Toast.LENGTH_SHORT).show()
-                    Log.d("TRANSACTASE", "In UPI Payment Processing "+t.message)
+                    Log.d(TAG, "In UPI Payment Processing "+t.message)
                     val intent = Intent(this@QRPaymentActivity, PaymentFailureActivity::class.java)
                     intent.putExtra("transactionAmount", amountPayable.toString())
                     intent.putExtra("transactionId", transactionId)

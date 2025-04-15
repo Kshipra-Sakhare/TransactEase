@@ -38,6 +38,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var loginButton: Button
     private lateinit var loadingLayout: FrameLayout
+    val TAG = "TransactEase"
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,7 +83,7 @@ class LoginActivity : AppCompatActivity() {
 
             if (response.token.isNotEmpty()) {
                 saveToken(response.token)
-                Log.d("TransactEase", "JWT Authentication successful: ${response.token}")
+                Log.d(TAG, "JWT Authentication successful: ${response.token}")
                 response.token
             } else {
                 withContext(Dispatchers.Main) {
@@ -96,7 +97,7 @@ class LoginActivity : AppCompatActivity() {
             }
         } catch (e: Exception) {
             withContext(Dispatchers.Main) {
-                Log.d("TransactEase", "JWT Error: ${e.message}")
+                Log.d(TAG, "JWT Error: ${e.message}")
                 Toast.makeText(
                     this@LoginActivity,
                     LanguageUtils.getString(this@LoginActivity, "login.jwt_failed"),
@@ -156,7 +157,7 @@ class LoginActivity : AppCompatActivity() {
         } catch (e: HttpException) {
             withContext(Dispatchers.Main) {
                 loginButton.isClickable=true
-                Log.d("TransactEase", "Login Error: HTTP ${e.code()} - ${e.message()}")
+                Log.d(TAG, "Login Error: HTTP ${e.code()} - ${e.message()}")
                 Toast.makeText(
                     this@LoginActivity,
                     LanguageUtils.getString(this@LoginActivity, "login.login_failed"),
@@ -166,7 +167,7 @@ class LoginActivity : AppCompatActivity() {
         } catch (e: Exception) {
             loginButton.isClickable=true
             withContext(Dispatchers.Main) {
-                Log.d("TransactEase", "Login Error: ${e.message}")
+                Log.d(TAG, "Login Error: ${e.message}")
                 Toast.makeText(
                     this@LoginActivity,
                     LanguageUtils.getString(this@LoginActivity, "login.login_error"),

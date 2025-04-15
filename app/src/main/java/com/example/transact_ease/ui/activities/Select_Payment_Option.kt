@@ -13,7 +13,7 @@ import com.example.transact_ease.R
 import com.example.transact_ease.utils.LanguageUtils
 
 class Select_Payment_Option : AppCompatActivity() {
-    private val TAG = "Select_Payment_Option"
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

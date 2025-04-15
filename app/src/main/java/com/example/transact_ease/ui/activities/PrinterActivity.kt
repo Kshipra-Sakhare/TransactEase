@@ -30,6 +30,7 @@ class PrinterActivity : AppCompatActivity() {
     private var printer: Printer? = null
     private var printTask: PrintTask? = null
     private var transactionDetails: TransactionDetails? = null
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,7 +61,7 @@ class PrinterActivity : AppCompatActivity() {
             }
         } catch (e: Exception) {
             // If any exception occurs during printer initialization, fallback to PDF
-            Log.e("PrinterActivity", "Error initializing printer: ${e.message}")
+            Log.e(TAG, "Error initializing printer: ${e.message}")
             Toast.makeText(this, "Cannot access printer. Opening PDF view.", Toast.LENGTH_SHORT).show()
             openPdfView()
         }
@@ -88,7 +89,7 @@ class PrinterActivity : AppCompatActivity() {
             // Show toast to indicate PDF creation
             Toast.makeText(this, "Creating PDF...", Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            Log.e("PrinterActivity", "Error creating PDF: ${e.message}")
+            Log.e(TAG, "Error creating PDF: ${e.message}")
             Toast.makeText(this, "Failed to generate PDF: ${e.message}", Toast.LENGTH_LONG).show()
             finish()
         }
@@ -193,7 +194,7 @@ class PrinterActivity : AppCompatActivity() {
 
             printTask!!.setPrintBuffer(result)
             printer!!.startPrint(printTask) { i, printTask ->
-                Log.v("ResultControl", "onResult 3 : $i")
+                Log.v(TAG, "onResult 3 : $i")
                 if (i == Printer.PRINTER_OK) {
                     Toast.makeText(applicationContext, "Printed successfully", Toast.LENGTH_LONG)
                         .show()

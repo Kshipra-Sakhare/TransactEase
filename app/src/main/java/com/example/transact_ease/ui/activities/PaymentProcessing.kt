@@ -30,12 +30,13 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
 class PaymentProcessing : AppCompatActivity() {
+    val TAG = "TransactEase"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_payment_processing)
 
-        Log.d("TRANSACTEASE", "Payment Processing Started")
+        Log.d(TAG, "Payment Processing Started")
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -49,23 +50,23 @@ class PaymentProcessing : AppCompatActivity() {
         val amountText = findViewById<TextView>(R.id.amountText)
 
         val amountPayable = intent.getStringExtra("transactionAmount")?.toDoubleOrNull() ?: 0.0
-        Log.d("TRANSACTEASE", "in paymentprocessing Received Amount: $amountPayable")
+        Log.d(TAG, "in paymentprocessing Received Amount: $amountPayable")
         amountText.text = "₹ %.2f".format(amountPayable)
 
         val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
-        Log.d("TRANSACTEASE", "in paymentprocessing Received Transaction ID: $transactionId")
+        Log.d(TAG, "in paymentprocessing Received Transaction ID: $transactionId")
 
         val requestId = intent.getStringExtra("requestId") ?: "N/A"
-        Log.d("TRANSACTEASE", "in paymentprocessing Received Request ID: $requestId")
+        Log.d(TAG, "in paymentprocessing Received Request ID: $requestId")
 
         val orderId = intent.getStringExtra("orderId") ?: "N/A"
-        Log.d("TRANSACTEASE", "in paymentprocessing Received Transaction ID: $orderId")
+        Log.d(TAG, "in paymentprocessing Received Transaction ID: $orderId")
 
         val invoiceId = intent.getStringExtra("invoiceId") ?: "N/A"
-        Log.d("TRANSACTEASE", "in paymentprocessing Received Request ID: $invoiceId")
+        Log.d(TAG, "in paymentprocessing Received Request ID: $invoiceId")
 
         val paymentMode = intent.getStringExtra("PAYMENT_MODE") ?: "N/A"
-        Log.d("TRANSACTEASE", "in paymentprocessing Received PAYMENT_MODE: $paymentMode")
+        Log.d(TAG, "in paymentprocessing Received PAYMENT_MODE: $paymentMode")
 
         progressBar.visibility = View.VISIBLE
 
@@ -78,7 +79,7 @@ class PaymentProcessing : AppCompatActivity() {
             "IzzyPay SmartCard"-> Handler(Looper.getMainLooper()).postDelayed({
                 val instrumentNumber = intent.getStringExtra("instrumentNumber")
                 generateConfirmRequest(transactionId, amountPayable, requestId, orderId, invoiceId, instrumentNumber.toString(), "IzzyPay SmartCard")
-                Log.d("TRANSACTEASE", "Instrument number in PaymentProcessing $instrumentNumber")
+                Log.d(TAG, "Instrument number in PaymentProcessing $instrumentNumber")
                 progressBar.visibility = View.GONE
             }, 3000)
         }
@@ -98,10 +99,10 @@ class PaymentProcessing : AppCompatActivity() {
             Toast.makeText(this, LanguageUtils.getString(this, "payment_processing.user_not_authenticated"), Toast.LENGTH_SHORT).show()
             return
         } else {
-            Log.d("TRANSACTEASE", "JWT Token: $token")
+            Log.d(TAG, "JWT Token: $token")
         }
 
-        Log.d("TRANSACTEASE", intent.getStringExtra("responseToken") ?: "")
+        Log.d(TAG, intent.getStringExtra("responseToken") ?: "")
 
         val currentDateTime = TransactionUtils.createTimestamp()
 
@@ -131,18 +132,18 @@ class PaymentProcessing : AppCompatActivity() {
             )
         )
 
-        Log.d("TRANSACTEASE","Payment Confirm Request: $request")
+        Log.d(TAG,"Payment Confirm Request: $request")
 
         RetrofitClient.instance.generatePaymentConfirmRequest("Bearer $token", request)
             .enqueue(object : Callback<PaymentConfirmResponse> {
                 override fun onResponse(call: Call<PaymentConfirmResponse>, response: Response<PaymentConfirmResponse>) {
                     if (response.isSuccessful) {
-                        Log.d("TRANSACTEASE",response.toString())
+                        Log.d(TAG,response.toString())
                         response.body()?.let {
                             if (it.responseCode == "0") {
                                 //Toast.makeText(this@PaymentProcessing, LanguageUtils.getString(this@PaymentProcessing, "payment_processing.payment_confirmed"), Toast.LENGTH_SHORT).show()
-                                Log.d("TRANSACTEASE","Payment Confirm Response: $response")
-                                Log.d("Payment Confirm", "Payment is confirmed.")
+                                Log.d(TAG,"Payment Confirm Response: $response")
+                                Log.d(TAG, "Payment is confirmed.")
 
                                 val intent = Intent(this@PaymentProcessing, PaymentSuccessActivity::class.java)
                                 intent.putExtra("transactionAmount", amountPayable.toString())
@@ -160,7 +161,7 @@ class PaymentProcessing : AppCompatActivity() {
                         }
                     } else {
                         val errorBody = response.errorBody()?.string() ?: "Unknown error"
-                        Log.d("TRANSACTEASE", "In Payment Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
+                        Log.d(TAG, "In Payment Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
                         val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
                         intent.putExtra("transactionAmount", amountPayable.toString())
                         intent.putExtra("transactionId", transactionId)
@@ -172,7 +173,7 @@ class PaymentProcessing : AppCompatActivity() {
 
                 override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
                     Toast.makeText(this@PaymentProcessing, LanguageUtils.getString(this@PaymentProcessing, "payment_processing.payment_failed"), Toast.LENGTH_SHORT).show()
-                    Log.d("TRANSACTEASE", "In Payment Processing "+t.message)
+                    Log.d(TAG, "In Payment Processing "+t.message)
                     val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
                     intent.putExtra("transactionAmount", amountPayable.toString())
                     intent.putExtra("transactionId", transactionId)

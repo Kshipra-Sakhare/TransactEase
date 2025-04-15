@@ -14,7 +14,7 @@ import com.example.transact_ease.R
 import com.example.transact_ease.utils.LanguageUtils
 
 class Category_Selection : AppCompatActivity() {
-    private val TAG = "Category_Selection"
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

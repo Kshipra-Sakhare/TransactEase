@@ -45,6 +45,7 @@ class PaymentGateway : AppCompatActivity() {
     private lateinit var invoiceId: String
     private lateinit var transactionID: String
     private lateinit var transactionToken: String
+    val TAG = "TransactEase"
 
     var paymentResultLauncher: ActivityResultLauncher<Intent> = registerForActivityResult(
         StartActivityForResult(),
@@ -57,8 +58,8 @@ class PaymentGateway : AppCompatActivity() {
                             val respData = data.getStringExtra("resp_data") ?: ""
                             val message = data.getStringExtra("message") ?: ""
 
-                            Log.d("Response", respData)
-                            Log.d("Response", message)
+                            Log.d(TAG, "Response:$respData")
+                            Log.d(TAG, "Response Message:$message")
                             Toast.makeText(
                                 applicationContext,
                                 "Result: $respData",
@@ -87,12 +88,12 @@ class PaymentGateway : AppCompatActivity() {
                         }
                     }
                     0 -> { // RESULT_CANCELED
-                        Log.d("TRANSACTEASE", "Payment was canceled")
+                        Log.d(TAG, "Payment was canceled")
                         Toast.makeText(applicationContext, "Payment canceled", Toast.LENGTH_LONG).show()
                         navigateToFailure(transactionID, amount)
                     }
                     else -> {
-                        Log.d("TRANSACTEASE", "Unknown payment result code: ${result.resultCode}")
+                        Log.d(TAG, "Unknown payment result code: ${result.resultCode}")
                         Toast.makeText(
                             applicationContext,
                             "Contact WLPAY APPLICATION",
@@ -199,7 +200,7 @@ class PaymentGateway : AppCompatActivity() {
             return
         }
 
-        Log.d("DEBUG", "Amount: $amount")
+        Log.d(TAG, "Amount: $amount")
 
         val request = PaymentCreateRequest(
             header = Headers(
@@ -253,19 +254,19 @@ class PaymentGateway : AppCompatActivity() {
             )
         )
 
-        Log.d("TRANSACTEASE", "In Payment Gateway Sending Payment Create Request: $request")
+        Log.d(TAG, "In Payment Gateway Sending Payment Create Request: $request")
 
         RetrofitClient.instance.generatePaymentCreateRequest("Bearer $token", request)
             .enqueue(object : Callback<PaymentCreateResponse> {
                 override fun onResponse(call: Call<PaymentCreateResponse>, response: Response<PaymentCreateResponse>) {
                     if (response.isSuccessful) {
                         response.body()?.let {
-                            Log.d("TRANSACTEASE", "In Payment Gateway Activity API Response: $it")
+                            Log.d(TAG, "In Payment Gateway Activity API Response: $it")
                             if (it.responseCode == "0") {
                                 transactionToken = it.responseData.token
-                                Log.d("TRANSACTEASE", "Transaction Initiated Successfully: $it")
+                                Log.d(TAG, "Transaction Initiated Successfully: $it")
                             } else {
-                                Log.e("TRANSACTEASE", "Transaction Initiation Failed: $it")
+                                Log.e(TAG, "Transaction Initiation Failed: $it")
                                 Toast.makeText(
                                     applicationContext,
                                     "Failed to initiate payment",
@@ -316,7 +317,7 @@ class PaymentGateway : AppCompatActivity() {
             navigateToFailure(transactionId, amountPayable.toString())
             return
         } else {
-            Log.d("TRANSACTEASE", "JWT Token: $token")
+            Log.d(TAG, "JWT Token: $token")
         }
 
         val currentDateTime = TransactionUtils.createTimestamp()
@@ -346,17 +347,17 @@ class PaymentGateway : AppCompatActivity() {
             )
         )
 
-        Log.d("TRANSACTEASE", "Payment Confirm Request: $request")
+        Log.d(TAG, "Payment Confirm Request: $request")
 
         RetrofitClient.instance.generatePaymentConfirmRequest("Bearer $token", request)
             .enqueue(object : Callback<PaymentConfirmResponse> {
                 override fun onResponse(call: Call<PaymentConfirmResponse>, response: Response<PaymentConfirmResponse>) {
                     if (response.isSuccessful) {
-                        Log.d("TRANSACTEASE", response.toString())
+                        Log.d(TAG, response.toString())
                         response.body()?.let {
                             if (it.responseCode == "0") {
-                                Log.d("TRANSACTEASE", "Payment Confirm Response: $response")
-                                Log.d("Payment Confirm", "Payment is confirmed.")
+                                Log.d(TAG, "Payment Confirm Response: $response")
+                                Log.d(TAG, "Payment is confirmed.")
 
                                 val intent = Intent(this@PaymentGateway, PaymentSuccessActivity::class.java)
                                 intent.putExtra("transactionAmount", amountPayable.toString())
@@ -373,14 +374,14 @@ class PaymentGateway : AppCompatActivity() {
                         }
                     } else {
                         val errorBody = response.errorBody()?.string() ?: "Unknown error"
-                        Log.d("TRANSACTEASE", "In Payment Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
+                        Log.d(TAG, "In Payment Response failed: Code ${response.code()}, Message: ${response.message()}, Error Body: $errorBody")
                         navigateToFailure(transactionId, amountPayable.toString())
                     }
                 }
 
                 override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
                     Toast.makeText(this@PaymentGateway, "Failed", Toast.LENGTH_SHORT).show()
-                    Log.d("TRANSACTEASE", "In Payment Processing: ${t.message}")
+                    Log.d(TAG, "In Payment Processing: ${t.message}")
                     navigateToFailure(transactionId, amountPayable.toString())
                 }
             })

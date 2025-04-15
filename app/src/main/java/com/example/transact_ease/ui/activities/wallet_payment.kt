@@ -14,7 +14,7 @@ import com.example.transact_ease.R
 import com.example.transact_ease.utils.LanguageUtils
 
 class wallet_payment : AppCompatActivity() {
-    private val TAG = "wallet_payment"
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

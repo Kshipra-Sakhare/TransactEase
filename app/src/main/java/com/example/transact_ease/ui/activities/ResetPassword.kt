@@ -40,6 +40,7 @@ class ResetPassword : AppCompatActivity() {
     private lateinit var tvMobileLabel2: TextView
     private var generatedOtp: String? = null
     private var generatedRequestID: String? = null
+    val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -196,7 +197,7 @@ class ResetPassword : AppCompatActivity() {
             templateId = 11
         )
 
-        Log.d("API_RESPONSE", otpRequest.toString())
+        Log.d(TAG, otpRequest.toString())
         sendOTPRequest(otpRequest)
     }
 
@@ -223,7 +224,7 @@ class ResetPassword : AppCompatActivity() {
                 val jwtToken: String? = getJwtToken()
 
                 if (jwtToken != null) {
-                    Log.d("JWT Token", jwtToken)
+                    Log.d(TAG, jwtToken)
                 }
 
                 if (jwtToken == null) {
@@ -241,7 +242,7 @@ class ResetPassword : AppCompatActivity() {
 
                 withContext(Dispatchers.Main) {
                     if (response != null) {
-                        Log.d("API_RESPONSE", "Full Response: $response")
+                        Log.d(TAG, "Full Response: $response")
                         if (response.responseCode == "0") {
                             Toast.makeText(
                                 this@ResetPassword,
@@ -258,7 +259,7 @@ class ResetPassword : AppCompatActivity() {
                     }
                 }
             } catch (e: Exception) {
-                Log.d("API_RESPONSE", "Error: ${e.message}")
+                Log.d(TAG, "Error: ${e.message}")
                 withContext(Dispatchers.Main) {
                     Toast.makeText(
                         this@ResetPassword,
@@ -349,7 +350,7 @@ class ResetPassword : AppCompatActivity() {
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
-                    Log.d("API_RESPONSE", "Error: ${e.message}")
+                    Log.d(TAG, "Error: ${e.message}")
                     Toast.makeText(
                         this@ResetPassword,
                         "${LanguageUtils.getString(this@ResetPassword, "reset_password.error")}: ${e.message}",

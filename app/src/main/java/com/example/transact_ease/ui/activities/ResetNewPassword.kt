@@ -25,6 +25,7 @@ import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.withContext
 
 class ResetNewPassword : AppCompatActivity() {
+    val TAG = "TransactEase"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -42,8 +43,8 @@ class ResetNewPassword : AppCompatActivity() {
         val confirmPassword = findViewById<TextInputLayout>(R.id.etConfirmPassword).editText?.text.toString()
 
 
-        Log.d("APOS", newPassword)
-        Log.d("APOS", confirmPassword)
+        Log.d(TAG, newPassword)
+        Log.d(TAG, confirmPassword)
 
         // Validate input fields
         if (!validateInputs(oldPassword, newPassword, confirmPassword)) {
@@ -97,7 +98,7 @@ class ResetNewPassword : AppCompatActivity() {
                     else -> "An unexpected error occurred: ${e.message}"
                 }
 
-                Log.d("Reset New Password",errorMessage)
+                Log.d(TAG,errorMessage)
                 val intent = Intent(this@ResetNewPassword, DashboardActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
