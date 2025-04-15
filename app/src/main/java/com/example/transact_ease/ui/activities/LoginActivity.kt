@@ -31,6 +31,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 import androidx.core.content.edit
+import com.example.transact_ease.data.model.UserLogin.ResponseData
 import kotlinx.coroutines.delay
 
 class LoginActivity : AppCompatActivity() {
@@ -112,32 +113,32 @@ class LoginActivity : AppCompatActivity() {
             val response = RetrofitClient.instance.userLogin("Bearer $token", request)
 
             withContext(Dispatchers.Main) {
-                if (response != null) {
+                if (response.responseCode=="200") {
                     // Save user profile data from UserResponse
-                    val userProfile = UserResponse(
-                        uid = response.uid,
-                        username = response.username,
-                        fullname = response.fullname,
-                        phonenumber = response.phonenumber,
-                        role = response.role,
-                        email = response.email,
-                        state = response.state,
-                        city = response.city,
-                        sol_id = response.sol_id,
-                        employeeid = response.employeeid,
-                        lastlogin = response.lastlogin,
-                        pincode = response.pincode
+                    val userProfile = ResponseData(
+                        uid = response.responseData.uid,
+                        username = response.responseData.username,
+                        fullname = response.responseData.fullname,
+                        phonenumber = response.responseData.phonenumber,
+                        role = response.responseData.role,
+                        email = response.responseData.email,
+                        state = response.responseData.state,
+                        city = response.responseData.city,
+                        sol_id = response.responseData.sol_id,
+                        employeeid = response.responseData.employeeid,
+                        lastlogin = response.responseData.lastlogin,
+                        pincode = response.responseData.pincode
                     )
-                    UserResponse.saveToPreferences(this@LoginActivity, userProfile)
+                    ResponseData.saveToPreferences(this@LoginActivity, userProfile)
 
                     val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
-                    sharedPref.edit() { putString("user_email", response.email) }
+                    sharedPref.edit() { putString("user_email", response.responseData.email) }
                     val bgImage = findViewById<CardView>(R.id.ivLogo)
                     loadingLayout.visibility = View.GONE
                     bgImage.alpha = 0.1f
                     Toast.makeText(
                         this@LoginActivity,
-                        LanguageUtils.getString(this@LoginActivity, "login.welcome_message", response.fullname),
+                        LanguageUtils.getString(this@LoginActivity, "login.welcome_message", response.responseData.fullname),
                         Toast.LENGTH_LONG
                     ).show()
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))

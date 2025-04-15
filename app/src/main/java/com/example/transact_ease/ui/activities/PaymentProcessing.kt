@@ -72,7 +72,7 @@ class PaymentProcessing : AppCompatActivity() {
                 progressBar.visibility = View.GONE
             }, 3000)
 
-            "IzzyPaySmartCard"-> Handler(Looper.getMainLooper()).postDelayed({
+            "IzzyPay SmartCard"-> Handler(Looper.getMainLooper()).postDelayed({
                 val instrumentNumber = intent.getStringExtra("instrumentNumber")
                 generateConfirmRequest(transactionId, amountPayable, requestId, orderId, invoiceId, instrumentNumber.toString(), "IzzyPay SmartCard")
                 Log.d("TRANSACTEASE", "Instrument number in PaymentProcessing $instrumentNumber")

@@ -432,6 +432,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="View Analytics" />
+
             </LinearLayout>
 
 
@@ -459,6 +460,7 @@
             app:menu="@menu/bottom_navigation_menu"
             app:labelVisibilityMode="labeled"
             app:itemIconTint="@color/white"
+            app:itemIconSize="32dp"
             app:itemTextColor="@color/white"
             app:itemActiveIndicatorStyle="@android:color/transparent">
         </com.google.android.material.bottomnavigation.BottomNavigationView>

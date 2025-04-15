@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.utils.LanguageUtils
 
@@ -34,7 +35,7 @@ class ViewProfile : AppCompatActivity() {
     }
 
     private fun loadUserProfile() {
-        val userProfile = UserResponse.getFromPreferences(this)
+        val userProfile = ResponseData.getFromPreferences(this)
         userProfile?.let { profile ->
             findViewById<TextView>(R.id.tvName)?.text = profile.fullname
             findViewById<TextView>(R.id.tvMobile)?.text = profile.phonenumber

@@ -2,11 +2,12 @@ package com.example.transact_ease.ui.activities
 
 
 import android.app.Dialog
+import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.Bundle
+import android.print.PrintManager
 import android.util.Log
 import android.view.View
 import android.view.Window
@@ -18,6 +19,7 @@ import com.example.transact_ease.R
 import com.example.transact_ease.data.model.viewReceipt.FontAlignment.alignCenterSize1
 import com.example.transact_ease.data.model.viewReceipt.FontAlignment.alignCenterSize2
 import com.example.transact_ease.data.model.viewReceipt.FontAlignment.leftRightAlignment
+import com.example.transact_ease.data.model.viewReceipt.ReceiptPrintDocumentAdapter
 import com.example.transact_ease.data.model.viewReceipt.TransactionDetails
 import com.pos.device.printer.PrintCanvas
 import com.pos.device.printer.PrintTask
@@ -33,28 +35,63 @@ class PrinterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_printer)
 
+        try {
+            // Try to initialize printer
+            printer = Printer.getInstance()
 
-        // Initialize printer
-        printer = Printer.getInstance()
-        printTask = PrintTask()
-        printTask!!.gray = 120
+            // Check if printer is supported
+            if (printer != null) {
+                printTask = PrintTask()
+                printTask!!.gray = 120
 
+                // Get transaction details if available
+                if (intent.hasExtra("TRANSACTION_DETAILS")) {
+                    transactionDetails = intent.getSerializableExtra("TRANSACTION_DETAILS") as TransactionDetails?
 
-        // Get transaction details if available
-        if (intent.hasExtra("TRANSACTION_DETAILS")) {
-            transactionDetails =
-                intent.getSerializableExtra("TRANSACTION_DETAILS") as TransactionDetails?
-
-
-            // Auto-print if we have data
-            if (transactionDetails != null) {
-                onPrintClick()
+                    // Auto-print if we have data
+                    if (transactionDetails != null) {
+                        onPrintClick()
+                    }
+                }
+            } else {
+                // Printer not supported, show PDF version
+                Toast.makeText(this, "Printer not supported on this device. Opening PDF view.", Toast.LENGTH_SHORT).show()
+                openPdfView()
             }
+        } catch (e: Exception) {
+            // If any exception occurs during printer initialization, fallback to PDF
+            Log.e("PrinterActivity", "Error initializing printer: ${e.message}")
+            Toast.makeText(this, "Cannot access printer. Opening PDF view.", Toast.LENGTH_SHORT).show()
+            openPdfView()
         }
     }
 
-    fun onClickPrinter(view: View?) {
-        onPrintClick()
+    private fun openPdfView() {
+        try {
+            // Check if transaction details exist
+            if (transactionDetails == null) {
+                // Finish this activity and go back to viewReceipt
+                Toast.makeText(this, "No transaction details available", Toast.LENGTH_SHORT).show()
+                finish()
+                return
+            }
+
+            // Create a print manager instance
+            val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
+
+            // Set job name, which will be displayed in the print queue
+            val jobName = "TransactEase_Receipt_${transactionDetails!!.transactionId}"
+
+            // Start a print job
+            printManager.print(jobName, ReceiptPrintDocumentAdapter(this, transactionDetails!!), null)
+
+            // Show toast to indicate PDF creation
+            Toast.makeText(this, "Creating PDF...", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            Log.e("PrinterActivity", "Error creating PDF: ${e.message}")
+            Toast.makeText(this, "Failed to generate PDF: ${e.message}", Toast.LENGTH_LONG).show()
+            finish()
+        }
     }
 
     fun onPrintClick() {
@@ -109,8 +146,6 @@ class PrinterActivity : AppCompatActivity() {
         )
         canvas.drawText(leftRightAlignment("Order ID", transactionDetails!!.orderId), paint)
         canvas.drawText(leftRightAlignment("Card Number", transactionDetails!!.cardNumber), paint)
-        canvas.drawText(leftRightAlignment("Bank MID", transactionDetails!!.bankMID), paint)
-        canvas.drawText(leftRightAlignment("Bank TID", transactionDetails!!.bankTID), paint)
         canvas.drawText(leftRightAlignment("AID", transactionDetails!!.aid), paint)
         canvas.drawText(leftRightAlignment("APPR Code", transactionDetails!!.apprCode), paint)
         canvas.drawText(

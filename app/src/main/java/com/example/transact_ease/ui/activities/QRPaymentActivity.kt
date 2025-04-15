@@ -27,6 +27,7 @@ import com.example.transact_ease.data.model.Payment_Create.PartyDetails
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse
 import com.example.transact_ease.data.model.Payment_Create.Transaction_Create
+import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.utils.PaymentGatewayUtils
@@ -180,7 +181,7 @@ class QRPaymentActivity : AppCompatActivity() {
             return
         }
 
-        val userProfile = UserResponse.getFromPreferences(this)
+        val userProfile = ResponseData.getFromPreferences(this)
         val email = userProfile?.email
         val currentDateTime = TransactionUtils.createTimestamp()
 

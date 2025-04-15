@@ -18,6 +18,7 @@ import android.widget.EditText
 import android.widget.TextView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.OTPModels.OTPRequest
+import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.utils.LanguageUtils
@@ -52,7 +53,7 @@ class ResetPassword : AppCompatActivity() {
         clearAllFields()
         updateUITexts() // Update UI with translations
 
-        val userProfile = UserResponse.getFromPreferences(this)
+        val userProfile = ResponseData.getFromPreferences(this)
         if (userProfile != null) {
             etMobile.text = userProfile.phonenumber
         }
@@ -166,7 +167,7 @@ class ResetPassword : AppCompatActivity() {
 
     private fun getOTPOnScreen() {
         val mobileNumber = etMobile.text.toString()
-        val userProfile = UserResponse.getFromPreferences(this)
+        val userProfile = ResponseData.getFromPreferences(this)
         val userId = userProfile!!.username
 
         if (!validateMobileNumber()) {
@@ -291,7 +292,7 @@ class ResetPassword : AppCompatActivity() {
         }
 
         val enteredOtp = getEnteredOTP()
-        val userProfile = UserResponse.getFromPreferences(this)
+        val userProfile = ResponseData.getFromPreferences(this)
         val userId = userProfile!!.username
 
         val otpValidationRequest = OTPRequest(

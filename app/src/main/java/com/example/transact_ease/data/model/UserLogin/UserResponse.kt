@@ -4,6 +4,13 @@ import android.content.Context
 import android.util.Log
 
 data class UserResponse(
+    val responseCode: String,
+    val responseDesc: String,
+    val responseTime: String,
+    val responseData: ResponseData
+)
+
+data class ResponseData(
     val uid: Int,
     val username: String,
     val fullname: String,
@@ -18,7 +25,7 @@ data class UserResponse(
     val pincode: String
 ){
     companion object {
-        fun saveToPreferences(context: Context, profile: UserResponse) {
+        fun saveToPreferences(context: Context, profile: ResponseData) {
             val sharedPref = context.getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
             sharedPref.edit().apply {
                 putInt("USER_UID", profile.uid)
@@ -37,10 +44,10 @@ data class UserResponse(
             }
         }
 
-        fun getFromPreferences(context: Context): UserResponse? {
+        fun getFromPreferences(context: Context): ResponseData? {
             val sharedPref = context.getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
             return try {
-                UserResponse(
+                ResponseData(
                     uid = sharedPref.getInt("USER_UID", -1),
                     username = sharedPref.getString("USER_USERNAME", null) ?: throw Exception("Username not found"),
                     fullname = sharedPref.getString("USER_FULLNAME", null) ?: throw Exception("Fullname not found"),

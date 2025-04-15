@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.Payment_Create.*
+import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.utils.LanguageManager
@@ -169,7 +170,7 @@ class CashActivity : AppCompatActivity() {
             return
         }
 
-        val userProfile = UserResponse.getFromPreferences(this)
+        val userProfile = ResponseData.getFromPreferences(this)
         val email = userProfile?.email
         val currentDateTime = TransactionUtils.createTimestamp()
 

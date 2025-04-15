@@ -98,8 +98,6 @@ class viewReceipt : AppCompatActivity() {
             findViewById<TextView>(R.id.trxnIdText).text = txn.transactionId
             findViewById<TextView>(R.id.orderIdText).text = txn.orderId
             findViewById<TextView>(R.id.cardNumber).text = txn.instrumentNumber
-            findViewById<TextView>(R.id.bankMID).text = txn.bankMID
-            findViewById<TextView>(R.id.bankTID).text = txn.bankTID
             findViewById<TextView>(R.id.AID).text = txn.appid
             findViewById<TextView>(R.id.acquiringBank).text = txn.bankName
             findViewById<TextView>(R.id.cardType).text = txn.instrumentType
@@ -136,8 +134,6 @@ class viewReceipt : AppCompatActivity() {
             transactionId = findViewById<TextView>(R.id.trxnIdText).text.toString(),
             orderId = findViewById<TextView>(R.id.orderIdText).text.toString(),
             cardNumber = findViewById<TextView>(R.id.cardNumber).text.toString(),
-            bankMID = findViewById<TextView>(R.id.bankMID).text.toString(),
-            bankTID = findViewById<TextView>(R.id.bankTID).text.toString(),
             aid = findViewById<TextView>(R.id.AID).text.toString(),
             apprCode = findViewById<TextView>(R.id.apprCode).text.toString(),
             acquiringBank = findViewById<TextView>(R.id.acquiringBank).text.toString(),

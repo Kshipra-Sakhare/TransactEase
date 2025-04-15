@@ -13,6 +13,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.ResetPassword.ResetPasswordRequest
+import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.data.model.UserLogin.UserResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -131,7 +132,7 @@ class ResetNewPassword : AppCompatActivity() {
     }
 
     private fun getUsernameFromPreferences(): String {
-        val userProfile = UserResponse.getFromPreferences(this)
+        val userProfile = ResponseData.getFromPreferences(this)
         return userProfile!!.username
     }
 
