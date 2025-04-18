@@ -72,6 +72,9 @@
             android:name=".ui.activities.FAQActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.Validation"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.Settings"
             android:exported="false" />
         <activity

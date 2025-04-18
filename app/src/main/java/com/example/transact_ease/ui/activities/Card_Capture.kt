@@ -23,6 +23,9 @@ import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.IvParameterSpec
+import com.example.transact_ease.utils.Config
+import javax.crypto.spec.SecretKeySpec
+
 
 class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
 
@@ -31,6 +34,7 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
     private lateinit var tapAnimation: LottieAnimationView
     private lateinit var payment_mode: TextView
     private lateinit var amountText: TextView
+
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -143,10 +147,12 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
                             val transactionAmount = intent.getStringExtra("transactionAmount") ?: "N/A"
                             Log.d(TAG, "Transaction Amount: $transactionAmount")
 
-                            val secretKey = getOrCreateAESKey()
+                            val secretKey = getSecretKeyFromConfig()
                             val iv = generateIV()
                             val encryptedCardNumber = encryptAES256(cardNumber, secretKey, iv)
                             val encodedIV = Base64.encodeToString(iv.iv, Base64.DEFAULT)
+
+                            Log.d(TAG, "Encrypted Card Number : $encryptedCardNumber")
 
                             val intent = Intent(this@Card_Capture, PinInputScreen::class.java)
                             intent.putExtra("transactionAmount", transactionAmount)
@@ -179,33 +185,6 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
         }
     }
 
-    private fun getOrCreateAESKey(): SecretKey {
-        val keyStore = KeyStore.getInstance("AndroidKeyStore")
-        keyStore.load(null)
-
-        val alias = "TransactEaseAESKey"
-        if (keyStore.containsAlias(alias)) {
-            val entry = keyStore.getEntry(alias, null) as KeyStore.SecretKeyEntry
-            return entry.secretKey
-        }
-
-        val keyGenerator = KeyGenerator.getInstance(
-            KeyProperties.KEY_ALGORITHM_AES,
-            "AndroidKeyStore"
-        )
-        val keyGenParameterSpec = KeyGenParameterSpec.Builder(
-            alias,
-            KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
-        )
-            .setBlockModes(KeyProperties.BLOCK_MODE_CBC)
-            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_PKCS7)
-            .setKeySize(256)
-            .build()
-
-        keyGenerator.init(keyGenParameterSpec)
-        return keyGenerator.generateKey()
-    }
-
     private fun generateIV(): IvParameterSpec {
         val iv = ByteArray(16)
         java.security.SecureRandom().nextBytes(iv)
@@ -222,5 +201,10 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
             Log.e(TAG, "Encryption failed", e)
             throw RuntimeException("Encryption failed", e)
         }
+    }
+
+    fun getSecretKeyFromConfig(): SecretKey {
+        val decodedKey = Base64.decode(Config.SECRET_KEY, Base64.DEFAULT)
+        return SecretKeySpec(decodedKey, 0, decodedKey.size, "AES")
     }
 }
