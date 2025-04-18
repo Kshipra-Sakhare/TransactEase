@@ -30,7 +30,6 @@ import com.example.transact_ease.data.model.Payment_Create.Transaction_Create
 import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.network.api.RetrofitClient
-import com.example.transact_ease.utils.PaymentGatewayUtils
 import com.example.transact_ease.utils.TransactionUtils
 import retrofit2.Call
 import retrofit2.Callback
@@ -131,7 +130,7 @@ class QRPaymentActivity : AppCompatActivity() {
         }
 
         try {
-            transactionID = PaymentGatewayUtils.getTransactionId()
+            transactionID = TransactionUtils.generateTransactionId()
             requestId = TransactionUtils.generateRequestId()
             orderId = TransactionUtils.generateOrderId()
             invoiceId = TransactionUtils.generateInvoiceId()

@@ -8,14 +8,14 @@ import kotlin.random.Random
 
 object TransactionUtils {
     fun generateTransactionId(): String {
-        val timestamp = System.currentTimeMillis().toString().take(13) // First 13 digits
-        val randomPart = (1000000000000..9999999999999).random().toString() // 12 random digits
-        return timestamp + randomPart // 25-digit numeric string
+        val timestamp = System.currentTimeMillis().toString().take(7) // First 7 digits
+        val randomPart = (100000000..999999999).random().toString() // 8 random digits
+        return timestamp + randomPart // 15-digit numeric string
     }
 
     fun generateOrderId(): String {
-        val timestamp = System.currentTimeMillis().toString().take(10) // First 10 digits
-        val randomPart = (1..20).map { Random.nextInt(0, 10) }.joinToString("") // 20 random digits
+        val timestamp = System.currentTimeMillis().toString().take(8) // First 8 digits
+        val randomPart = (1..7).map { Random.nextInt(0, 10) }.joinToString("") // 7 random digits
         return timestamp + randomPart // 25-digit numeric string
     }
 

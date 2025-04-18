@@ -3,7 +3,6 @@ package com.example.transact_ease.ui.activities
 
 import android.app.Dialog
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -30,6 +29,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.viewReceipt.FontAlignment.alignCenterSize1
 import com.example.transact_ease.data.model.viewReceipt.FontAlignment.alignCenterSize2
+import com.example.transact_ease.data.model.viewReceipt.FontAlignment.alignCenterSize3
 import com.example.transact_ease.data.model.viewReceipt.FontAlignment.leftRightAlignment
 import com.example.transact_ease.data.model.viewReceipt.TransactionDetails
 import com.pos.device.printer.PrintCanvas
@@ -87,9 +87,6 @@ class PrinterActivity : AppCompatActivity() {
         val canvas = PrintCanvas()
         val paint = Paint()
 
-
-
-
         // Header
         setFontStyle(paint, 2, true)
         canvas.drawText(alignCenterSize2("IzzyPay"), paint)
@@ -97,12 +94,10 @@ class PrinterActivity : AppCompatActivity() {
         canvas.drawText(alignCenterSize2("Payment Successful"), paint)
         canvas.drawText("                                        ", paint)
 
-
         // Amount
         setFontStyle(paint, 3, true)
-        canvas.drawText(alignCenterSize2(transactionDetails!!.amount), paint)
+        canvas.drawText(alignCenterSize3(transactionDetails!!.amount), paint)
         canvas.drawText("                                        ", paint)
-
 
         // Merchant Details
         setFontStyle(paint, 1, false)
@@ -113,14 +108,13 @@ class PrinterActivity : AppCompatActivity() {
         canvas.drawText(alignCenterSize1("Auth Code: " + transactionDetails!!.authCode), paint)
         canvas.drawText(alignCenterSize1(transactionDetails!!.dateTime), paint)
         canvas.drawText(alignCenterSize1("RRN: " + transactionDetails!!.rrn), paint)
-        canvas.drawText("                                        ", paint)
 
+        printLine(paint, canvas)
 
         // Payment Details Section
         setFontStyle(paint, 2, true)
         canvas.drawText(alignCenterSize2("Payment Details"), paint)
         canvas.drawText("                                        ", paint)
-
 
         // Transaction Details
         setFontStyle(paint, 1, false)
@@ -153,7 +147,6 @@ class PrinterActivity : AppCompatActivity() {
 
         printLine(paint, canvas)
 
-
         // Footer
         setFontStyle(paint, 1, false)
         canvas.drawText(alignCenterSize1("I agree to pay as per the service agreement."), paint)
@@ -162,7 +155,6 @@ class PrinterActivity : AppCompatActivity() {
         canvas.drawText("                                        ", paint)
         setFontStyle(paint, 1, false)
         canvas.drawText(alignCenterSize1("APOS Version 1.0.0"), paint)
-
 
         // Send to printer
         printData(canvas)
@@ -229,6 +221,7 @@ class PrinterActivity : AppCompatActivity() {
         }
     }
 
+    // Add this helper method to the companion object
     companion object {
         private fun setFontStyle(paint: Paint, size: Int, isBold: Boolean) {
             if (isBold) {
