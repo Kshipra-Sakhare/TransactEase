@@ -441,6 +441,31 @@ object FontAlignment {
         val right_length = rightValue.length
 
         when (left_length) {
+
+            3 -> data = when (right_length) {
+                1 -> "$leftValue                                  $rightValue" //34
+                2 -> "$leftValue                                 $rightValue" //33
+                3 -> "$leftValue                                $rightValue" //32
+                4 -> "$leftValue                               $rightValue" //31
+                5 -> "$leftValue                              $rightValue" //30
+                6 -> "$leftValue                             $rightValue" //29
+                7 -> "$leftValue                            $rightValue" //28
+                8 -> "$leftValue                           $rightValue" //27
+                9 -> "$leftValue                          $rightValue" //26
+                10 -> "$leftValue                         $rightValue" //25
+                11 -> "$leftValue                        $rightValue" //24
+                12 -> "$leftValue                       $rightValue" //23
+                13 -> "$leftValue                      $rightValue" //22
+                14 -> "$leftValue                     $rightValue" //21
+                15 -> "$leftValue                    $rightValue" //20
+                16 -> "$leftValue                   $rightValue" //19
+                17 -> "$leftValue                  $rightValue" //18
+                18 -> "$leftValue                 $rightValue" //17
+                19 -> "$leftValue                $rightValue" //16
+                20 -> "$leftValue               $rightValue" //15
+                else -> "$leftValue      $rightValue"
+            }
+
             4 -> data = when (right_length) {
                 1 -> "$leftValue                                 $rightValue" //33
                 2 -> "$leftValue                                $rightValue" //32
