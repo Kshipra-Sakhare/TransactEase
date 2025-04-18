@@ -31,6 +31,9 @@ import java.time.temporal.ChronoUnit
 
 class PaymentProcessing : AppCompatActivity() {
     val TAG = "TransactEase"
+    private lateinit var amountText: TextView
+    private lateinit var paymentMode: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -43,6 +46,13 @@ class PaymentProcessing : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        amountText = findViewById(R.id.amountText)
+        paymentMode = findViewById(R.id.Payment_mode_p)
+        paymentMode.text = intent.getStringExtra("paymentMode")
+        amountText.text = intent.getStringExtra("transactionAmount")
+
+
 
         applyTranslations()
 
@@ -141,10 +151,8 @@ class PaymentProcessing : AppCompatActivity() {
                         Log.d(TAG,response.toString())
                         response.body()?.let {
                             if (it.responseCode == "0") {
-                                //Toast.makeText(this@PaymentProcessing, LanguageUtils.getString(this@PaymentProcessing, "payment_processing.payment_confirmed"), Toast.LENGTH_SHORT).show()
                                 Log.d(TAG,"Payment Confirm Response: $response")
                                 Log.d(TAG, "Payment is confirmed.")
-
                                 val intent = Intent(this@PaymentProcessing, PaymentSuccessActivity::class.java)
                                 intent.putExtra("transactionAmount", amountPayable.toString())
                                 intent.putExtra("transactionId", transactionId)

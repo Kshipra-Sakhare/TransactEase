@@ -29,7 +29,6 @@ import com.example.transact_ease.R
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
 import com.example.transact_ease.ui.adapters.TransactionAdapter
 import com.example.transact_ease.utils.LanguageUtils
-import com.example.transact_ease.utils.TransactionHelper
 import com.example.transact_ease.utils.TransactionHelper.searchTransaction
 import com.example.transact_ease.utils.LanguageManager
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -415,70 +414,6 @@ class Transaction_History : AppCompatActivity() {
             }
         }
 
-        val applyFilters = findViewById<Button>(R.id.applyFiltersButton)
-        applyFilters.setOnClickListener {
-            val request = TransactionRequest(
-                transaction = TransactionFilter(
-                    customerRefId = FilterValue(filterApplied = false, value = ""),
-                    transactionId = FilterValue(filterApplied = false, value = ""),
-                    transactionDate = DateRangeFilter(
-                        filterApplied = fromDate.isNotEmpty() || toDate.isNotEmpty(),
-                        fromValue = fromDate.ifEmpty { fromDateTime },
-                        toValue = toDate.ifEmpty { toDateTime }
-                    ),
-                    transactionAmount = AmountRangeFilter(
-                        filterApplied = selectedAmountMaxValue != null,
-                        minValue = 0,
-                        maxValue = selectedAmountMaxValue ?: Int.MAX_VALUE
-                    ),
-                    transactionStatus = FilterValue(
-                        filterApplied = selectedStatus != null,
-                        value = selectedStatus ?: ""
-                    ),
-                    paymentMode = FilterList(
-                        filterApplied = selectedPaymentModes.isNotEmpty(),
-                        values = selectedPaymentModes
-                    ),
-                    debitCredit = FilterValue(
-                        filterApplied = selectedTransactionType != null,
-                        value = selectedTransactionType ?: ""
-                    )
-                )
-            )
-
-            Log.d("TransactionRequest", "Request Payload: ${Gson().toJson(request)}")
-
-            TransactionHelper.searchTransaction(
-                this,
-                customerRefIdClass = FilterValue(filterApplied = false, value = ""),
-                transactionIdClass = FilterValue(filterApplied = false, value = ""),
-                transactionDateClass = DateRangeFilter(
-                    filterApplied = fromDate.isNotEmpty() || toDate.isNotEmpty(),
-                    fromValue = fromDate.ifEmpty { fromDateTime },
-                    toValue = toDate.ifEmpty { toDateTime }
-                ),
-                transactionAmountClass = AmountRangeFilter(
-                    filterApplied = selectedAmountMaxValue != null,
-                    minValue = 0,
-                    maxValue = selectedAmountMaxValue ?: Int.MAX_VALUE
-                ),
-                transactionStatusClass = FilterValue(
-                    filterApplied = selectedStatus != null,
-                    value = selectedStatus ?: ""
-                ),
-                paymentModeClass = FilterList(
-                    filterApplied = selectedPaymentModes.isNotEmpty(),
-                    values = selectedPaymentModes
-                ),
-                debitCreditClass = FilterValue(
-                    filterApplied = selectedTransactionType != null,
-                    value = selectedTransactionType ?: ""
-                ),
-                transactionList = transactionList,
-                transactionAdapter = transactionAdapter
-            )
-        }
-
         val searchBarCard = findViewById<MaterialCardView>(R.id.searchBarCard)
         val searchView = findViewById<androidx.appcompat.widget.SearchView>(R.id.searchView)
 
@@ -490,41 +425,117 @@ class Transaction_History : AppCompatActivity() {
             val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
             imm.showSoftInput(searchView, InputMethodManager.SHOW_IMPLICIT)
         }
+        
+        var txn_id =""
+
 
         searchView.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
-                if (!query.isNullOrEmpty()) {
-                    searchTransaction(
-                        context = this@Transaction_History,
-                        customerRefIdClass = FilterValue(filterApplied = false, value = ""),
-                        transactionIdClass = FilterValue(filterApplied = true, value = query),
-                        transactionDateClass = DateRangeFilter(filterApplied = false, fromValue = fromDateTime, toValue = toDateTime),
-                        transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
-                        transactionStatusClass = FilterValue(filterApplied = false, value = ""),
-                        paymentModeClass = FilterList(filterApplied = false, values = listOf("")),
-                        debitCreditClass = FilterValue(filterApplied = false, value = ""),
-                        transactionList = transactionList,
-                        transactionAdapter = transactionAdapter
-                    )
-                    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-                    imm.hideSoftInputFromWindow(searchView.windowToken, 0)
-                } else {
-                    Toast.makeText(
-                        this@Transaction_History,
-                        LanguageUtils.getString(this@Transaction_History, "transaction_history.enter_transaction_id"),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+                // Optional: Hide keyboard on submit
+                val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                imm.hideSoftInputFromWindow(searchView.windowToken, 0)
                 return true
             }
 
             override fun onQueryTextChange(newText: String?): Boolean {
                 if (newText.isNullOrEmpty()) {
-                    loadDefaultTransactions()
+                    loadDefaultTransactions()  // Load full list if search cleared
+                } else {
+                    val txn_id = newText.trim()
+
+                    val transactionFilter = TransactionFilter(
+                        customerRefId = FilterValue(false, ""),
+                        transactionId = FilterValue(true, txn_id),
+                        transactionDate = DateRangeFilter(
+                            filterApplied = fromDate.isNotEmpty() || toDate.isNotEmpty(),
+                            fromValue = fromDate.ifEmpty { fromDateTime },
+                            toValue = toDate.ifEmpty { toDateTime }
+                        ),
+                        transactionAmount = AmountRangeFilter(
+                            filterApplied = selectedAmountMaxValue != null,
+                            minValue = 0,
+                            maxValue = selectedAmountMaxValue ?: Int.MAX_VALUE
+                        ),
+                        transactionStatus = FilterValue(
+                            filterApplied = selectedStatus != null,
+                            value = selectedStatus ?: ""
+                        ),
+                        paymentMode = FilterList(
+                            filterApplied = selectedPaymentModes.isNotEmpty(),
+                            values = selectedPaymentModes
+                        ),
+                        debitCredit = FilterValue(
+                            filterApplied = selectedTransactionType != null,
+                            value = selectedTransactionType ?: ""
+                        )
+                    )
+
+                    searchTransaction(
+                        context = this@Transaction_History,
+                        customerRefIdClass = FilterValue(false, ""),
+                        transactionIdClass = transactionFilter.transactionId,
+                        transactionDateClass = transactionFilter.transactionDate,
+                        transactionAmountClass = transactionFilter.transactionAmount,
+                        transactionStatusClass = transactionFilter.transactionStatus,
+                        paymentModeClass = transactionFilter.paymentMode,
+                        debitCreditClass = transactionFilter.debitCredit,
+                        transactionList = transactionList,
+                        transactionAdapter = transactionAdapter
+                    )
                 }
                 return true
             }
         })
+
+
+        val applyFilters = findViewById<Button>(R.id.applyFiltersButton)
+        applyFilters.setOnClickListener {
+            Log.d(TAG, "TXN_ID : $txn_id")
+
+            val transactionFilter = TransactionFilter(
+                customerRefId = FilterValue(false, ""),
+                transactionId = FilterValue(txn_id.isNotEmpty(), txn_id),
+                transactionDate = DateRangeFilter(
+                    filterApplied = fromDate.isNotEmpty() || toDate.isNotEmpty(),
+                    fromValue = fromDate.ifEmpty { fromDateTime },
+                    toValue = toDate.ifEmpty { toDateTime }
+                ),
+                transactionAmount = AmountRangeFilter(
+                    filterApplied = selectedAmountMaxValue != null,
+                    minValue = 0,
+                    maxValue = selectedAmountMaxValue ?: Int.MAX_VALUE
+                ),
+                transactionStatus = FilterValue(
+                    filterApplied = selectedStatus != null,
+                    value = selectedStatus ?: ""
+                ),
+                paymentMode = FilterList(
+                    filterApplied = selectedPaymentModes.isNotEmpty(),
+                    values = selectedPaymentModes
+                ),
+                debitCredit = FilterValue(
+                    filterApplied = selectedTransactionType != null,
+                    value = selectedTransactionType ?: ""
+                )
+            )
+
+            val request = TransactionRequest(transaction = transactionFilter)
+            Log.d("TransactionRequest", "Request Payload: ${Gson().toJson(request)}")
+
+            searchTransaction(
+                this,
+                customerRefIdClass = FilterValue(false, ""),
+                transactionIdClass = FilterValue(txn_id.isNotEmpty(), txn_id),
+                transactionDateClass = transactionFilter.transactionDate,
+                transactionAmountClass = transactionFilter.transactionAmount,
+                transactionStatusClass = transactionFilter.transactionStatus,
+                paymentModeClass = transactionFilter.paymentMode,
+                debitCreditClass = transactionFilter.debitCredit,
+                transactionList = transactionList,
+                transactionAdapter = transactionAdapter
+            )
+        }
+
 
         val closeButton = searchView.findViewById<ImageView>(androidx.appcompat.R.id.search_close_btn)
         closeButton?.setOnClickListener {

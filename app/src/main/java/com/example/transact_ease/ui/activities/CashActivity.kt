@@ -44,6 +44,7 @@ class CashActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_cash)
 
+
         // Initialize language manager
         languageManager = LanguageManager(this)
 
@@ -139,7 +140,11 @@ class CashActivity : AppCompatActivity() {
                     val requestId = TransactionUtils.generateRequestId()
                     val orderId = TransactionUtils.generateOrderId()
                     val invoiceId = TransactionUtils.generateInvoiceId()
-                    generateCreateRequest(transactionId, requestId, orderId, invoiceId, payableAmountValue)
+                    val intent = Intent(this@CashActivity,Validation::class.java)
+                    intent.putExtra("transactionAmount", payableAmountValue.toString())
+                    startActivity(intent)
+                    finish()
+//                    generateCreateRequest(transactionId, requestId, orderId, invoiceId, payableAmountValue)
                 } else {
                     Toast.makeText(
                         this,
@@ -193,9 +198,9 @@ class CashActivity : AppCompatActivity() {
                 requestTime = currentDateTime.toString(),
                 requestType = "CREATE",
                 version = "1.0",
-                channelId = "1",
+                channelId = 1,
                 participantId = "CORP001",
-                branchId = "",
+                branchId = 0,
                 mid = "030524100000069",
                 tid = "DT56789",
                 appID = "POS_APP_01",

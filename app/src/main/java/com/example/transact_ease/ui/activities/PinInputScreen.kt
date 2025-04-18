@@ -85,11 +85,16 @@ class PinInputScreen : AppCompatActivity() {
     }
 
     fun onProceedButtonClicked(view: View) {
-        val transactionId = TransactionUtils.generateTransactionId() // Generate a 25-digit transaction ID
-        val requestId = TransactionUtils.generateRequestId() // Generate a 25-digit transaction ID
+        val transactionId = TransactionUtils.generateTransactionId()
+        val requestId = TransactionUtils.generateRequestId()
         val orderId = TransactionUtils.generateOrderId()
         val invoiceId = TransactionUtils.generateInvoiceId()
-        generateCreateRequest(transactionId,requestId, orderId, invoiceId)
+        val amount = intent.getStringExtra("transactionAmount")?:"N/A"
+        val intent = Intent(this@PinInputScreen,Validation::class.java)
+        intent.putExtra("transactionAmount", amount)
+        startActivity(intent)
+        finish()
+//        generateCreateRequest(transactionId,requestId, orderId, invoiceId)
     }
 
     fun onBackButtonClicked(view: View) {
@@ -131,9 +136,9 @@ class PinInputScreen : AppCompatActivity() {
                 requestTime = currentDateTime,
                 requestType = "CREATE",
                 version = "1.0",
-                channelId = "1",
+                channelId = 1,
                 participantId = "CORP001",
-                branchId = "",
+                branchId = 0,
                 mid = "030524100000069",
                 tid = "DT56789",
                 appID = "POS_APP_01",
