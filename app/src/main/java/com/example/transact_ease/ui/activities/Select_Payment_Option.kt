@@ -52,6 +52,7 @@ class Select_Payment_Option : AppCompatActivity() {
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
         val intent = Intent(this, CashActivity::class.java)
         intent.putExtra("Amount", amount.text.toString())
+        intent.putExtra("paymentMode", "Cash")
         startActivity(intent)
     }
 
@@ -60,6 +61,7 @@ class Select_Payment_Option : AppCompatActivity() {
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
         val intent = Intent(this, UpiPayment::class.java)
         intent.putExtra("Amount", amount.text.toString())
+        intent.putExtra("paymentMode", "UPI")
         startActivity(intent)
     }
 
@@ -68,6 +70,7 @@ class Select_Payment_Option : AppCompatActivity() {
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
         val intent = Intent(this, QRPaymentActivity::class.java)
         intent.putExtra("Amount", amount.text.toString())
+        intent.putExtra("paymentMode", "QR")
         startActivity(intent)
     }
 
@@ -76,6 +79,7 @@ class Select_Payment_Option : AppCompatActivity() {
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
         val intent = Intent(this, PaymentGateway::class.java)
         intent.putExtra("Amount", amount.text.toString())
+        intent.putExtra("paymentMode", "PaymentGateway")
         startActivity(intent)
     }
 
@@ -84,6 +88,7 @@ class Select_Payment_Option : AppCompatActivity() {
         val intent = Intent(this@Select_Payment_Option, Card_Capture::class.java)
         Log.d(TAG, "Transaction Amount in select payment option $transactionAmount")
         intent.putExtra("transactionAmount", transactionAmount)
+        intent.putExtra("paymentMode", "IzzyPay SmartCard")
         startActivity(intent)
         finish()
     }
