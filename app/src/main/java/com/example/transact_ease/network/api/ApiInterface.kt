@@ -1,6 +1,8 @@
 package com.example.transact_ease.network.api
 
 import TransactionRequest
+import com.example.transact_ease.data.model.Dashboard.DashboardRequest
+import com.example.transact_ease.data.model.Dashboard.DashboardResponse
 import com.example.transact_ease.data.model.JWT_Token.JwtRequest
 import com.example.transact_ease.data.model.JWT_Token.TokenResponse
 import com.example.transact_ease.data.model.OTPModels.OTPRequest
@@ -75,4 +77,10 @@ interface ApiInterface {
         @Header("Authorization") token: String,
         @Body request: PaymentConfirmRequest
     ):Call<PaymentConfirmResponse>
+
+    @POST("gateway/GetMerchantDashboard")
+    fun getDashboardData(
+        @Header("Authorization") token: String,
+        @Body request: DashboardRequest
+    ):Call<DashboardResponse>
 }

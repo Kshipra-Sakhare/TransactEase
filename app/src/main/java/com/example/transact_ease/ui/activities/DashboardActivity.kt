@@ -1,9 +1,5 @@
 package com.example.transact_ease.ui.activities
 
-import AmountRangeFilter
-import DateRangeFilter
-import FilterList
-import FilterValue
 import android.app.DatePickerDialog
 import android.content.Intent
 import android.graphics.Color
@@ -12,7 +8,9 @@ import android.os.Bundle
 import android.util.Log
 import android.view.MenuItem
 import android.view.View
-import android.widget.*
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AlertDialog
@@ -20,12 +18,19 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.transact_ease.R
+import com.example.transact_ease.data.model.Dashboard.DashboardRequest
+import com.example.transact_ease.data.model.Dashboard.DashboardResponse
+import com.example.transact_ease.data.model.Dashboard.PaymentMode
+import com.example.transact_ease.data.model.Dashboard.SalesData
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
+import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.databinding.ActivityDashboardBinding
+import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.ui.adapters.TransactionAdapter
-import com.example.transact_ease.utils.TransactionHelper.searchTransaction
 import com.example.transact_ease.utils.LanguageUtils
+import com.example.transact_ease.utils.TransactionUtils
 import com.example.transact_ease.voidTransactions
+import com.github.mikephil.charting.charts.PieChart
 import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.PieData
@@ -34,18 +39,14 @@ import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.navigation.NavigationView
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 import java.text.NumberFormat
-import java.text.SimpleDateFormat
-import java.time.LocalDateTime
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
-import java.util.Date
 import java.util.Locale
 import kotlin.system.exitProcess
-import androidx.core.view.isVisible
-import com.github.mikephil.charting.charts.PieChart
-import com.google.android.material.bottomsheet.BottomSheetDialog
 
 class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener {
 
@@ -119,8 +120,80 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             }
         }
 
+        setUpDashboardData()
         // Update UI texts with translations
         updateUITexts()
+    }
+
+    private fun setUpDashboardData() {
+        val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("JWT_TOKEN", null)
+        if (token == null) {
+            Log.e(TAG, "User not authenticated. JWT token missing.")
+            return
+        }
+
+        // Show loading indicators
+        binding.progressBar.visibility = View.VISIBLE
+
+        val userProfile = ResponseData.getFromPreferences(this)
+        val userId = userProfile?.email
+        val fromDate = TransactionUtils.createTimestamp().toString()
+        val toDate = TransactionUtils.createTimestamp().toString()
+
+        val request = DashboardRequest(userId.toString(), "Merchant Operator", fromDate, toDate, "1D", "220325100000871", "")
+        RetrofitClient.instance.getDashboardData("Bearer $token", request)
+            .enqueue(object : Callback<DashboardResponse> {
+                override fun onResponse(call: Call<DashboardResponse>, response: Response<DashboardResponse>) {
+                    // Hide loading indicators
+                    binding.progressBar.visibility = View.GONE
+
+                    if (response.isSuccessful) {
+                        response.body()?.let { dashboardResponse ->
+                            Log.d(TAG, "In Dashboard Activity API Response: $dashboardResponse")
+                            if (dashboardResponse.responseCode == "0") {
+                                // Make sure there's response data
+                                if (dashboardResponse.responseData.isNotEmpty()) {
+                                    val salesData = dashboardResponse.responseData[0]
+
+                                    // Update sales amount and orders count
+                                    updateDashboardSummary(salesData)
+
+                                    // Update transactions list with top 5 transactions
+                                    updateTransactionsList(salesData.topFiveTxn)
+
+                                    // Update pie chart with payment mode data
+                                    updatePieChartWithApiData(salesData.paymentMode)
+                                } else {
+                                    Log.e(TAG, "Dashboard response data is empty")
+                                }
+                            } else {
+                                Log.e(TAG, "Dashboard API error: ${dashboardResponse.responseDesc}")
+                            }
+                        }
+                    } else {
+                        val errorBody = response.errorBody()?.string()
+                        Log.e(TAG, "Dashboard API error: $errorBody")
+                    }
+                }
+
+                override fun onFailure(call: Call<DashboardResponse>, t: Throwable) {
+                    // Hide loading indicators
+//                    binding.progressBar?.visibility = View.GONE
+//                    binding.dashboardContent?.visibility = View.VISIBLE
+
+                    Log.e(TAG, "Dashboard API failure: ${t.message}", t)
+                }
+            })
+    }
+
+    private fun updateDashboardSummary(salesData: SalesData) {
+        val currentLocale = Locale(LanguageUtils.getCurrentLanguage())
+        val numberFormat = NumberFormat.getNumberInstance(currentLocale)
+
+        // Update the TextViews with formatted values
+        binding.salesAmount.text = numberFormat.format(salesData.totalSales)
+        binding.totalOrdersCount.text = numberFormat.format(salesData.totalOrders)
     }
 
     private fun setupDrawer() {
@@ -145,37 +218,51 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         }
         recyclerView.adapter = transactionAdapter
 
-        // Load all transactions by default
-        loadDefaultTransactions()
         if(transactionList.isEmpty()){
             binding.recentTransactionsTitle.text = "${LanguageUtils.getString(this, "dashboard.recent_transactions")} \n\n ${LanguageUtils.getString(this, "dashboard.no_transactions")}"
         }
     }
 
-    private fun loadDefaultTransactions() {
-        val formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+    private fun updateTransactionsList(transactions: List<com.example.transact_ease.data.model.Dashboard.Transaction>) {
+        // Clear existing transactions
+        transactionList.clear()
 
-        // From: Today at 00:00
-        val fromDateTime = LocalDateTime.now().with(LocalTime.MIDNIGHT).format(formatter)
+        // Map Dashboard.Transaction to TransactionSummary.Transaction
+        transactions.forEach { dashboardTxn ->
+            try {
+                val transaction = Transaction(
+                    number = dashboardTxn.transactionid,
+                    amount = dashboardTxn.transactionamount,
+                    time = dashboardTxn.transactiondate,
+                    // Convert the status string to an integer status code
+                    checkIcon = convertStatusToIcon(dashboardTxn.transactionstatus.toString()),
+                    type = dashboardTxn.transactionmode,
+                )
+                transactionList.add(transaction)
+            } catch (e: Exception) {
+                Log.e(TAG, "Error mapping transaction: ${e.message}")
+            }
+        }
 
-        // To: Current time
-        val toDateTime = LocalDateTime.now().format(formatter)
+        // Notify adapter about data change
+        transactionAdapter.notifyDataSetChanged()
 
-        Log.d(TAG, "From Date time : $fromDateTime \n To Date time: $toDateTime")
+        // Update "no transactions" message if needed
+        if (transactionList.isEmpty()) {
+            binding.recentTransactionsTitle.text = "${LanguageUtils.getString(this, "dashboard.recent_transactions")} \n\n ${LanguageUtils.getString(this, "dashboard.no_transactions")}"
+        } else {
+            binding.recentTransactionsTitle.text = LanguageUtils.getString(this, "dashboard.recent_transactions")
+        }
+    }
 
-        // Load all transactions by default
-        searchTransaction(
-            this,
-            customerRefIdClass = FilterValue(filterApplied = false, value = ""),
-            transactionIdClass = FilterValue(filterApplied = false, value = ""),
-            transactionDateClass = DateRangeFilter(filterApplied = true, fromValue = fromDateTime, toValue = toDateTime),
-            transactionAmountClass = AmountRangeFilter(filterApplied = false, minValue = 0, maxValue = Int.MAX_VALUE),
-            transactionStatusClass = FilterValue(filterApplied = false, value = ""),
-            paymentModeClass = FilterList(filterApplied = false, values = listOf("")),
-            debitCreditClass = FilterValue(filterApplied = false, value = ""),
-            transactionList = transactionList,  // Pass your list
-            transactionAdapter = transactionAdapter // Pass your adapter
-        )
+    // Helper function to convert status string to icon code
+    private fun convertStatusToIcon(status: String): Int {
+        return when (status.lowercase()) {
+            "0" -> R.drawable.circle_background   //Initiated(only create request sent)
+            "1" -> R.drawable.circle_background    //Pending(create request sent confirm not sent)
+            "2" -> R.drawable.correct
+            else -> R.drawable.circle_background // Default icon
+        }
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -241,6 +328,9 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         val pieChart = view.findViewById<PieChart>(R.id.bottomSheetPieChart)
         val methodAmountTextView = view.findViewById<TextView>(R.id.bottomSheetMethodAmountTextView)
 
+        // Initialize chart with empty data (will be populated when API data arrives)
+        initializePieChart(pieChart, methodAmountTextView)
+
         val dateButton = view.findViewById<Button>(R.id.analyticsDateButton)
         dateButton.setOnClickListener {
             val calendar = Calendar.getInstance()
@@ -260,30 +350,41 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             datePickerDialog.datePicker.maxDate = calendar.timeInMillis
             datePickerDialog.show()
         }
-
-        setupPieChartInBottomSheet(pieChart, methodAmountTextView)
     }
 
-    // Modified pie chart setup method for the bottom sheet
-    private fun setupPieChartInBottomSheet(pieChart: PieChart, methodAmountTextView: TextView) {
-        // Create a map of payment method keys to their localized names
-        val paymentMethodNames = mapOf(
-            "payment_method.izzy_smartcard" to "IzzyPay Smartcard",
-            "payment_method.izzy_qr" to "IzzyPay QR",
-            "payment_method.cash" to "Cash",
-            "payment_method.upi" to "UPI",
-            "payment_method.payment_gateway" to "Payment Gateway"
-        )
+    /**
+     * Initializes pie chart in the bottom sheet with data from API response
+     * @param pieChart The pie chart view to initialize
+     * @param methodAmountTextView Text view for displaying selected segment details
+     * @param paymentModes List of payment modes from API response (use empty list for default initialization)
+     */
+    private fun initializePieChart(
+        pieChart: PieChart,
+        methodAmountTextView: TextView,
+        paymentModes: List<PaymentMode> = listOf()
+    ) {
+        // Create entries based on API data or use empty list
+        val entries = if (paymentModes.isNotEmpty()) {
+            // Create entries from payment modes data
+            paymentModes.map { mode ->
+                val displayName = getLocalizedPaymentModeName(mode.paymentMode)
+                PieEntry(mode.totalTransactionAmount.toFloat(), displayName)
+            }
+        } else {
+            // Default entries if no data provided
+            listOf(
+                PieEntry(0f, LanguageUtils.getString(this, "payment_method.izzy_smartcard")),
+                PieEntry(0f, LanguageUtils.getString(this, "payment_method.izzy_qr")),
+                PieEntry(0f, LanguageUtils.getString(this, "payment_method.cash")),
+                PieEntry(0f, LanguageUtils.getString(this, "payment_method.upi")),
+                PieEntry(0f, LanguageUtils.getString(this, "payment_method.payment_gateway"))
+            )
+        }.sortedByDescending { it.value }
 
-        // Define and store entries with localized names
-        pieChartEntries = listOf(
-            PieEntry(10f, LanguageUtils.getString(this, "payment_method.izzy_smartcard")),
-            PieEntry(20f, LanguageUtils.getString(this, "payment_method.izzy_qr")),
-            PieEntry(30f, LanguageUtils.getString(this, "payment_method.cash")),
-            PieEntry(13f, LanguageUtils.getString(this, "payment_method.upi")),
-            PieEntry(10f, LanguageUtils.getString(this, "payment_method.payment_gateway"))
-        ).sortedByDescending { it.value }
+        // Store entries for future reference
+        pieChartEntries = entries
 
+        // Define color palette
         val colorPalette = listOf(
             Color.parseColor("#4d5b84"),
             Color.parseColor("#677aa6"),
@@ -292,29 +393,33 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             Color.parseColor("#cfd6e8")
         )
 
-        val dataSet = PieDataSet(pieChartEntries, "").apply {
-            colors = colorPalette.take(pieChartEntries.size)
+        // Configure dataset
+        val dataSet = PieDataSet(entries, "").apply {
+            colors = colorPalette.take(entries.size)
             setDrawValues(true)
             valueTextSize = 12f
             valueTextColor = Color.WHITE
         }
 
-        // Get current locale for number formatting
+        // Configure number formatting based on current locale
         val currentLocale = Locale(LanguageUtils.getCurrentLanguage())
         val numberFormat = NumberFormat.getNumberInstance(currentLocale)
 
         val data = PieData(dataSet).apply {
             setValueTextSize(12f)
-            // Format values as percentages with locale-specific formatting
+            // Format values as percentages
             setValueFormatter(object : ValueFormatter() {
                 override fun getFormattedValue(value: Float): String {
-                    val total = pieChartEntries.sumOf { it.value.toDouble() }
+                    val total = entries.sumOf { it.value.toDouble() }
+                    // Handle case where total might be zero
+                    if (total <= 0) return "0%"
                     val percentage = (value / total.toFloat()) * 100
-                    return numberFormat.format(percentage)+"%"
+                    return numberFormat.format(percentage) + "%"
                 }
             })
         }
 
+        // Configure pie chart
         with(pieChart) {
             this.data = data
             description.isEnabled = false
@@ -336,25 +441,22 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
 
             animateXY(1500, 1500)
 
-            // Update the onValueSelected listener to use localized text
+            // Update the onValueSelected listener for interaction
             setOnChartValueSelectedListener(object : OnChartValueSelectedListener {
                 override fun onValueSelected(e: Entry?, h: Highlight?) {
                     if (e is PieEntry) {
                         val method = e.label
                         val amount = e.value
 
-                        methodAmountTextView.text = "${
+                        methodAmountTextView.text = "${LanguageUtils.getString(
+                            this@DashboardActivity,
+                            "dashboard.method"
+                        )}: $method\n${
                             LanguageUtils.getString(
                                 this@DashboardActivity,
-                                "dashboard.method"
+                                "dashboard.amount"
                             )
-                        }: $method\n" +
-                                "${
-                                    LanguageUtils.getString(
-                                        this@DashboardActivity,
-                                        "dashboard.amount"
-                                    )
-                                }: ₹${numberFormat.format(amount)}"
+                        }: ₹${numberFormat.format(amount)}"
                     }
                 }
 
@@ -362,6 +464,46 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                     methodAmountTextView.text = ""
                 }
             })
+
+            // Refresh the chart
+            invalidate()
+        }
+    }
+
+    /**
+     * Helper method to get localized payment mode name
+     */
+    private fun getLocalizedPaymentModeName(paymentMode: String): String {
+        // Map API payment mode names to localization keys
+        val localizationKey = when(paymentMode.lowercase()) {
+            "izzy_smartcard", "izzypay smartcard" -> "payment_method.izzy_smartcard"
+            "izzy_qr", "izzypay qr" -> "payment_method.izzy_qr"
+            "cash" -> "payment_method.cash"
+            "upi" -> "payment_method.upi"
+            "payment_gateway" -> "payment_method.payment_gateway"
+            else -> null
+        }
+
+        // Return localized string if key exists, otherwise use original name
+        return if (localizationKey != null) {
+            LanguageUtils.getString(this, localizationKey)
+        } else {
+            paymentMode  // Fallback to original name if no localization key is found
+        }
+    }
+
+    /**
+     * Method to update pie chart when API data is received
+     */
+    private fun updatePieChartWithApiData(paymentModes: List<PaymentMode>) {
+        if (::bottomSheetDialog.isInitialized) {
+            val pieChart = bottomSheetDialog.findViewById<PieChart>(R.id.bottomSheetPieChart)
+            val methodAmountTextView = bottomSheetDialog.findViewById<TextView>(R.id.bottomSheetMethodAmountTextView)
+
+            if (pieChart != null && methodAmountTextView != null) {
+                // Initialize pie chart with actual API data
+                initializePieChart(pieChart, methodAmountTextView, paymentModes)
+            }
         }
     }
 
@@ -380,8 +522,8 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         val currentLocale = Locale(LanguageUtils.getCurrentLanguage())
 
         // Format numbers according to locale for sales amount and total orders
-        val salesAmountValue = 5263 // Replace with your actual sales amount value
-        val totalOrdersValue = 42 // Replace with your actual total orders value
+        val salesAmountValue = binding.salesAmount.text.toString().toDoubleOrNull() ?: 0.0
+        val totalOrdersValue = binding.totalOrdersCount.text.toString().toDoubleOrNull() ?: 0.0
 
         val numberFormat = NumberFormat.getNumberInstance(currentLocale)
 

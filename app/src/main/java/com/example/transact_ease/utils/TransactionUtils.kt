@@ -7,11 +7,6 @@ import java.time.temporal.ChronoUnit
 import kotlin.random.Random
 
 object TransactionUtils {
-    fun generateTransactionId(): String {
-        val timestamp = System.currentTimeMillis().toString().take(7) // First 7 digits
-        val randomPart = (100000000..999999999).random().toString() // 8 random digits
-        return timestamp + randomPart // 15-digit numeric string
-    }
 
     fun generateOrderId(): String {
         val timestamp = System.currentTimeMillis().toString().take(8) // First 8 digits

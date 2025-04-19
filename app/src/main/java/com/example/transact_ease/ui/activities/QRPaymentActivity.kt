@@ -44,7 +44,7 @@ class QRPaymentActivity : AppCompatActivity() {
     private lateinit var requestId: String
     private lateinit var orderId: String
     private lateinit var invoiceId: String
-    private lateinit var transactionID: String
+    private var transactionId: String = ""
     private lateinit var transactionToken: String
     val TAG = "TransactEase"
 
@@ -81,13 +81,13 @@ class QRPaymentActivity : AppCompatActivity() {
                             val invoiceIDfromResponse = jsonResponse.optString("invoice", "")
                             val paymentAddInfo = respData
 
-                            generateConfirmRequest(transactionID,amount.toDouble(),requestId,orderId,invoiceIDfromResponse,null,null, paymentAddInfo)
+                            generateConfirmRequest(transactionId,amount.toDouble(),requestId,orderId,invoiceIDfromResponse,null,null, paymentAddInfo)
                         }
                     }
                     0 -> { // RESULT_CANCELED
                         Log.d(TAG, "Payment was canceled")
                         Toast.makeText(applicationContext, "Payment canceled", Toast.LENGTH_LONG).show()
-                        navigateToFailure(transactionID, amount)
+                        navigateToFailure(transactionId, amount)
                     }
                     else -> {
                         Log.d(TAG, "Unknown payment result code: ${result.resultCode}")
@@ -96,7 +96,7 @@ class QRPaymentActivity : AppCompatActivity() {
                             "Contact WLPAY APPLICATION",
                             Toast.LENGTH_LONG
                         ).show()
-                        navigateToFailure(transactionID, amount)
+                        navigateToFailure(transactionId, amount)
                     }
                 }
             }
@@ -130,12 +130,11 @@ class QRPaymentActivity : AppCompatActivity() {
         }
 
         try {
-            transactionID = TransactionUtils.generateTransactionId()
             requestId = TransactionUtils.generateRequestId()
             orderId = TransactionUtils.generateOrderId()
             invoiceId = TransactionUtils.generateInvoiceId()
 
-            generateCreateRequest(transactionID, requestId, orderId, invoiceId, amount.toDoubleOrNull() ?: 0.0)
+            generateCreateRequest(requestId, orderId, invoiceId, amount.toDoubleOrNull() ?: 0.0)
 
             val intent = Intent().apply {
                 action = CUSTOM_ACTION
@@ -145,7 +144,7 @@ class QRPaymentActivity : AppCompatActivity() {
                 putExtra("action", "inApp")
                 putExtra("receipt", "NO")
                 putExtra("actionId", ActionID.QR_SALE_UPI) // ActionID.QR_SALE_UPI = 133
-                putExtra("transaction_id", transactionID)
+                putExtra("transaction_id", transactionId)
 
                 // Optional parameters
                 putExtra("udf1", "Value1")
@@ -172,7 +171,7 @@ class QRPaymentActivity : AppCompatActivity() {
             false
         }
 
-    private fun generateCreateRequest(transactionId: String, requestId: String, orderId: String, invoiceId: String, amount: Double) {
+    private fun generateCreateRequest(requestId: String, orderId: String, invoiceId: String, amount: Double) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
         if (token == null) {
@@ -198,9 +197,9 @@ class QRPaymentActivity : AppCompatActivity() {
                 requestTime = currentDateTime.toString(),
                 requestType = "CREATE",
                 version = "1.0",
-                channelId = "1",
+                channelId = 1,
                 participantId = "CORP001",
-                branchId = "",
+                branchId = 0,
                 mid = "030524100000069",
                 tid = "DT56789",
                 appID = "POS_APP_01",
@@ -208,8 +207,6 @@ class QRPaymentActivity : AppCompatActivity() {
                 userId = email.toString()
             ),
             transaction = Transaction_Create(
-                transactionId = transactionId,
-                transactionDate = currentDateTime.toString(),
                 transactionType = "PAYMENT",
                 transactionMode = "UPI", // Changed to UPI for QR code payments
                 description = "UPI Transaction payment",
@@ -254,19 +251,32 @@ class QRPaymentActivity : AppCompatActivity() {
                             Log.d(TAG, "In QRPayment Activity API Response: $it")
                             if (it.responseCode == "0") {
                                 transactionToken = it.responseData.token
+                                transactionId = it.responseData.transactionId
                                 Log.e(TAG, "Transaction Successful: ${it}")
                             } else {
                                 Log.e(TAG, "Transaction Failed: ${it}")
+                                val intent = Intent(this@QRPaymentActivity, PaymentFailureActivity::class.java)
+                                intent.putExtra("transactionAmount", amount)
+                                startActivity(intent)
+                                finish()
                             }
                         }
                     } else {
                         val errorBody = response.errorBody()?.string()
                         Log.e(TAG, "Transaction Failed: $errorBody")
+                        val intent = Intent(this@QRPaymentActivity, PaymentFailureActivity::class.java)
+                        intent.putExtra("transactionAmount", amount)
+                        startActivity(intent)
+                        finish()
                     }
                 }
 
                 override fun onFailure(call: Call<PaymentCreateResponse>, t: Throwable) {
                     Log.e(TAG, "Transaction Failed: ${t.message}", t)
+                    val intent = Intent(this@QRPaymentActivity, PaymentFailureActivity::class.java)
+                    intent.putExtra("transactionAmount", amount)
+                    startActivity(intent)
+                    finish()
                 }
             })
     }

@@ -36,6 +36,10 @@ import kotlin.random.Random
 
 class PinInputScreen : AppCompatActivity() {
     val TAG = "TransactEase"
+    private lateinit var instrumentNumber: String
+    private lateinit var transactionAmount: String
+    private lateinit var PIN:EditText
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -46,7 +50,10 @@ class PinInputScreen : AppCompatActivity() {
             insets
         }
 
-        val PIN = findViewById<EditText>(R.id.PIN)
+        instrumentNumber= intent.getStringExtra("instrumentNumber").toString()
+        transactionAmount=intent.getStringExtra("transactionAmount").toString()
+
+        PIN = findViewById(R.id.PIN)
         PIN.setRawInputType(Configuration.KEYBOARD_12KEY or InputType.TYPE_NUMBER_FLAG_DECIMAL)
 
         val buttonIds = listOf(
@@ -78,169 +85,21 @@ class PinInputScreen : AppCompatActivity() {
         }
 
         val pis = findViewById<TextView>(R.id.amount_pis)
-        val amount = intent.getStringExtra("transactionAmount") ?:"N/A"
-        pis.text = amount
-
-
+        pis.text = pis.text.toString()+transactionAmount
     }
 
     fun onProceedButtonClicked(view: View) {
-        val transactionId = TransactionUtils.generateTransactionId() // Generate a 25-digit transaction ID
-        val requestId = TransactionUtils.generateRequestId() // Generate a 25-digit transaction ID
-        val orderId = TransactionUtils.generateOrderId()
-        val invoiceId = TransactionUtils.generateInvoiceId()
-        generateCreateRequest(transactionId,requestId, orderId, invoiceId)
+        val intent=Intent(this@PinInputScreen, PaymentProcessing::class.java)
+        intent.putExtra("instrumentNumber",instrumentNumber)
+        intent.putExtra("PAYMENT_MODE","IzzyPay SmartCard")
+        intent.putExtra("transactionAmount",transactionAmount)
+        intent.putExtra("PIN",PIN.text.toString())
+        startActivity(intent)
+        finish()
     }
 
     fun onBackButtonClicked(view: View) {
         startActivity(Intent(this@PinInputScreen, Select_Payment_Option::class.java))
         finish()
-    }
-
-    private fun generateCreateRequest(transactionId: String, requestId: String, orderId: String, invoiceId: String) {
-        val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
-        val token = sharedPref.getString("JWT_TOKEN", null)
-        if (token == null) {
-            Log.e(TAG, "User not authenticated. JWT token missing.")
-            Toast.makeText(this, "User Not Authenticated", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val userProfile = ResponseData.getFromPreferences(this)
-        val email = userProfile?.email
-        val currentDateTime = Instant.now().atOffset(ZoneOffset.UTC)
-            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSS'Z'"))
-
-        val amount = intent.getStringExtra("transactionAmount") ?: "0.0"
-        val doubleAmount = amount.toDoubleOrNull() ?: 0.0
-
-        // Ensure amount is valid before proceeding
-        if (doubleAmount <= 0) {
-            Log.e(TAG, "Invalid transaction amount: $doubleAmount")
-            Toast.makeText(this, "Invalid transaction amount", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        Log.d(TAG, "Received Amount: $amount, Converted Amount: $doubleAmount")
-        val PIN = findViewById<EditText>(R.id.PIN).text.toString()
-        val instrument_number = intent.getStringExtra("instrumentNumber") ?: "N/A" // Get the amount from the received intent
-
-        val request = PaymentCreateRequest(
-            header = Headers(
-                requestId = requestId,
-                requestTime = currentDateTime,
-                requestType = "CREATE",
-                version = "1.0",
-                channelId = "1",
-                participantId = "CORP001",
-                branchId = "",
-                mid = "030524100000069",
-                tid = "DT56789",
-                appID = "POS_APP_01",
-                appVersion = "1.0.0",
-                userId = email.toString()
-            ),
-            transaction = Transaction_Create(
-                transactionId = transactionId,
-                transactionDate = currentDateTime,
-                transactionType = "PAYMENT",
-                transactionMode = "IzzyPaySmartCard",
-                description = "Transaction for payment",
-                instrumentNumber = instrument_number,
-                instrumentType = "IzzyPay SmartCard",
-                instrumentPIN = PIN ,
-                debitCredit = "Debit",
-                currency = "INR",
-                transactionAmount = doubleAmount,
-                chargeApplicable = false,
-                chargeDescription = "",
-                chargeAmount = 0.0,
-                gst = "",
-                gstAmount = 0.0,
-                totalAmount = doubleAmount,
-                transactionStatus = "0",
-                orderId = orderId,
-                invoiceId = invoiceId
-            ),
-            partyDetails = PartyDetails(
-                debit = Party(
-                    partyType = "Customer",
-                    walletId = "111124000000024",
-                    walletAcNo = "111124000000024"
-                ),
-                credit = Party(
-                    partyType = "Merchant",
-                    walletId = "030524100000187",
-                    walletAcNo = "030524100000187",
-                    qrCode = "q030524100000187"
-                )
-            )
-        )
-
-        Log.d(TAG, "In PinInputScreen Sending Payment Create Request: $request")
-
-        RetrofitClient.instance.generatePaymentCreateRequest("Bearer $token", request)
-            .enqueue(object : Callback<PaymentCreateResponse> {
-                override fun onResponse(call: Call<PaymentCreateResponse>, response: Response<PaymentCreateResponse>) {
-                    if (response.isSuccessful) {
-                        response.body()?.let {
-                            Log.d(TAG, " in pininputscreen API Response: $it")
-                            if (it.responseCode == "0") {
-                                val responseToken = it.responseData.token
-                                //Toast.makeText(this@PinInputScreen, "Transaction Successful", Toast.LENGTH_SHORT).show()
-
-                                // Delay the navigation by 2 seconds
-                                val handler = Handler(mainLooper)
-                                handler.postDelayed({
-                                    val intent = Intent(this@PinInputScreen, PaymentProcessing::class.java)
-                                    intent.putExtra("transactionAmount", doubleAmount.toString())
-                                    intent.putExtra("instrumentNumber", instrument_number)
-                                    intent.putExtra("transactionId", it.responseData.transactionId)
-                                    intent.putExtra("requestId", requestId)
-                                    intent.putExtra("orderId", orderId)
-                                    intent.putExtra("invoiceId", orderId)
-                                    intent.putExtra("responseToken", responseToken)
-                                    intent.putExtra("PAYMENT_MODE","IzzyPay SmartCard")
-                                    startActivity(intent)
-                                    finish()
-
-                                }, 2000) // 2000 milliseconds = 2 seconds
-                            } else {
-                                Log.e(TAG, "Transaction Failed in pininputscreen: ${it}")
-                                //Toast.makeText(this@PinInputScreen, "Transaction Failed", Toast.LENGTH_SHORT).show()
-                                val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
-                                intent.putExtra("instrumentNumber",instrument_number)
-                                intent.putExtra("transactionAmount", doubleAmount.toString())
-                                intent.putExtra("transactionId", transactionId)
-                                startActivity(intent)
-                                finish()
-                            }
-                        }
-                    } else {
-                        val errorBody = response.errorBody()?.string()
-                        Log.e(TAG, "Transaction Failed: $errorBody")
-                        Log.d(TAG, "Instrument Number in PinInput: ${instrument_number}")
-
-                        //Toast.makeText(this@PinInputScreen, "Transaction Failed: $errorBody", Toast.LENGTH_SHORT).show()
-                        val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
-                        intent.putExtra("transactionAmount", doubleAmount.toString())
-                        intent.putExtra("instrumentNumber", instrument_number)
-                        intent.putExtra("transactionId", transactionId)
-                        startActivity(intent)
-                        finish()
-
-                    }
-                }
-
-                override fun onFailure(call: Call<PaymentCreateResponse>, t: Throwable) {
-                    Log.e(TAG, "Transaction Failed due to network failure: ${t.message}", t)
-                    val intent = Intent(this@PinInputScreen, PaymentFailureActivity::class.java)
-                    intent.putExtra("transactionAmount", doubleAmount.toString())
-                    intent.putExtra("transactionId", transactionId)
-                    intent.putExtra("instrumentNumber", instrument_number)
-                    startActivity(intent)
-                    finish()
-                }
-            })
     }
 }

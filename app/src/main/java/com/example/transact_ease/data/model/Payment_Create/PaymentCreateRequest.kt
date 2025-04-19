@@ -12,9 +12,9 @@ data class Headers(
     val requestTime: String,
     val requestType: String,
     val version: String,
-    val channelId: String,
+    val channelId: Int,
     val participantId: String,
-    val branchId: String?,
+    val branchId: Int,
     val mid: String,
     val tid: String,
     val appID: String,
@@ -24,8 +24,6 @@ data class Headers(
 
 
 data class Transaction_Create(
-    val transactionId: String,
-    val transactionDate: String,
     val transactionType: String,
     val transactionMode: String,
     val description: String?,

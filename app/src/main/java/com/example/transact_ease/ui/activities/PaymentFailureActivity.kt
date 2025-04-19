@@ -17,7 +17,7 @@ import java.util.Locale
 class PaymentFailureActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private lateinit var tts: TextToSpeech
     private lateinit var messageToSpeak: String
-    private lateinit var transactionID: String
+    private var transactionId: String=""
     val TAG = "TransactEase"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,14 +35,13 @@ class PaymentFailureActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
         tts = TextToSpeech(this, this)
 
         val transactionAmount = intent.getStringExtra("transactionAmount")
-        val transactionId = intent.getStringExtra("transactionId")
+        transactionId = intent.getStringExtra("transactionId").toString()
 
         val tvTransactionAmount = findViewById<TextView>(R.id.tvTransactionAmount)
         tvTransactionAmount.text = transactionAmount
 
         val tvTransactionId = findViewById<TextView>(R.id.tvTransactionId)
         tvTransactionId.text = transactionId
-        transactionID = transactionId.toString()
 
         val instrumentNumber = intent.getStringExtra("instrumentNumber") ?: "N/A"
         Log.d(TAG, "In payment failure activity instrument number : $instrumentNumber")
@@ -63,7 +62,7 @@ class PaymentFailureActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
 
     fun onPrintReceiptOptionClicked(view: View) {
         val intent = Intent(this@PaymentFailureActivity, viewReceipt::class.java)
-        intent.putExtra("transactionId", transactionID)
+        intent.putExtra("transactionId", transactionId)
         startActivity(intent)
     }
 

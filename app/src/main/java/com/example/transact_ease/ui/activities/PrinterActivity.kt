@@ -97,7 +97,7 @@ class PrinterActivity : AppCompatActivity() {
         // Amount
         setFontStyle(paint, 3, true)
         canvas.drawText(alignCenterSize3(transactionDetails!!.amount), paint)
-        canvas.drawText("                                        ", paint)
+        //canvas.drawText("                                        ", paint)
 
         // Merchant Details
         setFontStyle(paint, 1, false)

@@ -42,7 +42,7 @@ class PaymentGateway : AppCompatActivity() {
     private lateinit var requestId: String
     private lateinit var orderId: String
     private lateinit var invoiceId: String
-    private lateinit var transactionID: String
+    private var transactionId: String = ""
     private lateinit var transactionToken: String
     val TAG = "TransactEase"
 
@@ -73,23 +73,21 @@ class PaymentGateway : AppCompatActivity() {
                             val jsonResponse = org.json.JSONObject(respData)
 
                             // Extract needed fields from JSON
-                            val transactionIdFromResponse = jsonResponse.optString("transaction_id", "")
                             val instrumentNumber = jsonResponse.optString("card_no", "")
                             val instrumentType = jsonResponse.optString("card_type", "")
                             val invoiceIDfromResponse = jsonResponse.optString("invoice", "")
-                            //val paymentDate = jsonResponse.optString("in_app_date_time","")
                             val paymentAddInfo = respData
 
-                            generateConfirmRequest(transactionIdFromResponse,amount.toDouble(),requestId,orderId,invoiceIDfromResponse,instrumentNumber,instrumentType, paymentAddInfo)
+                            generateConfirmRequest(transactionId,amount.toDouble(),requestId,orderId,invoiceIDfromResponse,instrumentNumber,instrumentType, paymentAddInfo)
                         }
                         else{
-                            navigateToFailure(transactionID, amount)
+                            navigateToFailure(transactionId, amount)
                         }
                     }
                     0 -> { // RESULT_CANCELED
                         Log.d(TAG, "Payment was canceled")
                         Toast.makeText(applicationContext, "Payment canceled", Toast.LENGTH_LONG).show()
-                        navigateToFailure(transactionID, amount)
+                        navigateToFailure(transactionId, amount)
                     }
                     else -> {
                         Log.d(TAG, "Unknown payment result code: ${result.resultCode}")
@@ -98,7 +96,7 @@ class PaymentGateway : AppCompatActivity() {
                             "Contact WLPAY APPLICATION",
                             Toast.LENGTH_LONG
                         ).show()
-                        navigateToFailure(transactionID, amount)
+                        navigateToFailure(transactionId, amount)
                     }
                 }
             }
@@ -134,7 +132,6 @@ class PaymentGateway : AppCompatActivity() {
         }
 
         try {
-            transactionID = TransactionUtils.generateTransactionId()
             requestId = TransactionUtils.generateRequestId()
             orderId = TransactionUtils.generateOrderId()
             invoiceId = TransactionUtils.generateInvoiceId()
@@ -145,7 +142,7 @@ class PaymentGateway : AppCompatActivity() {
                 return
             }
 
-            generateCreateRequest(transactionID, requestId, orderId, invoiceId, amountValue)
+            generateCreateRequest(requestId, orderId, invoiceId, amountValue)
 
             val intent = Intent().apply {
                 action = CUSTOM_ACTION
@@ -155,7 +152,7 @@ class PaymentGateway : AppCompatActivity() {
                 putExtra("action", "inApp")
                 putExtra("receipt", "NO")
                 putExtra("actionId", 1) // ActionID.SALE = 1
-                putExtra("transaction_id", transactionID)
+                putExtra("transaction_id", transactionId)
 
                 // Optional parameters
                 putExtra("udf1", "user defined value 1")
@@ -179,7 +176,7 @@ class PaymentGateway : AppCompatActivity() {
             false
         }
 
-    private fun generateCreateRequest(transactionId: String, requestId: String, orderId: String, invoiceId: String, amount: Double) {
+    private fun generateCreateRequest(requestId: String, orderId: String, invoiceId: String, amount: Double) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
         if (token == null) {
@@ -207,9 +204,9 @@ class PaymentGateway : AppCompatActivity() {
                 requestTime = currentDateTime.toString(),
                 requestType = "CREATE",
                 version = "1.0",
-                channelId = "1",
+                channelId = 1,
                 participantId = "CORP001",
-                branchId = "",
+                branchId = 0,
                 mid = "030524100000069",
                 tid = "DT56789",
                 appID = "POS_APP_01",
@@ -217,8 +214,6 @@ class PaymentGateway : AppCompatActivity() {
                 userId = email
             ),
             transaction = Transaction_Create(
-                transactionId = transactionId,
-                transactionDate = currentDateTime.toString(),
                 transactionType = "PAYMENT",
                 transactionMode = "Card",
                 description = "Transaction for payment",
@@ -263,6 +258,7 @@ class PaymentGateway : AppCompatActivity() {
                             Log.d(TAG, "In Payment Gateway Activity API Response: $it")
                             if (it.responseCode == "0") {
                                 transactionToken = it.responseData.token
+                                transactionId = it.responseData.transactionId
                                 Log.d(TAG, "Transaction Initiated Successfully: $it")
                             } else {
                                 Log.e(TAG, "Transaction Initiation Failed: $it")
@@ -271,7 +267,10 @@ class PaymentGateway : AppCompatActivity() {
                                     "Failed to initiate payment",
                                     Toast.LENGTH_SHORT
                                 ).show()
-                                navigateToFailure(transactionId, amount.toString())
+                                val intent = Intent(this@PaymentGateway, PaymentFailureActivity::class.java)
+                                intent.putExtra("transactionAmount", amount)
+                                startActivity(intent)
+                                finish()
                             }
                         } ?: run {
                             Log.e("TRANSACTEASE", "Empty response body")
@@ -280,7 +279,10 @@ class PaymentGateway : AppCompatActivity() {
                                 "Failed to initiate payment: Empty response",
                                 Toast.LENGTH_SHORT
                             ).show()
-                            navigateToFailure(transactionId, amount.toString())
+                            val intent = Intent(this@PaymentGateway, PaymentFailureActivity::class.java)
+                            intent.putExtra("transactionAmount", amount)
+                            startActivity(intent)
+                            finish()
                         }
                     } else {
                         val errorBody = response.errorBody()?.string() ?: "Unknown error"
@@ -290,7 +292,10 @@ class PaymentGateway : AppCompatActivity() {
                             "Failed to initiate payment: ${response.message()}",
                             Toast.LENGTH_SHORT
                         ).show()
-                        navigateToFailure(transactionId, amount.toString())
+                        val intent = Intent(this@PaymentGateway, PaymentFailureActivity::class.java)
+                        intent.putExtra("transactionAmount", amount)
+                        startActivity(intent)
+                        finish()
                     }
                 }
 
@@ -301,7 +306,10 @@ class PaymentGateway : AppCompatActivity() {
                         "Network error: ${t.message}",
                         Toast.LENGTH_SHORT
                     ).show()
-                    navigateToFailure(transactionId, amount.toString())
+                    val intent = Intent(this@PaymentGateway, PaymentFailureActivity::class.java)
+                    intent.putExtra("transactionAmount", amount)
+                    startActivity(intent)
+                    finish()
                 }
             })
     }
@@ -389,7 +397,7 @@ class PaymentGateway : AppCompatActivity() {
     private fun navigateToFailure(transactionId: String, amount: String) {
         val intent = Intent(this@PaymentGateway, PaymentFailureActivity::class.java)
         intent.putExtra("transactionAmount", amount)
-        intent.putExtra("transactionId", transactionId)
+        intent.putExtra("transactionId",transactionId)
         startActivity(intent)
         finish()
     }
