@@ -142,6 +142,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         val toDate = TransactionUtils.createTimestamp().toString()
 
         val request = DashboardRequest(userId.toString(), "Merchant Operator", fromDate, toDate, "1D", "220325100000871", "")
+        Log.d(TAG,request.toString())
         RetrofitClient.instance.getDashboardData("Bearer $token", request)
             .enqueue(object : Callback<DashboardResponse> {
                 override fun onResponse(call: Call<DashboardResponse>, response: Response<DashboardResponse>) {
@@ -428,8 +429,8 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         with(pieChart) {
             this.data = data
             description.isEnabled = false
-            isRotationEnabled = true
-            isDrawHoleEnabled = true
+            isRotationEnabled = false
+            isDrawHoleEnabled = false
             setDrawEntryLabels(false)
 
             legend.apply {
