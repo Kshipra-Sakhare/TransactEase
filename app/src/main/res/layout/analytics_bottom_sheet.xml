@@ -43,6 +43,13 @@
         android:layout_height="220dp" />
 
     <TextView
+        android:id="@+id/pieChartAltText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone">
+    </TextView>
+
+    <TextView
         android:id="@+id/bottomSheetMethodAmountTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -155,6 +155,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                                 // Make sure there's response data
                                 if (dashboardResponse.responseData.isNotEmpty()) {
                                     val salesData = dashboardResponse.responseData[0]
+                                    Log.d(TAG, "${salesData}")
 
                                     // Update sales amount and orders count
                                     updateDashboardSummary(salesData)
@@ -163,6 +164,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                                     updateTransactionsList(salesData.topFiveTxn)
 
                                     // Update pie chart with payment mode data
+                                    Log.d(TAG, "Payment Mode Data: ${salesData.paymentMode}")
                                     updatePieChartWithApiData(salesData.paymentMode)
                                 } else {
                                     Log.e(TAG, "Dashboard response data is empty")
@@ -179,8 +181,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
 
                 override fun onFailure(call: Call<DashboardResponse>, t: Throwable) {
                     // Hide loading indicators
-//                    binding.progressBar?.visibility = View.GONE
-//                    binding.dashboardContent?.visibility = View.VISIBLE
+                    binding.progressBar?.visibility = View.GONE
 
                     Log.e(TAG, "Dashboard API failure: ${t.message}", t)
                 }
@@ -386,11 +387,15 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
 
         // Define color palette
         val colorPalette = listOf(
-            Color.parseColor("#4d5b84"),
-            Color.parseColor("#677aa6"),
-            Color.parseColor("#8a9ac1"),
-            Color.parseColor("#acb8d5"),
-            Color.parseColor("#cfd6e8")
+            Color.parseColor("#03045E"),
+            Color.parseColor("#023E8A"),
+            Color.parseColor("#0077B6"),
+            Color.parseColor("#0096C7"),
+            Color.parseColor("#00B4D8"),
+            Color.parseColor("#48CAE4"),
+            Color.parseColor("#90E0EF"),
+            Color.parseColor("#ADE8F4"),
+            Color.parseColor("#CAF0F8")
         )
 
         // Configure dataset
@@ -423,8 +428,8 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         with(pieChart) {
             this.data = data
             description.isEnabled = false
-            isRotationEnabled = false
-            isDrawHoleEnabled = false
+            isRotationEnabled = true
+            isDrawHoleEnabled = true
             setDrawEntryLabels(false)
 
             legend.apply {
