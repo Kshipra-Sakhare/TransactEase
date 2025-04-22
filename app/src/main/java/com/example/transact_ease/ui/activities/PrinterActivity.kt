@@ -23,6 +23,7 @@ import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.LinearLayout
+import android.widget.TableRow
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -42,10 +43,13 @@ class PrinterActivity : AppCompatActivity() {
     private var printer: Printer? = null
     private var printTask: PrintTask? = null
     private var transactionDetails: TransactionDetails? = null
+    private var paymentMode:String? = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_printer)
+
+        paymentMode=intent.getStringExtra("PAYMENT_MODE")
 
         try {
             // Try to initialize printer
@@ -123,14 +127,17 @@ class PrinterActivity : AppCompatActivity() {
             paint
         )
         canvas.drawText(leftRightAlignment("Order ID", transactionDetails!!.orderId), paint)
-        canvas.drawText(leftRightAlignment("Card Number", transactionDetails!!.cardNumber), paint)
-        canvas.drawText(leftRightAlignment("AID", transactionDetails!!.aid), paint)
+        if(paymentMode!="Cash"){
+            canvas.drawText(leftRightAlignment("Card Number", transactionDetails!!.cardNumber), paint)
+            canvas.drawText(leftRightAlignment("AID", transactionDetails!!.aid), paint)
+            canvas.drawText(leftRightAlignment("Card Type", transactionDetails!!.cardType), paint)
+        }
+
         canvas.drawText(leftRightAlignment("APPR Code", transactionDetails!!.apprCode), paint)
         canvas.drawText(
             leftRightAlignment("Acquiring Bank", transactionDetails!!.acquiringBank),
             paint
         )
-        canvas.drawText(leftRightAlignment("Card Type", transactionDetails!!.cardType), paint)
         canvas.drawText(leftRightAlignment("App Label", transactionDetails!!.appLabel), paint)
         canvas.drawText(
             leftRightAlignment(
@@ -287,6 +294,11 @@ class PrinterActivity : AppCompatActivity() {
             // Create a view from the receipt layout
             val inflater = LayoutInflater.from(this)
             val fullView = inflater.inflate(R.layout.activity_view_receipt, null)
+            if(paymentMode!="Cash"){
+                fullView.findViewById<TableRow>(R.id.cardNumberLayout).visibility=View.VISIBLE
+                fullView.findViewById<TableRow>(R.id.AIDLayout).visibility=View.VISIBLE
+                fullView.findViewById<TableRow>(R.id.cardTypeLayout).visibility=View.VISIBLE
+            }
             val view = fullView.findViewById<LinearLayout>(R.id.receiptLayout)
 
             // Populate the view with transaction details

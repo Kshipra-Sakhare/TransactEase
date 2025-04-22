@@ -43,7 +43,7 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
 
         payment_mode = findViewById(R.id.Payment_mode)
         amountText = findViewById(R.id.amountText)
-        payment_mode.text = intent.getStringExtra("paymentMode")
+        payment_mode.text = intent.getStringExtra("PAYMENT_MODE")
         amountText.text = intent.getStringExtra("transactionAmount")
 
 
@@ -149,10 +149,10 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
 
                             val secretKey = getSecretKeyFromConfig()
                             val iv = generateIV()
-                            val encryptedCardNumber = encryptAES256(cardNumber, secretKey, iv)
+//                            val encryptedCardNumber = encryptAES256(cardNumber, secretKey, iv)
                             val encodedIV = Base64.encodeToString(iv.iv, Base64.DEFAULT)
 
-                            Log.d(TAG, "Encrypted Card Number : $encryptedCardNumber")
+//                            Log.d(TAG, "Encrypted Card Number : $encryptedCardNumber")
 
                             val intent = Intent(this@Card_Capture, PinInputScreen::class.java)
                             intent.putExtra("transactionAmount", transactionAmount)

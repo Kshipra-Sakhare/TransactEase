@@ -43,6 +43,7 @@ class PaymentProcessing : AppCompatActivity() {
     private lateinit var requestId:String
     private lateinit var orderId:String
     private lateinit var invoiceId:String
+    private var paymentMode: String = ""
 
     private lateinit var processingValidatingText: TextView
 
@@ -70,7 +71,7 @@ class PaymentProcessing : AppCompatActivity() {
         Log.d(TAG, "in paymentprocessing Received Amount: $amountPayable")
         amountText.text = "₹ %.2f".format(amountPayable)
 
-        val paymentMode = intent.getStringExtra("PAYMENT_MODE") ?: "N/A"
+        paymentMode = intent.getStringExtra("PAYMENT_MODE") ?: "N/A"
         Log.d(TAG, "in paymentprocessing Received PAYMENT_MODE: $paymentMode")
 
         requestId = TransactionUtils.generateRequestId()
@@ -403,6 +404,7 @@ class PaymentProcessing : AppCompatActivity() {
                                 val intent = Intent(this@PaymentProcessing, PaymentSuccessActivity::class.java)
                                 intent.putExtra("transactionAmount", amountPayable.toString())
                                 intent.putExtra("transactionId", transactionId)
+                                intent.putExtra("PAYMENT_MODE", paymentMode)
                                 startActivity(intent)
                                 finish()
                             } else {

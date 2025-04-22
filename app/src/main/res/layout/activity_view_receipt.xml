@@ -162,7 +162,10 @@
                         android:gravity="end"/>
                 </TableRow>
 
-                <TableRow android:layout_marginBottom="4dp">
+                <TableRow
+                    android:id="@+id/cardNumberLayout"
+                    android:visibility="gone"
+                    android:layout_marginBottom="4dp">
                     <TextView
                         android:text="Card Number"
                         android:layout_marginEnd="8dp"/>
@@ -171,7 +174,10 @@
                         android:gravity="end"/>
                 </TableRow>
 
-                <TableRow android:layout_marginBottom="4dp">
+                <TableRow
+                    android:id="@+id/AIDLayout"
+                    android:visibility="gone"
+                    android:layout_marginBottom="4dp">
                     <TextView
                         android:text="AID"
                         android:layout_marginEnd="8dp"/>
@@ -198,7 +204,10 @@
                         android:gravity="end"/>
                 </TableRow>
 
-                <TableRow android:layout_marginBottom="4dp">
+                <TableRow
+                    android:id="@+id/cardTypeLayout"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone">
                     <TextView
                         android:text="Card Type"
                         android:layout_marginEnd="8dp"/>

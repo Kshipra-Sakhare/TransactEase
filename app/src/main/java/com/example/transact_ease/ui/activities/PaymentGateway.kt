@@ -44,6 +44,7 @@ class PaymentGateway : AppCompatActivity() {
     private lateinit var invoiceId: String
     private var transactionId: String = ""
     private lateinit var transactionToken: String
+    private var paymentMode: String?=""
     val TAG = "TransactEase"
 
     var paymentResultLauncher: ActivityResultLauncher<Intent> = registerForActivityResult(
@@ -117,6 +118,7 @@ class PaymentGateway : AppCompatActivity() {
         }
 
         amount = intent.getStringExtra("Amount") ?: "0.0"
+        paymentMode = intent.getStringExtra("PAYMENT_MODE")
         initiateWorldlinePayment(amount)
     }
 
@@ -369,6 +371,7 @@ class PaymentGateway : AppCompatActivity() {
                                 val intent = Intent(this@PaymentGateway, PaymentSuccessActivity::class.java)
                                 intent.putExtra("transactionAmount", amountPayable.toString())
                                 intent.putExtra("transactionId", transactionId)
+                                intent.putExtra("PAYMENT_MODE", paymentMode)
                                 startActivity(intent)
                                 finish()
                             } else {

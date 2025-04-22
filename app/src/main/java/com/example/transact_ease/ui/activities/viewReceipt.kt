@@ -23,6 +23,7 @@ import java.time.format.DateTimeFormatter
 
 class viewReceipt : AppCompatActivity() {
     val TAG = "TransactEase"
+    private var paymentMode : String?=""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +33,19 @@ class viewReceipt : AppCompatActivity() {
 
         val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
         Log.e(TAG, "Viewing Receipt for TID: $transactionId")
+
+        paymentMode=intent.getStringExtra("PAYMENT_MODE")
+
+        if(paymentMode=="IzzyPay SmartCard" || paymentMode=="PaymentGateway"){
+            val cardNumberLayout = findViewById<TableRow>(R.id.cardNumberLayout)
+            cardNumberLayout.visibility = View.VISIBLE
+
+            val AIDLayout = findViewById<TableRow>(R.id.AIDLayout)
+            AIDLayout.visibility = View.VISIBLE
+
+            val cardTypeLayout = findViewById<TableRow>(R.id.cardTypeLayout)
+            cardTypeLayout.visibility = View.VISIBLE
+        }
 
         getTransactionDetails(transactionId)
 
@@ -88,8 +102,15 @@ class viewReceipt : AppCompatActivity() {
 
     private fun populateReceipt(receipt: viewReceiptResponse) {
         val txn = receipt.responseData.firstOrNull { it.debitCredit == "Credit" } ?: return
+        paymentMode = receipt.responseData.firstOrNull()?.transactionMode
 
         Log.d(TAG, txn.toString())
+
+        if(paymentMode!="Cash"){
+            findViewById<TableRow>(R.id.cardNumberLayout).visibility = View.VISIBLE
+            findViewById<TableRow>(R.id.AIDLayout).visibility = View.VISIBLE
+            findViewById<TableRow>(R.id.cardTypeLayout).visibility = View.VISIBLE
+        }
 
         // Parse the original date string
         val originalFormat = DateTimeFormatter.ISO_DATE_TIME
@@ -129,6 +150,7 @@ class viewReceipt : AppCompatActivity() {
         // Start PrinterActivity with the transaction details
         val intent = Intent(this, PrinterActivity::class.java)
         intent.putExtra("TRANSACTION_DETAILS", transactionDetails)
+        intent.putExtra("PAYMENT_MODE",paymentMode)
         startActivity(intent)
     }
 

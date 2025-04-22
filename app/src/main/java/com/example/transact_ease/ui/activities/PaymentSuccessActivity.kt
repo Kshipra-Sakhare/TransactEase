@@ -23,6 +23,7 @@ class PaymentSuccessActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
     private lateinit var tts: TextToSpeech
     private lateinit var messageToSpeak: String
     val TAG = "TransactEase"
+    private var paymentMode: String? = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,11 +71,14 @@ class PaymentSuccessActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
 
         tts = TextToSpeech(this, this)
 
+        paymentMode=intent.getStringExtra("PAYMENT_MODE")
+
         Handler(Looper.getMainLooper()).postDelayed({
             val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
             val intent = Intent(this, viewReceipt::class.java)
             Log.d(TAG, "received TID $transactionId")
             intent.putExtra("transactionId", transactionId)
+            intent.putExtra("PAYMENT_MODE",paymentMode)
             startActivity(intent)
             finish()
         }, 3000)
