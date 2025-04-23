@@ -20,7 +20,16 @@
     "biometric_login": "เข้าสู่ระบบด้วยไบโอเมตริก",
     "save_settings": "บันทึกการตั้งค่า",
     "settings_saved": "บันทึกการตั้งค่าสำเร็จ",
-    "it_support": "ฝ่ายสนับสนุนไอที"
+    "it_support": "ฝ่ายสนับสนุนไอที",
+    "support_header": "สนับสนุน",
+    "help_support": "ช่วยเหลือและสนับสนุน",
+    "help_support_description": "รับความช่วยเหลือในการใช้แอป",
+    "about_app": "เกี่ยวกับแอป",
+    "about_app_version": "เวอร์ชัน 1.0.0",
+    "legal_header": "กฎหมาย",
+    "privacy_policy": "นโยบายความเป็นส่วนตัว",
+    "terms_of_service": "เงื่อนไขการให้บริการ",
+    "app_name": "APOS"
   },
   "dashboard": {
     "today": "วันนี้",

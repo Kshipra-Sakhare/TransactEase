@@ -20,7 +20,16 @@
     "biometric_login": "बायोमेट्रिक लॉगिन",
     "save_settings": "सेटिंग्ज जतन करा",
     "settings_saved": "सेटिंग्ज यशस्वीरित्या जतन केल्या",
-    "it_support": "आयटी सपोर्ट"
+    "it_support": "आयटी सपोर्ट",
+    "support_header": "समर्थन",
+    "help_support": "सहायता और समर्थन",
+    "help_support_description": "ऐप का उपयोग करने में सहायता प्राप्त करें",
+    "about_app": "ऐप के बारे में",
+    "about_app_version": "संस्करण 1.0.0",
+    "legal_header": "कानूनी",
+    "privacy_policy": "गोपनीयता नीति",
+    "terms_of_service": "सेवा की शर्तें",
+    "app_name": "APOS"
   },
   "dashboard": {
     "today": "आज",

@@ -20,7 +20,16 @@
     "biometric_login": "ಬಯೋಮೆಟ್ರಿಕ್ ಲಾಗಿನ್",
     "save_settings": "ಸೆಟ್ಟಿಂಗ್ಸ್ ಉಳಿಪು",
     "settings_saved": "ಸೆಟ್ಟಿಂಗ್ಸ್ ಯಶಸ್ವಿಯಾಯಿನಂಚ ಉಳಿತಾತ್",
-    "it_support": "ಐಟಿ ಬೆಂಬಲ"
+    "it_support": "ಐಟಿ ಬೆಂಬಲ",
+    "support_header": "ಬೆಂಬಲ",
+    "help_support": "ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ",
+    "help_support_description": "ಆಪ್ ಬಳಕೆಗೆ ಸಹಾಯ ಪಡೆಯಿರಿ",
+    "about_app": "ಆಪ್ ಬಗ್ಗೆ",
+    "about_app_version": "ಆವೃತ್ತಿ 1.0.0",
+    "legal_header": "ಕಾನೂನು",
+    "privacy_policy": "ಗೌಪ್ಯತಾ ನೀತಿ",
+    "terms_of_service": "ಸೇವೆಯ ನಿಯಮಗಳು",
+    "app_name": "APOS"
   },
   "dashboard": {
     "today": "ಇನಿ",

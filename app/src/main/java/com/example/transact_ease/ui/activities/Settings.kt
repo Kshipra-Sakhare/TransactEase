@@ -7,26 +7,18 @@ import android.view.View
 import android.widget.*
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.App
 import com.example.transact_ease.R
 import com.example.transact_ease.utils.LanguageManager
 import com.example.transact_ease.utils.LanguageUtils
-import com.example.transact_ease.utils.ThemePreferences
 
 class Settings : AppCompatActivity() {
-//    private lateinit var radioGroupTheme: RadioGroup
-//    private lateinit var radioLightTheme: RadioButton
-//    private lateinit var radioDarkTheme: RadioButton
-//    private lateinit var radioSystemTheme: RadioButton
-
     private lateinit var radioGroupLanguageCategory: RadioGroup
     private lateinit var radioInternationalLanguages: RadioButton
     private lateinit var radioDomesticLanguages: RadioButton
     private lateinit var spinnerLanguage: Spinner
-
 
     val TAG = "TransactEase"
     private lateinit var languageManager: LanguageManager
@@ -40,7 +32,7 @@ class Settings : AppCompatActivity() {
         // Debug asset files to verify translations directory exists
         debugAssetFiles()
 
-        // Set content view ONLY ONCE
+        // Set content view
         setContentView(R.layout.activity_settings)
 
         // Initialize language manager
@@ -54,7 +46,6 @@ class Settings : AppCompatActivity() {
         updateUITexts()
 
         // Initialize UI components
-        //initializeThemeControls()
         initializeLanguageControls()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -63,29 +54,116 @@ class Settings : AppCompatActivity() {
             insets
         }
 
-        findViewById<Button>(R.id.btnSaveSettings).setOnClickListener {
+        findViewById<Button>(R.id.btnSaveSettings)?.setOnClickListener {
             saveSettings()
         }
     }
 
     private fun updateUITexts() {
-        // Update all UI elements with translated text
-        findViewById<TextView>(R.id.textViewSettings).text = LanguageUtils.getString(this, "settings.title")
-        findViewById<TextView>(R.id.textViewLanguageSettings).text = LanguageUtils.getString(this, "settings.language_settings")
-        //findViewById<TextView>(R.id.textViewThemeSettings).text = LanguageUtils.getString(this, "settings.theme_settings")
-        findViewById<TextView>(R.id.textViewSecuritySettings).text = LanguageUtils.getString(this, "settings.security_settings")
-        findViewById<Switch>(R.id.switchTwoFactor).text = LanguageUtils.getString(this, "settings.two_factor_authentication")
-        findViewById<Switch>(R.id.switchBiometricLogin).text = LanguageUtils.getString(this, "settings.biometric_login")
-        findViewById<Button>(R.id.btnSaveSettings).text = LanguageUtils.getString(this, "settings.save_settings")
-        //findViewById<RadioButton>(R.id.radioLightTheme).text = LanguageUtils.getString(this, "settings.light_mode")
-        //findViewById<RadioButton>(R.id.radioDarkTheme).text = LanguageUtils.getString(this, "settings.dark_mode")
-        //findViewById<RadioButton>(R.id.radioSystemTheme).text = LanguageUtils.getString(this, "settings.system_mode")
+        // Update top bar
+        val textViewAppName = findViewById<TextView>(R.id.textViewAppName)
+        Log.d(TAG, "textViewAppName: $textViewAppName")
+        textViewAppName?.text = LanguageUtils.getString(this, "settings.app_name")
 
-        // If we have category radio buttons initialized, update them too
+        val textViewSettings = findViewById<TextView>(R.id.textViewSettings)
+        Log.d(TAG, "textViewSettings: $textViewSettings")
+        textViewSettings?.text = LanguageUtils.getString(this, "settings.title")
+
+        // Update language settings
+        val textViewLanguageSettings = findViewById<TextView>(R.id.textViewLanguageSettings)
+        Log.d(TAG, "textViewLanguageSettings: $textViewLanguageSettings")
+        textViewLanguageSettings?.text = LanguageUtils.getString(this, "settings.language_settings")
+
+        val textViewLanguageCategory = findViewById<TextView>(R.id.textViewLanguageCategory)
+        Log.d(TAG, "textViewLanguageCategory: $textViewLanguageCategory")
+        textViewLanguageCategory?.text = LanguageUtils.getString(this, "settings.language_category")
+
+        val textViewSelectLanguage = findViewById<TextView>(R.id.textViewSelectLanguage)
+        Log.d(TAG, "textViewSelectLanguage: $textViewSelectLanguage")
+        textViewSelectLanguage?.text = LanguageUtils.getString(this, "settings.select_language")
+
         if (::radioDomesticLanguages.isInitialized) {
+            Log.d(TAG, "radioDomesticLanguages: $radioDomesticLanguages")
             radioDomesticLanguages.text = LanguageUtils.getString(this, "settings.domestic")
+            Log.d(TAG, "radioInternationalLanguages: $radioInternationalLanguages")
             radioInternationalLanguages.text = LanguageUtils.getString(this, "settings.international")
         }
+
+        // Update security settings
+        val textViewSecuritySettings = findViewById<TextView>(R.id.textViewSecuritySettings)
+        Log.d(TAG, "textViewSecuritySettings: $textViewSecuritySettings")
+        textViewSecuritySettings?.text = LanguageUtils.getString(this, "settings.security_settings")
+
+        val switchTwoFactor = findViewById<Switch>(R.id.switchTwoFactor)
+        Log.d(TAG, "switchTwoFactor: $switchTwoFactor")
+        switchTwoFactor?.text = LanguageUtils.getString(this, "settings.two_factor_authentication")
+
+        val switchBiometricLogin = findViewById<Switch>(R.id.switchBiometricLogin)
+        Log.d(TAG, "switchBiometricLogin: $switchBiometricLogin")
+        switchBiometricLogin?.text = LanguageUtils.getString(this, "settings.biometric_login")
+
+        // Update support section
+        val supportTitle = findViewById<TextView>(R.id.support_title)
+        Log.d(TAG, "supportTitle: $supportTitle")
+        supportTitle?.text = LanguageUtils.getString(this, "settings.support_header")
+
+        val helpSupportLayout = findViewById<LinearLayout>(R.id.layoutHelpSupport)
+        Log.d(TAG, "helpSupportLayout: $helpSupportLayout")
+        if (helpSupportLayout != null) {
+            val helpSupportTitle = helpSupportLayout.findViewById<TextView>(R.id.textViewSupportHeader)
+            Log.d(TAG, "helpSupportTitle: $helpSupportTitle")
+            helpSupportTitle?.text = LanguageUtils.getString(this, "settings.help_support")
+
+            val helpSupportDescription = helpSupportLayout.findViewById<TextView>(R.id.support_description)
+            Log.d(TAG, "helpSupportDescription: $helpSupportDescription")
+            helpSupportDescription?.text = LanguageUtils.getString(this, "settings.help_support_description")
+        } else {
+            Log.e(TAG, "layoutHelpSupport not found in layout")
+        }
+
+        val aboutAppLayout = findViewById<LinearLayout>(R.id.layoutAboutApp)
+        Log.d(TAG, "aboutAppLayout: $aboutAppLayout")
+        if (aboutAppLayout != null) {
+            val aboutAppTitle = aboutAppLayout.findViewById<TextView>(R.id.about_app_title)
+            Log.d(TAG, "aboutAppTitle: $aboutAppTitle")
+            aboutAppTitle?.text = LanguageUtils.getString(this, "settings.about_app")
+
+            val aboutAppVersion = aboutAppLayout.findViewById<TextView>(R.id.about_app_version)
+            Log.d(TAG, "aboutAppVersion: $aboutAppVersion")
+            aboutAppVersion?.text = LanguageUtils.getString(this, "settings.about_app_version")
+        } else {
+            Log.e(TAG, "layoutAboutApp not found in layout")
+        }
+
+        // Update legal section
+        val textViewLegalHeader = findViewById<TextView>(R.id.textViewLegalHeader)
+        Log.d(TAG, "textViewLegalHeader: $textViewLegalHeader")
+        textViewLegalHeader?.text = LanguageUtils.getString(this, "settings.legal_header")
+
+        val privacyPolicyLayout = findViewById<LinearLayout>(R.id.layoutPrivacyPolicy)
+        Log.d(TAG, "privacyPolicyLayout: $privacyPolicyLayout")
+        if (privacyPolicyLayout != null) {
+            val privacyPolicyText = privacyPolicyLayout.findViewById<TextView>(R.id.privacy_policy_text)
+            Log.d(TAG, "privacyPolicyText: $privacyPolicyText")
+            privacyPolicyText?.text = LanguageUtils.getString(this, "settings.privacy_policy")
+        } else {
+            Log.e(TAG, "layoutPrivacyPolicy not found in layout")
+        }
+
+        val termsOfServiceLayout = findViewById<LinearLayout>(R.id.layoutTermsOfService)
+        Log.d(TAG, "termsOfServiceLayout: $termsOfServiceLayout")
+        if (termsOfServiceLayout != null) {
+            val termsOfServiceText = termsOfServiceLayout.findViewById<TextView>(R.id.terms_of_service_text)
+            Log.d(TAG, "termsOfServiceText: $termsOfServiceText")
+            termsOfServiceText?.text = LanguageUtils.getString(this, "settings.terms_of_service")
+        } else {
+            Log.e(TAG, "layoutTermsOfService not found in layout")
+        }
+
+        // Update save button
+        val btnSaveSettings = findViewById<Button>(R.id.btnSaveSettings)
+        Log.d(TAG, "btnSaveSettings: $btnSaveSettings")
+        btnSaveSettings?.text = LanguageUtils.getString(this, "settings.save_settings")
     }
 
     private fun initializeLanguageControls() {
@@ -98,8 +176,8 @@ class Settings : AppCompatActivity() {
         // Apply translated text
         radioDomesticLanguages.text = LanguageUtils.getString(this, "settings.domestic")
         radioInternationalLanguages.text = LanguageUtils.getString(this, "settings.international")
-        findViewById<TextView>(R.id.textViewLanguageCategory).text = LanguageUtils.getString(this, "settings.language_category")
-        findViewById<TextView>(R.id.textViewSelectLanguage).text = LanguageUtils.getString(this, "settings.select_language")
+        findViewById<TextView>(R.id.textViewLanguageCategory)?.text = LanguageUtils.getString(this, "settings.language_category")
+        findViewById<TextView>(R.id.textViewSelectLanguage)?.text = LanguageUtils.getString(this, "settings.select_language")
 
         // Set initial category based on saved preference
         if (currentCategory == "international") {
@@ -159,31 +237,6 @@ class Settings : AppCompatActivity() {
         }
     }
 
-//    private fun initializeThemeControls() {
-//        radioGroupTheme = findViewById(R.id.radioGroupTheme)
-//        radioLightTheme = findViewById(R.id.radioLightTheme)
-//        radioDarkTheme = findViewById(R.id.radioDarkTheme)
-//        radioSystemTheme = findViewById(R.id.radioSystemTheme)
-//
-//        // Set the initial check based on saved theme without triggering listener
-//        when (ThemePreferences.getThemeMode(this)) {
-//            AppCompatDelegate.MODE_NIGHT_NO -> radioLightTheme.isChecked = true
-//            AppCompatDelegate.MODE_NIGHT_YES -> radioDarkTheme.isChecked = true
-//            AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM -> radioSystemTheme.isChecked = true
-//        }
-//
-//        radioGroupTheme.setOnCheckedChangeListener { _, checkedId ->
-//            val themeMode = when (checkedId) {
-//                R.id.radioLightTheme -> AppCompatDelegate.MODE_NIGHT_NO
-//                R.id.radioDarkTheme -> AppCompatDelegate.MODE_NIGHT_YES
-//                R.id.radioSystemTheme -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-//                else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-//            }
-//
-//            ThemePreferences.saveThemeMode(this, themeMode)
-//        }
-//    }
-
     private fun debugAssetFiles() {
         try {
             val rootAssets = assets.list("")
@@ -193,7 +246,8 @@ class Settings : AppCompatActivity() {
                 val translationFiles = assets.list("translations")
                 Log.d(TAG, "Translation files: ${translationFiles?.joinToString() ?: "None"}")
 
-                for (file in listOf("en.json", "mr.json", "hi.json", "kn.json")) {
+                val languages = listOf("en.json", "hi.json", "mr.json", "kn.json", "ta.json", "tcy.json", "ml.json", "gu.json", "th.json", "ms.json", "zh-TW.json", "zh-CN.json", "vi.json", "ar.json", "zh-SG.json")
+                for (file in languages) {
                     try {
                         val inputStream = assets.open("translations/$file")
                         val size = inputStream.available()
@@ -212,16 +266,6 @@ class Settings : AppCompatActivity() {
     }
 
     private fun saveSettings() {
-//        // Save theme changes
-//        val themeMode = when (radioGroupTheme.checkedRadioButtonId) {
-//            R.id.radioLightTheme -> AppCompatDelegate.MODE_NIGHT_NO
-//            R.id.radioDarkTheme -> AppCompatDelegate.MODE_NIGHT_YES
-//            R.id.radioSystemTheme -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-//            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-//        }
-//        ThemePreferences.saveThemeMode(this, themeMode)
-//        AppCompatDelegate.setDefaultNightMode(themeMode)
-
         // Find language name for selected code
         val languageMap = languageManager.getLanguagesByCategory(currentCategory)
         val languageName = languageMap.entries.find { it.value == currentLanguage }?.key ?: "English"

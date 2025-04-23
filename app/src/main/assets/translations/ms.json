@@ -20,7 +20,16 @@
     "biometric_login": "Log Masuk Biometrik",
     "save_settings": "Simpan Tetapan",
     "settings_saved": "Tetapan Berjaya Disimpan",
-    "it_support": "Sokongan IT"
+    "it_support": "Sokongan IT",
+    "support_header": "Sokongan",
+    "help_support": "Bantuan & Sokongan",
+    "help_support_description": "Dapatkan bantuan untuk menggunakan aplikasi",
+    "about_app": "Tentang Aplikasi",
+    "about_app_version": "Versi 1.0.0",
+    "legal_header": "Undang-undang",
+    "privacy_policy": "Dasar Privasi",
+    "terms_of_service": "Terma Perkhidmatan",
+    "app_name": "APOS"
   },
   "dashboard": {
     "today": "Hari Ini",

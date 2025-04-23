@@ -20,7 +20,16 @@
     "biometric_login": "生物识别登录",
     "save_settings": "保存设置",
     "settings_saved": "设置已成功保存",
-    "it_support": "IT支持"
+    "it_support": "IT支持",
+    "support_header": "支持",
+    "help_support": "帮助与支持",
+    "help_support_description": "获取使用应用程序的帮助",
+    "about_app": "关于应用程序",
+    "about_app_version": "版本 1.0.0",
+    "legal_header": "法律",
+    "privacy_policy": "隐私政策",
+    "terms_of_service": "服务条款",
+    "app_name": "APOS"
   },
   "dashboard": {
     "today": "今天",

@@ -20,7 +20,16 @@
     "biometric_login": "Đăng nhập sinh trắc học",
     "save_settings": "Lưu cài đặt",
     "settings_saved": "Lưu cài đặt thành công",
-    "it_support": "Hỗ trợ IT"
+    "it_support": "Hỗ trợ IT",
+    "support_header": "Hỗ trợ",
+    "help_support": "Trợ giúp & Hỗ trợ",
+    "help_support_description": "Nhận trợ giúp khi sử dụng ứng dụng",
+    "about_app": "Về Ứng dụng",
+    "about_app_version": "Phiên bản 1.0.0",
+    "legal_header": "Pháp lý",
+    "privacy_policy": "Chính sách Quyền riêng tư",
+    "terms_of_service": "Điều khoản Dịch vụ",
+    "app_name": "APOS"
   },
   "dashboard": {
     "today": "Hôm nay",

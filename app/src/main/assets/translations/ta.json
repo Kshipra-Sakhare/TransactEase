@@ -20,7 +20,16 @@
     "biometric_login": "பயோமெட்ரிக் உள்நுழைவு",
     "save_settings": "அமைப்புகளை சேமிக்கவும்",
     "settings_saved": "அமைப்புகள் வெற்றிகரமாக சேமிக்கப்பட்டன",
-    "it_support": "ஐடி ஆதரவு"
+    "it_support": "ஐடி ஆதரவு",
+    "support_header": "ஆதரவு",
+    "help_support": "உதவி மற்றும் ஆதரவு",
+    "help_support_description": "பயன்பாட்டைப் பயன்படுத்துவதற்கு உதவி பெறவும்",
+    "about_app": "பயன்பாடு பற்றி",
+    "about_app_version": "பதிப்பு 1.0.0",
+    "legal_header": "சட்டபூர்வமான",
+    "privacy_policy": "தனியுரிமைக் கொள்கை",
+    "terms_of_service": "சேவை விதிமுறைகள்",
+    "app_name": "APOS"
   },
   "dashboard": {
     "today": "இன்று",
