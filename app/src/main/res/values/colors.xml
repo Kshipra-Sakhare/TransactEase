@@ -4,6 +4,8 @@
     <color name="white">#FFFFFFFF</color>
     <color name="button_bg">#0c1743</color>
     <color name="tab_text_color">#333333</color>
+    <color name="red">#FF0000</color>
+    <color name="green">#008000</color>
 
     <!-- Button colors for different themes -->
     <color name="button_bg_light">#0c1743</color>  <!-- Current blue for light theme -->

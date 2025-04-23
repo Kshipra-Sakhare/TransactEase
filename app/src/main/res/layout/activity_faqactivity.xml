@@ -5,7 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.activities.FAQActivity">
+    tools:context=".ui.activities.FAQActivity"
+    android:background="#EDF2F7">
 
     <androidx.cardview.widget.CardView
         android:id="@+id/topBar"

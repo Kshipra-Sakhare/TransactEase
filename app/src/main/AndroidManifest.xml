@@ -35,9 +35,9 @@
             android:name=".ui.activities.NFC_POS"
             android:exported="false" />
 
-<!--         <uses-library-->
-<!--         android:name="com.pos.device"-->
-<!--         android:required="true" />-->
+         <uses-library
+         android:name="com.pos.device"
+         android:required="true" />
 
         <activity
             android:name=".ui.activities.IT_Support"
