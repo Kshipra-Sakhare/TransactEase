@@ -20,7 +20,16 @@
     "biometric_login": "બાયોમેટ્રિક લોગિન",
     "save_settings": "સેટિંગ્સ સેવ કરો",
     "settings_saved": "સેટિંગ્સ સફળતાપૂર્વક સેવ થયા",
-    "it_support": "આઇટી સપોર્ટ"
+    "it_support": "આઇટી સપોર્ટ",
+    "support_header": "સપોર્ટ",
+    "help_support": "મદદ અને સપોર્ટ",
+    "help_support_description": "એપ્લિકેશનનો ઉપયોગ કરવા માટે મદદ મેળવો",
+    "about_app": "એપ્લિકેશન વિશે",
+    "about_app_version": "સંસ્કરણ 1.0.0",
+    "legal_header": "કાનૂની",
+    "privacy_policy": "ગોપનીયતા નીતિ",
+    "terms_of_service": "સેવાની શરતો",
+    "app_name": "APOS"
   },
   "dashboard": {
     "today": "આજે",
@@ -230,7 +239,7 @@
     "amount_hint": "રકમ દાખલ કરો"
   },
   "profile": {
-    "banner": "એપીઓએસ",
+    "banner": "APOS",
     "back_button": "પાછળ",
     "data_not_available": "પ્રોફાઇલ ડેટા ઉપલબ્ધ નથી"
   },

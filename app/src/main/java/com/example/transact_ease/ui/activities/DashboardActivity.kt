@@ -272,7 +272,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             R.id.nav_profile -> startActivity(Intent(this, ViewProfile::class.java))
             R.id.nav_resetpassword -> startActivity(Intent(this, ResetPassword::class.java))
             R.id.nav_settings -> startActivity(Intent(this, Settings::class.java))
-            R.id.nav_ITSupport -> Toast.makeText(this, LanguageUtils.getString(this, "dashboard.it_support"), Toast.LENGTH_SHORT).show()
+            R.id.nav_ITSupport -> startActivity(Intent(this, IT_Support::class.java))
             R.id.nav_voidTransactions -> startActivity(Intent(this, voidTransactions::class.java))
             R.id.nav_FAQs -> startActivity(Intent(this, FAQActivity::class.java))
             R.id.nav_logout -> showLogoutDialog()

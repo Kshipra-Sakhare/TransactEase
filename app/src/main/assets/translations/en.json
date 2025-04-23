@@ -21,7 +21,16 @@
     "biometric_login": "Biometric Login",
     "save_settings": "Save Settings",
     "settings_saved": "Settings saved successfully",
-    "it_support": "IT Support"
+    "it_support": "IT Support",
+    "support_header": "Support",
+    "help_support": "Help & Support",
+    "help_support_description": "Get assistance with using the app",
+    "about_app": "About App",
+    "about_app_version": "Version 1.0.0",
+    "legal_header": "Legal",
+    "privacy_policy": "Privacy Policy",
+    "terms_of_service": "Terms of Service",
+    "app_name": "APOS"
   },
   "dashboard": {
     "today": "Today",
