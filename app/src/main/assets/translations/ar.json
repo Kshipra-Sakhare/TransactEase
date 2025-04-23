@@ -278,5 +278,26 @@
     "payment_successful": "الدفع ناجح",
     "payment_confirmed": "تم تأكيد الدفع!",
     "payment_failed": "فشل"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "إعادة تعيين كلمة المرور",
+    "old_password_hint": "أدخل كلمة المرور القديمة",
+    "new_password_hint": "أدخل كلمة المرور الجديدة",
+    "confirm_password_hint": "تأكيد كلمة المرور الجديدة",
+    "submit_button": "متابعة",
+    "cancel_button": "إلغاء",
+    "error_token_not_found": "لم يتم العثور على رمز المصادقة",
+    "error_old_password_empty": "لا يمكن أن تكون كلمة المرور القديمة فارغة",
+    "error_new_password_empty": "لا يمكن أن تكون كلمة المرور الجديدة فارغة",
+    "error_confirm_password_empty": "لا يمكن أن يكون تأكيد كلمة المرور فارغًا",
+    "error_passwords_not_match": "كلمات المرور الجديدة غير متطابقة",
+    "error_password_too_short": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل",
+    "error_invalid_request": "طلب غير صالح",
+    "error_unauthorized": "غير مصرح به. يرجى تسجيل الدخول مرة أخرى.",
+    "error_server": "خطأ في الخادم. يرجى المحاولة مرة أخرى لاحقًا.",
+    "error_network": "خطأ في الشبكة. يرجى التحقق من اتصالك.",
+    "error_generic": "حدث خطأ",
+    "error_unexpected": "حدث خطأ غير متوقع"
   }
 }

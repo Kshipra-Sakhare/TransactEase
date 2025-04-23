@@ -278,5 +278,26 @@
     "payment_successful": "பணம் செலுத்துதல் வெற்றிகரமாக முடிந்தது",
     "payment_confirmed": "பணம் செலுத்துதல் உறுதிப்படுத்தப்பட்டது!",
     "payment_failed": "தோல்வியடைந்தது"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "கடவுச்சொல்லை மீட்டமைக்கவும்",
+    "old_password_hint": "பழைய கடவுச்சொல்லை உள்ளிடவும்",
+    "new_password_hint": "புதிய கடவுச்சொல்லை உள்ளிடவும்",
+    "confirm_password_hint": "புதிய கடவுச்சொல்லை உறுதிப்படுத்தவும்",
+    "submit_button": "தொடரவும்",
+    "cancel_button": "ரத்துசெய்",
+    "error_token_not_found": "அங்கீகார டோக்கன் கிடைக்கவில்லை",
+    "error_old_password_empty": "பழைய கடவுச்சொல் காலியாக இருக்க முடியாது",
+    "error_new_password_empty": "புதிய கடவுச்சொல் காலியாக இருக்க முடியாது",
+    "error_confirm_password_empty": "உறுதிப்படுத்தல் கடவுச்சொல் காலியாக இருக்க முடியாது",
+    "error_passwords_not_match": "புதிய கடவுச்சொற்கள் பொருந்தவில்லை",
+    "error_password_too_short": "கடவுச்சொல் குறைந்தது 8 எழுத்துகள் இருக்க வேண்டும்",
+    "error_invalid_request": "தவறான கோரிக்கை",
+    "error_unauthorized": "அங்கீகரிக்கப்படவில்லை. மீண்டும் உள்நுழையவும்.",
+    "error_server": "சேவையக பிழை. பின்னர் மீண்டும் முயற்சிக்கவும்.",
+    "error_network": "பிணைய பிழை. உங்கள் இணைப்பை சரிபார்க்கவும்.",
+    "error_generic": "ஒரு பிழை ஏற்பட்டது",
+    "error_unexpected": "எதிர்பாராத பிழை ஏற்பட்டது"
   }
 }

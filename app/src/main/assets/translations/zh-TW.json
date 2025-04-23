@@ -278,5 +278,26 @@
     "payment_successful": "付款成功",
     "payment_confirmed": "付款已確認！",
     "payment_failed": "失敗"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "重設密碼",
+    "old_password_hint": "輸入舊密碼",
+    "new_password_hint": "輸入新密碼",
+    "confirm_password_hint": "確認新密碼",
+    "submit_button": "繼續",
+    "cancel_button": "取消",
+    "error_token_not_found": "未找到驗證令牌",
+    "error_old_password_empty": "舊密碼不能為空",
+    "error_new_password_empty": "新密碼不能為空",
+    "error_confirm_password_empty": "確認密碼不能為空",
+    "error_passwords_not_match": "新密碼不匹配",
+    "error_password_too_short": "密碼必須至少8個字符",
+    "error_invalid_request": "無效請求",
+    "error_unauthorized": "未經授權。請重新登錄。",
+    "error_server": "服務器錯誤。請稍後再試。",
+    "error_network": "網絡錯誤。請檢查您的連接。",
+    "error_generic": "發生錯誤",
+    "error_unexpected": "發生意外錯誤"
   }
 }

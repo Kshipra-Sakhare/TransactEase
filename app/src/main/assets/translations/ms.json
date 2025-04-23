@@ -278,5 +278,26 @@
     "payment_successful": "Pembayaran Berjaya",
     "payment_confirmed": "Pembayaran Disahkan!",
     "payment_failed": "Gagal"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "Tetapkan Semula Kata Laluan",
+    "old_password_hint": "Masukkan kata laluan lama",
+    "new_password_hint": "Masukkan kata laluan baru",
+    "confirm_password_hint": "Sahkan kata laluan baru",
+    "submit_button": "Teruskan",
+    "cancel_button": "Batal",
+    "error_token_not_found": "Token pengesahan tidak dijumpai",
+    "error_old_password_empty": "Kata laluan lama tidak boleh kosong",
+    "error_new_password_empty": "Kata laluan baru tidak boleh kosong",
+    "error_confirm_password_empty": "Kata laluan pengesahan tidak boleh kosong",
+    "error_passwords_not_match": "Kata laluan baru tidak sepadan",
+    "error_password_too_short": "Kata laluan mesti sekurang-kurangnya 8 aksara",
+    "error_invalid_request": "Permintaan tidak sah",
+    "error_unauthorized": "Tidak dibenarkan. Sila log masuk semula.",
+    "error_server": "Ralat pelayan. Sila cuba lagi nanti.",
+    "error_network": "Ralat rangkaian. Sila semak sambungan anda.",
+    "error_generic": "Ralat telah berlaku",
+    "error_unexpected": "Ralat tidak dijangka telah berlaku"
   }
 }
