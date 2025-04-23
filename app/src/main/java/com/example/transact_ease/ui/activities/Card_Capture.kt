@@ -4,10 +4,9 @@ import android.content.Intent
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.tech.IsoDep
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
 import android.util.Base64
 import android.util.Log
 import android.widget.TextView
@@ -18,14 +17,11 @@ import com.example.transact_ease.R
 import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.PcscProvider
 import com.github.devnied.emvnfccard.parser.EmvTemplate
-import java.security.KeyStore
 import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.IvParameterSpec
 import com.example.transact_ease.utils.Config
 import javax.crypto.spec.SecretKeySpec
-
 
 class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
 
@@ -35,17 +31,14 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
     private lateinit var payment_mode: TextView
     private lateinit var amountText: TextView
 
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_card_capture)
 
         payment_mode = findViewById(R.id.Payment_mode)
         amountText = findViewById(R.id.amountText)
-        payment_mode.text = intent.getStringExtra("PAYMENT_MODE")
+        payment_mode.text = intent.getStringExtra("paymentMode")
         amountText.text = intent.getStringExtra("transactionAmount")
-
 
         tapAnimation = findViewById(R.id.tapAnimation)
         tapAnimation.playAnimation()
@@ -75,6 +68,14 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
             Toast.makeText(this, "NFC is not available on this device", Toast.LENGTH_SHORT).show()
         } else if (!mNfcAdapter!!.isEnabled) {
             Toast.makeText(this, "NFC is disabled", Toast.LENGTH_SHORT).show()
+        }
+
+        // Check if the device is a POS device and redirect accordingly
+        if (isPosDevice()) {
+            // If it's a POS device, redirect to NFC_POS activity
+            val posIntent = Intent(this, NFC_POS::class.java)
+            startActivity(posIntent)
+            finish() // Optional: finish the current activity so it's not in the back stack
         }
     }
 
@@ -183,6 +184,13 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
                 }
             }
         }
+    }
+
+    private fun isPosDevice(): Boolean {
+        // Check the device's model or any other criteria that identifies it as a POS device
+        // Example: Checking the manufacturer or device name
+        return Build.MODEL.contains("POS", ignoreCase = true) ||
+                Build.MANUFACTURER.contains("POS", ignoreCase = true)
     }
 
     private fun generateIV(): IvParameterSpec {

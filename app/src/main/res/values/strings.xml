@@ -54,8 +54,19 @@
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
 
+
     <string name="drawer_open">Open Navigation Drawer</string>
     <string name="drawer_close">Close Navigation Drawer</string>
+
+    <string name="readcard">Read Balance</string>
+    <string name="salecard">Consume</string>
+    <string name="topupcard">TopUp</string>
+    <string name="saleamount">Amount</string>
+    <string name="writecardno">Card No.</string>
+    <string name="writecard">Write Card</string>
+    <string name="stopcard">Stop</string>
+    <string name="error_amount_is_null">Amount Is Null</string>
+    <string name="error_cardno_is_null">Card Number Is Null</string>
 
     <string name="app_title">APOS</string>
     <string name="select_payment_category">Select Payment Category</string>

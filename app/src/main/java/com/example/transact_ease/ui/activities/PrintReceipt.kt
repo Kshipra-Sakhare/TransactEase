@@ -29,6 +29,7 @@ import com.example.transact_ease.ui.adapters.TransactionAdapter
 import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.TransactionHelper.searchTransaction
 import com.example.transact_ease.utils.LanguageManager
+import com.example.transact_ease.utils.TransactionUtils
 import com.google.android.material.card.MaterialCardView
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -94,14 +95,18 @@ class PrintReceipt : AppCompatActivity() {
         fromDateButton.setOnClickListener {
             pickDateTime { selectedDateTime ->
                 fromDate = selectedDateTime
-                fromDateButton.text = formatDisplayDate(selectedDateTime)
+                // Format the date for display in IST
+                val displayDate = TransactionUtils.formatToIST(selectedDateTime)
+                fromDateButton.text = displayDate
             }
         }
 
         toDateButton.setOnClickListener {
             pickDateTime { selectedDateTime ->
                 toDate = selectedDateTime
-                toDateButton.text = formatDisplayDate(selectedDateTime)
+                // Format the date for display in IST
+                val displayDate = TransactionUtils.formatToIST(selectedDateTime)
+                toDateButton.text = displayDate
             }
         }
 

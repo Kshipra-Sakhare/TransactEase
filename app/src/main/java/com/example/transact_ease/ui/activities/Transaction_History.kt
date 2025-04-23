@@ -38,6 +38,7 @@ import com.google.gson.Gson
 import java.util.Locale
 import android.view.inputmethod.InputMethodManager
 import android.content.Context
+import com.example.transact_ease.utils.TransactionUtils
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -403,14 +404,18 @@ class Transaction_History : AppCompatActivity() {
         fromDateButton.setOnClickListener {
             pickDateTime { selectedDateTime ->
                 fromDate = selectedDateTime
-                fromDateButton.text = selectedDateTime
+                // Format the date for display in IST
+                val displayDate = TransactionUtils.formatToIST(selectedDateTime)
+                fromDateButton.text = displayDate
             }
         }
 
         toDateButton.setOnClickListener {
             pickDateTime { selectedDateTime ->
                 toDate = selectedDateTime
-                toDateButton.text = selectedDateTime
+                // Format the date for display in IST
+                val displayDate = TransactionUtils.formatToIST(selectedDateTime)
+                toDateButton.text = displayDate
             }
         }
 

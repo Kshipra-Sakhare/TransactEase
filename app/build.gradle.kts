@@ -114,4 +114,6 @@ dependencies {
 
     implementation ("com.airbnb.android:lottie:6.5.2")
 
+//    implementation("com.android.support:appcompat-v7:28.0.0")
+
 }

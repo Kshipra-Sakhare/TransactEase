@@ -1,9 +1,12 @@
 package com.example.transact_ease.utils
 
+import android.icu.text.SimpleDateFormat
+import android.icu.util.TimeZone
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 import kotlin.random.Random
 
 object TransactionUtils {
@@ -38,5 +41,22 @@ object TransactionUtils {
             .atOffset(ZoneOffset.UTC)
             .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'"))
         return currentDateTime
+    }
+
+    // Helper function to format UTC ISO string to IST display format
+    fun formatToIST(isoDateString: String): String {
+        try {
+            val utcFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+            utcFormat.timeZone = TimeZone.getTimeZone("UTC")
+
+            val date = utcFormat.parse(isoDateString) ?: return isoDateString
+
+            val istFormat = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault())
+            istFormat.timeZone = TimeZone.getTimeZone("Asia/Kolkata") // IST timezone
+
+            return istFormat.format(date)
+        } catch (e: Exception) {
+            return isoDateString // Return original string if parsing fails
+        }
     }
 }
