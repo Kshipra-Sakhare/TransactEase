@@ -278,5 +278,26 @@
     "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ",
     "payment_confirmed": "ಪಾವತಿ ದೃಢೀಕರಿಸಲಾಗಿದೆ!",
     "payment_failed": "ವಿಫಲವಾಗಿದೆ"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "ಪಾಸ್ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ",
+    "old_password_hint": "ಹಳೆಯ ಪಾಸ್ವರ್ಡ್ ನಮೂದಿಸಿ",
+    "new_password_hint": "ಹೊಸ ಪಾಸ್ವರ್ಡ್ ನಮೂದಿಸಿ",
+    "confirm_password_hint": "ಹೊಸ ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+    "submit_button": "ಮುಂದುವರಿಸಿ",
+    "cancel_button": "ರದ್ದುಮಾಡಿ",
+    "error_token_not_found": "ದೃಢೀಕರಣ ಟೋಕನ್ ಕಂಡುಬಂದಿಲ್ಲ",
+    "error_old_password_empty": "ಹಳೆಯ ಪಾಸ್ವರ್ಡ್ ಖಾಲಿ ಇರಬಾರದು",
+    "error_new_password_empty": "ಹೊಸ ಪಾಸ್ವರ್ಡ್ ಖಾಲಿ ಇರಬಾರದು",
+    "error_confirm_password_empty": "ದೃಢೀಕರಣ ಪಾಸ್ವರ್ಡ್ ಖಾಲಿ ಇರಬಾರದು",
+    "error_passwords_not_match": "ಹೊಸ ಪಾಸ್ವರ್ಡ್ಗಳು ಹೊಂದಾಣಿಕೆಯಾಗುವುದಿಲ್ಲ",
+    "error_password_too_short": "ಪಾಸ್ವರ್ಡ್ ಕನಿಷ್ಠ ೮ ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು",
+    "error_invalid_request": "ಅಮಾನ್ಯ ವಿನಂತಿ",
+    "error_unauthorized": "ಅನಧಿಕೃತ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ.",
+    "error_server": "ಸರ್ವರ್ ದೋಷ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "error_network": "ನೆಟ್ವರ್ಕ್ ದೋಷ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "error_generic": "ದೋಷ ಸಂಭವಿಸಿದೆ",
+    "error_unexpected": "ಅನಿರೀಕ್ಷಿತ ದೋಷ ಸಂಭವಿಸಿದೆ"
   }
 }

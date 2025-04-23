@@ -278,5 +278,26 @@
     "payment_successful": "ಪಾವತಿ ಯಶಸ್ವಿಯಾತ್ಂಡ್",
     "payment_confirmed": "ಪಾವತಿ ಸತ್ಯಾಪನ ಆತ್ಂಡ್!",
     "payment_failed": "ಫೇಲ್ ಆತ್ಂಡ್"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "ಪಾಸ್ವರ್ಡ್ ಮಾಜಿ ಪಾಡ್ಲೆ",
+    "old_password_hint": "ಪರ್ತ್ ಪಾಸ್ವರ್ಡ್ ಬರೆಯರ್",
+    "new_password_hint": "ಪೊಸ ಪಾಸ್ವರ್ಡ್ ಬರೆಯರ್",
+    "confirm_password_hint": "ಪೊಸ ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಣ",
+    "submit_button": "ಮುಂದುಕ್ ಪೋಲೆ",
+    "cancel_button": "ರದ್ದು ಮಲ್ಪುಲೆ",
+    "error_token_not_found": "ದೃಢೀಕರಣ ಟೋಕನ್ ತಿಕ್ಕಂದೆ",
+    "error_old_password_empty": "ಪರ್ತ್ ಪಾಸ್ವರ್ಡ್ ಖಾಲಿ ಇತ್ತಿಜೆರ್",
+    "error_new_password_empty": "ಪೊಸ ಪಾಸ್ವರ್ಡ್ ಖಾಲಿ ಇತ್ತಿಜೆರ್",
+    "error_confirm_password_empty": "ದೃಢೀಕರಣ ಪಾಸ್ವರ್ಡ್ ಖಾಲಿ ಇತ್ತಿಜೆರ್",
+    "error_passwords_not_match": "ಪೊಸ ಪಾಸ್ವರ್ಡ್ಲು ಒಂಜಿ ಆಯಿಜಿ",
+    "error_password_too_short": "ಪಾಸ್ವರ್ಡ್ ಕನಿಷ್ಟ ೮ ಅಕ್ಷರೊಲು ಇತ್ತಿನ್ಬೋಡು",
+    "error_invalid_request": "ತಪ್ಪಾದ ವಿನಂತಿ",
+    "error_unauthorized": "ಅನಧಿಕೃತ. ಮತ್ತ್ ಲಾಗಿನ್ ಮಲ್ಪುಲೆ.",
+    "error_server": "ಸರ್ವರ್ ತೊಂದರೆ. ದಯಮಲ್ತ್ ಪಿರ ಮುಯ್ಯರ್.",
+    "error_network": "ನೆಟ್ವರ್ಕ್ ತೊಂದರೆ. ದಯಮಲ್ತ್ ನಿಮ್ಮ ಕನೆಕ್ಷನ್ ಪರಿಶೀಲಿಸಾಯರ್.",
+    "error_generic": "ಒಂಜಿ ತೊಂದರೆ ಆಂಡ್",
+    "error_unexpected": "ಅನಿರೀಕ್ಷಿತ ತೊಂದರೆ ಆಂಡ್"
   }
 }

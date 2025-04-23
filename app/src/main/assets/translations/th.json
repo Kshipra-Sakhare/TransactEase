@@ -278,5 +278,26 @@
     "payment_successful": "การชำระเงินสำเร็จ",
     "payment_confirmed": "ยืนยันการชำระเงินแล้ว!",
     "payment_failed": "ล้มเหลว"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "รีเซ็ตรหัสผ่าน",
+    "old_password_hint": "ป้อนรหัสผ่านเก่า",
+    "new_password_hint": "ป้อนรหัสผ่านใหม่",
+    "confirm_password_hint": "ยืนยันรหัสผ่านใหม่",
+    "submit_button": "ดำเนินการต่อ",
+    "cancel_button": "ยกเลิก",
+    "error_token_not_found": "ไม่พบโทเคนการตรวจสอบสิทธิ์",
+    "error_old_password_empty": "รหัสผ่านเก่าว่างเปล่าไม่ได้",
+    "error_new_password_empty": "รหัสผ่านใหม่ว่างเปล่าไม่ได้",
+    "error_confirm_password_empty": "รหัสผ่านยืนยันว่างเปล่าไม่ได้",
+    "error_passwords_not_match": "รหัสผ่านใหม่ไม่ตรงกัน",
+    "error_password_too_short": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
+    "error_invalid_request": "คำขอไม่ถูกต้อง",
+    "error_unauthorized": "ไม่มีสิทธิ์ กรุณาเข้าสู่ระบบอีกครั้ง",
+    "error_server": "ข้อผิดพลาดของเซิร์ฟเวอร์ กรุณาลองอีกครั้งในภายหลัง",
+    "error_network": "ข้อผิดพลาดเครือข่าย กรุณาตรวจสอบการเชื่อมต่อของคุณ",
+    "error_generic": "เกิดข้อผิดพลาด",
+    "error_unexpected": "เกิดข้อผิดพลาดที่ไม่คาดคิด"
   }
 }

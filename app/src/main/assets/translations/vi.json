@@ -278,5 +278,26 @@
     "payment_successful": "Thanh toán thành công",
     "payment_confirmed": "Thanh toán đã được xác nhận!",
     "payment_failed": "Thất bại"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "Đặt lại mật khẩu",
+    "old_password_hint": "Nhập mật khẩu cũ",
+    "new_password_hint": "Nhập mật khẩu mới",
+    "confirm_password_hint": "Xác nhận mật khẩu mới",
+    "submit_button": "Tiếp tục",
+    "cancel_button": "Hủy",
+    "error_token_not_found": "Không tìm thấy mã xác thực",
+    "error_old_password_empty": "Mật khẩu cũ không được để trống",
+    "error_new_password_empty": "Mật khẩu mới không được để trống",
+    "error_confirm_password_empty": "Mật khẩu xác nhận không được để trống",
+    "error_passwords_not_match": "Mật khẩu mới không khớp",
+    "error_password_too_short": "Mật khẩu phải có ít nhất 8 ký tự",
+    "error_invalid_request": "Yêu cầu không hợp lệ",
+    "error_unauthorized": "Không được phép. Vui lòng đăng nhập lại.",
+    "error_server": "Lỗi máy chủ. Vui lòng thử lại sau.",
+    "error_network": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.",
+    "error_generic": "Đã xảy ra lỗi",
+    "error_unexpected": "Đã xảy ra lỗi không mong muốn"
   }
 }

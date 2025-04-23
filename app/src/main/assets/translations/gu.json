@@ -278,5 +278,26 @@
     "payment_successful": "ચુકવણી સફળ",
     "payment_confirmed": "ચુકવણીની પુષ્ટિ થઈ!",
     "payment_failed": "નિષ્ફળ"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "પાસવર્ડ રીસેટ કરો",
+    "old_password_hint": "જૂનો પાસવર્ડ દાખલ કરો",
+    "new_password_hint": "નવો પાસવર્ડ દાખલ કરો",
+    "confirm_password_hint": "નવો પાસવર્ડ ખાતરી કરો",
+    "submit_button": "ચાલુ રાખો",
+    "cancel_button": "રદ કરો",
+    "error_token_not_found": "પ્રમાણીકરણ ટોકન મળ્યું નથી",
+    "error_old_password_empty": "જૂનો પાસવર્ડ ખાલી હોઈ શકે નહીં",
+    "error_new_password_empty": "નવો પાસવર્ડ ખાલી હોઈ શકે નહીં",
+    "error_confirm_password_empty": "ખાતરી પાસવર્ડ ખાલી હોઈ શકે નહીં",
+    "error_passwords_not_match": "નવા પાસવર્ડ મેળ ખાતા નથી",
+    "error_password_too_short": "પાસવર્ડ ઓછામાં ઓછા ૮ અક્ષરોનો હોવો જોઈએ",
+    "error_invalid_request": "અમાન્ય વિનંતી",
+    "error_unauthorized": "અનધિકૃત. કૃપા કરીને ફરીથી લોગિન કરો.",
+    "error_server": "સર્વર ભૂલ. કૃપા કરીને પછી ફરી પ્રયત્ન કરો.",
+    "error_network": "નેટવર્ક ભૂલ. કૃપા કરીને તમારું કનેક્શન તપાસો.",
+    "error_generic": "એક ભૂલ આવી",
+    "error_unexpected": "અનપેક્ષિત ભૂલ આવી"
   }
 }

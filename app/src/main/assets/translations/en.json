@@ -279,5 +279,26 @@
     "payment_successful": "Payment Successful",
     "payment_confirmed": "Payment Confirmed!",
     "payment_failed": "Failed"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "Reset Password",
+    "old_password_hint": "Enter Old Password",
+    "new_password_hint": "Enter New Password",
+    "confirm_password_hint": "Confirm New Password",
+    "submit_button": "Continue",
+    "cancel_button": "Cancel",
+    "error_token_not_found": "Authentication token not found",
+    "error_old_password_empty": "Old password cannot be empty",
+    "error_new_password_empty": "New password cannot be empty",
+    "error_confirm_password_empty": "Confirm password cannot be empty",
+    "error_passwords_not_match": "New passwords do not match",
+    "error_password_too_short": "Password must be at least 8 characters long",
+    "error_invalid_request": "Invalid request",
+    "error_unauthorized": "Unauthorized. Please log in again.",
+    "error_server": "Server error. Please try again later.",
+    "error_network": "Network error. Please check your connection.",
+    "error_generic": "An error occurred",
+    "error_unexpected": "An unexpected error occurred"
   }
 }

@@ -278,5 +278,26 @@
     "payment_successful": "पेमेंट यशस्वी",
     "payment_confirmed": "पेमेंटची पुष्टी झाली!",
     "payment_failed": "अयशस्वी"
+  },
+  "reset_new_password": {
+    "banner": "APOS",
+    "title": "पासवर्ड रीसेट करा",
+    "old_password_hint": "जुना पासवर्ड टाका",
+    "new_password_hint": "नवीन पासवर्ड टाका",
+    "confirm_password_hint": "नवीन पासवर्ड पुन्हा टाका",
+    "submit_button": "पुढे चालू ठेवा",
+    "cancel_button": "रद्द करा",
+    "error_token_not_found": "प्रमाणीकरण टोकन सापडले नाही",
+    "error_old_password_empty": "जुना पासवर्ड रिकामा असू शकत नाही",
+    "error_new_password_empty": "नवीन पासवर्ड रिकामा असू शकत नाही",
+    "error_confirm_password_empty": "पुष्टीकरण पासवर्ड रिकामा असू शकत नाही",
+    "error_passwords_not_match": "नवीन पासवर्ड जुळत नाहीत",
+    "error_password_too_short": "पासवर्ड किमान ८ वर्णांचा असावा",
+    "error_invalid_request": "अवैध विनंती",
+    "error_unauthorized": "अनधिकृत. कृपया पुन्हा लॉगिन करा.",
+    "error_server": "सर्व्हर त्रुटी. कृपया नंतर पुन्हा प्रयत्न करा.",
+    "error_network": "नेटवर्क त्रुटी. कृपया तुमचे कनेक्शन तपासा.",
+    "error_generic": "एक त्रुटी आढळली",
+    "error_unexpected": "एक अनपेक्षित त्रुटी आढळली"
   }
 }
