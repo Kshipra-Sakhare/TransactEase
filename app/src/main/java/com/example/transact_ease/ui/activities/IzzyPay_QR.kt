@@ -19,8 +19,13 @@ class IzzyPay_QR : AppCompatActivity() {
 
         val qrImageView: ImageView = findViewById(R.id.qrCodeImage)
 
+
         // Merchant details
         val merchantId = "030524100000069"
+        val userId=""
+        val terminalId="1943973U"
+        val transactionToken=""
+        val transactionId=""
         val shopName = "Sai Petroleum"
         val amountStr = intent.getStringExtra("Amount")
         val amount = amountStr?.toDoubleOrNull() ?: 0.0
