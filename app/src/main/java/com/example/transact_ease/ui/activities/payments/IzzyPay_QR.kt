@@ -40,7 +40,7 @@ class IzzyPay_QR : AppCompatActivity() {
             .scheme("upi")
             .authority("pay")
             .appendQueryParameter("pa", merchantId)
-            .appendQueryParameter("pn", shopName.replace(" ", "+"))
+            .appendQueryParameter("pn", shopName)
             .appendQueryParameter("am", amount.toString())
             .appendQueryParameter("cu", "INR")
             .appendQueryParameter("uid", userId.toString())
