@@ -15,6 +15,7 @@ import com.example.transact_ease.ui.activities.payments.CashActivity
 import com.example.transact_ease.ui.activities.payments.IzzyPay_QR
 import com.example.transact_ease.ui.activities.payments.PaymentActivity
 import com.example.transact_ease.ui.activities.payments.PaymentGateway
+import com.example.transact_ease.ui.activities.payments.PaymentProcessing
 import com.example.transact_ease.ui.activities.payments.QRPaymentActivity
 import com.example.transact_ease.utils.LanguageUtils
 
@@ -65,9 +66,9 @@ class Select_Payment_Option : AppCompatActivity() {
     fun onIzzyPayQRClicked(view: View) {
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
-        val intent = Intent(this, IzzyPay_QR::class.java)
-        intent.putExtra("Amount", amount.text.toString())
-        intent.putExtra("paymentMode", "UPI")
+        val intent = Intent(this, PaymentProcessing::class.java)
+        intent.putExtra("transactionAmount", amount.text.toString())
+        intent.putExtra("PAYMENT_MODE", "IzzyPayQR")
         startActivity(intent)
     }
 

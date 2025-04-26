@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.activities
+package com.example.transact_ease.ui.activities.resetpassword
 
 import android.content.Context
 import android.content.Intent
@@ -19,7 +19,6 @@ import android.widget.TextView
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.OTPModels.OTPRequest
 import com.example.transact_ease.data.model.UserLogin.ResponseData
-import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.utils.LanguageUtils
 import kotlinx.coroutines.CoroutineScope

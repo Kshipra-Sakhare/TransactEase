@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.activities
+package com.example.transact_ease.ui.activities.resetpassword
 
 import android.content.Context
 import android.content.Intent
@@ -22,6 +22,8 @@ import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.ui.activities.DashboardActivity
+import com.example.transact_ease.ui.activities.LoginActivity
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.withContext
 

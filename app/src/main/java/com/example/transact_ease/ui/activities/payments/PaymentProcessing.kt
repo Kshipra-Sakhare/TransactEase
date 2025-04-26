@@ -81,7 +81,141 @@ class PaymentProcessing : AppCompatActivity() {
             "IzzyPay SmartCard"->{
                 generateCreateRequest_IZZYPAYSmartCard(requestId, orderId, invoiceId)
             }
+
+            "IzzyPayQR"->{
+                generateCreateRequest_IZZYPAYQR(requestId, orderId, invoiceId, amountPayable)
+            }
         }
+    }
+
+    private fun generateCreateRequest_IZZYPAYQR(requestId: String, orderId: String, invoiceId: String, doubleAmount: Double) {
+        processingValidatingText.text="Validating..."
+        val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("JWT_TOKEN", null)
+        if (token == null) {
+            Log.e("PinInputScreen", "User not authenticated. JWT token missing.")
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "cash_activity.not_authenticated"),
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        val userProfile = ResponseData.getFromPreferences(this)
+        val email = userProfile?.email
+        val currentDateTime = TransactionUtils.createTimestamp()
+
+        if (doubleAmount <= 0) {
+            Log.e(TAG, "Invalid transaction amount: $doubleAmount")
+            Toast.makeText(
+                this,
+                LanguageUtils.getString(this, "cash_activity.invalid_transaction_amount"),
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        Log.d(TAG, "Amount: ${doubleAmount}")
+
+        val request = PaymentCreateRequest(
+            header = com.example.transact_ease.data.model.Payment_Create.Headers(
+                requestId = requestId,
+                requestTime = currentDateTime.toString(),
+                requestType = "CREATE",
+                version = "1.0",
+                channelId = 1,
+                participantId = "CORP001",
+                branchId = 0,
+                mid = "030524100000069",
+                tid = "1943973U",
+                appID = "POS_APP_01",
+                appVersion = "1.0.0",
+                userId = email.toString()
+            ),
+            transaction = Transaction_Create(
+                transactionType = "PAYMENT",
+                transactionMode = "IzzyPayQR",
+                description = LanguageUtils.getString(this, "cash_activity.transaction_description"),
+                instrumentNumber = "",
+                instrumentType = "",
+                instrumentPIN = "",
+                debitCredit = "Debit",
+                currency = "INR",
+                transactionAmount = doubleAmount,
+                chargeApplicable = false,
+                chargeDescription = "",
+                chargeAmount = 0.0,
+                gst = "",
+                gstAmount = 0.0,
+                totalAmount = doubleAmount,
+                transactionStatus = "0",
+                orderId = orderId,
+                invoiceId = invoiceId
+            ),
+            partyDetails = PartyDetails(
+                debit = Party(
+                    partyType = "Customer",
+                    walletId = "",
+                    walletAcNo = ""
+                ),
+                credit = Party(
+                    partyType = "Merchant",
+                    walletId = "030524100000187",
+                    walletAcNo = "",
+                    qrCode = ""
+                )
+            )
+        )
+
+        Log.d(TAG, "In IzzyPayQR Activity Sending Payment Create Request: $request")
+
+        RetrofitClient.instance.generatePaymentCreateRequest("Bearer $token", request)
+            .enqueue(object : Callback<PaymentCreateResponse> {
+                override fun onResponse(call: Call<PaymentCreateResponse>, response: Response<PaymentCreateResponse>) {
+                    if (response.isSuccessful) {
+                        response.body()?.let {
+                            Log.d(TAG, "In IzzyPayQR Activity API Response: $it")
+                            if (it.responseCode == "0") {
+                                responseToken = it.responseData.token
+                                transactionId = it.responseData.transactionId
+
+                                val intent = Intent(this@PaymentProcessing, IzzyPay_QR::class.java)
+                                intent.putExtra("paymentMode", "IzzyPayQR")
+                                intent.putExtra("transactionAmount", doubleAmount.toString())
+                                intent.putExtra("transactionId", transactionId)
+                                intent.putExtra("transactionToken", responseToken)
+                                startActivity(intent)
+                                finish()
+                            } else {
+                                Log.e("TRANSACTEASE", "Transaction Failed: ${it}")
+                                val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
+                                intent.putExtra("transactionAmount", doubleAmount.toString())
+                                intent.putExtra("transactionId", transactionId)
+                                startActivity(intent)
+                                finish()
+                            }
+                        }
+                    } else {
+                        val errorBody = response.errorBody()?.string()
+                        Log.e("TRANSACTEASE", "Transaction Failed: $errorBody")
+                        val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
+                        intent.putExtra("transactionAmount", doubleAmount.toString())
+                        //intent.putExtra("transactionId", transactionId)
+                        startActivity(intent)
+                        finish()
+                    }
+                }
+
+                override fun onFailure(call: Call<PaymentCreateResponse>, t: Throwable) {
+                    Log.e("TRANSACTEASE", "Transaction Failed: ${t.message}", t)
+                    Toast.makeText(
+                        this@PaymentProcessing,
+                        LanguageUtils.getString(this@PaymentProcessing, "cash_activity.network_error", t.message ?: "Unknown"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            })
     }
 
     private fun applyTranslations() {
@@ -108,7 +242,7 @@ class PaymentProcessing : AppCompatActivity() {
         val currentDateTime = TransactionUtils.createTimestamp()
 
         if (doubleAmount <= 0) {
-            Log.e("CashActivity", "Invalid transaction amount: $doubleAmount")
+            Log.e(TAG, "Invalid transaction amount: $doubleAmount")
             Toast.makeText(
                 this,
                 LanguageUtils.getString(this, "cash_activity.invalid_transaction_amount"),

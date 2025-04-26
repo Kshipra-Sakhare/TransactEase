@@ -58,7 +58,7 @@
             android:name=".ui.activities.PrintReceipt"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.ResetNewPassword"
+            android:name=".ui.activities.resetpassword.ResetNewPassword"
             android:exported="false" />
         <activity
             android:name=".voidTransactionProcessingActivity"
@@ -79,7 +79,7 @@
             android:name=".ui.activities.viewReceipt"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.ResetPassword"
+            android:name=".ui.activities.resetpassword.ResetPassword"
             android:exported="false" />
         <activity
             android:name=".ui.activities.ViewProfile"
