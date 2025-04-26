@@ -9,7 +9,7 @@
         android:maxSdkVersion="32" />
 
     <uses-feature
-        android:name="android.hardware.nfc"
+        android:name="android .hardware.nfc"
         android:required="true" />
 
     <uses-permission android:name="android.permission.NFC" />
@@ -102,9 +102,6 @@
             android:theme="@style/Theme.TransactEase" />
         <activity
             android:name=".ui.activities.PaymentGateway"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activities.PrinterActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.UpiPayment"
