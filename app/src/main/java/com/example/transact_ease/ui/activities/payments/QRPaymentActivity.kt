@@ -1,18 +1,15 @@
-package com.example.transact_ease.ui.activities
+package com.example.transact_ease.ui.activities.payments
 
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Bundle
 import android.util.Log
-import android.widget.Button
-import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -28,7 +25,6 @@ import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse
 import com.example.transact_ease.data.model.Payment_Create.Transaction_Create
 import com.example.transact_ease.data.model.UserLogin.ResponseData
-import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.utils.TransactionUtils
 import retrofit2.Call

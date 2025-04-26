@@ -1,38 +1,19 @@
-package com.example.transact_ease.ui.activities
+package com.example.transact_ease.ui.activities.payments
 
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
-import android.os.Handler
 import android.text.InputType
-import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
-import com.example.transact_ease.data.model.UserLogin.UserResponse
-import com.example.transact_ease.data.model.Payment_Create.Headers
-import com.example.transact_ease.data.model.Payment_Create.Party
-import com.example.transact_ease.data.model.Payment_Create.PartyDetails
-import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
-import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse
-import com.example.transact_ease.data.model.Payment_Create.Transaction_Create
-import com.example.transact_ease.data.model.UserLogin.ResponseData
-import com.example.transact_ease.network.api.RetrofitClient
-import com.example.transact_ease.utils.TransactionUtils
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
-import java.time.Instant
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-import kotlin.random.Random
+import com.example.transact_ease.ui.activities.Select_Payment_Option
 
 class PinInputScreen : AppCompatActivity() {
     val TAG = "TransactEase"

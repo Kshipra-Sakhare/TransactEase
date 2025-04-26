@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.activities
+package com.example.transact_ease.ui.activities.payments
 
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -24,7 +24,6 @@ import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse
 import com.example.transact_ease.data.model.Payment_Create.Transaction_Create
 import com.example.transact_ease.data.model.UserLogin.ResponseData
-import com.example.transact_ease.data.model.UserLogin.UserResponse
 import com.example.transact_ease.databinding.ActivityPaymentGatewayBinding
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.utils.TransactionUtils

@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.ui.activities.payments.PaymentActivity
 import com.example.transact_ease.utils.LanguageUtils
 
 class Category_Selection : AppCompatActivity() {

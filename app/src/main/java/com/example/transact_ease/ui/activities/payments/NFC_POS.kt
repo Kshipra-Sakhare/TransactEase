@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.activities
+package com.example.transact_ease.ui.activities.payments
 
 import android.app.Activity
 import android.content.Context

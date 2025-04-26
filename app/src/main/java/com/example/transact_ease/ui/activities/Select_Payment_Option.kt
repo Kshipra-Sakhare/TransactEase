@@ -10,6 +10,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.ui.activities.payments.Card_Capture
+import com.example.transact_ease.ui.activities.payments.CashActivity
+import com.example.transact_ease.ui.activities.payments.IzzyPay_QR
+import com.example.transact_ease.ui.activities.payments.PaymentActivity
+import com.example.transact_ease.ui.activities.payments.PaymentGateway
+import com.example.transact_ease.ui.activities.payments.QRPaymentActivity
 import com.example.transact_ease.utils.LanguageUtils
 
 class Select_Payment_Option : AppCompatActivity() {

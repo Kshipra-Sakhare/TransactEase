@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.activities
+package com.example.transact_ease.ui.activities.payments
 
 import android.content.Intent
 import android.content.res.Configuration
@@ -16,6 +16,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.ui.activities.Category_Selection
+import com.example.transact_ease.ui.activities.Select_Payment_Option
 import com.example.transact_ease.utils.LanguageUtils
 import java.util.regex.Pattern
 

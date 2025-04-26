@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mainLayout"
     android:layout_width="match_parent"
-    tools:context=".ui.activities.Card_Capture"
+    tools:context=".ui.activities.payments.Card_Capture"
     android:layout_height="match_parent"
     android:background="#FFFFFF">
 
