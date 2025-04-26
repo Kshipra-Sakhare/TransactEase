@@ -161,7 +161,7 @@
                 android:layout_margin="4dp"
                 android:backgroundTint="#EDF2F7"
                 android:clickable="true"
-                android:onClick="onUPIClicked">
+                android:onClick="onIzzyPayQRClicked">
 
                 <LinearLayout
                     android:layout_width="match_parent"

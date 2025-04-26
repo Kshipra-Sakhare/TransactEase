@@ -141,7 +141,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         val fromDate = TransactionUtils.createTimestamp().toString()
         val toDate = TransactionUtils.createTimestamp().toString()
 
-        val request = DashboardRequest(userId.toString(), "Merchant Operator", fromDate, toDate, "1D", "220325100000871", "")
+        val request = DashboardRequest(userId.toString(), "Merchant Operator", fromDate, toDate, "1D", "030524100000069", "1943973U")
         Log.d(TAG,request.toString())
         RetrofitClient.instance.getDashboardData("Bearer $token", request)
             .enqueue(object : Callback<DashboardResponse> {
@@ -260,7 +260,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     // Helper function to convert status string to icon code
     private fun convertStatusToIcon(status: String): Int {
         return when (status.lowercase()) {
-            "0" -> R.drawable.circle_background   //Initiated(only create request sent)
+            "0" -> R.drawable.cross   //Initiated(only create request sent)
             "1" -> R.drawable.circle_background    //Pending(create request sent confirm not sent)
             "2" -> R.drawable.correct
             else -> R.drawable.circle_background // Default icon
@@ -497,10 +497,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             paymentMode  // Fallback to original name if no localization key is found
         }
     }
-
-    /**
-     * Method to update pie chart when API data is received
-     */
     private fun updatePieChartWithApiData(paymentModes: List<PaymentMode>) {
         if (::bottomSheetDialog.isInitialized) {
             val pieChart = bottomSheetDialog.findViewById<PieChart>(R.id.bottomSheetPieChart)

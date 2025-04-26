@@ -136,7 +136,7 @@ class PaymentProcessing : AppCompatActivity() {
                 participantId = "CORP001",
                 branchId = 0,
                 mid = "030524100000069",
-                tid = "DT56789",
+                tid = "1943973U",
                 appID = "POS_APP_01",
                 appVersion = "1.0.0",
                 userId = email.toString()
@@ -256,7 +256,7 @@ class PaymentProcessing : AppCompatActivity() {
                 participantId = "CORP001",
                 branchId = 0,
                 mid = "030524100000069",
-                tid = "DT56789",
+                tid = "1943973U",
                 appID = "POS_APP_01",
                 appVersion = "1.0.0",
                 userId = email.toString()

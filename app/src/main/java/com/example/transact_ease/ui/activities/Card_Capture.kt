@@ -75,7 +75,7 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
             // If it's a POS device, redirect to NFC_POS activity
             val posIntent = Intent(this, NFC_POS::class.java)
             startActivity(posIntent)
-            finish() // Optional: finish the current activity so it's not in the back stack
+            finish()
         }
     }
 
@@ -136,11 +136,13 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
                             val cardNumber = card.cardNumber ?: "Unknown"
                             val expiryDate = card.expireDate ?: "Unknown"
 
-                            Toast.makeText(
-                                this,
-                                "Card: $cardNumber\nExpiry: $expiryDate",
-                                Toast.LENGTH_LONG
-                            ).show()
+//                            Toast.makeText(
+//                                this,
+//                                "Card: $cardNumber\nExpiry: $expiryDate",
+//                                Toast.LENGTH_LONG
+//                            ).show()
+
+                            Toast.makeText(this, "SmartCard detected.", Toast.LENGTH_SHORT).show()
 
                             Log.d(TAG, "Card Number: $cardNumber")
                             Log.d(TAG, "Expiry Date: $expiryDate")
@@ -162,14 +164,14 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
                             startActivity(intent)
                             finish()
                         } else {
-                            Toast.makeText(this, "Card reading failed. Please try again.", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this, "SmartCard detection failed. Please tap the card again!!", Toast.LENGTH_SHORT).show()
                             Log.d(TAG, "Card reading returned null")
                         }
                     }
 
                 } catch (e: Exception) {
                     runOnUiThread {
-                        Toast.makeText(this, "An error occurred while reading the card. Please try again.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "SmartCard detection failed. Please tap the card again!!", Toast.LENGTH_SHORT).show()
                     }
                     e.printStackTrace()
                     Log.e(TAG, "Exception while reading card", e)

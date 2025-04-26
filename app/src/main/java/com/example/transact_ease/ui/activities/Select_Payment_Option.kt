@@ -56,10 +56,10 @@ class Select_Payment_Option : AppCompatActivity() {
         startActivity(intent)
     }
 
-    fun onUPIClicked(view: View) {
+    fun onIzzyPayQRClicked(view: View) {
         val amount = findViewById<TextView>(R.id.amount)
         amount.text = intent.getStringExtra("Amount") ?: "N/A"
-        val intent = Intent(this, UpiPayment::class.java)
+        val intent = Intent(this, IzzyPay_QR::class.java)
         intent.putExtra("Amount", amount.text.toString())
         intent.putExtra("paymentMode", "UPI")
         startActivity(intent)
