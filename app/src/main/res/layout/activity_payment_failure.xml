@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.activities.PaymentFailureActivity"
+    tools:context=".ui.activities.payments.PaymentFailureActivity"
     android:background="#EDF2F7">
 
     <!-- Top Bar -->

@@ -1,4 +1,4 @@
-package com.example.transact_ease.ui.activities
+package com.example.transact_ease.ui.activities.payments
 
 import android.content.Intent
 import android.nfc.NfcAdapter

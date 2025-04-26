@@ -32,10 +32,10 @@
         android:theme="@style/Theme.TransactEase"
         tools:targetApi="31">
         <activity
-            android:name=".ui.activities.IzzyPay_QR"
+            android:name=".ui.activities.payments.IzzyPay_QR"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.NFC_POS"
+            android:name=".ui.activities.payments.NFC_POS"
             android:exported="false" /> <!-- <uses-library -->
         <!-- android:name="com.pos.device" -->
         <!-- android:required="true" /> -->
@@ -43,19 +43,13 @@
             android:name=".ui.activities.IT_Support"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.PinInputScreen"
+            android:name=".ui.activities.payments.PinInputScreen"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.PaymentProcessing"
+            android:name=".ui.activities.payments.PaymentProcessing"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.wallet_payment"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activities.Card_Capture"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activities.net_banking"
+            android:name=".ui.activities.payments.Card_Capture"
             android:exported="false" />
         <activity
             android:name=".ui.activities.PrintReceipt"
@@ -91,29 +85,29 @@
             android:name=".ui.activities.Transaction_History"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.PaymentFailureActivity"
+            android:name=".ui.activities.payments.PaymentFailureActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.PaymentSuccessActivity"
+            android:name=".ui.activities.payments.PaymentSuccessActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.PaymentActivity"
+            android:name=".ui.activities.payments.PaymentActivity"
             android:exported="false"
             android:theme="@style/Theme.TransactEase" />
         <activity
-            android:name=".ui.activities.PaymentGateway"
+            android:name=".ui.activities.payments.PaymentGateway"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.UpiPayment"
+            android:name=".ui.activities.payments.UpiPayment"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.CashActivity"
+            android:name=".ui.activities.payments.CashActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.Select_Payment_Option"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.QRPaymentActivity"
+            android:name=".ui.activities.payments.QRPaymentActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.DashboardActivity"
