@@ -78,6 +78,7 @@ class PaymentProcessing : AppCompatActivity() {
                 generateCreateRequest_CASH(requestId, orderId, invoiceId, amountPayable)
             }
 
+
             "IzzyPay SmartCard"->{
                 generateCreateRequest_IZZYPAYSmartCard(requestId, orderId, invoiceId)
             }
@@ -473,7 +474,6 @@ class PaymentProcessing : AppCompatActivity() {
                 }
             })
     }
-
 
     private fun generateConfirmRequest(transactionId: String, amountPayable:Double, requestId:String, orderId: String, invoiceId: String, instrumentNumber:String?, instrumentType:String?) {
         processingValidatingText.text="Processing..."

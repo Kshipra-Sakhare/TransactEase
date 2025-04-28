@@ -223,7 +223,7 @@
                             android:layout_width="40dp"
                             android:layout_height="40dp"
                             android:padding="8dp"
-                            android:background="@drawable/circle_background"
+                            android:background="@drawable/help_and_support"
                             android:layout_marginEnd="16dp" />
 
                         <LinearLayout
@@ -277,7 +277,7 @@
                             android:layout_width="40dp"
                             android:layout_height="40dp"
                             android:padding="8dp"
-                            android:background="@drawable/circle_background"
+
                             android:src="@drawable/about"
                             android:layout_marginEnd="16dp" />
 
@@ -352,7 +352,7 @@
                             android:layout_width="40dp"
                             android:layout_height="40dp"
                             android:padding="8dp"
-                            android:background="@drawable/circle_background"
+                            android:background="@drawable/privacy"
                             android:layout_marginEnd="16dp" />
 
                         <TextView
@@ -392,7 +392,7 @@
                             android:layout_width="40dp"
                             android:layout_height="40dp"
                             android:padding="8dp"
-                            android:background="@drawable/circle_background"
+                            android:background="@drawable/terms_of_service"
                             android:layout_marginEnd="16dp" />
 
                         <TextView
