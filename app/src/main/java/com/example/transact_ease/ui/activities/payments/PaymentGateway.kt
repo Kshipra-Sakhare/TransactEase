@@ -16,6 +16,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmRequest
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmResponse
+import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmWrapper
 import com.example.transact_ease.data.model.Payment_Confirm.TransactionConfirm
 import com.example.transact_ease.data.model.Payment_Create.Headers
 import com.example.transact_ease.data.model.Payment_Create.Party
@@ -358,11 +359,15 @@ class PaymentGateway : AppCompatActivity() {
         Log.d(TAG, "Payment Confirm Request: $request")
 
         RetrofitClient.instance.generatePaymentConfirmRequest("Bearer $token", request)
-            .enqueue(object : Callback<PaymentConfirmResponse> {
-                override fun onResponse(call: Call<PaymentConfirmResponse>, response: Response<PaymentConfirmResponse>) {
+            .enqueue(object : Callback<PaymentConfirmWrapper> {
+                override fun onResponse(call: Call<PaymentConfirmWrapper>, response: Response<PaymentConfirmWrapper>) {
                     if (response.isSuccessful) {
                         Log.d(TAG, response.toString())
-                        response.body()?.let {
+
+                        val wrapper = response.body()
+                        val paymentResponse = wrapper?.result
+
+                        paymentResponse?.let {
                             if (it.responseCode == "0") {
                                 Log.d(TAG, "Payment Confirm Response: $response")
                                 Log.d(TAG, "Payment is confirmed.")
@@ -378,7 +383,7 @@ class PaymentGateway : AppCompatActivity() {
                                 navigateToFailure(transactionId, amountPayable.toString())
                             }
                         } ?: run {
-                            Log.e("TRANSACTEASE", "Empty response body in confirmation")
+                            Log.e("TRANSACTEASE", "Empty response result in confirmation")
                             navigateToFailure(transactionId, amountPayable.toString())
                         }
                     } else {
@@ -388,7 +393,7 @@ class PaymentGateway : AppCompatActivity() {
                     }
                 }
 
-                override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
+                override fun onFailure(call: Call<PaymentConfirmWrapper>, t: Throwable) {
                     Toast.makeText(this@PaymentGateway, "Failed", Toast.LENGTH_SHORT).show()
                     Log.d(TAG, "In Payment Processing: ${t.message}")
                     navigateToFailure(transactionId, amountPayable.toString())

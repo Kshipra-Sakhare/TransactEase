@@ -17,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmRequest
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmResponse
+import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmWrapper
 import com.example.transact_ease.data.model.Payment_Confirm.TransactionConfirm
 import com.example.transact_ease.data.model.Payment_Create.Headers
 import com.example.transact_ease.data.model.Payment_Create.Party
@@ -317,10 +318,13 @@ class QRPaymentActivity : AppCompatActivity() {
         Log.d(TAG, "UPI Payment Confirm Request: $request")
 
         RetrofitClient.instance.generatePaymentConfirmRequest("Bearer $token", request)
-            .enqueue(object : Callback<PaymentConfirmResponse> {
-                override fun onResponse(call: Call<PaymentConfirmResponse>, response: Response<PaymentConfirmResponse>) {
+            .enqueue(object : Callback<PaymentConfirmWrapper> {
+                override fun onResponse(call: Call<PaymentConfirmWrapper>, response: Response<PaymentConfirmWrapper>) {
                     if (response.isSuccessful) {
-                        response.body()?.let {
+                        val wrapper = response.body()
+                        val paymentResponse = wrapper?.result
+
+                        paymentResponse?.let {
                             if (it.responseCode == "0") {
                                 Log.d(TAG, "UPI Payment Confirm Response: $response")
                                 Log.d(TAG, "UPI Payment is confirmed.")
@@ -337,6 +341,13 @@ class QRPaymentActivity : AppCompatActivity() {
                                 startActivity(intent)
                                 finish()
                             }
+                        } ?: run {
+                            Log.e("TRANSACTEASE", "Empty response result in UPI confirmation")
+                            val intent = Intent(this@QRPaymentActivity, PaymentFailureActivity::class.java)
+                            intent.putExtra("transactionAmount", amountPayable.toString())
+                            intent.putExtra("transactionId", transactionId)
+                            startActivity(intent)
+                            finish()
                         }
                     } else {
                         val errorBody = response.errorBody()?.string() ?: "Unknown error"
@@ -349,7 +360,7 @@ class QRPaymentActivity : AppCompatActivity() {
                     }
                 }
 
-                override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
+                override fun onFailure(call: Call<PaymentConfirmWrapper>, t: Throwable) {
                     Toast.makeText(this@QRPaymentActivity, "Failed", Toast.LENGTH_SHORT).show()
                     Log.d(TAG, "In UPI Payment Processing "+t.message)
                     val intent = Intent(this@QRPaymentActivity, PaymentFailureActivity::class.java)

@@ -16,6 +16,7 @@ import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmReques
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmResponse
 import com.example.transact_ease.data.model.Payment_Confirm.TransactionConfirm
 import com.example.transact_ease.data.model.Payment_Confirm.Headers
+import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmWrapper
 import com.example.transact_ease.data.model.Payment_Create.Party
 import com.example.transact_ease.data.model.Payment_Create.PartyDetails
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
@@ -316,7 +317,8 @@ class PaymentProcessing : AppCompatActivity() {
                                 transactionId = it.responseData.transactionId
                                 generateConfirmRequest(transactionId, doubleAmount, requestId, orderId, invoiceId, null, null)
                             } else {
-                                Log.e("TRANSACTEASE", "Transaction Failed: ${it}")
+                                Log.e("TRANSACTEASE", "Transaction Failed: ${it.responseCode}")
+                                Log.e("TRANSACTEASE", "Transaction Failed: ${it.responseDesc}")
                                 val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)
                                 intent.putExtra("transactionAmount", doubleAmount.toString())
                                 //intent.putExtra("transactionId", transactionId)
@@ -519,13 +521,21 @@ class PaymentProcessing : AppCompatActivity() {
         Log.d(TAG,"Payment Confirm Request: $request")
 
         RetrofitClient.instance.generatePaymentConfirmRequest("Bearer $token", request)
-            .enqueue(object : Callback<PaymentConfirmResponse> {
-                override fun onResponse(call: Call<PaymentConfirmResponse>, response: Response<PaymentConfirmResponse>) {
+            .enqueue(object : Callback<PaymentConfirmWrapper> {
+                override fun onResponse(call: Call<PaymentConfirmWrapper>, response: Response<PaymentConfirmWrapper>) {
                     if (response.isSuccessful) {
-                        Log.d(TAG,response.toString())
-                        response.body()?.let {
+                        Log.d(TAG, response.toString())
+
+                        val wrapper = response.body()
+                        val paymentResponse = wrapper?.result
+
+                        Log.d(TAG, paymentResponse?.responseCode.toString())
+                        Log.d(TAG, paymentResponse?.responseData.toString())
+                        Log.d(TAG, paymentResponse?.responseDesc.toString())
+
+                        paymentResponse?.let {
                             if (it.responseCode == "0") {
-                                Log.d(TAG,"Payment Confirm Response: $response")
+                                Log.d(TAG, "Payment Confirm Response: $wrapper")
                                 Log.d(TAG, "Payment is confirmed.")
 
                                 val intent = Intent(this@PaymentProcessing, PaymentSuccessActivity::class.java)
@@ -555,7 +565,7 @@ class PaymentProcessing : AppCompatActivity() {
                     }
                 }
 
-                override fun onFailure(call: Call<PaymentConfirmResponse>, t: Throwable) {
+                override fun onFailure(call: Call<PaymentConfirmWrapper>, t: Throwable) {
                     Toast.makeText(this@PaymentProcessing, LanguageUtils.getString(this@PaymentProcessing, "payment_processing.payment_failed"), Toast.LENGTH_SHORT).show()
                     Log.d(TAG, "In Payment Processing "+t.message)
                     val intent = Intent(this@PaymentProcessing, PaymentFailureActivity::class.java)

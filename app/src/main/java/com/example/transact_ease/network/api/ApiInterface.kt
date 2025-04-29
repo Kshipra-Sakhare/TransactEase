@@ -9,6 +9,7 @@ import com.example.transact_ease.data.model.OTPModels.OTPRequest
 import com.example.transact_ease.data.model.OTPModels.OTPResponse
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmRequest
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmResponse
+import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmWrapper
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse
 import com.example.transact_ease.data.model.ResetPassword.ResetPasswordRequest
@@ -29,6 +30,7 @@ interface ApiInterface {
     @Headers("Content-Type: application/json")
     @POST("gateway/auth")
     suspend fun getJwtToken(@Body request: JwtRequest): TokenResponse
+
 
     @POST("gateway/signin")
     suspend fun userLogin(
@@ -76,7 +78,7 @@ interface ApiInterface {
     fun generatePaymentConfirmRequest(
         @Header("Authorization") token: String,
         @Body request: PaymentConfirmRequest
-    ):Call<PaymentConfirmResponse>
+    ):Call<PaymentConfirmWrapper>
 
     @POST("gateway/GetMerchantDashboard")
     fun getDashboardData(

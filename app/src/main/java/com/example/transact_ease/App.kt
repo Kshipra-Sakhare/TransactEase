@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
+import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.ThemePreferences
 import java.util.Locale
@@ -13,7 +14,10 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-//        // Set theme from preferences
+
+        RetrofitClient.initialize(applicationContext)
+
+        // Set theme from preferences
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
 
         // Initialize with saved language

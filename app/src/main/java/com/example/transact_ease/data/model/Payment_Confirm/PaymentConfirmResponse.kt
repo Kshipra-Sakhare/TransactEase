@@ -1,5 +1,20 @@
 package com.example.transact_ease.data.model.Payment_Confirm
 
+// Main wrapper class that matches the entire JSON response
+data class PaymentConfirmWrapper(
+    val result: PaymentConfirmResponse,
+    val id: Int,
+    val exception: String?,
+    val status: Int,
+    val isCanceled: Boolean,
+    val isCompleted: Boolean,
+    val isCompletedSuccessfully: Boolean,
+    val creationOptions: Int,
+    val asyncState: String?,
+    val isFaulted: Boolean
+)
+
+//PaymentConfirmResponse class (nested inside the wrapper)
 data class PaymentConfirmResponse(
     val responseCode: String,
     val responseDesc: String,
@@ -32,4 +47,3 @@ data class ReceiptDetail(
     val rrn: String,
     val apprCode: String
 )
-
