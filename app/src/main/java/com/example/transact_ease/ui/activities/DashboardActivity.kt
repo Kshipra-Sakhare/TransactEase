@@ -60,7 +60,51 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var bottomSheetDialog: BottomSheetDialog
     val TAG = "TransactEase"
 
+    // Constants for SIM Configuration
+    private val NETWORK = 1001
+    private val ACTION = "inApp"
+    private val PACKAGE_NAME = "com.example.transact_ease"
+    private val IS_PACKAGE_CHECK = "com.example.menusample" // Worldline Pay app package name
+
     private val transactionList = mutableListOf<Transaction>()
+
+    // Activity result launcher for SIM Configuration
+    private val simConfigurationLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        when (result.resultCode) {
+            -1 -> { // RESULT_OK is -1 in Android
+                val data = result.data
+                if (data != null) {
+                    Toast.makeText(
+                        applicationContext,
+                        "Result:  " + data.getStringExtra("resp_data"),
+                        Toast.LENGTH_LONG
+                    ).show()
+                    Toast.makeText(
+                        applicationContext,
+                        "Result:  " + data.getStringExtra("message"),
+                        Toast.LENGTH_LONG
+                    ).show()
+
+                    val respData = data.getStringExtra("resp_data")
+                    val message = data.getStringExtra("message")
+
+                    Log.d(TAG, "Response:$respData")
+                    Log.d(TAG, "Response Message:$message")
+                }
+            }
+
+            0 -> {  // RESULT_CANCELED is 0 in Android
+                Toast.makeText(applicationContext, "Result failed", Toast.LENGTH_LONG).show()
+            }
+
+            else -> {
+                Toast.makeText(applicationContext, "Contact WLPAY APPLICATION", Toast.LENGTH_LONG)
+                    .show()
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -274,6 +318,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             R.id.nav_resetpassword -> startActivity(Intent(this, ResetPassword::class.java))
             R.id.nav_settings -> startActivity(Intent(this, Settings::class.java))
             R.id.nav_ITSupport -> startActivity(Intent(this, IT_Support::class.java))
+            R.id.nav_SIMConfiguration -> performSIMConfiguration()
             R.id.nav_voidTransactions -> startActivity(Intent(this, voidTransactions::class.java))
             R.id.nav_FAQs -> startActivity(Intent(this, FAQActivity::class.java))
             R.id.nav_logout -> showLogoutDialog()
@@ -304,6 +349,40 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             return true
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    /**
+     * Performs SIM Configuration by launching the Worldline Pay app
+     * with the required parameters for network configuration
+     */
+    private fun performSIMConfiguration() {
+        // Check if the Worldline Pay app is installed
+        if (isPackageExisted(IS_PACKAGE_CHECK)) {
+            val CUSTOM_ACTION = "com.example.menusample.YOUR_ACTION_CONFIG"
+            val intent = Intent().apply {
+                action = CUSTOM_ACTION
+                putExtra("actionId", NETWORK)
+                putExtra("action", ACTION)
+                putExtra("package", PACKAGE_NAME)
+            }
+            simConfigurationLauncher.launch(intent)
+        } else {
+            Toast.makeText(this, "Please Install WLPAY Application", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /**
+     * Checks if a package is installed on the device
+     * @param packageName The package name to check
+     * @return True if the package is installed, false otherwise
+     */
+    private fun isPackageExisted(packageName: String): Boolean {
+        return try {
+            packageManager.getPackageInfo(packageName, 0)
+            true
+        } catch (e: Exception) {
+            false
+        }
     }
 
     @Deprecated("Deprecated in Java")
@@ -542,6 +621,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         binding.navigationView.menu.findItem(R.id.nav_resetpassword)?.title = LanguageUtils.getString(this, "dashboard.reset_password")
         binding.navigationView.menu.findItem(R.id.nav_settings)?.title = LanguageUtils.getString(this, "dashboard.settings")
         binding.navigationView.menu.findItem(R.id.nav_ITSupport)?.title = LanguageUtils.getString(this, "dashboard.it_support")
+        binding.navigationView.menu.findItem(R.id.nav_SIMConfiguration)?.title = LanguageUtils.getString(this, "dashboard.sim_configuration")
         binding.navigationView.menu.findItem(R.id.nav_voidTransactions)?.title = LanguageUtils.getString(this, "dashboard.void_transactions")
         binding.navigationView.menu.findItem(R.id.nav_FAQs)?.title = LanguageUtils.getString(this, "dashboard.faqs")
         binding.navigationView.menu.findItem(R.id.nav_about)?.title = LanguageUtils.getString(this, "dashboard.about")

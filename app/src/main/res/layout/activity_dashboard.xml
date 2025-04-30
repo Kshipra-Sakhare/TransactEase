@@ -53,17 +53,6 @@
                 </RelativeLayout>
             </androidx.cardview.widget.CardView>
 
-            <!--        <TextView-->
-            <!--            android:layout_width="match_parent"-->
-            <!--            android:layout_height="wrap_content"-->
-            <!--            android:background="#EDF2F7"-->
-            <!--            android:padding="16dp"-->
-            <!--            android:text="Dashboard"-->
-            <!--            android:textColor="#0C1743"-->
-            <!--            android:textSize="20sp"-->
-            <!--            android:layout_margin="10dp"-->
-            <!--            android:textStyle="bold" />-->
-
             <LinearLayout
                 android:id="@+id/horizontal_bar"
                 android:layout_width="match_parent"
