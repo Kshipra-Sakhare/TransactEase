@@ -8,7 +8,6 @@ import com.example.transact_ease.data.model.JWT_Token.TokenResponse
 import com.example.transact_ease.data.model.OTPModels.OTPRequest
 import com.example.transact_ease.data.model.OTPModels.OTPResponse
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmRequest
-import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmResponse
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmWrapper
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse

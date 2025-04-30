@@ -32,9 +32,9 @@
         android:theme="@style/Theme.TransactEase"
         tools:targetApi="31" >
 
-        <!-- <uses-library -->
-        <!-- android:name="com.pos.device" -->
-        <!-- android:required="true" /> -->
+<!--         <uses-library-->
+<!--         android:name="com.pos.device"-->
+<!--         android:required="true" />-->
         
         <activity
             android:name=".ui.activities.payments.IzzyPay_QR"
@@ -59,9 +59,6 @@
             android:exported="false" />
         <activity
             android:name=".ui.activities.resetpassword.ResetNewPassword"
-            android:exported="false" />
-        <activity
-            android:name=".voidTransactionProcessingActivity"
             android:exported="false" />
         <activity
             android:name=".voidTransactions"

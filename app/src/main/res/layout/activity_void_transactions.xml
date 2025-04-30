@@ -1,51 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".voidTransactions"
-    android:orientation="vertical">
+    tools:context=".voidTransactions">
 
-    <LinearLayout
-        android:id="@+id/back_search"
+    <androidx.cardview.widget.CardView
+        android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/appBarLayout"
-        android:layout_marginLeft="10dp"
-        android:orientation="horizontal">
+        android:layout_height="56dp"
+        android:backgroundTint="#0C1743"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:layout_gravity="center"
-            android:id="@+id/backarrow"
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/baseline_arrow_back_24"
-            android:layout_below="@+id/appBarLayout"
-            android:scaleX="2"
-            android:layout_marginLeft="10dp"
-            android:scaleY="2"
-            android:onClick="onBackArrowClicked"
-            />
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="16dp"
+            android:text="APOS"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </androidx.cardview.widget.CardView>
 
-        <com.google.android.material.search.SearchBar
-            android:layout_below="@+id/appBarLayout"
-            android:id="@+id/searchbar"
-            android:layout_toRightOf="@+id/backarrow"
-            android:hint="Search Transaction"
+    <!-- Search Row Container -->
+    <RelativeLayout
+        android:id="@+id/searchRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/topBar"
+        android:layout_marginTop="8dp">
+
+        <!-- Back Button -->
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackground"
+            android:onClick="onBackButtonClicked"
+            android:src="@drawable/baseline_arrow_back_24" />
+
+        <!-- Search Bar -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/searchBarCard"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-        </com.google.android.material.search.SearchBar>
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toEndOf="@+id/backButton"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="2dp">
 
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/searchView"
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:iconifiedByDefault="false"
+                android:queryHint="Search transactions..."
+                app:queryBackground="@android:color/transparent" />
+        </com.google.android.material.card.MaterialCardView>
+    </RelativeLayout>
 
-    </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/filterGridLayout"
-        android:layout_marginTop="12dp"
+        android:layout_below="@+id/searchRow"
+        android:layout_margin="6dp"
         tools:listitem="@layout/item_transaction_summary" />
 
-</LinearLayout>
+
+</RelativeLayout>

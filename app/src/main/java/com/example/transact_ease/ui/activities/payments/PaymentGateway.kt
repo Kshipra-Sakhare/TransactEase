@@ -54,6 +54,7 @@ class PaymentGateway : AppCompatActivity() {
                 when (result.resultCode) {
                     -1 -> { // RESULT_OK
                         val data = result.data
+                        Log.d(TAG, "Payment Gateway Response:$data")
                         if (data != null) {
                             val respData = data.getStringExtra("resp_data") ?: ""
                             val message = data.getStringExtra("message") ?: ""
