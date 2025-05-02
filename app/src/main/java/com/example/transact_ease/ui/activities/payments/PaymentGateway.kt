@@ -27,6 +27,7 @@ import com.example.transact_ease.data.model.Payment_Create.Transaction_Create
 import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.databinding.ActivityPaymentGatewayBinding
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.utils.AppConfig
 import com.example.transact_ease.utils.TransactionUtils
 import retrofit2.Call
 import retrofit2.Callback
@@ -35,9 +36,6 @@ import retrofit2.Response
 class PaymentGateway : AppCompatActivity() {
 
     private lateinit var binding: ActivityPaymentGatewayBinding
-    private val PACKAGE_NAME = "com.example.transact_ease"
-    private val CUSTOM_ACTION = "com.example.menusample.INAPPACTION"
-    private val IS_PACKAGE_CHECK = "com.example.menusample"
     private lateinit var amount: String
     private lateinit var requestId: String
     private lateinit var orderId: String
@@ -129,7 +127,7 @@ class PaymentGateway : AppCompatActivity() {
             return
         }
 
-        if (!isAppInstalled(IS_PACKAGE_CHECK)) {
+        if (!isAppInstalled(AppConfig.IS_PACKAGE_CHECK)) {
             Toast.makeText(this, "Please Install Worldline Pay Application", Toast.LENGTH_SHORT).show()
             return
         }
@@ -148,13 +146,13 @@ class PaymentGateway : AppCompatActivity() {
             generateCreateRequest(requestId, orderId, invoiceId, amountValue)
 
             val intent = Intent().apply {
-                action = CUSTOM_ACTION
-                putExtra("package", PACKAGE_NAME)
+                action = AppConfig.CUSTOM_ACTION
+                putExtra("package", AppConfig.PACKAGE_NAME)
                 putExtra("amount", amount)
                 putExtra("result_mode", true)
-                putExtra("action", "inApp")
+                putExtra("action", AppConfig.ACTION)
                 putExtra("receipt", "NO")
-                putExtra("actionId", 1) // ActionID.SALE = 1
+                putExtra("actionId", AppConfig.SALE) // ActionID.SALE = 1
                 putExtra("transaction_id", transactionId)
 
                 // Optional parameters

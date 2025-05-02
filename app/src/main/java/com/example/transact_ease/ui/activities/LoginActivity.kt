@@ -23,6 +23,7 @@ import com.example.transact_ease.data.model.JWT_Token.JwtRequest
 import com.example.transact_ease.data.model.UserLogin.LoginRequest
 import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.utils.AppConfig
 import com.example.transact_ease.utils.LanguageUtils
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.CoroutineScope
@@ -38,14 +39,8 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var loadingLayout: FrameLayout
     val TAG = "TransactEase"
 
-    // Constants for Worldline Pay API
+    // Constant for Worldline Pay API
     companion object {
-        private val IS_PACKAGE_CHECK = "com.example.menusample"
-        private const val CUSTOM_ACTION = "com.example.menusample.INAPPACTION" // Custom action for redirection
-        private const val CONFIGURATION = 1003 // Action ID for configuration
-        private const val ACTIVATION = 1002 // Action ID for terminal activation
-        private const val ACTION = "inApp" // Action parameter
-        private const val PACKAGE_NAME = "com.example.transact_ease" // Your app's package name
         private var network_status: Boolean = false
     }
 
@@ -138,14 +133,14 @@ class LoginActivity : AppCompatActivity() {
                             }
                         }
 
-                        if (actionId == ACTIVATION || respData?.contains("activation") == true) {
+                        if (actionId == AppConfig.ACTIVATION || respData?.contains("activation") == true) {
                             // Terminal activation response
                             Log.d(TAG, "Terminal activation completed. TID: $terminalId")
                             isTerminalConfigured = true
 
                             // Proceed with login after successful terminal activation
                             proceedWithLogin()
-                        } else if (actionId == CONFIGURATION || respData?.contains("mid") == true) {
+                        } else if (actionId == AppConfig.CONFIGURATION || respData?.contains("mid") == true) {
                             // MID/TID Configuration response
                             Log.d(TAG, "Terminal configuration completed. MID: $merchantId, TID: $terminalId")
 
@@ -207,7 +202,7 @@ class LoginActivity : AppCompatActivity() {
     //Check if the current device is a POS device
     private fun checkIfPosDevice(): Boolean {
         // Method 1: Check for the presence of the Worldline Pay app
-        val isWorldlineInstalled = isPackageInstalled(IS_PACKAGE_CHECK)
+        val isWorldlineInstalled = isPackageInstalled(AppConfig.IS_PACKAGE_CHECK)
 
         return isWorldlineInstalled
     }
@@ -224,12 +219,12 @@ class LoginActivity : AppCompatActivity() {
 
     //Configuration API for MID and TID
     private fun onClickConfigure() {
-        if (isPackageInstalled(IS_PACKAGE_CHECK)) {
+        if (isPackageInstalled(AppConfig.IS_PACKAGE_CHECK)) {
             val intent = Intent()
-            intent.action = CUSTOM_ACTION
-            intent.putExtra("actionId", CONFIGURATION)
-            intent.putExtra("action", ACTION)
-            intent.putExtra("package", PACKAGE_NAME)
+            intent.action = AppConfig.CUSTOM_ACTION
+            intent.putExtra("actionId", AppConfig.CONFIGURATION)
+            intent.putExtra("action", AppConfig.ACTION)
+            intent.putExtra("package", AppConfig.PACKAGE_NAME)
             someActivityResultLauncher.launch(intent)
             Log.d(TAG, "Launching terminal configuration")
         } else {
@@ -250,7 +245,7 @@ class LoginActivity : AppCompatActivity() {
             resetLoginButton()
         } else {
             // Network is available
-            if (isPackageInstalled(IS_PACKAGE_CHECK)) {
+            if (isPackageInstalled(AppConfig.IS_PACKAGE_CHECK)) {
                 // Safety check for terminal ID
                 if (terminalId == null || terminalId!!.isEmpty()) {
                     Log.e(TAG, "Cannot activate terminal: Terminal ID is null or empty")
@@ -260,11 +255,11 @@ class LoginActivity : AppCompatActivity() {
                 }
 
                 val intent = Intent()
-                intent.action = CUSTOM_ACTION
-                intent.putExtra("actionId", ACTIVATION)
+                intent.action = AppConfig.CUSTOM_ACTION
+                intent.putExtra("actionId", AppConfig.ACTIVATION)
                 intent.putExtra("tid", terminalId)
-                intent.putExtra("action", ACTION)
-                intent.putExtra("package", PACKAGE_NAME)
+                intent.putExtra("action", AppConfig.ACTION)
+                intent.putExtra("package", AppConfig.PACKAGE_NAME)
 
                 Log.d(TAG, "Launching terminal activation with TID: $terminalId")
                 someActivityResultLauncher.launch(intent)
@@ -349,27 +344,6 @@ class LoginActivity : AppCompatActivity() {
                     loadingLayout.visibility = View.GONE
                     bgImage.alpha = 0.1f
 
-                    val welcomeMessage = if (isPosDevice) {
-                        LanguageUtils.getString(
-                            this@LoginActivity,
-                            "login.welcome_message_pos",
-                            response.responseData.fullname,
-                            terminalId ?: "N/A"
-                        )
-                    } else {
-                        LanguageUtils.getString(
-                            this@LoginActivity,
-                            "login.welcome_message",
-                            response.responseData.fullname
-                        )
-                    }
-
-                    Toast.makeText(
-                        this@LoginActivity,
-                        welcomeMessage,
-                        Toast.LENGTH_LONG
-                    ).show()
-
                     startActivity(Intent(this@LoginActivity, DashboardActivity::class.java))
                     finish()
                 } else {
@@ -430,7 +404,7 @@ class LoginActivity : AppCompatActivity() {
         loadingLayout.visibility = View.VISIBLE
 
         // Check if running on POS device and Worldline Pay app is installed
-        if (isPosDevice && isPackageInstalled(IS_PACKAGE_CHECK)) {
+        if (isPosDevice && isPackageInstalled(AppConfig.IS_PACKAGE_CHECK)) {
             Log.d(TAG, "Starting POS terminal configuration flow")
             // Start with terminal configuration
             onClickConfigure()

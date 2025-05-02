@@ -20,7 +20,7 @@ import com.github.devnied.emvnfccard.parser.EmvTemplate
 import javax.crypto.Cipher
 import javax.crypto.SecretKey
 import javax.crypto.spec.IvParameterSpec
-import com.example.transact_ease.utils.Config
+import com.example.transact_ease.utils.AppConfig
 import javax.crypto.spec.SecretKeySpec
 
 class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
@@ -214,7 +214,7 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
     }
 
     fun getSecretKeyFromConfig(): SecretKey {
-        val decodedKey = Base64.decode(Config.SECRET_KEY, Base64.DEFAULT)
+        val decodedKey = Base64.decode(AppConfig.SECRET_KEY, Base64.DEFAULT)
         return SecretKeySpec(decodedKey, 0, decodedKey.size, "AES")
     }
 }

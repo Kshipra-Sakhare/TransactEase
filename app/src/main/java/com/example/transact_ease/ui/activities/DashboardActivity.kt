@@ -28,6 +28,7 @@ import com.example.transact_ease.databinding.ActivityDashboardBinding
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.ui.activities.resetpassword.ResetPassword
 import com.example.transact_ease.ui.adapters.TransactionAdapter
+import com.example.transact_ease.utils.AppConfig
 import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.TransactionUtils
 import com.example.transact_ease.voidTransactions
@@ -59,12 +60,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
     private lateinit var transactionAdapter: TransactionAdapter
     private lateinit var bottomSheetDialog: BottomSheetDialog
     val TAG = "TransactEase"
-
-    // Constants for SIM Configuration
-    private val NETWORK = 1001
-    private val ACTION = "inApp"
-    private val PACKAGE_NAME = "com.example.transact_ease"
-    private val IS_PACKAGE_CHECK = "com.example.menusample" // Worldline Pay app package name
 
     private val transactionList = mutableListOf<Transaction>()
 
@@ -357,13 +352,13 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
      */
     private fun performSIMConfiguration() {
         // Check if the Worldline Pay app is installed
-        if (isPackageExisted(IS_PACKAGE_CHECK)) {
-            val CUSTOM_ACTION = "com.example.menusample.YOUR_ACTION_CONFIG"
+        if (isPackageExisted(AppConfig.IS_PACKAGE_CHECK)) {
+
             val intent = Intent().apply {
-                action = CUSTOM_ACTION
-                putExtra("actionId", NETWORK)
-                putExtra("action", ACTION)
-                putExtra("package", PACKAGE_NAME)
+                action = "com.example.menusample.YOUR_ACTION_CONFIG"
+                putExtra("actionId", AppConfig.NETWORK)
+                putExtra("action", AppConfig.ACTION)
+                putExtra("package", AppConfig.PACKAGE_NAME)
             }
             simConfigurationLauncher.launch(intent)
         } else {

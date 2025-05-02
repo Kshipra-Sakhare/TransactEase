@@ -27,6 +27,7 @@ import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse
 import com.example.transact_ease.data.model.Payment_Create.Transaction_Create
 import com.example.transact_ease.data.model.UserLogin.ResponseData
 import com.example.transact_ease.network.api.RetrofitClient
+import com.example.transact_ease.utils.AppConfig
 import com.example.transact_ease.utils.TransactionUtils
 import retrofit2.Call
 import retrofit2.Callback
@@ -34,9 +35,6 @@ import retrofit2.Response
 
 class QRPaymentActivity : AppCompatActivity() {
 
-    private val PACKAGE_NAME = "com.example.transact_ease"
-    private val CUSTOM_ACTION = "com.example.menusample.INAPPACTION"
-    private val IS_PACKAGE_CHECK = "com.example.menusample"
     private lateinit var amount: String
     private lateinit var requestId: String
     private lateinit var orderId: String
@@ -44,11 +42,6 @@ class QRPaymentActivity : AppCompatActivity() {
     private var transactionId: String = ""
     private lateinit var transactionToken: String
     val TAG = "TransactEase"
-
-    // Define ActionID values as constants
-    private object ActionID {
-        const val QR_SALE_UPI = 133
-    }
 
     var paymentResultLauncher: ActivityResultLauncher<Intent> = registerForActivityResult(
         StartActivityForResult(),
@@ -123,7 +116,7 @@ class QRPaymentActivity : AppCompatActivity() {
             return
         }
 
-        if (!isAppInstalled(IS_PACKAGE_CHECK)) {
+        if (!isAppInstalled(AppConfig.IS_PACKAGE_CHECK)) {
             Toast.makeText(this, "Please Install WLPAY Application", Toast.LENGTH_SHORT).show()
             return
         }
@@ -136,13 +129,13 @@ class QRPaymentActivity : AppCompatActivity() {
             generateCreateRequest(requestId, orderId, invoiceId, amount.toDoubleOrNull() ?: 0.0)
 
             val intent = Intent().apply {
-                action = CUSTOM_ACTION
-                putExtra("package", PACKAGE_NAME)
+                action = AppConfig.CUSTOM_ACTION
+                putExtra("package", AppConfig.PACKAGE_NAME)
                 putExtra("amount", amount)
                 putExtra("result_mode", true)
                 putExtra("action", "inApp")
                 putExtra("receipt", "NO")
-                putExtra("actionId", ActionID.QR_SALE_UPI) // ActionID.QR_SALE_UPI = 133
+                putExtra("actionId", AppConfig.QR_SALE_UPI) // ActionID.QR_SALE_UPI = 133
                 putExtra("transaction_id", transactionId)
 
                 // Optional parameters
