@@ -106,9 +106,25 @@
         android:layout_height="150dp"
         android:indeterminate="true"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.557" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/progressBar"
+        app:layout_constraintBottom_toTopOf="@id/footer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="Note - Please do not close the app or press back button till the transaction is complete."
+        android:textAlignment="center"
+        android:textStyle="bold"
+        android:textSize="12sp"
+        android:layout_margin="12dp">
+    </TextView>
 
     <include
         android:id="@+id/footer"
