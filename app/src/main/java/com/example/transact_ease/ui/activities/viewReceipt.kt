@@ -63,16 +63,26 @@ class viewReceipt : AppCompatActivity() {
 
         paymentMode = intent.getStringExtra("PAYMENT_MODE")
 
-        if (paymentMode == "IzzyPay SmartCard" || paymentMode == "PaymentGateway") {
-            val cardNumberLayout = findViewById<TableRow>(R.id.cardNumberLayout)
-            cardNumberLayout.visibility = View.VISIBLE
+        when (paymentMode) {
+            "IzzyPay SmartCard", "PaymentGateway" -> {
+                val cardNumberLayout = findViewById<TableRow>(R.id.cardNumberLayout)
+                cardNumberLayout.visibility = View.VISIBLE
 
-            val AIDLayout = findViewById<TableRow>(R.id.AIDLayout)
-            AIDLayout.visibility = View.VISIBLE
+                val AIDLayout = findViewById<TableRow>(R.id.AIDLayout)
+                AIDLayout.visibility = View.VISIBLE
 
-            val cardTypeLayout = findViewById<TableRow>(R.id.cardTypeLayout)
-            cardTypeLayout.visibility = View.VISIBLE
+                val cardTypeLayout = findViewById<TableRow>(R.id.cardTypeLayout)
+                cardTypeLayout.visibility = View.VISIBLE
+            }
+            "UPI" -> {
+                val orderIDLayout= findViewById<TableRow>(R.id.orderIDLayout)
+                orderIDLayout.visibility = View.GONE
+
+                val UPIIDLayout = findViewById<TableRow>(R.id.UPIIDLayout)
+                UPIIDLayout.visibility = View.VISIBLE
+            }
         }
+
 
         // Initialize printer
         try {
@@ -144,10 +154,15 @@ class viewReceipt : AppCompatActivity() {
 
         Log.d(TAG, txn.toString())
 
-        if (paymentMode != "Cash") {
+        if (paymentMode != "Cash" && paymentMode != "UPI") {
             findViewById<TableRow>(R.id.cardNumberLayout).visibility = View.VISIBLE
             findViewById<TableRow>(R.id.AIDLayout).visibility = View.VISIBLE
             findViewById<TableRow>(R.id.cardTypeLayout).visibility = View.VISIBLE
+        }
+
+        if (paymentMode == "UPI") {
+            findViewById<TableRow>(R.id.orderIDLayout).visibility = View.GONE
+            findViewById<TableRow>(R.id.UPIIDLayout).visibility = View.VISIBLE
         }
 
         // Parse the original date string
@@ -250,7 +265,9 @@ class viewReceipt : AppCompatActivity() {
         canvas.drawText(alignCenterSize1(transactionDetails!!.merchantName), paint)
         canvas.drawText(alignCenterSize1(transactionDetails!!.address), paint)
         canvas.drawText(alignCenterSize1("From " + transactionDetails!!.bankName), paint)
-        canvas.drawText(alignCenterSize1(transactionDetails!!.paymentMode), paint)
+        setFontStyle(paint, 2, true)
+        canvas.drawText(alignCenterSize2(transactionDetails!!.paymentMode), paint)
+        setFontStyle(paint, 1, false)
         canvas.drawText(alignCenterSize1("Auth Code: " + transactionDetails!!.authCode), paint)
         canvas.drawText(alignCenterSize1(transactionDetails!!.dateTime), paint)
         canvas.drawText(alignCenterSize1("RRN: " + transactionDetails!!.rrn), paint)
@@ -269,10 +286,14 @@ class viewReceipt : AppCompatActivity() {
             paint
         )
         canvas.drawText(leftRightAlignment("Order ID", transactionDetails!!.orderId), paint)
-        if (paymentMode != "Cash") {
+        if (paymentMode != "Cash" && paymentMode != "UPI") {
             canvas.drawText(leftRightAlignment("Card Number", transactionDetails!!.cardNumber), paint)
             canvas.drawText(leftRightAlignment("AID", transactionDetails!!.aid), paint)
             canvas.drawText(leftRightAlignment("Card Type", transactionDetails!!.cardType), paint)
+        }
+
+        if(paymentMode=="UPI"){
+
         }
 
         canvas.drawText(leftRightAlignment("APPR Code", transactionDetails!!.apprCode), paint)

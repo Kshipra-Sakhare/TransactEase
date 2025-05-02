@@ -103,7 +103,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                />
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/authCode"
                 android:layout_width="match_parent"
@@ -153,12 +154,26 @@
                         android:gravity="end"/>
                 </TableRow>
 
-                <TableRow android:layout_marginBottom="4dp">
+                <TableRow
+                    android:id="@+id/orderIDLayout"
+                    android:layout_marginBottom="4dp">
                     <TextView
                         android:text="Order ID"
                         android:layout_marginEnd="8dp"/>
                     <TextView
                         android:id="@+id/orderIdText"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/UPIIDLayout"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone">
+                    <TextView
+                        android:text="UPI ID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/UPIIdText"
                         android:gravity="end"/>
                 </TableRow>
 
@@ -195,7 +210,9 @@
                         android:gravity="end"/>
                 </TableRow>
 
-                <TableRow android:layout_marginBottom="4dp">
+                <TableRow
+                    android:id="@+id/acquiringBankLayout"
+                    android:layout_marginBottom="4dp">
                     <TextView
                         android:text="Acquiring Bank"
                         android:layout_marginEnd="8dp"/>

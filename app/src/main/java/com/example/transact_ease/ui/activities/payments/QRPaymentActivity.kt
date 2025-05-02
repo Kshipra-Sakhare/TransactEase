@@ -327,6 +327,7 @@ class QRPaymentActivity : AppCompatActivity() {
                                 val intent = Intent(this@QRPaymentActivity, PaymentSuccessActivity::class.java)
                                 intent.putExtra("transactionAmount", amountPayable.toString())
                                 intent.putExtra("transactionId", transactionId)
+                                intent.putExtra("PAYMENT_MODE", "UPI")
                                 startActivity(intent)
                                 finish()
                             } else {
