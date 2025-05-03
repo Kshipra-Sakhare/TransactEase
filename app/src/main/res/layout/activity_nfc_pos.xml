@@ -18,7 +18,7 @@
             android:textSize="15dp"
             android:scrollbars="vertical"
             android:fadeScrollbars="false"
-            android:textColor="@color/black"/>
+            android:textColor="@color/white"/>
 
         <Button
             android:id="@+id/bt_readcard"
@@ -28,129 +28,7 @@
             android:textSize="20dp"
             android:layout_marginBottom="20dp"
             android:text="@string/readcard"/>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:orientation="horizontal"
-            android:layout_gravity="center"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/saleamount"
-                android:textSize="15dp"
-                android:layout_gravity="center"/>
-            <EditText
-                android:id="@+id/Edit_Sale_Amount"
-                android:layout_width="150dp"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="4dp"
-                android:layout_marginLeft="4dp"
-                android:layout_marginRight="4dp"
-                android:layout_marginTop="16dp"
-                android:maxLength="12"
-                android:inputType="number" />
 
-            <Button
-                android:id="@+id/bt_sale"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:textSize="15dp"
-                android:text="@string/salecard"/>
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:orientation="horizontal"
-            android:layout_gravity="center"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/saleamount"
-                android:textSize="15dp"
-                android:layout_gravity="center"/>
-            <EditText
-                android:id="@+id/Edit_Topup_Amount"
-                android:layout_width="150dp"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="4dp"
-                android:layout_marginLeft="4dp"
-                android:layout_marginRight="4dp"
-                android:layout_marginTop="16dp"
-                android:maxLength="12"
-                android:inputType="number" />
-
-            <Button
-                android:id="@+id/bt_topup"
-                android:layout_width="100dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:textSize="15dp"
-                android:text="@string/topupcard"/>
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:orientation="horizontal"
-            android:layout_gravity="center"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/writecardno"
-                android:textSize="15dp"
-                android:layout_gravity="center"/>
-            <EditText
-                android:id="@+id/Edit_Write_CardNo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="4dp"
-                android:layout_marginLeft="4dp"
-                android:layout_marginRight="4dp"
-                android:layout_marginTop="16dp"
-                android:maxLength="32"
-                android:inputType="number" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:orientation="horizontal"
-            android:layout_gravity="center"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/saleamount"
-                android:textSize="15dp"
-                android:layout_gravity="center"/>
-            <EditText
-                android:id="@+id/Edit_Write_Amount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="4dp"
-                android:layout_marginLeft="4dp"
-                android:layout_marginRight="4dp"
-                android:layout_marginTop="16dp"
-                android:maxLength="12"
-                android:inputType="number" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:orientation="horizontal"
-            android:layout_gravity="center"
-            android:layout_height="wrap_content">
-            <Button
-                android:id="@+id/bt_writecard"
-                android:layout_width="140dp"
-                android:layout_height="wrap_content"
-                android:textSize="15dp"
-                android:text="@string/writecard"/>
-            <Button
-                android:id="@+id/bt_stopcard"
-                android:layout_width="140dp"
-                android:layout_marginLeft="60dp"
-                android:layout_height="wrap_content"
-                android:textSize="15dp"
-                android:text="@string/stopcard"/>
-        </LinearLayout>
     </LinearLayout>
 
 </ScrollView>

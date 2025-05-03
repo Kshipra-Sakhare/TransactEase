@@ -1,18 +1,24 @@
 package com.example.transact_ease.ui.activities.payments
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.tech.IsoDep
 import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.provider.Settings
 import android.util.Base64
 import android.util.Log
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.airbnb.lottie.LottieAnimationView
+
 import com.example.transact_ease.R
 import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.PcscProvider
@@ -62,14 +68,26 @@ class Card_Capture : AppCompatActivity(), NfcAdapter.ReaderCallback {
             }
         }
         timer.start()
+        val NFC_PERMISSION_REQUEST_CODE = 1
+
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.NFC) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.NFC), NFC_PERMISSION_REQUEST_CODE)
+        } else {
+            // Permission already granted, proceed with NFC operations
+            Toast.makeText(this, "Permission Granted already.", Toast.LENGTH_SHORT).show()
+        }
 
         mNfcAdapter = NfcAdapter.getDefaultAdapter(this)
         if (mNfcAdapter == null) {
             Toast.makeText(this, "NFC is not available on this device", Toast.LENGTH_SHORT).show()
         } else if (!mNfcAdapter!!.isEnabled) {
-            Toast.makeText(this, "NFC is disabled", Toast.LENGTH_SHORT).show()
+            val intent = Intent(Settings.ACTION_NFC_SETTINGS)
+            startActivity(intent)
+        }else{
+            val posIntent = Intent(this, NFC_POS::class.java)
+            startActivity(posIntent)
+            finish()
         }
-
         // Check if the device is a POS device and redirect accordingly
         if (isPosDevice()) {
             // If it's a POS device, redirect to NFC_POS activity
