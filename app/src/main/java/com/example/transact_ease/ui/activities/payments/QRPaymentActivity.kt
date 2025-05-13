@@ -328,6 +328,7 @@ class QRPaymentActivity : AppCompatActivity() {
                                 intent.putExtra("transactionAmount", amountPayable.toString())
                                 intent.putExtra("transactionId", transactionId)
                                 intent.putExtra("PAYMENT_MODE", "UPI")
+                                intent.putExtra("transactionDateTime", response.body()?.result?.responseData?.receiptDetails?.get(0)?.transactionDate)
                                 startActivity(intent)
                                 finish()
                             } else {

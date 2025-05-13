@@ -65,13 +65,24 @@
         </com.google.android.material.card.MaterialCardView>
     </RelativeLayout>
 
+    <Button
+        android:id="@+id/searchButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/searchRow"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="8dp"
+        android:text="Search"
+        android:onClick="onSearchButtonClicked"
+        android:gravity="center">
+    </Button>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/searchRow"
+        android:layout_below="@+id/searchButton"
         android:layout_margin="6dp"
         tools:listitem="@layout/item_transaction_summary" />
-
 
 </RelativeLayout>

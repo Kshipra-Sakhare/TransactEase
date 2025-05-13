@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
 import com.example.transact_ease.ui.activities.DashboardActivity
 import com.example.transact_ease.ui.activities.viewReceipt
+import com.example.transact_ease.ui.activities.voidTransactionProcessing
 import com.example.transact_ease.ui.adapters.TransactionAdapter
 import com.example.transact_ease.utils.LanguageManager
 import com.example.transact_ease.utils.LanguageUtils
@@ -33,23 +34,17 @@ import java.time.format.DateTimeFormatter
 
 class voidTransactions : AppCompatActivity() {
 
-    private val TAG = "VoidTransactions"
+    private val TAG = "TransactEase"
     private val transactionList = mutableListOf<Transaction>()
     private lateinit var transactionAdapter: TransactionAdapter
-    private lateinit var languageManager: LanguageManager
-    private lateinit var currentLanguage: String
     private lateinit var fromDateTime: String
     private lateinit var toDateTime: String
+    private lateinit var searchView: androidx.appcompat.widget.SearchView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_void_transactions)
-
-        // Initialize LanguageManager
-        languageManager = LanguageManager(this)
-        currentLanguage = languageManager.getLanguageCode()
-        Log.d(TAG, "Current language: $currentLanguage")
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -66,32 +61,20 @@ class voidTransactions : AppCompatActivity() {
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
         transactionAdapter = TransactionAdapter(transactionList) { transactionId, transactionDateTime ->
-            val intent = Intent(this, viewReceipt::class.java)
+            val intent = Intent(this, voidTransactionProcessing::class.java)
             intent.putExtra("transactionId", transactionId)
             intent.putExtra("transactionDateTime", transactionDateTime)
             startActivity(intent)
         }
         recyclerView.adapter = transactionAdapter
 
-        // Update UI texts
-        updateUITexts()
-
-        // Load today's transactions by default
-        loadDefaultTransactions()
-
         // Set up search functionality
         setupSearchBar()
     }
 
-    private fun updateUITexts() {
-        // Update search hint with translation
-        findViewById<androidx.appcompat.widget.SearchView>(R.id.searchView)?.queryHint =
-            LanguageUtils.getString(this, "transaction_history.search_hint")
-    }
-
     private fun setupSearchBar() {
         val searchBarCard = findViewById<MaterialCardView>(R.id.searchBarCard)
-        val searchView = findViewById<androidx.appcompat.widget.SearchView>(R.id.searchView)
+        searchView = findViewById<androidx.appcompat.widget.SearchView>(R.id.searchView)
 
         searchView.isIconified = false
         searchView.clearFocus()
@@ -107,56 +90,13 @@ class voidTransactions : AppCompatActivity() {
                 // Hide keyboard on submit
                 val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
                 imm.hideSoftInputFromWindow(searchView.windowToken, 0)
+                performSearch(query)
                 return true
             }
 
             override fun onQueryTextChange(newText: String?): Boolean {
-                if (newText.isNullOrEmpty()) {
-                    loadDefaultTransactions()  // Load full list if search cleared
-                } else {
-                    val txn_id = newText.trim()
-
-                    // Filter for void transactions with the searched transaction ID
-                    val transactionFilter = TransactionFilter(
-                        customerRefId = FilterValue(false, ""),
-                        transactionId = FilterValue(true, txn_id),
-                        transactionDate = DateRangeFilter(
-                            filterApplied = true,
-                            fromValue = fromDateTime,
-                            toValue = toDateTime
-                        ),
-                        transactionAmount = AmountRangeFilter(
-                            filterApplied = false,
-                            minValue = 0,
-                            maxValue = Int.MAX_VALUE
-                        ),
-                        transactionStatus = FilterValue(
-                            filterApplied = false,
-                            value = ""
-                        ),
-                        paymentMode = FilterList(
-                            filterApplied = false,
-                            values = listOf()
-                        ),
-                        debitCredit = FilterValue(
-                            filterApplied = false,
-                            value = ""
-                        )
-                    )
-
-                    searchTransaction(
-                        context = this@voidTransactions,
-                        customerRefIdClass = FilterValue(false, ""),
-                        transactionIdClass = transactionFilter.transactionId,
-                        transactionDateClass = transactionFilter.transactionDate,
-                        transactionAmountClass = transactionFilter.transactionAmount,
-                        transactionStatusClass = transactionFilter.transactionStatus,
-                        paymentModeClass = transactionFilter.paymentMode,
-                        debitCreditClass = transactionFilter.debitCredit,
-                        transactionList = transactionList,
-                        transactionAdapter = transactionAdapter
-                    )
-                }
+                // We will not perform search on text change anymore
+                // This allows users to type without triggering search on every keystroke
                 return true
             }
         })
@@ -167,41 +107,67 @@ class voidTransactions : AppCompatActivity() {
             searchView.clearFocus()
             val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
             imm.hideSoftInputFromWindow(searchView.windowToken, 0)
-            loadDefaultTransactions()
+
+            // Clear search results
+            transactionList.clear()
+            transactionAdapter.notifyDataSetChanged()
         }
     }
 
-    private fun loadDefaultTransactions() {
-        Log.d(TAG, "Loading default void transactions")
-        Log.d(TAG, "From Date time: $fromDateTime \nTo Date time: $toDateTime")
+    // Function to handle search button click
+    fun onSearchButtonClicked(view: View) {
+        val query = searchView.query.toString()
+        performSearch(query)
 
-        // For void transactions, search for cancelled transactions
-        searchTransaction(
-            this,
-            customerRefIdClass = FilterValue(filterApplied = false, value = ""),
-            transactionIdClass = FilterValue(filterApplied = false, value = ""),
-            transactionDateClass = DateRangeFilter(
+        // Hide keyboard
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(searchView.windowToken, 0)
+        searchView.clearFocus()
+    }
+
+    // Extracted search logic to be reused by both search methods
+    private fun performSearch(query: String?) {
+        val txn_id = query?.trim()?:""
+
+        Log.d(TAG, "Searching for transaction ID: $txn_id")
+
+        // Filter for void transactions with the searched transaction ID
+        val transactionFilter = TransactionFilter(
+            customerRefId = FilterValue(false, ""),
+            transactionId = FilterValue(true, txn_id),
+            transactionDate = DateRangeFilter(
                 filterApplied = true,
                 fromValue = fromDateTime,
                 toValue = toDateTime
             ),
-            transactionAmountClass = AmountRangeFilter(
+            transactionAmount = AmountRangeFilter(
                 filterApplied = false,
                 minValue = 0,
                 maxValue = Int.MAX_VALUE
             ),
-            transactionStatusClass = FilterValue(
-                filterApplied = false,
-                value = " "  // Focus on cancelled transactions
-            ),
-            paymentModeClass = FilterList(
-                filterApplied = false,
-                values = listOf("")
-            ),
-            debitCreditClass = FilterValue(
+            transactionStatus = FilterValue(
                 filterApplied = false,
                 value = ""
             ),
+            paymentMode = FilterList(
+                filterApplied = false,
+                values = listOf()
+            ),
+            debitCredit = FilterValue(
+                filterApplied = false,
+                value = ""
+            )
+        )
+
+        searchTransaction(
+            context = this@voidTransactions,
+            customerRefIdClass = FilterValue(false, ""),
+            transactionIdClass = transactionFilter.transactionId,
+            transactionDateClass = transactionFilter.transactionDate,
+            transactionAmountClass = transactionFilter.transactionAmount,
+            transactionStatusClass = transactionFilter.transactionStatus,
+            paymentModeClass = transactionFilter.paymentMode,
+            debitCreditClass = transactionFilter.debitCredit,
             transactionList = transactionList,
             transactionAdapter = transactionAdapter
         )

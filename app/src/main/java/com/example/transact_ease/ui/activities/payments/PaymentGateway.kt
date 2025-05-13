@@ -76,9 +76,10 @@ class PaymentGateway : AppCompatActivity() {
                             val instrumentNumber = jsonResponse.optString("card_no", "")
                             val instrumentType = jsonResponse.optString("card_type", "")
                             val invoiceIDfromResponse = jsonResponse.optString("invoice", "")
+                            val RRN = jsonResponse.optString("rrn", "")
                             val paymentAddInfo = respData
 
-                            generateConfirmRequest(transactionId,amount.toDouble(),requestId,orderId,invoiceIDfromResponse,instrumentNumber,instrumentType, paymentAddInfo)
+                            generateConfirmRequest(transactionId,amount.toDouble(),requestId,orderId,invoiceIDfromResponse,instrumentNumber,instrumentType, RRN, paymentAddInfo)
                         }
                         else{
                             navigateToFailure(transactionId, amount)
@@ -315,7 +316,7 @@ class PaymentGateway : AppCompatActivity() {
             })
     }
 
-    private fun generateConfirmRequest(transactionId: String, amountPayable: Double, requestId: String, orderId: String, invoiceId: String, instrumentNumber: String?, instrumentType: String?,paymentAddInfo:String?) {
+    private fun generateConfirmRequest(transactionId: String, amountPayable: Double, requestId: String, orderId: String, invoiceId: String, instrumentNumber: String?, instrumentType: String?,RRN: String?, paymentAddInfo:String?) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
 
@@ -329,7 +330,6 @@ class PaymentGateway : AppCompatActivity() {
         }
 
         val currentDateTime = TransactionUtils.createTimestamp()
-        val paymentReferenceId = TransactionUtils.generatePaymentReferenceId()
 
         val request = PaymentConfirmRequest(
             header = com.example.transact_ease.data.model.Payment_Confirm.Headers(
@@ -347,7 +347,7 @@ class PaymentGateway : AppCompatActivity() {
                 transactionStatus = "2",
                 orderId = orderId,
                 invoiceId = invoiceId,
-                paymentReferenceId = paymentReferenceId,
+                paymentReferenceId = RRN.toString(),
                 paymentDate = currentDateTime.toString(),
                 paymentAddInfo = paymentAddInfo.toString(),
                 responseCode = "0",
@@ -375,6 +375,7 @@ class PaymentGateway : AppCompatActivity() {
                                 intent.putExtra("transactionAmount", amountPayable.toString())
                                 intent.putExtra("transactionId", transactionId)
                                 intent.putExtra("PAYMENT_MODE", paymentMode)
+                                intent.putExtra("transactionDateTime", response.body()?.result?.responseData?.receiptDetails?.get(0)?.transactionDate)
                                 startActivity(intent)
                                 finish()
                             } else {

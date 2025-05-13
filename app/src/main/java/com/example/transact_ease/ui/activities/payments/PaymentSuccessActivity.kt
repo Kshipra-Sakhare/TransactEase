@@ -76,10 +76,12 @@ class PaymentSuccessActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
 
         Handler(Looper.getMainLooper()).postDelayed({
             val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
+            val transactionDateTime = intent.getStringExtra("transactionDateTime") ?: "N/A"
             val intent = Intent(this, viewReceipt::class.java)
             Log.d(TAG, "received TID $transactionId")
             intent.putExtra("transactionId", transactionId)
             intent.putExtra("PAYMENT_MODE",paymentMode)
+            intent.putExtra("transactionDateTime", transactionDateTime)
             startActivity(intent)
             finish()
         }, 3000)

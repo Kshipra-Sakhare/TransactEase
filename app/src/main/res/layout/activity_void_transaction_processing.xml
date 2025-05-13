@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/main">
+
+    <!-- Top Bar -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:backgroundTint="#0C1743"
+        android:elevation="4dp"
+        android:layout_alignParentTop="true">
+
+        <TextView
+            android:id="@+id/appTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="16dp"
+            android:text="APOS"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </androidx.cardview.widget.CardView>
+
+    <ScrollView
+        android:layout_margin="10dp"
+        android:layout_centerInParent="true"
+        android:layout_below="@id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottom_layout">
+        <LinearLayout
+            android:id="@+id/receiptLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <!-- Header -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="IzzyPay"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tvPaymentSuccessful"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Payment Successful"
+                android:textSize="16sp"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- Amount -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:id="@+id/amount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <!-- Payment Details -->
+            <TextView
+                android:id="@+id/merchantName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Paid at Sai Petroleum"
+                android:gravity="center"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="J.M. Road, Pune"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/bankName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="From Bank of Maharashtra"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/paymentMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/authCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Auth Code"
+                android:gravity="center"
+                />
+            <TextView
+                android:id="@+id/dateTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Date and Time"
+                android:gravity="center"
+                />
+            <TextView
+                android:id="@+id/rrn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RRN"
+                android:gravity="center"
+                />
+
+
+            <!-- Transaction Details -->
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stretchColumns="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
+                    android:text="Payment Details"
+                    android:textStyle="bold"
+                    android:textAlignment="center"
+                    android:layout_margin="4dp"/>
+
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Transaction ID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/trxnIdText"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/orderIDLayout"
+                    android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Order ID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/orderIdText"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/UPIIDLayout"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone">
+                    <TextView
+                        android:text="UPI ID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/UPIIdText"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/cardNumberLayout"
+                    android:visibility="gone"
+                    android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Card Number"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/cardNumber"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/AIDLayout"
+                    android:visibility="gone"
+                    android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="AID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/AID"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="APPR Code"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/apprCode"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/acquiringBankLayout"
+                    android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Acquiring Bank"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/acquiringBank"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/cardTypeLayout"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone">
+                    <TextView
+                        android:text="Card Type"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/cardType"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="App Label"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/appLabel"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Transaction Type"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/transactionType"
+                        android:text="Sale"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="Serial Number"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/serialNumber"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="MID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/MidText"
+                        android:gravity="end"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView
+                        android:text="TID"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/TidText"
+                        android:gravity="end"/>
+                </TableRow>
+
+            </TableLayout>
+        </LinearLayout>
+
+    </ScrollView>
+    <LinearLayout
+        android:id="@+id/bottom_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:gravity="center"
+        android:layout_alignParentBottom="true">
+        <Button
+            android:id="@+id/home_vs"
+            android:backgroundTint="@color/button_bg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="Home"
+            android:onClick="onHomeButtonClicked">
+        </Button>
+        <View
+            android:layout_width="16dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"/>
+
+        <Button
+            android:id="@+id/printreceipt"
+            android:backgroundTint="@color/button_bg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="Void Transaction"
+            android:onClick="voidTransactionButtonClicked">
+        </Button>
+
+    </LinearLayout>
+
+</RelativeLayout>

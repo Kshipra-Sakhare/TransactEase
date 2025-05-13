@@ -541,6 +541,7 @@ class PaymentProcessing : AppCompatActivity() {
                                 intent.putExtra("transactionAmount", amountPayable.toString())
                                 intent.putExtra("transactionId", transactionId)
                                 intent.putExtra("PAYMENT_MODE", paymentMode)
+                                intent.putExtra("transactionDateTime", response.body()?.result?.responseData?.receiptDetails?.get(0)?.transactionDate)
                                 startActivity(intent)
                                 finish()
                             } else {

@@ -296,7 +296,7 @@ class viewReceipt : AppCompatActivity() {
         }
 
         if(paymentMode=="UPI"){
-
+            canvas.drawText(leftRightAlignment("UPI ID", ""), paint)
         }
 
         canvas.drawText(leftRightAlignment("APPR Code", transactionDetails!!.apprCode), paint)
