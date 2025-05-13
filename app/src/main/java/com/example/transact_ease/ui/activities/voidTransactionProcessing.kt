@@ -166,10 +166,10 @@ class voidTransactionProcessing : AppCompatActivity() {
         if (paymentMode == "Card" || paymentMode == "UPI") {
             // Get transaction details needed for void
             val transactionId = findViewById<TextView>(R.id.trxnIdText).text.toString()
-            val RNN = findViewById<TextView>(R.id.rrn).text.toString()
+            val RRN = findViewById<TextView>(R.id.rrn).text.toString()
 
             Log.d(TAG, "Transaction ID: $transactionId")
-            Log.d(TAG, "RNN: $RNN")
+            Log.d(TAG, "RNN: $RRN")
 
                 val intent = Intent()
                 intent.action = AppConfig.CUSTOM_ACTION // CUSTOM_ACTION
@@ -182,7 +182,7 @@ class voidTransactionProcessing : AppCompatActivity() {
                 intent.putExtra("result_mode", true)
                 intent.putExtra("transaction_id", transactionId)
                 intent.putExtra("void_type", "2")
-                intent.putExtra("void_info", RNN)
+                intent.putExtra("void_info", RRN)
 
                 // Launch the activity and wait for result
                 voidTransactionLauncher.launch(intent)
@@ -266,7 +266,7 @@ class voidTransactionProcessing : AppCompatActivity() {
     // Helper function to check if WorldLine Pay app is installed
     private fun isWorldLinePayAppInstalled(): Boolean {
         return try {
-            packageManager.getPackageInfo("com.inapp.pay", PackageManager.GET_ACTIVITIES)
+            packageManager.getPackageInfo( "com.inapp.pay", PackageManager.GET_ACTIVITIES)
             true
         } catch (e: PackageManager.NameNotFoundException) {
             false
