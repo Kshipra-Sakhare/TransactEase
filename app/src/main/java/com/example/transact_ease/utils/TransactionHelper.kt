@@ -105,6 +105,7 @@ object TransactionHelper {
                 call: Call<TransactionResponse>,
                 response: Response<TransactionResponse>
             ) {
+                Log.d(TAG, "Transaction History API response: ${response.body()}")
                 if (response.isSuccessful) {
                     response.body()?.let {
                         handleSuccessfulResponse(context, it, transactionList, transactionAdapter)

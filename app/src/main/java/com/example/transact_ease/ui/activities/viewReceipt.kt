@@ -59,7 +59,10 @@ class viewReceipt : AppCompatActivity() {
         applyTranslations()
 
         val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
+        val transactionDateTime = intent.getStringExtra("transactionDateTime") ?: "N/A"
+
         Log.e(TAG, "Viewing Receipt for TID: $transactionId")
+        Log.e(TAG, "Viewing Receipt for DateTime: $transactionDateTime")
 
         paymentMode = intent.getStringExtra("PAYMENT_MODE")
 
@@ -95,7 +98,7 @@ class viewReceipt : AppCompatActivity() {
             Log.e(TAG, "Error initializing printer: ${e.message}")
         }
 
-        getTransactionDetails(transactionId)
+        getTransactionDetails(transactionId, transactionDateTime)
 
         findViewById<Button>(R.id.printreceipt).setOnClickListener {
             printReceipt()
@@ -114,7 +117,7 @@ class viewReceipt : AppCompatActivity() {
         finish()
     }
 
-    private fun getTransactionDetails(transactionId: String) {
+    private fun getTransactionDetails(transactionId: String, transactionDateTime : String) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
 
@@ -125,7 +128,7 @@ class viewReceipt : AppCompatActivity() {
 
         val request = viewReceiptRequest(
             headers = Headers("1", "CORP001", "1"),
-            requestDetails = requestDetails("TransactionID", transactionId, "", "", "", "", "", "")
+            requestDetails = requestDetails("TransactionID", transactionId, "", "", "", "", transactionDateTime, transactionDateTime)
         )
 
         RetrofitClient.instance.getTransactionDetails("Bearer $token", request)
@@ -187,7 +190,7 @@ class viewReceipt : AppCompatActivity() {
             findViewById<TextView>(R.id.acquiringBank).text = txn.bankName
             findViewById<TextView>(R.id.cardType).text = txn.instrumentType
             findViewById<TextView>(R.id.appLabel).text = "IzzyPay"
-            findViewById<TextView>(R.id.transactionType).text = txn.transactionType
+            findViewById<TextView>(R.id.transactionType).text = txn.transactionMode
             findViewById<TextView>(R.id.serialNumber).text = txn.serialNumber
             findViewById<TextView>(R.id.MidText).text = txn.mid
             findViewById<TextView>(R.id.TidText).text = txn.tid
@@ -305,7 +308,7 @@ class viewReceipt : AppCompatActivity() {
         canvas.drawText(
             leftRightAlignment(
                 "Transaction Type",
-                transactionDetails!!.transactionType
+                transactionDetails!!.paymentMode
             ), paint
         )
         canvas.drawText(

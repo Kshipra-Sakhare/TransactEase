@@ -253,9 +253,10 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         val recyclerView = binding.recyclerView
 
         recyclerView.layoutManager = LinearLayoutManager(this)
-        transactionAdapter = TransactionAdapter(transactionList) { transactionId ->
+        transactionAdapter = TransactionAdapter(transactionList) { transactionId, transactionDateTime ->
             val intent = Intent(this, viewReceipt::class.java)
             intent.putExtra("transactionId", transactionId)
+            intent.putExtra("transactionDateTime", transactionDateTime)
             startActivity(intent)
         }
         recyclerView.adapter = transactionAdapter

@@ -14,7 +14,7 @@ import com.example.transact_ease.data.model.TransactionSummary.Transaction
 
 class TransactionAdapter(
     private val transactions: List<Transaction>,
-    private val onItemClicked: (String) -> Unit
+    private val onItemClicked: (String, String) -> Unit // Accepts transaction ID and transaction Datetime
 ) : RecyclerView.Adapter<TransactionAdapter.TransactionViewHolder>() {
 
     inner class TransactionViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -28,10 +28,13 @@ class TransactionAdapter(
             itemView.setOnClickListener {
                 val position = adapterPosition
                 if (position != RecyclerView.NO_POSITION) {
-                    onItemClicked(transactions[position].number)
+                    // Pass transaction ID and transaction datetime (not formatted)
+                    val transaction = transactions[position]
+                    onItemClicked(transaction.number, transaction.time)
                 }
             }
         }
+
         private val transactionId: TextView = itemView.findViewById(R.id.tvPaymentNumber)
 
         fun bind(transaction: Transaction) {
@@ -51,27 +54,28 @@ class TransactionAdapter(
         holder.paymentNumber.text = transaction.number
         holder.paymentType.text = transaction.type
 
-        // Parse and format the time
-        val originalFormat = DateTimeFormatter.ISO_DATE_TIME
-        val targetFormat = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss")
-
-        // Convert and format the time
-        val dateTime = LocalDateTime.parse(transaction.time, originalFormat)
-        holder.paymentTime.text = dateTime.format(targetFormat)
+        // Format the time
+        val formattedTime = formatDateTime(transaction.time)
+        holder.paymentTime.text = formattedTime
 
         holder.amount.text = "₹${transaction.amount}" // Format amount properly
         holder.checkmark.setImageResource(transaction.checkIcon)
 
         holder.bind(transaction)
         holder.itemView.setOnClickListener {
-//            Toast.makeText(this@TransactionAdapter, "ID : ${transaction.number}", Toast.LENGTH_SHORT).show()
             Log.d("TRANSACTEASE", "in view adapter ID : ${transaction.number}")
-            onItemClicked(transaction.number)  // Pass transaction ID when clicked
-
+            // Pass transaction ID and transaction datetime (not formatted)
+            onItemClicked(transaction.number, transaction.time)
         }
     }
 
+    // Helper function to format date time
+    private fun formatDateTime(timeString: String): String {
+        val originalFormat = DateTimeFormatter.ISO_DATE_TIME
+        val targetFormat = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss")
+        val dateTime = LocalDateTime.parse(timeString, originalFormat)
+        return dateTime.format(targetFormat)
+    }
+
     override fun getItemCount(): Int = transactions.size
-
-
 }
