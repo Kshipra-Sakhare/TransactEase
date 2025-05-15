@@ -211,24 +211,21 @@ class TransactionReportFragment : Fragment() {
 
             // Get date range from dateRange liveData, or use default
             val dateRange = this.dateRange.value ?: run {
-                // Create default date range (today to today)
-                val calendar = Calendar.getInstance()
-                val dateFormat = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).apply {
-                    timeZone = TimeZone.getTimeZone("Asia/Kolkata")
+                val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault()).apply {
+                    timeZone = TimeZone.getTimeZone("Asia/Kolkata")  // IST timezone for correct local time
                 }
 
-                // Start of day
-                val startCalendar = Calendar.getInstance()
-                startCalendar.set(Calendar.HOUR_OF_DAY, 0)
-                startCalendar.set(Calendar.MINUTE, 0)
 
-                // Current time
-                val endCalendar = Calendar.getInstance()
+                val startCalendar = Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata")).apply {
+                    set(Calendar.HOUR_OF_DAY, 0)
+                    set(Calendar.MINUTE, 0)
+                }
+
+                val endCalendar = Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata"))
 
                 val fromDate = dateFormat.format(startCalendar.time)
                 val toDate = dateFormat.format(endCalendar.time)
 
-                // Update with default date range
                 setDateRange(fromDate, toDate)
                 Log.d(TAG, "Using default date range: $fromDate to $toDate")
 
@@ -284,8 +281,26 @@ class TransactionReportFragment : Fragment() {
         }
 
         // Default date range if not provided (use last 7 days as fallback)
-        var actualFromDate = fromDate
-        var actualToDate = toDate
+        val inputFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+        val outputFormat = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault())
+        outputFormat.timeZone = TimeZone.getTimeZone("Asia/Kolkata") // IST
+
+        var actualFromDate = try {
+            val date = inputFormat.parse(fromDate)
+            outputFormat.format(date!!)
+        } catch (e: Exception) {
+            fromDate
+        }
+
+        var actualToDate = try {
+            val date = inputFormat.parse(toDate)
+            outputFormat.format(date!!)
+        } catch (e: Exception) {
+            toDate
+        }
+
+
+
 
         if (fromDate.isBlank() || toDate.isBlank()) {
             val dateFormat = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
