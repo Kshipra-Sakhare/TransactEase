@@ -313,6 +313,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             R.id.nav_profile -> startActivity(Intent(this, ViewProfile::class.java))
             R.id.nav_resetpassword -> startActivity(Intent(this, ResetPassword::class.java))
             R.id.nav_settings -> startActivity(Intent(this, Settings::class.java))
+            R.id.nav_report -> startActivity(Intent(this, ReportActivity::class.java))
             R.id.nav_ITSupport -> startActivity(Intent(this, IT_Support::class.java))
             R.id.nav_SIMConfiguration -> performSIMConfiguration()
             R.id.nav_voidTransactions -> startActivity(Intent(this, voidTransactions::class.java))
@@ -347,10 +348,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         return super.onOptionsItemSelected(item)
     }
 
-    /**
-     * Performs SIM Configuration by launching the Worldline Pay app
-     * with the required parameters for network configuration
-     */
     private fun performSIMConfiguration() {
         // Check if the Worldline Pay app is installed
         if (isPackageExisted(AppConfig.IS_PACKAGE_CHECK)) {
@@ -367,11 +364,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
-    /**
-     * Checks if a package is installed on the device
-     * @param packageName The package name to check
-     * @return True if the package is installed, false otherwise
-     */
     private fun isPackageExisted(packageName: String): Boolean {
         return try {
             packageManager.getPackageInfo(packageName, 0)
@@ -430,12 +422,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
-    /**
-     * Initializes pie chart in the bottom sheet with data from API response
-     * @param pieChart The pie chart view to initialize
-     * @param methodAmountTextView Text view for displaying selected segment details
-     * @param paymentModes List of payment modes from API response (use empty list for default initialization)
-     */
     private fun initializePieChart(
         pieChart: PieChart,
         methodAmountTextView: TextView,
@@ -552,9 +538,6 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
-    /**
-     * Helper method to get localized payment mode name
-     */
     private fun getLocalizedPaymentModeName(paymentMode: String): String {
         // Map API payment mode names to localization keys
         val localizationKey = when(paymentMode.lowercase()) {
@@ -573,6 +556,7 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
             paymentMode  // Fallback to original name if no localization key is found
         }
     }
+
     private fun updatePieChartWithApiData(paymentModes: List<PaymentMode>) {
         if (::bottomSheetDialog.isInitialized) {
             val pieChart = bottomSheetDialog.findViewById<PieChart>(R.id.bottomSheetPieChart)

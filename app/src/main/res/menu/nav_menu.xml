@@ -16,6 +16,12 @@
         android:title="Settings"
         android:icon="@drawable/ic_settings_foreground"
         />
+
+    <item
+        android:id="@+id/nav_report"
+        android:title="Report"
+        android:icon="@drawable/ic_settings_foreground"
+        />
     <item
         android:id="@+id/nav_ITSupport"
         android:title="IT Support"

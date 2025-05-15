@@ -110,6 +110,8 @@
         <activity
             android:name=".ui.activities.payments.QRPaymentActivity"
             android:exported="false" />
+        <activity android:name=".ui.activities.ReportActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.activities.DashboardActivity"
             android:exported="true">

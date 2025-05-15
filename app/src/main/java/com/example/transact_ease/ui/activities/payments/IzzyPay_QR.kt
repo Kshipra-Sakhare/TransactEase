@@ -9,9 +9,13 @@ import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.transact_ease.R
 import com.example.transact_ease.data.model.UserLogin.ResponseData
+import com.example.transact_ease.utils.TransactionUtils.generateRequestId
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.WriterException
 import com.google.zxing.qrcode.QRCodeWriter
+import okhttp3.Response
+import okhttp3.WebSocket
+import okhttp3.WebSocketListener
 
 class IzzyPay_QR : AppCompatActivity() {
 
@@ -31,6 +35,7 @@ class IzzyPay_QR : AppCompatActivity() {
         val transactionToken=intent.getStringExtra("transactionToken")
         val transactionId=intent.getStringExtra("transactionId")
         val shopName = "Sai Petroleum"
+        val requestId = generateRequestId()
         val amountStr = intent.getStringExtra("transactionAmount")
         val amount = amountStr?.toDoubleOrNull() ?: 0.0
         Log.d("amount","$amount")
@@ -47,12 +52,63 @@ class IzzyPay_QR : AppCompatActivity() {
             .appendQueryParameter("tid", terminalId)
             .appendQueryParameter("tt", transactionToken)
             .appendQueryParameter("txnid", transactionId)
+            .appendQueryParameter("rid", requestId)
             .build()
             .toString()
+
+
+
+        // Construct group name
+        val groupName = "${merchantId}_${terminalId}_${requestId}_${transactionToken}_${transactionId}"
 
         // Generate and set QR Code
         val qrBitmap = generateQRCode(upiUri)
         qrImageView.setImageBitmap(qrBitmap)
+
+        // Create WebSocket session
+        createWebSocketSession(groupName)
+
+
+    }
+
+    private fun createWebSocketSession(groupName: String) {
+        val client = okhttp3.OkHttpClient()
+        val request = okhttp3.Request.Builder()
+            .url("ws://13.201.218.178:7170/gateway/paymentHub") // URL for WebSocket connection
+            .build()
+
+        // Define a listener to handle WebSocket events
+        val listener = object : WebSocketListener() {
+            override fun onOpen(webSocket: WebSocket, response: Response) {
+                // WebSocket connection is opened, now send the groupName
+                val message = "groupName:$groupName"  // You can format your message as needed
+                webSocket.send(message)  // Send groupName message to WebSocket server
+
+                // Optionally, log a confirmation
+                Log.d("WebSocket", "Group name $groupName sent after connection established")
+            }
+
+            override fun onMessage(webSocket: WebSocket, text: String) {
+                // Handle incoming messages from WebSocket server
+                Log.d("WebSocket", "Received message: $text")
+            }
+
+            override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
+                // Handle errors
+                Log.e("WebSocket", "Error: ${t.message}")
+            }
+
+            override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
+                // Handle WebSocket closing
+                Log.d("WebSocket", "Closing: $reason")
+            }
+        }
+
+        // Create WebSocket and attach listener
+        client.newWebSocket(request, listener)
+
+        // Optional: shut down dispatcher if you're not using WebSocket again
+        client.dispatcher.executorService.shutdown()
     }
 
     private fun generateQRCode(data: String): Bitmap? {
