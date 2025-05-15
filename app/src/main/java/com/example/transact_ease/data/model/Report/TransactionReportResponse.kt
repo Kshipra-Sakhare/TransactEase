@@ -25,7 +25,7 @@ data class TransactionReportResponse(
         val toDate: String = "",
         val transactionId: String = "",
         val transactionDate: String = "",
-        val transactionAmount: Int = 0,
+        val transactionAmount: Double = 0.0,
         val transactionMode: String = "",
         val transactionStatus: String = ""
     )

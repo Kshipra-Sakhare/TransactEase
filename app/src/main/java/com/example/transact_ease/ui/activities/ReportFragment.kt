@@ -19,6 +19,7 @@ import androidx.navigation.findNavController
 import androidx.viewpager2.widget.ViewPager2
 import com.example.transact_ease.R
 import com.example.transact_ease.ui.adapters.ReportPagerAdapter
+import com.example.transact_ease.utils.DateRangeManager
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import java.text.SimpleDateFormat
@@ -27,7 +28,6 @@ import java.util.Locale
 
 class ReportFragment : Fragment() {
 
-//    private val viewModel: ReportViewModel by viewModels()
     private lateinit var searchView: SearchView
     private lateinit var fromDateEditText: EditText
     private lateinit var toDateEditText: EditText
@@ -143,19 +143,14 @@ class ReportFragment : Fragment() {
 
     private fun setDefaultDateValues() {
         Log.d(TAG, "Setting default date values for calendars")
-        fromCalendar.set(Calendar.HOUR_OF_DAY, 0)
-        fromCalendar.set(Calendar.MINUTE, 0)
-        fromCalendar.set(Calendar.SECOND, 0)
-        fromCalendar.set(Calendar.MILLISECOND, 0)
+        // Reset the DateRangeManager to defaults
+        DateRangeManager.resetToDefault()
 
-        fromDateEditText.setText(dateFormat.format(fromCalendar.time))
-        toDateEditText.setText(dateFormat.format(toCalendar.time))
+        // Update UI
+        fromDateEditText.setText(DateRangeManager.getDisplayFromDate())
+        toDateEditText.setText(DateRangeManager.getDisplayToDate())
 
         Log.d(TAG, "Default dates set: from=${fromDateEditText.text}, to=${toDateEditText.text}")
-//        viewModel.setDateRange(
-//            dateFormat.format(fromCalendar.time),
-//            dateFormat.format(toCalendar.time)
-//        )
     }
 
     private fun showDateTimePicker(calendar: Calendar, editText: EditText, isFromDate: Boolean) {
@@ -175,7 +170,16 @@ class ReportFragment : Fragment() {
                     { _, hourOfDay, minute ->
                         calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
                         calendar.set(Calendar.MINUTE, minute)
-                        editText.setText(dateFormat.format(calendar.time))
+
+                        // Update the appropriate date in DateRangeManager
+                        if (isFromDate) {
+                            DateRangeManager.fromDate = calendar.clone() as Calendar
+                        } else {
+                            DateRangeManager.toDate = calendar.clone() as Calendar
+                        }
+
+                        // Update UI
+                        editText.setText(DateRangeManager.displayDateFormat.format(calendar.time))
                         Log.d(TAG, "DateTime selected: ${editText.text}")
                     },
                     initialHour,
@@ -193,6 +197,7 @@ class ReportFragment : Fragment() {
         Log.d(TAG, "Applying date filter with fromDate=$fromDate, toDate=$toDate")
         val query = searchView.query.toString()
         Log.d(TAG, "Search query for filter: $query")
+
         // Retrieve JWT token from SharedPreferences with correct file name and key
         val sharedPreferences = requireContext().getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
         val token = sharedPreferences.getString("JWT_TOKEN", "") ?: ""
@@ -204,5 +209,11 @@ class ReportFragment : Fragment() {
         }
 
         Log.d(TAG, "Retrieved token successfully, length: ${token.length}")
+
+        // The key change - now we're not just logging, but telling the adapter to update
+        // This notifies the ViewPager's current fragment to reload with new date range
+        val pagerAdapter = view?.findViewById<ViewPager2>(R.id.viewPager)?.adapter as? ReportPagerAdapter
+        pagerAdapter?.notifyFilterApplied(query)
     }
+
 }

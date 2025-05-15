@@ -20,11 +20,8 @@ import com.example.transact_ease.data.model.Report.TransactionReportRequest
 import com.example.transact_ease.data.model.Report.TransactionReportResponse
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.ui.adapters.ReportTransactionAdapter
+import com.example.transact_ease.utils.DateRangeManager
 import com.google.gson.Gson
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -40,7 +37,6 @@ class TransactionReportFragment : Fragment() {
     // Store the auth token at class level
     private var authToken: String = ""
 
-    // ViewModel properties integrated directly into fragment
     private val _searchQuery = MutableLiveData<String>()
     val searchQuery: LiveData<String> get() = _searchQuery
 
@@ -58,10 +54,6 @@ class TransactionReportFragment : Fragment() {
 
     private val _error = MutableLiveData<String?>()
     val error: LiveData<String?> get() = _error
-
-    // Track API retry attempts
-    private var apiRetryCount = 0
-    private val MAX_RETRIES = 3
 
     // Default values for required fields
     private val DEFAULT_MERCHANT_ID = "030524100000069"
@@ -173,7 +165,6 @@ class TransactionReportFragment : Fragment() {
         // Observe search query and date range for additional filtering if needed
         searchQuery.observe(viewLifecycleOwner) { query ->
             Log.d(TAG, "Search query observed: $query")
-            // Optional: Implement client-side filtering if needed
         }
 
         dateRange.observe(viewLifecycleOwner) { dateRange ->
@@ -194,43 +185,12 @@ class TransactionReportFragment : Fragment() {
         _dateRange.value = Pair(fromDate, toDate)
     }
 
-    // Add this method to provide mock data if needed
-    fun provideMockData() {
-        // Implement mock data generation if needed
-        // For now just set an error message
-        _error.value = "Unable to load data: No authentication token available"
-    }
-
-    // Load transactions if needed
     private fun loadTransactionsIfNeeded() {
         Log.d(TAG, "Checking if transactions need to be loaded")
 
         // Only load if transactions are null or empty
         if (transactions.value.isNullOrEmpty()) {
             Log.d(TAG, "Transactions are null or empty, loading data")
-
-            // Get date range from dateRange liveData, or use default
-            val dateRange = this.dateRange.value ?: run {
-                val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault()).apply {
-                    timeZone = TimeZone.getTimeZone("Asia/Kolkata")  // IST timezone for correct local time
-                }
-
-
-                val startCalendar = Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata")).apply {
-                    set(Calendar.HOUR_OF_DAY, 0)
-                    set(Calendar.MINUTE, 0)
-                }
-
-                val endCalendar = Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata"))
-
-                val fromDate = dateFormat.format(startCalendar.time)
-                val toDate = dateFormat.format(endCalendar.time)
-
-                setDateRange(fromDate, toDate)
-                Log.d(TAG, "Using default date range: $fromDate to $toDate")
-
-                Pair(fromDate, toDate)
-            }
 
             // Get token from SharedPreferences
             val sharedPreferences = requireContext().getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
@@ -243,11 +203,16 @@ class TransactionReportFragment : Fragment() {
                 Log.d(TAG, "Token found, initiating API call to fetch transactions")
                 // Get search query or use empty string
                 val query = searchQuery.value ?: ""
-                fetchTransactionReport(authToken, query, dateRange.first, dateRange.second)
+
+                // Use DateRangeManager for date formats
+                val fromDate = DateRangeManager.getApiFromDate()
+                val toDate = DateRangeManager.getApiToDate()
+
+                _dateRange.value = Pair(DateRangeManager.getDisplayFromDate(), DateRangeManager.getDisplayToDate())
+
+                fetchTransactionReport(authToken, query, fromDate, toDate)
             } else {
                 Log.e(TAG, "No token found in shared preferences, cannot load transactions")
-                // Force mock data to be loaded as fallback
-                provideMockData()
             }
         } else {
             Log.d(TAG, "Transactions already loaded, count: ${transactions.value?.size}")
@@ -262,7 +227,6 @@ class TransactionReportFragment : Fragment() {
     ) {
         _isLoading.value = true
         _error.value = null
-        apiRetryCount = 0  // Reset retry counter
 
         // Update the stored token
         authToken = token
@@ -280,86 +244,8 @@ class TransactionReportFragment : Fragment() {
             return
         }
 
-        // Default date range if not provided (use last 7 days as fallback)
-        val inputFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-        val outputFormat = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault())
-        outputFormat.timeZone = TimeZone.getTimeZone("Asia/Kolkata") // IST
-
-        var actualFromDate = try {
-            val date = inputFormat.parse(fromDate)
-            outputFormat.format(date!!)
-        } catch (e: Exception) {
-            fromDate
-        }
-
-        var actualToDate = try {
-            val date = inputFormat.parse(toDate)
-            outputFormat.format(date!!)
-        } catch (e: Exception) {
-            toDate
-        }
-
-
-
-
-        if (fromDate.isBlank() || toDate.isBlank()) {
-            val dateFormat = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
-            val calendar = Calendar.getInstance()
-            actualToDate = dateFormat.format(calendar.time)
-
-            calendar.add(Calendar.DAY_OF_MONTH, -7) // Default to 7 days prior
-            actualFromDate = dateFormat.format(calendar.time)
-
-            Log.d(TAG, "Using default date range: $actualFromDate to $actualToDate")
-        }
-
-        // Convert dates using proper date format conversion
-        var convertedFromDate: String
-        var convertedToDate: String
-
-        try {
-            // Parse user input dates
-            val inputFormat = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
-            val outputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
-            outputFormat.timeZone = TimeZone.getTimeZone("UTC")
-
-            // Convert input dates to API format
-            val parsedFromDate = inputFormat.parse(actualFromDate)
-            val parsedToDate = inputFormat.parse(actualToDate)
-
-            // Extend the toDate by 23:59:59 to include the full day
-            if (!toDate.contains(":")) {
-                val calendar = Calendar.getInstance()
-                calendar.time = parsedToDate
-                calendar.set(Calendar.HOUR_OF_DAY, 23)
-                calendar.set(Calendar.MINUTE, 59)
-                calendar.set(Calendar.SECOND, 59)
-                parsedToDate.time = calendar.timeInMillis
-            }
-
-            convertedFromDate = outputFormat.format(parsedFromDate)
-            convertedToDate = outputFormat.format(parsedToDate)
-
-            Log.d(TAG, "Using converted From Date: $convertedFromDate")
-            Log.d(TAG, "Using converted To Date: $convertedToDate")
-        } catch (e: Exception) {
-            Log.e(TAG, "Error parsing date inputs", e)
-            // Fall back to a wider date range
-            val calendar = Calendar.getInstance()
-            val outputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
-            outputFormat.timeZone = TimeZone.getTimeZone("UTC")
-
-            convertedToDate = outputFormat.format(calendar.time)
-            calendar.add(Calendar.MONTH, -1)  // Use a 1-month range instead of 5 days
-            convertedFromDate = outputFormat.format(calendar.time)
-
-            Log.d(TAG, "Falling back to 1-month date range")
-        }
-
-        // Only enable date filter if transaction ID is NOT provided OR if explicitly provided date range
-        val useDateFilter = transactionId.isEmpty() || (!fromDate.isBlank() && !toDate.isBlank())
-
-        Log.d(TAG, "actual from and to dates:$actualFromDate , $actualToDate")
+        // Only enable date filter if transaction ID is NOT provided OR explicitly provided date range
+        val useDateFilter = transactionId.isEmpty() || (fromDate.isNotEmpty() && toDate.isNotEmpty())
 
         // Create request based on what the user provided
         val request = TransactionReportRequest(
@@ -370,15 +256,14 @@ class TransactionReportFragment : Fragment() {
                     value = if (transactionId.isNotEmpty())
                         transactionId
                     else
-                        "17447134031415557897793459" // Default value when not filtering by ID
+                        ""
                 ),
                 transactionDate = DateFilter(
-                    // Only use date filter if we're not searching by ID OR dates were explicitly provided
+                    // Use date filter if we're not searching by ID OR dates were explicitly provided
                     filterApplied = useDateFilter,
-                    fromValue = actualFromDate,
-                    toValue = actualToDate
+                    fromValue = fromDate,
+                    toValue = toDate
                 ),
-                // Include these values but don't filter on them
                 merchantId = Filter(
                     filterApplied = false,
                     value = DEFAULT_MERCHANT_ID
@@ -391,7 +276,6 @@ class TransactionReportFragment : Fragment() {
         )
 
         Log.d(TAG, "Report request: $request")
-
 
         // Log the request body for debugging
         try {
@@ -408,7 +292,7 @@ class TransactionReportFragment : Fragment() {
 
     private fun makeApiCall(token: String, request: TransactionReportRequest) {
         _isLoading.value = true
-        Log.d(TAG, "Making API call attempt #${apiRetryCount + 1}")
+        Log.d(TAG, "Making API call")
 
         try {
             // Important: Make sure token is properly formatted
@@ -443,19 +327,13 @@ class TransactionReportFragment : Fragment() {
                             Log.e(TAG, "Failed to read error body", e)
                         }
 
-                        // Check if we need to refresh token (401) or retry
-                        if (response.code() == 401) {
-                            _error.value = "Session expired. Please login again."
-                            _isLoading.value = false
-                        } else {
-                            handleErrorResponse(response.code(), response.message(), request)
-                        }
+                        handleErrorResponse(response.code(), response.message())
                     }
                 }
 
                 override fun onFailure(call: Call<TransactionReportResponse>, t: Throwable) {
                     Log.e(TAG, "API call failed", t)
-                    handleApiFailure(t, request)
+                    handleApiFailure(t)
                 }
             })
         } catch (e: Exception) {
@@ -502,111 +380,33 @@ class TransactionReportFragment : Fragment() {
         }
     }
 
-    private fun handleErrorResponse(code: Int, message: String, request: TransactionReportRequest) {
-        // Special handling for different error codes
-        when (code) {
-            400 -> { // Bad Request
-                if (apiRetryCount < 1) {
-                    // Try with a modified request format
-                    Log.d(TAG, "Bad Request detected, trying with modified request format")
-                    apiRetryCount++
-                    CoroutineScope(Dispatchers.Main).launch {
-                        delay(500L)
-                        makeApiCall(authToken, createAlternativeRequest(request))
-                    }
-                    return
-                }
-            }
-            404 -> { // Not Found
-                _error.value = "API endpoint not found. Please contact support."
-                _isLoading.value = false
-                return
-            }
-            500, 502, 503, 504 -> { // Server errors, retry
-                if (apiRetryCount < MAX_RETRIES) {
-                    apiRetryCount++
-                    _error.value = "Server error. Retrying... ($apiRetryCount/$MAX_RETRIES)"
-                    Log.d(TAG, "Server error $code, retrying attempt $apiRetryCount of $MAX_RETRIES")
-                    CoroutineScope(Dispatchers.Main).launch {
-                        delay(1500L * apiRetryCount)
-                        makeApiCall(authToken, request)
-                    }
-                    return
-                }
-            }
-        }
-
-        // General handling for other cases or if retries exhausted
+    private fun handleErrorResponse(code: Int, message: String) {
         _isLoading.value = false
-        _error.value = "Error retrieving transaction data (Code: $code)"
-        Log.e(TAG, "API error after $apiRetryCount retries: $code $message")
-    }
 
-    private fun createAlternativeRequest(originalRequest: TransactionReportRequest): TransactionReportRequest {
-        // If we were using transactionId filter
-        if (originalRequest.transaction.transactionId.filterApplied) {
-            return TransactionReportRequest(
-                transaction = TransactionFilter(
-                    transactionId = Filter(
-                        filterApplied = true,
-                        value = originalRequest.transaction.transactionId.value
-                    ),
-                    // Disable date filter to try with just transaction ID
-                    transactionDate = DateFilter(
-                        filterApplied = false,
-                        fromValue = originalRequest.transaction.transactionDate.fromValue,
-                        toValue = originalRequest.transaction.transactionDate.toValue
-                    ),
-                    merchantId = originalRequest.transaction.merchantId,
-                    terminalId = originalRequest.transaction.terminalId
-                )
-            )
+        when (code) {
+            401 -> {
+                _error.value = "Session expired. Please login again."
+            }
+            404 -> {
+                _error.value = "API endpoint not found. Please contact support."
+            }
+            500, 502, 503, 504 -> {
+                _error.value = "Server error. Please try again later."
+            }
+            else -> {
+                _error.value = "Error retrieving transaction data (Code: $code)"
+            }
         }
 
-        // If we were using date filter, try with a wider date range
-        return TransactionReportRequest(
-            transaction = TransactionFilter(
-                transactionId = originalRequest.transaction.transactionId,
-                transactionDate = DateFilter(
-                    filterApplied = true,
-                    // Use the exact format from the working example - widen date range
-                    fromValue = "2025-04-17T08:13:20.224Z",
-                    toValue = "2025-04-22T08:13:20.224Z"
-                ),
-                merchantId = originalRequest.transaction.merchantId,
-                terminalId = originalRequest.transaction.terminalId
-            )
-        )
+        Log.e(TAG, "API error: $code $message")
     }
 
-    private fun handleApiFailure(t: Throwable, request: TransactionReportRequest) {
+    private fun handleApiFailure(t: Throwable) {
         val errorMessage = t.message ?: "Unknown error"
         Log.e(TAG, "API failure: $errorMessage", t)
 
-        // Network related errors that should be retried
-        val shouldRetry = errorMessage.contains("timeout", ignoreCase = true) ||
-                errorMessage.contains("connection", ignoreCase = true) ||
-                errorMessage.contains("unable to resolve", ignoreCase = true) ||
-                errorMessage.contains("hostname", ignoreCase = true)
-
-        if (apiRetryCount < MAX_RETRIES && shouldRetry) {
-            apiRetryCount++
-            _error.value = "Connection failed. Retrying... ($apiRetryCount/$MAX_RETRIES)"
-
-            CoroutineScope(Dispatchers.Main).launch {
-                delay(2000L * apiRetryCount) // Increased delay for network issues
-
-                // Try alternative request format on first retry
-                if (apiRetryCount == 1) {
-                    makeApiCall(authToken, createAlternativeRequest(request))
-                } else {
-                    makeApiCall(authToken, request)
-                }
-            }
-        } else {
-            _isLoading.value = false
-            _error.value = "Failed to connect to the server. Please check your internet connection."
-        }
+        _isLoading.value = false
+        _error.value = "Failed to connect to the server. Please check your internet connection."
     }
 
     private fun handleSuccessResponse(response: TransactionReportResponse?) {
@@ -624,48 +424,43 @@ class TransactionReportFragment : Fragment() {
                 _transactions.value = transactions
                 _summary.value = summary
                 _error.value = null
-                return
             } else {
                 Log.d(TAG, "API returned successfully but with no transaction data")
+                _error.value = "No transactions found for the selected criteria."
             }
         } else {
             Log.d(TAG, "API response is null")
-        }
-
-        // If this is the first attempt, try a wider date range
-        if (apiRetryCount < 1) {
-            Log.d(TAG, "No data found, trying with wider date range")
-            apiRetryCount++
-            CoroutineScope(Dispatchers.Main).launch {
-                delay(500L)
-                makeApiCall(authToken, createKnownWorkingRequest())
-            }
-        } else {
-            _error.value = "No transactions found for the selected criteria."
+            _error.value = "No data received from server."
         }
     }
 
-    private fun createKnownWorkingRequest(): TransactionReportRequest {
-        return TransactionReportRequest(
-            transaction = TransactionFilter(
-                transactionId = Filter(
-                    filterApplied = false,
-                    value = "17447134031415557897793459"
-                ),
-                transactionDate = DateFilter(
-                    filterApplied = true,
-                    fromValue = "2025-04-17T08:13:20.224Z",
-                    toValue = "2025-04-22T08:13:20.224Z"
-                ),
-                merchantId = Filter(
-                    filterApplied = false,
-                    value = DEFAULT_MERCHANT_ID
-                ),
-                terminalId = Filter(
-                    filterApplied = false,
-                    value = DEFAULT_TERMINAL_ID
-                )
-            )
-        )
+    fun applyDateFilter() {
+        val searchQuery = _searchQuery.value ?: ""
+
+        // Get token
+        val sharedPreferences = requireContext().getSharedPreferences("AuthPrefs", Context.MODE_PRIVATE)
+        val token = sharedPreferences.getString("JWT_TOKEN", "") ?: ""
+        authToken = if (token.startsWith("Bearer ")) token else "Bearer $token"
+
+        // Use DateRangeManager to get dates in correct format for API
+        val fromDate = DateRangeManager.getApiFromDate()
+        val toDate = DateRangeManager.getApiToDate()
+
+        // For display format, we use a different format
+        val displayFromDate = DateRangeManager.getDisplayFromDate()
+        val displayToDate = DateRangeManager.getDisplayToDate()
+
+        // Update the LiveData for UI updates
+        _dateRange.value = Pair(displayFromDate, displayToDate)
+
+        // Fetch the report with proper date formats
+        if (token.isNotEmpty()) {
+            Log.d(TAG, "Applying date filter with API formats - from: $fromDate, to: $toDate")
+            Log.d(TAG, "Display formats - from: $displayFromDate, to: $displayToDate")
+            fetchTransactionReport(authToken, searchQuery, fromDate, toDate)
+        } else {
+            Log.e(TAG, "No token found in shared preferences")
+            _error.value = "Authentication token is missing. Please login again."
+        }
     }
 }

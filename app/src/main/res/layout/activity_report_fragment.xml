@@ -58,7 +58,8 @@
             android:layout_marginEnd="10dp"
             android:layout_toEndOf="@+id/backButton"
             app:cardCornerRadius="8dp"
-            app:cardElevation="2dp">
+            app:cardElevation="2dp"
+            android:layout_margin="10dp">
 
             <androidx.appcompat.widget.SearchView
                 android:id="@+id/searchTransactionId"
