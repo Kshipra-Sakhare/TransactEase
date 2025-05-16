@@ -35,6 +35,7 @@ class voidTransactionProcessing : AppCompatActivity() {
 
     val TAG = "TransactEase"
     private var paymentMode: String? = ""
+    private var invoice: String? = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -117,6 +118,9 @@ class voidTransactionProcessing : AppCompatActivity() {
 
         Log.d(TAG, txn.toString())
 
+        invoice=txn.invoiceId
+        Log.d(TAG,"Invoice Id: $invoice.toString()")
+
         if (paymentMode != "Cash" && paymentMode != "UPI") {
             findViewById<TableRow>(R.id.cardNumberLayout).visibility = View.VISIBLE
             findViewById<TableRow>(R.id.AIDLayout).visibility = View.VISIBLE
@@ -181,8 +185,8 @@ class voidTransactionProcessing : AppCompatActivity() {
                 intent.putExtra("receipt", "YES")
                 intent.putExtra("result_mode", true)
                 intent.putExtra("transaction_id", transactionId)
-                intent.putExtra("void_type", "2")
-                intent.putExtra("void_info", RRN)
+                intent.putExtra("void_type", "1")
+                intent.putExtra("void_info", invoice)
 
                 // Launch the activity and wait for result
                 voidTransactionLauncher.launch(intent)
@@ -213,25 +217,6 @@ class voidTransactionProcessing : AppCompatActivity() {
                                 "Result: $respData",
                                 Toast.LENGTH_LONG
                             ).show()
-
-                            try {
-                                val jsonResponse = org.json.JSONObject(respData)
-                                val responseCode = jsonResponse.optString("response_code", "")
-
-                                if (responseCode == "00") {
-                                    // Void successful
-                                    Toast.makeText(this@voidTransactionProcessing, "Transaction voided successfully", Toast.LENGTH_SHORT).show()
-                                    // Navigate back to dashboard
-                                    startActivity(Intent(this@voidTransactionProcessing, DashboardActivity::class.java))
-                                    finish()
-                                } else {
-                                    // Void failed
-                                    Toast.makeText(this@voidTransactionProcessing, "Void failed: $message", Toast.LENGTH_SHORT).show()
-                                }
-                            } catch (e: Exception) {
-                                Log.e(TAG, "Error parsing response: ${e.message}")
-                                Toast.makeText(applicationContext, "Error processing void response", Toast.LENGTH_LONG).show()
-                            }
                         } else {
                             // No data received
                             Toast.makeText(applicationContext, "No response data received", Toast.LENGTH_LONG).show()

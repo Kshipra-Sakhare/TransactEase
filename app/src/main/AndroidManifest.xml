@@ -31,9 +31,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TransactEase"
         tools:targetApi="31">
+
         <!-- <uses-library -->
         <!-- android:name="com.pos.device" -->
         <!-- android:required="true" /> -->
+
+        <activity
+            android:name=".ui.activities.reports.ReportActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.reports.TransactionReportActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.activities.payments.IzzyPay_QR"
             android:exported="false" />
@@ -109,8 +117,6 @@
             android:exported="false" />
         <activity
             android:name=".ui.activities.payments.QRPaymentActivity"
-            android:exported="false" />
-        <activity android:name=".ui.activities.ReportActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.DashboardActivity"

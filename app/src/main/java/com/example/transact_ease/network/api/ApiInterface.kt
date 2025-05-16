@@ -11,8 +11,8 @@ import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmReques
 import com.example.transact_ease.data.model.Payment_Confirm.PaymentConfirmWrapper
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateRequest
 import com.example.transact_ease.data.model.Payment_Create.PaymentCreateResponse
-import com.example.transact_ease.data.model.Report.TransactionReportRequest
-import com.example.transact_ease.data.model.Report.TransactionReportResponse
+import com.example.transact_ease.data.model.Reports.TransactionReportRequest
+import com.example.transact_ease.data.model.Reports.TransactionReportResponse
 import com.example.transact_ease.data.model.ResetPassword.ResetPasswordRequest
 import com.example.transact_ease.data.model.ResetPassword.ResetPasswordResponse
 
@@ -88,7 +88,7 @@ interface ApiInterface {
     ):Call<DashboardResponse>
 
     @POST("gateway/GetAPOSTransactionReport")
-    fun transactionReport(
+    fun getTransactionReport(
         @Header("Authorization") token: String,
         @Body request: TransactionReportRequest
     ): Call<TransactionReportResponse>
