@@ -131,7 +131,7 @@
                 android:gravity="center"
                 android:text="IZZYPAY TRANSACTION REPORT"
                 android:textColor="@color/black"
-                android:textSize="18sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <!-- Merchant Info -->
@@ -152,7 +152,7 @@
                         android:layout_height="wrap_content"
                         android:text="MERCHANT NAME:"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tvMerchantNameValue"
@@ -160,7 +160,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <!-- Merchant ID Row -->
@@ -175,7 +175,7 @@
                         android:layout_height="wrap_content"
                         android:text="MERCHANT ID:"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tvMerchantIdValue"
@@ -183,7 +183,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <!-- Terminal ID Row -->
@@ -198,7 +198,7 @@
                         android:layout_height="wrap_content"
                         android:text="TERMINAL ID:"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tvTerminalIdValue"
@@ -206,7 +206,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <!-- Location Row -->
@@ -221,7 +221,7 @@
                         android:layout_height="wrap_content"
                         android:text="LOCATION:"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tvLocationValue"
@@ -229,7 +229,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <!-- Batch Number Row -->
@@ -244,7 +244,7 @@
                         android:layout_height="wrap_content"
                         android:text="BATCH NUMBER:"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tvBatchNumberValue"
@@ -252,7 +252,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <!-- Date Row -->
@@ -267,7 +267,7 @@
                         android:layout_height="wrap_content"
                         android:text="DATE:"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tvDateValue"
@@ -275,7 +275,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -304,7 +304,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:paddingVertical="8dp">
+                        android:layout_margin="2dp">
 
                         <TextView
                             android:layout_width="120dp"
@@ -396,7 +396,8 @@
                     android:layout_height="wrap_content"
                     android:text="Summary:"
                     android:textColor="@color/black"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
 
                 <!-- Total Transactions Row -->
                 <LinearLayout

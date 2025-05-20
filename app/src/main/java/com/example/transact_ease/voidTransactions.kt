@@ -1,9 +1,9 @@
 package com.example.transact_ease
 
+import AmountRangeFilter
+import DateRangeFilter
 import FilterList
 import FilterValue
-import DateRangeFilter
-import AmountRangeFilter
 import TransactionFilter
 import android.content.Context
 import android.content.Intent
@@ -20,16 +20,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.transact_ease.data.model.TransactionSummary.Transaction
 import com.example.transact_ease.ui.activities.DashboardActivity
-import com.example.transact_ease.ui.activities.viewReceipt
 import com.example.transact_ease.ui.activities.voidTransactionProcessing
 import com.example.transact_ease.ui.adapters.TransactionAdapter
-import com.example.transact_ease.utils.LanguageManager
-import com.example.transact_ease.utils.LanguageUtils
 import com.example.transact_ease.utils.TransactionHelper.searchTransaction
 import com.google.android.material.card.MaterialCardView
 import java.time.LocalDateTime
 import java.time.LocalTime
-import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 
 class voidTransactions : AppCompatActivity() {

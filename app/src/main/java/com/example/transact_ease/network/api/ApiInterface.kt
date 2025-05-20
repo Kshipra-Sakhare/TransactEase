@@ -19,6 +19,10 @@ import com.example.transact_ease.data.model.ResetPassword.ResetPasswordResponse
 import com.example.transact_ease.data.model.Search_Transaction.TransactionResponse
 import com.example.transact_ease.data.model.UserLogin.LoginRequest
 import com.example.transact_ease.data.model.UserLogin.UserResponse
+import com.example.transact_ease.data.model.VoidTransactionConfirm.VoidConfirmRequest
+import com.example.transact_ease.data.model.VoidTransactionConfirm.VoidConfirmResponse
+import com.example.transact_ease.data.model.VoidTransactionCreate.VoidCreateRequest
+import com.example.transact_ease.data.model.VoidTransactionCreate.VoidCreateResponse
 import com.example.transact_ease.data.model.viewReceipt.viewReceiptRequest
 import com.example.transact_ease.data.model.viewReceipt.viewReceiptResponse
 import retrofit2.Call
@@ -80,6 +84,18 @@ interface ApiInterface {
         @Header("Authorization") token: String,
         @Body request: PaymentConfirmRequest
     ):Call<PaymentConfirmWrapper>
+
+    @POST("gateway/payment/void/create")
+    fun generateVoidCreateRequest(
+        @Header("Authorization") token: String,
+        @Body request: VoidCreateRequest
+    ):Call<VoidCreateResponse>
+
+    @POST("gateway/payment/void/confirm")
+    fun generateVoidConfirmRequest(
+        @Header("Authorization") token: String,
+        @Body request: VoidConfirmRequest
+    ):Call<VoidConfirmResponse>
 
     @POST("gateway/GetMerchantDashboard")
     fun getDashboardData(

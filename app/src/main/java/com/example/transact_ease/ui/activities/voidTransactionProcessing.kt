@@ -1,9 +1,6 @@
 package com.example.transact_ease.ui.activities
 
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -18,6 +15,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.transact_ease.R
+import com.example.transact_ease.data.model.UserLogin.ResponseData
+import com.example.transact_ease.data.model.VoidTransactionConfirm.VoidConfirmHeader
+import com.example.transact_ease.data.model.VoidTransactionConfirm.VoidConfirmRequest
+import com.example.transact_ease.data.model.VoidTransactionConfirm.VoidConfirmResponse
+import com.example.transact_ease.data.model.VoidTransactionConfirm.VoidConfirmTransaction
+import com.example.transact_ease.data.model.VoidTransactionCreate.VoidCreateHeader
+import com.example.transact_ease.data.model.VoidTransactionCreate.VoidCreateTransaction
+import com.example.transact_ease.data.model.VoidTransactionCreate.VoidCreateResponse
+import com.example.transact_ease.data.model.VoidTransactionCreate.VoidCreateRequest
 import com.example.transact_ease.data.model.viewReceipt.Headers
 import com.example.transact_ease.data.model.viewReceipt.requestDetails
 import com.example.transact_ease.data.model.viewReceipt.viewReceiptRequest
@@ -25,6 +31,7 @@ import com.example.transact_ease.data.model.viewReceipt.viewReceiptResponse
 import com.example.transact_ease.network.api.RetrofitClient
 import com.example.transact_ease.utils.AppConfig
 import com.example.transact_ease.utils.LanguageUtils
+import com.example.transact_ease.utils.TransactionUtils
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -36,6 +43,9 @@ class voidTransactionProcessing : AppCompatActivity() {
     val TAG = "TransactEase"
     private var paymentMode: String? = ""
     private var invoice: String? = ""
+    private var transactionId:String? = ""
+    private var transactionDateTime:String? = ""
+    private var voidtransactionId:String? = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,8 +57,8 @@ class voidTransactionProcessing : AppCompatActivity() {
             insets
         }
 
-        val transactionId = intent.getStringExtra("transactionId") ?: "N/A"
-        val transactionDateTime = intent.getStringExtra("transactionDateTime") ?: "N/A"
+        transactionId = intent.getStringExtra("transactionId") ?: "N/A"
+        transactionDateTime = intent.getStringExtra("transactionDateTime") ?: "N/A"
 
         Log.e(TAG, "Viewing Receipt for TID: $transactionId")
         Log.e(TAG, "Viewing Receipt for DateTime: $transactionDateTime")
@@ -78,7 +88,7 @@ class voidTransactionProcessing : AppCompatActivity() {
 
     }
 
-    private fun getTransactionDetails(transactionId: String, transactionDateTime : String) {
+    private fun getTransactionDetails(transactionId: String?, transactionDateTime : String?) {
         val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
         val token = sharedPref.getString("JWT_TOKEN", null)
 
@@ -89,7 +99,8 @@ class voidTransactionProcessing : AppCompatActivity() {
 
         val request = viewReceiptRequest(
             headers = Headers("1", "CORP001", "1"),
-            requestDetails = requestDetails("TransactionID", transactionId, "", "", "", "", transactionDateTime, transactionDateTime)
+            requestDetails = requestDetails("TransactionID",
+                transactionId.toString(), "", "", "", "", transactionDateTime.toString(), transactionDateTime.toString())
         )
 
         RetrofitClient.instance.getTransactionDetails("Bearer $token", request)
@@ -167,7 +178,19 @@ class voidTransactionProcessing : AppCompatActivity() {
     }
 
     fun voidTransactionButtonClicked(view: View) {
+        val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("JWT_TOKEN", null)
+        if (token == null) {
+            Log.e(TAG, "User not authenticated. JWT token missing.")
+            return
+        }
+
+        initiateVoidTransaction(token, transactionId.toString(), transactionDateTime.toString())
+
         if (paymentMode == "Card" || paymentMode == "UPI") {
+
+            initiateVoidTransaction("", transactionId.toString(), transactionDateTime.toString())
+
             // Get transaction details needed for void
             val transactionId = findViewById<TextView>(R.id.trxnIdText).text.toString()
             val RRN = findViewById<TextView>(R.id.rrn).text.toString()
@@ -191,9 +214,6 @@ class voidTransactionProcessing : AppCompatActivity() {
                 // Launch the activity and wait for result
                 voidTransactionLauncher.launch(intent)
         }
-        else {
-
-        }
     }
 
     // Create ActivityResultLauncher
@@ -212,18 +232,21 @@ class voidTransactionProcessing : AppCompatActivity() {
                             Log.d(TAG, "Response: $respData")
                             Log.d(TAG, "Response Message: $message")
 
-                            Toast.makeText(
-                                applicationContext,
-                                "Result: $respData",
-                                Toast.LENGTH_LONG
-                            ).show()
+                            val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
+                            val token = sharedPref.getString("JWT_TOKEN", null)
+                            if (token == null) {
+                                Log.e(TAG, "User not authenticated. JWT token missing.")
+                                return
+                            }
+
+                            confirmVoidTransaction(token, transactionId.toString(), voidtransactionId.toString())
                         } else {
                             // No data received
                             Toast.makeText(applicationContext, "No response data received", Toast.LENGTH_LONG).show()
                         }
                     }
                     0 -> { // RESULT_CANCELED
-                        Log.d(TAG, "Void transaction was canceled")
+                        Log.d(TAG, "Void transaction was cancelled")
                         Toast.makeText(applicationContext, "Void operation canceled", Toast.LENGTH_LONG).show()
                     }
                     else -> {
@@ -239,22 +262,151 @@ class voidTransactionProcessing : AppCompatActivity() {
         }
     )
 
-    // Helper function to check internet connection
-    private fun isNetworkAvailable(): Boolean {
-        val connectivityManager = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
-        val networkCapabilities = connectivityManager.activeNetwork ?: return false
-        val actNw = connectivityManager.getNetworkCapabilities(networkCapabilities) ?: return false
+    private fun initiateVoidTransaction(token: String, transactionId: String, transactionDateTime: String) {
 
-        return actNw.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        val userProfile = ResponseData.getFromPreferences(this)
+        val userEmail = userProfile?.email ?: ""
+
+        // Create request header
+        val header = VoidCreateHeader(
+            requestId = TransactionUtils.generateRequestId(),
+            requestTime = LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME),
+            requestType = "CREATE",
+            version = "1.0.0",
+            channelId = 1,
+            participantId = "CORP001",
+            mid = AppConfig.MID,
+            tid = AppConfig.TID,
+            userId = userEmail
+        )
+
+        // Create transaction object
+        val transaction = VoidCreateTransaction(
+            transactionId = transactionId,
+            transactionDate = transactionDateTime,
+            transactionMode = paymentMode.toString(),
+            voidRemark = "Customer requested void"
+        )
+
+        // Create the full request object
+        val voidCreateRequest = VoidCreateRequest(header, transaction)
+        Log.d(TAG, "Void Create Request: $voidCreateRequest")
+
+        // Execute the API call
+        RetrofitClient.instance.generateVoidCreateRequest("Bearer $token", voidCreateRequest)
+            .enqueue(object : Callback<VoidCreateResponse> {
+                override fun onResponse(call: Call<VoidCreateResponse>, response: Response<VoidCreateResponse>) {
+                    if (response.isSuccessful) {
+                        val voidResponse = response.body()
+                        Log.d(TAG, "Void Create Response: ${voidResponse?.responseDesc}")
+
+                        if (voidResponse?.responseCode == "0") {
+                            // Get the first response data item
+                            val responseData = voidResponse.responseData.firstOrNull()
+
+                            if (responseData != null) {
+                                // Now confirm the void transaction
+                                voidtransactionId = responseData.voidTransactionId
+                                Log.d(TAG, "Void Transaction ID: $voidtransactionId")
+
+                                if (paymentMode != "Card" && paymentMode != "UPI"){
+                                    confirmVoidTransaction(token, responseData.transactionId, responseData.voidTransactionId)
+                                }
+                            } else {
+                                Toast.makeText(this@voidTransactionProcessing, "Failed to get void transaction details", Toast.LENGTH_SHORT).show()
+                            }
+                        } else {
+                            Toast.makeText(this@voidTransactionProcessing, "Void initiation failed: ${voidResponse?.responseDesc}", Toast.LENGTH_SHORT).show()
+                        }
+                    } else {
+                        Log.e(TAG, "Void Create API Error: ${response.errorBody()?.string()}")
+                        Toast.makeText(this@voidTransactionProcessing, "Failed to initiate void: ${response.message()}", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onFailure(call: Call<VoidCreateResponse>, t: Throwable) {
+                    Log.e(TAG, "Void Create API Failure: ${t.message}")
+                    Toast.makeText(this@voidTransactionProcessing, "Network error: ${t.message}", Toast.LENGTH_SHORT).show()
+                }
+            })
     }
 
-    // Helper function to check if WorldLine Pay app is installed
-    private fun isWorldLinePayAppInstalled(): Boolean {
-        return try {
-            packageManager.getPackageInfo( "com.inapp.pay", PackageManager.GET_ACTIVITIES)
-            true
-        } catch (e: PackageManager.NameNotFoundException) {
-            false
-        }
+    private fun confirmVoidTransaction(token: String, transactionId: String, voidTransactionId: String) {
+        // Create header for confirmation
+        val voidConfirmHeader = VoidConfirmHeader(
+            requestId = TransactionUtils.generateRequestId(),
+            requestTime = LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME),
+            requestType = "CONFIRM",
+            version = "1.0",
+            channelId = 1
+        )
+
+        // Create transaction object for confirmation
+        val voidConfirmTransaction = VoidConfirmTransaction(
+            token = "",
+            transactionId = transactionId,
+            voidTransactionId = voidTransactionId,
+            voidStatus = "6",
+            voidResponseCode = "000",
+            voidResponseMessage = "Void processed successfully"
+        )
+
+        // Create the full request object
+        val voidConfirmRequest = VoidConfirmRequest(voidConfirmHeader, voidConfirmTransaction)
+        Log.d(TAG, "Void Confirm Request: $voidConfirmRequest")
+
+        // Execute the API call
+        RetrofitClient.instance.generateVoidConfirmRequest("Bearer $token", voidConfirmRequest)
+            .enqueue(object : Callback<VoidConfirmResponse> {
+                override fun onResponse(
+                    call: Call<VoidConfirmResponse>,
+                    response: Response<VoidConfirmResponse>
+                ) {
+                    if (response.isSuccessful) {
+                        val confirmResponse = response.body()
+                        Log.d(TAG, "Void Confirm Response: ${confirmResponse?.responseDesc}")
+
+                        if (confirmResponse?.responseCode == "0") {
+                            // Void transaction confirmed successfully
+                            Toast.makeText(
+                                this@voidTransactionProcessing,
+                                "Transaction voided successfully",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            // Navigate back to dashboard or update UI
+                            val intent = Intent(
+                                this@voidTransactionProcessing,
+                                DashboardActivity::class.java
+                            )
+                            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            startActivity(intent)
+                            finish()
+                        } else {
+                            Toast.makeText(
+                                this@voidTransactionProcessing,
+                                "Void confirmation failed: ${confirmResponse?.responseDesc}",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    } else {
+                        Log.e(TAG, "Void Confirm API Error: ${response.errorBody()?.string()}")
+                        Toast.makeText(
+                            this@voidTransactionProcessing,
+                            "Failed to confirm void: ${response.message()}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+
+                override fun onFailure(call: Call<VoidConfirmResponse>, t: Throwable) {
+                    Log.e(TAG, "Void Confirm API Failure: ${t.message}")
+                    Toast.makeText(
+                        this@voidTransactionProcessing,
+                        "Network error: ${t.message}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            })
     }
 }
