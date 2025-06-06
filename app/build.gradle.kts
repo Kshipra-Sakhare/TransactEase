@@ -80,6 +80,7 @@ dependencies {
     implementation(libs.androidx.ui.graphics.android)
     implementation(libs.firebase.firestore.ktx)
     implementation(libs.androidx.core.i18n)
+    implementation(libs.androidx.ui.text.android)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
