@@ -2,11 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Network permissions -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Storage permissions - fixed duplicates and version targeting -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
@@ -18,13 +16,12 @@
         android:minSdkVersion="30"
         tools:ignore="ScopedStorage" />
 
-    <!-- NFC permissions and features -->
-    <uses-permission android:name="android.permission.NFC" />
     <uses-feature
         android:name="android.hardware.nfc"
         android:required="true" />
 
-    <!-- Telephony feature -->
+    <uses-permission android:name="android.permission.NFC" />
+
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
@@ -43,7 +40,6 @@
         android:theme="@style/Theme.TransactEase"
         tools:targetApi="31">
 
-        <!-- File Provider -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -54,136 +50,105 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <!-- Activities -->
-        <activity
-            android:name=".ui.activities.LoginActivity"
-            android:exported="true"
-            android:theme="@style/Theme.TransactEase">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+<!--         <uses-library-->
+<!--         android:name="com.pos.device"-->
+<!--         android:required="true" />-->
 
         <activity
-            android:name=".ui.activities.DashboardActivity"
-            android:exported="false"
-            android:theme="@style/Theme.TransactEase" />
-
-        <!-- Payment Activities -->
+            android:name=".ui.activities.reports.ReportActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.reports.TransactionReportActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.payments.IzzyPay_QR"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.voidTransactionProcessing"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.payments.NFC_POS"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.IT_Support"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.payments.PinInputScreen"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.payments.PaymentProcessing"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.payments.Card_Capture"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.PrintReceipt"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.resetpassword.ResetNewPassword"
+            android:exported="false" />
+        <activity
+            android:name=".voidTransactions"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.FAQActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.Settings"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.Category_Selection"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.viewReceipt"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.resetpassword.ResetPassword"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.ViewProfile"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.Transaction_History"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.payments.PaymentFailureActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.payments.PaymentSuccessActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.activities.payments.PaymentActivity"
             android:exported="false"
             android:theme="@style/Theme.TransactEase" />
-
         <activity
             android:name=".ui.activities.payments.PaymentGateway"
             android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.payments.PaymentSuccessActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.payments.PaymentFailureActivity"
-            android:exported="false" />
-
         <activity
             android:name=".ui.activities.payments.UpiPayment"
             android:exported="false" />
-
         <activity
             android:name=".ui.activities.payments.CashActivity"
             android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.payments.QRPaymentActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.payments.IzzyPay_QR"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.payments.NFC_POS"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.payments.PinInputScreen"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.payments.PaymentProcessing"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.payments.Card_Capture"
-            android:exported="false" />
-
-        <!-- Other Activities -->
         <activity
             android:name=".ui.activities.Select_Payment_Option"
             android:exported="false" />
-
         <activity
-            android:name=".ui.activities.Transaction_History"
+            android:name=".ui.activities.payments.QRPaymentActivity"
             android:exported="false" />
-
         <activity
-            android:name=".ui.activities.ViewProfile"
-            android:exported="false" />
-
+            android:name=".ui.activities.DashboardActivity"
+            android:exported="true">
+        </activity>
         <activity
-            android:name=".ui.activities.Settings"
-            android:exported="false" />
+            android:name=".ui.activities.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
-        <activity
-            android:name=".ui.activities.Category_Selection"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.viewReceipt"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.PrintReceipt"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.FAQActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.IT_Support"
-            android:exported="false" />
-
-        <!-- Reset Password Activities -->
-        <activity
-            android:name=".ui.activities.resetpassword.ResetPassword"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.resetpassword.ResetNewPassword"
-            android:exported="false" />
-
-        <!-- Report Activities -->
-        <activity
-            android:name=".ui.activities.reports.ReportActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.activities.reports.TransactionReportActivity"
-            android:exported="false" />
-
-        <!-- Transaction Processing Activities -->
-        <activity
-            android:name=".ui.activities.voidTransactionProcessing"
-            android:exported="false" />
-
-        <activity
-            android:name=".voidTransactions"
-            android:exported="false" />
-
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>
