@@ -411,6 +411,10 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                     // Update button text with selected date
                     dateButton.text = "${day}/${month + 1}/$year"
 
+                    val selectedDate = String.format("%04d-%02d-%02d", year, month + 1, day)
+
+                    // ✅ Fetch API data for selected date and update pie chart
+                    fetchAnalyticsDataByDate(selectedDate)
                     // Here you would update the pie chart data based on the selected date
                     // This is where you'd add your logic to load data for the specific date
                 },
@@ -568,6 +572,80 @@ class DashboardActivity : BaseActivity(), NavigationView.OnNavigationItemSelecte
                 initializePieChart(pieChart, methodAmountTextView, paymentModes)
             }
         }
+    }
+
+    private fun fetchAnalyticsDataByDate(selectedDate: String) {
+        val sharedPref = getSharedPreferences("AuthPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("JWT_TOKEN", null)
+        if (token == null) {
+            Log.e(TAG, "User not authenticated. JWT token missing.")
+            return
+        }
+
+        val userProfile = ResponseData.getFromPreferences(this) ?: return
+        val userId = userProfile.uid ?: return
+        val userRole = "Merchant Operator" // or fetch from profile if dynamic
+        val mid = "030524100000069"
+        val tid = "1943973U"
+
+        val fromDateTime = "${selectedDate}T00:00:00Z"
+        val toDateTime = "${selectedDate}T23:59:59Z"
+
+
+        val request = DashboardRequest(
+            userId = userId.toString(),
+            userRole = userRole,
+            fromDate = fromDateTime,
+            toDate = toDateTime,
+            period = "1D",
+            mid = mid,
+            tid = tid
+        )
+
+        RetrofitClient.instance.getDashboardData("Bearer $token", request)
+            .enqueue(object : Callback<DashboardResponse> {
+                override fun onResponse(call: Call<DashboardResponse>, response: Response<DashboardResponse>) {
+                    // Hide loading indicators
+                    binding.progressBar.visibility = View.GONE
+
+                    if (response.isSuccessful) {
+                        response.body()?.let { dashboardResponse ->
+                            Log.d(TAG, "In Dashboard Activity API Response: $dashboardResponse")
+                            if (dashboardResponse.responseCode == "0") {
+                                // Make sure there's response data
+                                if (dashboardResponse.responseData.isNotEmpty()) {
+                                    val salesData = dashboardResponse.responseData[0]
+                                    Log.d(TAG, "${salesData}")
+
+                                    // Update sales amount and orders count
+                                    updateDashboardSummary(salesData)
+
+                                    // Update transactions list with top 5 transactions
+                                    updateTransactionsList(salesData.topFiveTxn)
+
+                                    // Update pie chart with payment mode data
+                                    Log.d(TAG, "Payment Mode Data: ${salesData.paymentMode}")
+                                    updatePieChartWithApiData(salesData.paymentMode)
+                                } else {
+                                    Log.e(TAG, "Dashboard response data is empty")
+                                }
+                            } else {
+                                Log.e(TAG, "Dashboard API error: ${dashboardResponse.responseDesc}")
+                            }
+                        }
+                    } else {
+                        val errorBody = response.errorBody()?.string()
+                        Log.e(TAG, "Dashboard API error: $errorBody")
+                    }
+                }
+
+                override fun onFailure(call: Call<DashboardResponse>, t: Throwable) {
+                    // Hide loading indicators
+                    binding.progressBar?.visibility = View.GONE
+
+                    Log.e(TAG, "Dashboard API failure: ${t.message}", t)
+                }
+            })
     }
 
     private fun updateUITexts() {
