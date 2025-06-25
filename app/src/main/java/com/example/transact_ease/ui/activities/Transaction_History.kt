@@ -526,7 +526,7 @@ class Transaction_History : AppCompatActivity() {
             )
 
             val request = TransactionRequest(transaction = transactionFilter)
-            Log.d("TransactionRequest", "Request Payload: ${Gson().toJson(request)}")
+            Log.d("TransactEase", "Request Payload: ${Gson().toJson(request)}")
 
             searchTransaction(
                 this,
