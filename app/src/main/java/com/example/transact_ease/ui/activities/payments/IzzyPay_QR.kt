@@ -1,5 +1,6 @@
 package com.example.transact_ease.ui.activities.payments
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
@@ -59,11 +60,21 @@ class IzzyPay_QR : AppCompatActivity() {
 
 
         // Construct group name
-        val groupName = "${merchantId}_${terminalId}_${requestId}_${transactionToken}_${transactionId}"
+        val groupName = "${merchantId}${terminalId}${requestId}${transactionToken}${transactionId}"
 
         // Generate and set QR Code
         val qrBitmap = generateQRCode(upiUri)
         qrImageView.setImageBitmap(qrBitmap)
+
+        // Auto-redirect to success screen after 1 minute (60,000 ms)
+        android.os.Handler(mainLooper).postDelayed({
+            // Start PaymentSuccess activity (replace with your actual class name)
+            val intent = Intent(this, PaymentSuccessActivity::class.java)  // Replace with actual class
+            intent.putExtra("transactionId", transactionId)
+            intent.putExtra("amount", amount)
+            startActivity(intent)
+            finish()
+        }, 60000)
 
         // Create WebSocket session
         createWebSocketSession(groupName)
